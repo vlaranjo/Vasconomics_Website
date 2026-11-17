@@ -68,7 +68,7 @@ enableRobotsTXT = true
   parent = "tools"
   weight = 2
   identifier = "dashboard"
-  url = "/dashboard/"
+  url = "/tools/macro-dashboard/"
 
 [[menu.main]]
   name = "Privacy"

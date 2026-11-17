@@ -1,2 +1,6 @@
 /tools/market-overlay-charts/    https://market-overlay-charts.netlify.app/          200
 /tools/market-overlay-charts/*   https://market-overlay-charts.netlify.app/:splat    200
+/tools/macro-dashboard/    https://vasconomics-macro-dashboard.netlify.app/          200
+/tools/macro-dashboard/*   https://vasconomics-macro-dashboard.netlify.app/:splat    200
+/dashboard     /tools/macro-dashboard/    301!
+/dashboard/    /tools/macro-dashboard/    301!
