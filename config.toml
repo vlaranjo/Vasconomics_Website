@@ -64,7 +64,7 @@ enableRobotsTXT = true
   url = "/tools/market-overlay-charts/"
 
 [[menu.main]]
-  name = "Dashboard"
+  name = "Macro Dashboard"
   parent = "tools"
   weight = 2
   identifier = "dashboard"
