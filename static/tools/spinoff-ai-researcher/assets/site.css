@@ -52,8 +52,10 @@ ul, ol { margin: 0; }
 /* masthead */
 .mast { background: var(--mast); color: var(--mast-ink); border-bottom: 1px solid #1d232b; }
 .mast .wrap { display: flex; align-items: center; gap: 20px; padding-block: 12px; flex-wrap: wrap; }
-.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: inherit; }
-.brand .v { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; }
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.brand a { text-decoration: none; }
+.brand a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand .v { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: inherit; }
 .brand .t { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mast-ink-2); font-weight: 600; }
 nav.site { display: flex; gap: 2px; margin-left: auto; }
 nav.site a { color: var(--mast-ink-2); text-decoration: none; font-size: 0.9rem; font-weight: 600; padding: 7px 11px; border-radius: 4px; white-space: nowrap; }

@@ -37,17 +37,21 @@
     const setCurrent = (id, fromScroll) => {
       if (id === current) return;
       current = id;
-      links.forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + id ? "true" : "false"));
-      const a = links.find(x => x.getAttribute("href") === "#" + id);
+      links.forEach(a => a.setAttribute("aria-current", id && a.getAttribute("href") === "#" + id ? "true" : "false"));
+      const a = id && links.find(x => x.getAttribute("href") === "#" + id);
       if (a) {                                                    // keep the active chapter visible in the strip (narrow screens), clear of the arrows
         const ol = a.closest("ol"), r = a.getBoundingClientRect(), rr = ol.getBoundingClientRect();
         if (r.left < rr.left + 34 || r.right > rr.right - 34) ol.scrollTo({ left: Math.max(0, a.offsetLeft - 40), behavior: reduce.matches ? "auto" : "smooth" });
         setTimeout(updateArrows, reduce.matches ? 0 : 350);
       }
-      if (fromScroll && Date.now() > lock) history.replaceState(null, "", "#" + id);
+      // replaceState never scrolls; but the URL is only touched by a scroll the reader made, never on load (a fragment written while the page is
+      // still loading is a navigation target to the browser, and it scrolled the hero away). Back above the first chapter the hash is dropped.
+      if (fromScroll && Date.now() > lock) history.replaceState(null, "", id ? "#" + id : location.pathname + location.search);
     };
     const spy = () => {
-      const y = (bar ? bar.getBoundingClientRect().bottom : 0) + 24;
+      // no chapter is current until the bar has reached the top of the window, i.e. the reader has scrolled past the hero and Live now
+      if (bar.getBoundingClientRect().top > 1) return setCurrent(null, true);
+      const y = bar.getBoundingClientRect().bottom + 24;
       let id = secs[0].id;
       for (const s of secs) if (s.getBoundingClientRect().top <= y) id = s.id;
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) id = secs[secs.length - 1].id;
@@ -68,8 +72,8 @@
       .forEach(a => a.addEventListener("click", e => { e.preventDefault(); go(a.getAttribute("href").slice(1), true); }));
     window.addEventListener("popstate", () => { const id = location.hash.slice(1); if (ids.includes(id)) go(id, false); });
     const h = location.hash.slice(1);
+    // on load: a chapter hash goes to that chapter; no hash stays at the top, and nothing is written to the URL until the reader scrolls
     if (ids.includes(h)) { if (h === "methods") openMethods(); requestAnimationFrame(() => { document.getElementById(h).scrollIntoView({ block: "start" }); setCurrent(h, false); }); }
-    else spy();
     return { spy };
   }
 
