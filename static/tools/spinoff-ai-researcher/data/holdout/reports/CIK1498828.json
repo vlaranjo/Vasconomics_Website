@@ -1,0 +1,1186 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1498828",
+  "ticker": null,
+  "name": "Howard Hughes",
+  "legal_name": "Howard Hughes Corp",
+  "registrant_name": "Howard Hughes Corp",
+  "parent": "GENERAL GROWTH PROPERTIES",
+  "parent_ticker": null,
+  "sector": null,
+  "sic": "6798",
+  "cik": "1498828",
+  "filing_date": "2010-08-25",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": null,
+  "first_trading_day_note": "No confirmed first trading day: the three-year failure window starts on the information statement's filing date."
+ },
+ "sample_status": "Earlier holdout 2010–2014, supplement cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "supplement",
+  "cohort_label": "supplement: a labelled secondary line, not independent of the registered cohort",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "SEVERE",
+  "label": "High risk: red flags found",
+  "stage": "first trading day",
+  "severe_found": [
+   "Loss-making, indebted, shrinking"
+  ],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was not in the text read"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 4,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was not in the text read"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -0.124757,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 87513000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -27.65,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": [
+     {
+      "fact": "EBITDA",
+      "value": -701469,
+      "unit": "USD thousands; EBITDA as reported (Adjusted EBITDA was 21,523)",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "EBITDA(*) | $(16,435) | $(131,848) | $(701,469) | $11,384 | $14,121",
+      "section": "SUMMARY FINANCIAL TABLES :: SUMMARY"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 340495,
+      "unit": "USD thousands; mortgages, notes and loans payable",
+      "period": "Pro forma as of 2010-06-30",
+      "status": "ok",
+      "quote": "Mortgages, notes and loans payable | $207,646 | $132,849 | (7) | $340,495",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 252982,
+      "unit": "USD thousands",
+      "period": "Pro forma as of 2010-06-30",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | 2,982 | 250,000 | (2) | 252,982",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Revenue growth, 2 years",
+      "value": -27.65,
+      "unit": "%",
+      "period": "FY2007-FY2009 (CAGR, revenue 260,498 to 136,348 USD thousands)",
+      "status": "ok",
+      "quote": "Revenues | $59,419 | $75,120 | $136,348 | $172,507 | $260,498",
+      "section": "SUMMARY FINANCIAL TABLES :: SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -0.124757,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.236037,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was not in the text read"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (insider ownership not disclosed)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (capital expenditure not disclosed)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.236037,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.043481,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "size_label": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "market_value_day0_musd": null,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.043481,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 2,
+  "coverage": 0.684211,
+  "low_coverage": false,
+  "severe_flag": true,
+  "n_severe": 1,
+  "n_moderate": 1,
+  "n_positive": 3,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F16",
+   "F12",
+   "F11",
+   "F20_capex"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA <= 0 AND net debt > 0 AND F23 < 0",
+    "evidence_grade": "A- / B",
+    "values": {
+     "ebitda_nonpositive": 1.0,
+     "net_debt": 87513000.0,
+     "F23": -27.65
+    },
+    "evidence": [
+     {
+      "fact": "EBITDA",
+      "value": -701469,
+      "unit": "USD thousands; EBITDA as reported (Adjusted EBITDA was 21,523)",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "EBITDA(*) | $(16,435) | $(131,848) | $(701,469) | $11,384 | $14,121",
+      "section": "SUMMARY FINANCIAL TABLES :: SUMMARY"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 340495,
+      "unit": "USD thousands; mortgages, notes and loans payable",
+      "period": "Pro forma as of 2010-06-30",
+      "status": "ok",
+      "quote": "Mortgages, notes and loans payable | $207,646 | $132,849 | (7) | $340,495",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 252982,
+      "unit": "USD thousands",
+      "period": "Pro forma as of 2010-06-30",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | 2,982 | 250,000 | (2) | 252,982",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Revenue growth, 2 years",
+      "value": -27.65,
+      "unit": "%",
+      "period": "FY2007-FY2009 (CAGR, revenue 260,498 to 136,348 USD thousands)",
+      "status": "ok",
+      "quote": "Revenues | $59,419 | $75,120 | $136,348 | $172,507 | $260,498",
+      "section": "SUMMARY FINANCIAL TABLES :: SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we expect to enter into a Transition Services Agreement that will govern certain commercial and other relationships between us and GGP",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "no action by written consent (only defense identified in the text provided; document is truncated)",
+      "period": "",
+      "status": "ok",
+      "quote": "expressly eliminate the right of our stockholders to act by written consent other than by unanimous written consent",
+      "section": "Description of capital stock :: ITEM 11. DESCRIPTION OF REGISTRANT'S SECURITIES TO BE REGISTERED"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Each holder of our common stock is entitled to one vote for each share on all matters to be voted upon by the common stockholders",
+      "section": "Description of capital stock :: ITEM 11. DESCRIPTION OF REGISTRANT'S SECURITIES TO BE REGISTERED"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.236037
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -703612,
+      "unit": "USD thousands; net loss attributable to GGP",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Net loss attributable to GGP | (48,571) | (143,346) | (703,612) | (18,009) | (4,000)",
+      "section": "SUMMARY FINANCIAL TABLES :: SUMMARY"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -17870,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Operating activities | $(51,162) | $(9,166) | $(17,870) | $(50,699) | $(52,041)",
+      "section": "SUMMARY FINANCIAL TABLES :: SUMMARY"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2905227,
+      "unit": "USD thousands",
+      "period": "As of 2009-12-31",
+      "status": "ok",
+      "quote": "Total assets | 2,906,150 | 2,905,227 | 3,443,956 | 3,024,827 | 2,882,493 | 2,760,903",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.043481
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 136348,
+      "unit": "USD thousands",
+      "period": "FY2009 (year ended 2009-12-31)",
+      "status": "ok",
+      "quote": "Total revenues | 136,348 | — | 136,348",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 136348,
+   "unit": "USD thousands",
+   "period": "FY2009 (year ended 2009-12-31)",
+   "status": "ok",
+   "quote": "Total revenues | 136,348 | — | 136,348",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": -701469,
+   "unit": "USD thousands; EBITDA as reported (Adjusted EBITDA was 21,523)",
+   "period": "FY2009",
+   "status": "ok",
+   "quote": "EBITDA(*) | $(16,435) | $(131,848) | $(701,469) | $11,384 | $14,121",
+   "section": "SUMMARY FINANCIAL TABLES :: SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 340495,
+   "unit": "USD thousands; mortgages, notes and loans payable",
+   "period": "Pro forma as of 2010-06-30",
+   "status": "ok",
+   "quote": "Mortgages, notes and loans payable | $207,646 | $132,849 | (7) | $340,495",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 252982,
+   "unit": "USD thousands",
+   "period": "Pro forma as of 2010-06-30",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | 2,982 | 250,000 | (2) | 252,982",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 37.75,
+   "unit": "shares (millions)",
+   "period": "At Effective Date",
+   "status": "ok",
+   "quote": "we expect to have 37.75 million shares of our common stock issued and outstanding",
+   "section": "SECURITY_OWNERSHIP :: ITEM 4. SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "At distribution",
+   "status": "ok",
+   "quote": "GGP will not retain any ownership interest in us.",
+   "section": "SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -703612,
+   "unit": "USD thousands; net loss attributable to GGP",
+   "period": "FY2009",
+   "status": "ok",
+   "quote": "Net loss attributable to GGP | (48,571) | (143,346) | (703,612) | (18,009) | (4,000)",
+   "section": "SUMMARY FINANCIAL TABLES :: SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": -17870,
+   "unit": "USD thousands",
+   "period": "FY2009",
+   "status": "ok",
+   "quote": "Operating activities | $(51,162) | $(9,166) | $(17,870) | $(50,699) | $(52,041)",
+   "section": "SUMMARY FINANCIAL TABLES :: SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 2905227,
+   "unit": "USD thousands",
+   "period": "As of 2009-12-31",
+   "status": "ok",
+   "quote": "Total assets | 2,906,150 | 2,905,227 | 3,443,956 | 3,024,827 | 2,882,493 | 2,760,903",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -27.65,
+   "unit": "%",
+   "period": "FY2007-FY2009 (CAGR, revenue 260,498 to 136,348 USD thousands)",
+   "status": "ok",
+   "quote": "Revenues | $59,419 | $75,120 | $136,348 | $172,507 | $260,498",
+   "section": "SUMMARY FINANCIAL TABLES :: SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "At Effective Date",
+   "status": "ok",
+   "quote": "David Arthur | 56 | Interim Chief Executive Officer",
+   "section": "MANAGEMENT :: ITEM 5. DIRECTORS AND EXECUTIVE OFFICERS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "no action by written consent (only defense identified in the text provided; document is truncated)",
+   "period": "",
+   "status": "ok",
+   "quote": "expressly eliminate the right of our stockholders to act by written consent other than by unanimous written consent",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: ITEM 11. DESCRIPTION OF REGISTRANT'S SECURITIES TO BE REGISTERED",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Each holder of our common stock is entitled to one vote for each share on all matters to be voted upon by the common stockholders",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: ITEM 11. DESCRIPTION OF REGISTRANT'S SECURITIES TO BE REGISTERED",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "We are a newly formed Delaware corporation that was created to hold certain assets and liabilities of General Growth Properties, Inc.",
+   "section": "SUMMARY :: SUMMARY",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we expect to enter into a Transition Services Agreement that will govern certain commercial and other relationships between us and GGP",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "not stated",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "assume that the Distribution qualifies as a tax-free distribution under Section 355 of the Code",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The separation is driven by GGP's Chapter 11 plan, not by an operating rationale. Spinco gets the non-mall land and development assets, which were stalled by the parent's bankruptcy. Its debt is small, there is no parent cash payout, and GGP keeps no stake. That counts against the 'dumping ground with heavy debt' pattern. Against that, Spinco takes on uncapped tax indemnities, surety bond reimbursement, a pension plan and several ongoing development agreements with GGP. Overall this is a generic restructuring motive with mixed evidence."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "Leadership will be interim executives supplied by an outside manager, Brookfield Advisors, which is paid a flat monthly cash fee and is not tied to Spinco's stock. Permanent executives are not yet hired. The equity plan is only described in generic terms ('expected to adopt', up to 10% of shares reserved), with no founders' grants and no Spinco-specific return metrics. The existing divisional operating team is retained, which helps somewhat. Overall, incentives are weakly tied to Spinco performance."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "Spinco is loss-making, with a net loss of $703.6M in FY-1 driven by large impairments, and it has negative operating cash flow. Adjusted EBITDA is small ($21.5M for FY-1). It depends on GGP for transition services, leased employees, and development, air-rights and Columbia agreements. It has no permanent management and faces financing uncertainty. Positives are a large land bank in desirable markets, awards, modest debt of $340M and a long runway of saleable acres. Still, current returns are poor and the business is cyclical and capital-hungry."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "missing",
+  "label_status_24m": "missing",
+  "exit_type": null,
+  "price_basis": "none",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2010-08-25",
+   "anchor_basis": "statement_filed",
+   "window_end": "2013-08-25",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "yes",
+    "date": "2010-08-25",
+    "kind": "bankruptcy"
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": true,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 2,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 1,
+  "n_severe": 1,
+  "triggered": [
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA <= 0 AND net debt > 0 AND F23 < 0",
+    "evidence_grade": "A- / B",
+    "values": {
+     "ebitda_nonpositive": 1.0,
+     "net_debt": 87513000.0,
+     "F23": -27.65
+    },
+    "evidence": [
+     {
+      "fact": "EBITDA",
+      "value": -701469,
+      "unit": "USD thousands; EBITDA as reported (Adjusted EBITDA was 21,523)",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "EBITDA(*) | $(16,435) | $(131,848) | $(701,469) | $11,384 | $14,121",
+      "section": "SUMMARY FINANCIAL TABLES :: SUMMARY"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 340495,
+      "unit": "USD thousands; mortgages, notes and loans payable",
+      "period": "Pro forma as of 2010-06-30",
+      "status": "ok",
+      "quote": "Mortgages, notes and loans payable | $207,646 | $132,849 | (7) | $340,495",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 252982,
+      "unit": "USD thousands",
+      "period": "Pro forma as of 2010-06-30",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | 2,982 | 250,000 | (2) | 252,982",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Revenue growth, 2 years",
+      "value": -27.65,
+      "unit": "%",
+      "period": "FY2007-FY2009 (CAGR, revenue 260,498 to 136,348 USD thousands)",
+      "status": "ok",
+      "quote": "Revenues | $59,419 | $75,120 | $136,348 | $172,507 | $260,498",
+      "section": "SUMMARY FINANCIAL TABLES :: SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we expect to enter into a Transition Services Agreement that will govern certain commercial and other relationships between us and GGP",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "no action by written consent (only defense identified in the text provided; document is truncated)",
+      "period": "",
+      "status": "ok",
+      "quote": "expressly eliminate the right of our stockholders to act by written consent other than by unanimous written consent",
+      "section": "Description of capital stock :: ITEM 11. DESCRIPTION OF REGISTRANT'S SECURITIES TO BE REGISTERED"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Each holder of our common stock is entitled to one vote for each share on all matters to be voted upon by the common stockholders",
+      "section": "Description of capital stock :: ITEM 11. DESCRIPTION OF REGISTRANT'S SECURITIES TO BE REGISTERED"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.236037
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -703612,
+      "unit": "USD thousands; net loss attributable to GGP",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Net loss attributable to GGP | (48,571) | (143,346) | (703,612) | (18,009) | (4,000)",
+      "section": "SUMMARY FINANCIAL TABLES :: SUMMARY"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -17870,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Operating activities | $(51,162) | $(9,166) | $(17,870) | $(50,699) | $(52,041)",
+      "section": "SUMMARY FINANCIAL TABLES :: SUMMARY"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2905227,
+      "unit": "USD thousands",
+      "period": "As of 2009-12-31",
+      "status": "ok",
+      "quote": "Total assets | 2,906,150 | 2,905,227 | 3,443,956 | 3,024,827 | 2,882,493 | 2,760,903",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.043481
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 136348,
+      "unit": "USD thousands",
+      "period": "FY2009 (year ended 2009-12-31)",
+      "status": "ok",
+      "quote": "Total revenues | 136,348 | — | 136,348",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 2,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 1,
+  "n_severe": 1,
+  "triggered": [
+   "S3",
+   "M4",
+   "P5",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1498828",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "supplement",
+ "size_class": "unknown",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-19",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was not in the text read"
+    ]
+   }
+  ]
+ }
+}

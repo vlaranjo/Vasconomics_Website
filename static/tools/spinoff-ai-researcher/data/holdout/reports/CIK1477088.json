@@ -1,0 +1,890 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1477088",
+  "ticker": null,
+  "name": "Rurbanc Data Services",
+  "legal_name": "Rurbanc Data Services Inc",
+  "registrant_name": "RURBANC DATA SERVICES INC",
+  "parent": "Rurban Financial",
+  "parent_ticker": null,
+  "sector": null,
+  "sic": "7372",
+  "cik": "1477088",
+  "filing_date": "2010-04-07",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": null,
+  "first_trading_day_note": "No confirmed first trading day: the three-year failure window starts on the information statement's filing date."
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Going concern / material weakness",
+   "Debt-dump pattern",
+   "Loss-making, indebted, shrinking",
+   "High leverage",
+   "High accruals",
+   "Regulatory or legal rationale",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Going concern / material weakness: Going concern or material weakness: nothing stated, but the part of the filing that would contain it was not in the text read",
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was not in the text read; Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA not disclosed)",
+   "Loss-making, indebted, shrinking: EBITDA at or below zero: not available (EBITDA not disclosed); Net debt: not available (pro forma debt not disclosed; pro forma cash not disclosed); Two-year revenue growth: not available (revenue growth, 2 years not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA not disclosed)",
+   "High accruals: Accruals: not available (net income not disclosed; operating cash flow not disclosed; total assets not disclosed)",
+   "Regulatory or legal rationale: Regulatory or legal reason: not available (stated reason for the spin not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was not in the text read"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 1,
+  "quality_signals_checked": 1,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was not in the text read"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was not in the text read"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (revenue growth, 2 years not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (net income not disclosed; operating cash flow not disclosed; total assets not disclosed)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (stated reason for the spin not disclosed)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was not in the text read"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (insider ownership not disclosed)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (dual class or controlled not disclosed)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed; capital expenditure not disclosed)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (net income not disclosed; operating cash flow not disclosed; total assets not disclosed)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (spinoff revenue not disclosed; parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (dual class or controlled not disclosed)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "size_label": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "market_value_day0_musd": null,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": null
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 1,
+  "coverage": 0.157895,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 0,
+  "n_positive": 1,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "D2",
+   "F23",
+   "D5",
+   "F21",
+   "F22",
+   "F24",
+   "F17",
+   "F16",
+   "F10",
+   "F12",
+   "F11",
+   "F19_cfo",
+   "F20_capex",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "7372",
+     "parent": "6022"
+    }
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Net income",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "not stated",
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The excerpt gives no parent rationale, no debt allocation, no payout and no liabilities. It shows only that the spin-off is followed by a merger with New Core, which suggests a combination transaction. That is neither a clear dumping sign nor a concrete strategic case, so the score is the neutral default, with low confidence."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Only director pay is visible. It is modest cash retainers plus ordinary option grants vesting over five years, with grant timing deferred until a market value is established. The executive compensation section is empty, so there is nothing on insider leadership, founders' grants, ownership, severance or performance metrics. The result is a standard-equity-plan default."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The excerpt has no business description, financials, margins, competition or parent dependence. Standalone quality cannot be assessed, so the score is neutral. The pending merger with New Core adds uncertainty about what the business will actually be."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "missing",
+  "label_status_24m": "missing",
+  "exit_type": null,
+  "price_basis": "none",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2010-04-07",
+   "anchor_basis": "statement_filed",
+   "window_end": "2013-04-07",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 1,
+  "coverage": 0.157895,
+  "n_positive": 1,
+  "n_moderate": 0,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "7372",
+     "parent": "6022"
+    }
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 1,
+  "coverage": 0.157895,
+  "n_positive": 1,
+  "n_moderate": 0,
+  "n_severe": 0,
+  "triggered": [
+   "P1"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1477088",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "unknown",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-17",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model does not remember this spinoff",
+  "undecided": [
+   {
+    "label": "Going concern / material weakness",
+    "why": [
+     "Going concern or material weakness: nothing stated, but the part of the filing that would contain it was not in the text read"
+    ]
+   },
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was not in the text read",
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "Loss-making, indebted, shrinking",
+    "why": [
+     "EBITDA at or below zero: not available (EBITDA not disclosed)",
+     "Net debt: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+     "Two-year revenue growth: not available (revenue growth, 2 years not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "High accruals",
+    "why": [
+     "Accruals: not available (net income not disclosed; operating cash flow not disclosed; total assets not disclosed)"
+    ]
+   },
+   {
+    "label": "Regulatory or legal rationale",
+    "why": [
+     "Regulatory or legal reason: not available (stated reason for the spin not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was not in the text read"
+    ]
+   }
+  ]
+ }
+}

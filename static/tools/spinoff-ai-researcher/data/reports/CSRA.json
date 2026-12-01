@@ -1,0 +1,1124 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "CSRA",
+  "name": "CSRA",
+  "registrant_name": "CSRA Inc.",
+  "parent": "Computer Sciences",
+  "parent_ticker": "CSC",
+  "sector": "Services-Computer Integrated Systems Design",
+  "sic": 7373,
+  "filing_date": "2015-11-06",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2015-11-27",
+  "name_source": "CS Government Services and merger with SRA"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "ELEVATED",
+  "label": "Elevated risk: warning flags found",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [
+   "High leverage"
+  ],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.151741,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.516181,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 2791000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -6.7,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.516181,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 3146,
+      "unit": "USD millions; includes lease liabilities, pro forma for Spin-Off and Mergers",
+      "period": "as of 2015-07-03 (pro forma)",
+      "status": "ok",
+      "quote": "Total debt | $146 | $1,500 | $1,646 | $1,060 | $440 | $3,146",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 355,
+      "unit": "USD millions; pro forma for Spin-Off and Mergers",
+      "period": "as of 2015-07-03 (pro forma)",
+      "status": "ok",
+      "quote": "Cash | $7 | $293 | $300 | $97 | $(42) | $355",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 618,
+      "unit": "USD millions; Adjusted EBITDA as reported (not operating income + D&A)",
+      "period": "FY ended 2015-04-03",
+      "status": "ok",
+      "quote": "Adjusted EBITDA | $142 | $159 | $618 | $587 | $634",
+      "section": "SELECTED HISTORICAL FINANCIAL DATA"
+     }
+    ]
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.102302,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 416755000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.102302,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.334326,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 4787.7,
+  "ev_to_ebitda_day0": 12.263287,
+  "revenue_relative_to_parent": 0.334326,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "FOCUS",
+  "tier_label": "Focus",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "F21",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M1",
+    "kind": "moderate",
+    "label": "High leverage",
+    "rule": "D2 >= 4 (only if S2 not triggered)",
+    "evidence_grade": "A-",
+    "values": {
+     "D2": 4.516181
+    },
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 3146,
+      "unit": "USD millions; includes lease liabilities, pro forma for Spin-Off and Mergers",
+      "period": "as of 2015-07-03 (pro forma)",
+      "status": "ok",
+      "quote": "Total debt | $146 | $1,500 | $1,646 | $1,060 | $440 | $3,146",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 355,
+      "unit": "USD millions; pro forma for Spin-Off and Mergers",
+      "period": "as of 2015-07-03 (pro forma)",
+      "status": "ok",
+      "quote": "Cash | $7 | $293 | $300 | $97 | $(42) | $355",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 618,
+      "unit": "USD millions; Adjusted EBITDA as reported (not operating income + D&A)",
+      "period": "FY ended 2015-04-03",
+      "status": "ok",
+      "quote": "Adjusted EBITDA | $142 | $159 | $618 | $587 | $634",
+      "section": "SELECTED HISTORICAL FINANCIAL DATA"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Prior was appointed Executive Vice President and General Manager, North American Public Sector in December 2014.",
+      "section": "MANAGEMENT OF CSRA FOLLOWING THE TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Strategic Focus and Flexibility . Following the Spin-Off, CSC and CSRA will each have a more focused business",
+      "section": "THE TRANSACTIONS (Reasons for the Spin-Off and Mergers)"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 486938000.0,
+     "capex": 70183000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 486938,
+      "unit": "USD thousands",
+      "period": "FY ended 2015-04-03",
+      "status": "ok",
+      "quote": "Cash provided by operating activities | 486,938 | 577,812 | 563,054",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 70183,
+      "unit": "USD thousands; purchases of property and equipment (excludes software purchased and developed of 7,720)",
+      "period": "FY ended 2015-04-03",
+      "status": "ok",
+      "quote": "Purchases of property and equipment | (70,183) | (79,775) | (72,828)",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.102302
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 265835,
+      "unit": "USD thousands",
+      "period": "FY ended 2015-04-03",
+      "status": "ok",
+      "quote": "Net income | 265,835 | 318,318 | 299,442",
+      "section": "Financial statements (Combined Statements of Operations)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 486938,
+      "unit": "USD thousands",
+      "period": "FY ended 2015-04-03",
+      "status": "ok",
+      "quote": "Cash provided by operating activities | 486,938 | 577,812 | 563,054",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2161282,
+      "unit": "USD thousands",
+      "period": "as of 2015-04-03",
+      "status": "ok",
+      "quote": "Total assets | $2,161,282 | $2,216,367",
+      "section": "Financial statements (Combined Balance Sheets)"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 4069746,
+   "unit": "USD thousands",
+   "period": "FY ended 2015-04-03",
+   "status": "ok",
+   "quote": "Total revenue | 4,069,746 | 4,102,636 | 4,675,701",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 618,
+   "unit": "USD millions; Adjusted EBITDA as reported (not operating income + D&A)",
+   "period": "FY ended 2015-04-03",
+   "status": "ok",
+   "quote": "Adjusted EBITDA | $142 | $159 | $618 | $587 | $634",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 3146,
+   "unit": "USD millions; includes lease liabilities, pro forma for Spin-Off and Mergers",
+   "period": "as of 2015-07-03 (pro forma)",
+   "status": "ok",
+   "quote": "Total debt | $146 | $1,500 | $1,646 | $1,060 | $440 | $3,146",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 355,
+   "unit": "USD millions; pro forma for Spin-Off and Mergers",
+   "period": "as of 2015-07-03 (pro forma)",
+   "status": "ok",
+   "quote": "Cash | $7 | $293 | $300 | $97 | $(42) | $355",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 1150,
+   "unit": "USD millions; cash dividend by CSRA (part of $1.5bn Special Dividend)",
+   "period": "at Distribution",
+   "status": "ok",
+   "quote": "a cash dividend of approximately $350 million by CSC and a cash dividend of approximately $1.15 billion by us",
+   "section": "THE TRANSACTIONS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 163906591,
+   "unit": "shares",
+   "period": "immediately following Spin-Off and Mergers",
+   "status": "ok",
+   "quote": "we estimate that approximately 163,906,591 shares of our common stock will be issued and outstanding",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-Distribution",
+   "status": "ok",
+   "quote": "After the Spin-Off, CSC will not own any shares of our common stock.",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 265835,
+   "unit": "USD thousands",
+   "period": "FY ended 2015-04-03",
+   "status": "ok",
+   "quote": "Net income | 265,835 | 318,318 | 299,442",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 486938,
+   "unit": "USD thousands",
+   "period": "FY ended 2015-04-03",
+   "status": "ok",
+   "quote": "Cash provided by operating activities | 486,938 | 577,812 | 563,054",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 2161282,
+   "unit": "USD thousands",
+   "period": "as of 2015-04-03",
+   "status": "ok",
+   "quote": "Total assets | $2,161,282 | $2,216,367",
+   "section": "FINANCIAL_STATEMENTS (Combined Balance Sheets)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 70183,
+   "unit": "USD thousands; purchases of property and equipment (excludes software purchased and developed of 7,720)",
+   "period": "FY ended 2015-04-03",
+   "status": "ok",
+   "quote": "Purchases of property and equipment | (70,183) | (79,775) | (72,828)",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Cash Flows)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -6.7,
+   "unit": "% CAGR (total revenue 4,675,701 -> 4,069,746 USD thousands)",
+   "period": "FY2013 (ended 2013-03-29) to FY2015 (ended 2015-04-03)",
+   "status": "ok",
+   "quote": "Total revenue | 4,069,746 | 4,102,636 | 4,675,701",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Prior was appointed Executive Vice President and General Manager, North American Public Sector in December 2014.",
+   "section": "MANAGEMENT OF CSRA FOLLOWING THE TRANSACTIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "post Spin-Off and Mergers",
+   "status": "ok",
+   "quote": "All directors and executive officers as a group (12 persons) | 1,311,288 (b)(c) | *",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Holders of our common stock are entitled to one vote per share on all matters to be voted upon by our stockholders.",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Strategic Focus and Flexibility . Following the Spin-Off, CSC and CSRA will each have a more focused business",
+   "section": "THE TRANSACTIONS (Reasons for the Spin-Off and Mergers)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we do not expect to depend on CSC to conduct our business following the Distribution apart from certain limited transitional support services",
+   "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the receipt of a written legal opinion from counsel stating that the pro rata distribution of the shares of Computer Sciences Government Services Inc. to CSC stockholders should qualify for tax-free treatment under Section 355",
+   "section": "FINANCIAL_STATEMENTS (Note 1)",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The filing gives a fairly concrete operating rationale: investment focus, management incentives tied to the spinco, peers separating, and the SRA merger for scale. These are partly generic. The major negative is the roughly $1.5B Special Dividend, of which $1.15B is funded by SPINCO (debt-funded). That is a parent payout pushed onto the spinco. The spinco also assumes TICKER's U.S. defined benefit pension plans. Dependence on the parent appears limited (TSAs, IP licenses). The business is not a clear dumping ground, but the payout and pension assumption weigh against it."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO is a divisional insider (head of North American Public Sector), joined recently and has a modest equity stake. The plan mirrors the parent's: standard annual cash incentive plus options and PSUs, with PSUs tied to EPS, and a target LTI of 400% of salary. There are no special founders' grants and no ROIC or FCF per share metrics. The stated intention to tie pay to spinco performance is only generic. The change-in-control severance is ordinary, not egregious. This is a standard equity plan with no spinco-specific tie."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "This is a scaled government IT services business with about $4B of revenue, operating margin of 13.4% (up from 12.2%), and positive free cash flow of $387M. It has a backlog of $11.1B and long customer relationships. Against that, revenue is declining, backlog fell from $12.1B to $11.1B, and the business faces Lowest Price Technically Acceptable competition, flat budgets, and termination for convenience. 91% of revenue comes from the federal government. Dependence on the parent appears modest. It is a stable mid-quality business with cash generation but low growth and no durable pricing power."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -11.639849,
+   "excess_vs_spy_pp": -6.176022,
+   "excess_vs_spin_off_etf_pp": 0.689917,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -15.200274,
+   "excess_vs_spy_pp": -15.333887,
+   "excess_vs_spin_off_etf_pp": -12.014482,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 8.969531,
+   "excess_vs_spy_pp": 3.758614,
+   "excess_vs_spin_off_etf_pp": 2.938404,
+   "excess_vs_sector_etf_pp": -0.436074,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -2.019856,
+   "excess_vs_spy_pp": -27.45887,
+   "excess_vs_spin_off_etf_pp": -27.238735,
+   "excess_vs_sector_etf_pp": -49.389474,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -5.70537,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "exited",
+    "excess_vs_spy_pp": 33.037072,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLK",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "FOCUS",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M1",
+    "kind": "moderate",
+    "label": "High leverage",
+    "rule": "D2 >= 4 (only if S2 not triggered)",
+    "evidence_grade": "A-",
+    "values": {
+     "D2": 4.516181
+    },
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 3146,
+      "unit": "USD millions; includes lease liabilities, pro forma for Spin-Off and Mergers",
+      "period": "as of 2015-07-03 (pro forma)",
+      "status": "ok",
+      "quote": "Total debt | $146 | $1,500 | $1,646 | $1,060 | $440 | $3,146",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 355,
+      "unit": "USD millions; pro forma for Spin-Off and Mergers",
+      "period": "as of 2015-07-03 (pro forma)",
+      "status": "ok",
+      "quote": "Cash | $7 | $293 | $300 | $97 | $(42) | $355",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 618,
+      "unit": "USD millions; Adjusted EBITDA as reported (not operating income + D&A)",
+      "period": "FY ended 2015-04-03",
+      "status": "ok",
+      "quote": "Adjusted EBITDA | $142 | $159 | $618 | $587 | $634",
+      "section": "SELECTED HISTORICAL FINANCIAL DATA"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Prior was appointed Executive Vice President and General Manager, North American Public Sector in December 2014.",
+      "section": "MANAGEMENT OF CSRA FOLLOWING THE TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Strategic Focus and Flexibility . Following the Spin-Off, CSC and CSRA will each have a more focused business",
+      "section": "THE TRANSACTIONS (Reasons for the Spin-Off and Mergers)"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 486938000.0,
+     "capex": 70183000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 486938,
+      "unit": "USD thousands",
+      "period": "FY ended 2015-04-03",
+      "status": "ok",
+      "quote": "Cash provided by operating activities | 486,938 | 577,812 | 563,054",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 70183,
+      "unit": "USD thousands; purchases of property and equipment (excludes software purchased and developed of 7,720)",
+      "period": "FY ended 2015-04-03",
+      "status": "ok",
+      "quote": "Purchases of property and equipment | (70,183) | (79,775) | (72,828)",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.102302
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 265835,
+      "unit": "USD thousands",
+      "period": "FY ended 2015-04-03",
+      "status": "ok",
+      "quote": "Net income | 265,835 | 318,318 | 299,442",
+      "section": "Financial statements (Combined Statements of Operations)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 486938,
+      "unit": "USD thousands",
+      "period": "FY ended 2015-04-03",
+      "status": "ok",
+      "quote": "Cash provided by operating activities | 486,938 | 577,812 | 563,054",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2161282,
+      "unit": "USD thousands",
+      "period": "as of 2015-04-03",
+      "status": "ok",
+      "quote": "Total assets | $2,161,282 | $2,216,367",
+      "section": "Financial statements (Combined Balance Sheets)"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "FOCUS",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M1",
+   "P2",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-13",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)"
+    ]
+   }
+  ]
+ }
+}

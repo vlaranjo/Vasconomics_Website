@@ -1,0 +1,1195 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "FDXF",
+  "name": "FedEx Freight",
+  "registrant_name": "FedEx Freight Holding Company, Inc.",
+  "parent": "FedEx",
+  "parent_ticker": "FDX",
+  "sector": "Air Courier Services",
+  "sic": 4513,
+  "filing_date": "2026-04-10",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2026-06-01"
+ },
+ "sample_status": "outcome pending (not in the training or test sets)",
+ "sample": {
+  "kind": "unlabelled",
+  "test_year": null,
+  "selection_model": "outcome pending (not in the training or test sets)",
+  "day90_model": "not scored",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "recent",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (32% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 4,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.156013,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.205495,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 4014000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -6.09,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.205495,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.036838,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (32% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 1094000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.036838,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.093877,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 22265.9,
+  "ev_to_ebitda_day0": 14.439526,
+  "revenue_relative_to_parent": 0.093877,
+  "parent_retained_stake_pct": 19.9
+ },
+ "screen": {
+  "available": true,
+  "tier": "FOCUS",
+  "tier_label": "Focus",
+  "net_score": 5,
+  "coverage": 0.842105,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 6,
+  "missing_inputs": [
+   "F25",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The following summarizes the terms of the material agreements we expect to enter into with FedEx.",
+      "section": "Related party :: CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "President and Chief Executive Officer of FedEx Freight from August 2018 to February 2021",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "enable acquisitions or a sale",
+       "own capital structure",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The Spin-Off will enable FedEx and FedEx Freight to create two independent public stock listings with distinct stockholder bases.",
+      "section": "The spinoff :: Reasons for the Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; no action by written consent (a 'Classified Board' heading appears under anti-takeover effects but its text is truncated, so not counted)",
+      "period": "",
+      "status": "ok",
+      "quote": "prohibit taking action by written consent of stockholders",
+      "section": "Description of capital stock :: Certain Anti-Takeover Effects"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of common stock will be entitled to one vote per share on all matters voted on generally by the stockholders",
+      "section": "Description of capital stock :: Voting Rights"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 1531000000.0,
+     "capex": 437000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 1531,
+      "unit": "USD millions",
+      "period": "FY ended 2025-05-31",
+      "status": "ok",
+      "quote": "Cash provided by operating activities | 1,531 | 1,541 | 1,752",
+      "section": "Financial statements (Consolidated Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 437,
+      "unit": "USD millions",
+      "period": "FY ended 2025-05-31",
+      "status": "ok",
+      "quote": "Capital expenditures | (437) | (461) | (558)",
+      "section": "Financial statements (Consolidated Statements of Cash Flows)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.036838
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 1346,
+      "unit": "USD millions",
+      "period": "FY ended 2025-05-31",
+      "status": "ok",
+      "quote": "NET INCOME | $1,346 | $1,574 | $1,581",
+      "section": "Financial statements (Consolidated Statements of Income)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 1531,
+      "unit": "USD millions",
+      "period": "FY ended 2025-05-31",
+      "status": "ok",
+      "quote": "Cash provided by operating activities | 1,531 | 1,541 | 1,752",
+      "section": "Financial statements (Consolidated Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 5022,
+      "unit": "USD millions",
+      "period": "As of 2025-05-31",
+      "status": "ok",
+      "quote": "TOTAL ASSETS | $5,022 | $5,048",
+      "section": "Financial statements (Consolidated Balance Sheets)"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.093877
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 8892,
+      "unit": "USD millions",
+      "period": "FY ended 2025-05-31",
+      "status": "ok",
+      "quote": "REVENUE | $8,892 | $9,424 | $10,084",
+      "section": "Financial statements (FedEx Freight, Inc. Consolidated Statements of Income)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 8892,
+   "unit": "USD millions",
+   "period": "FY ended 2025-05-31",
+   "status": "ok",
+   "quote": "REVENUE | $8,892 | $9,424 | $10,084",
+   "section": "FINANCIAL_STATEMENTS (FedEx Freight, Inc. Consolidated Statements of Income)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 1820,
+   "unit": "USD millions; operating income + D&A from cash-flow statement",
+   "period": "FY ended 2025-05-31",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 4264,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2026-02-28",
+   "status": "ok",
+   "quote": "Total indebtedness | $3,664 | $4,264 (b)",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 250,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2026-02-28",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $102 | $250 (a)",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 4100,
+   "unit": "USD millions (approximately $4.1 billion)",
+   "period": "At closing of the Spin-Off",
+   "status": "ok",
+   "quote": "we expect to distribute, from the net proceeds of such borrowings, approximately $4.1 billion of cash to FedEx",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 148906159,
+   "unit": "shares",
+   "period": "Immediately following the Spin-Off (assumed 1-for-2 ratio, 80.1% distributed)",
+   "status": "ok",
+   "quote": "we expect to have 148,906,159 shares of our common stock and no shares of preferred stock outstanding",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 19.9,
+   "unit": "% (up to)",
+   "period": "Following the Spin-Off",
+   "status": "ok",
+   "quote": "Following the Spin-Off, FedEx will own up to 19.9% of the outstanding shares of our common stock.",
+   "section": "THE_SPINOFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 1346,
+   "unit": "USD millions",
+   "period": "FY ended 2025-05-31",
+   "status": "ok",
+   "quote": "NET INCOME | $1,346 | $1,574 | $1,581",
+   "section": "FINANCIAL_STATEMENTS (Consolidated Statements of Income)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 1531,
+   "unit": "USD millions",
+   "period": "FY ended 2025-05-31",
+   "status": "ok",
+   "quote": "Cash provided by operating activities | 1,531 | 1,541 | 1,752",
+   "section": "FINANCIAL_STATEMENTS (Consolidated Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 5022,
+   "unit": "USD millions",
+   "period": "As of 2025-05-31",
+   "status": "ok",
+   "quote": "TOTAL ASSETS | $5,022 | $5,048",
+   "section": "FINANCIAL_STATEMENTS (Consolidated Balance Sheets)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 437,
+   "unit": "USD millions",
+   "period": "FY ended 2025-05-31",
+   "status": "ok",
+   "quote": "Capital expenditures | (437) | (461) | (558)",
+   "section": "FINANCIAL_STATEMENTS (Consolidated Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -6.09,
+   "unit": "% CAGR",
+   "period": "FY2023 to FY2025 (years ended May 31); (8892/10084)^(1/2)-1",
+   "status": "ok",
+   "quote": "REVENUE | $8,892 | $9,424 | $10,084",
+   "section": "FINANCIAL_STATEMENTS (Consolidated Statements of Income)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "President and Chief Executive Officer of FedEx Freight from August 2018 to February 2021",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Anticipated at time of Spin-Off",
+   "status": "ok",
+   "quote": "All of our directors and executive officers as a group | 393,441 | *",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "count; no action by written consent (a 'Classified Board' heading appears under anti-takeover effects but its text is truncated, so not counted)",
+   "period": "",
+   "status": "ok",
+   "quote": "prohibit taking action by written consent of stockholders",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: Certain Anti-Takeover Effects",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Holders of common stock will be entitled to one vote per share on all matters voted on generally by the stockholders",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: Voting Rights",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "enable acquisitions or a sale",
+    "own capital structure",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The Spin-Off will enable FedEx and FedEx Freight to create two independent public stock listings with distinct stockholder bases.",
+   "section": "THE_SPINOFF :: Reasons for the Spin-Off",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The following summarizes the terms of the material agreements we expect to enter into with FedEx.",
+   "section": "RELATED_PARTY :: CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the condition that FedEx will receive an opinion from Skadden, Arps, Slate, Meagher & Flom LLP (“Skadden”)",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SPIN-OFF",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The rationale is mostly generic: separate equity currencies, focus, capital allocation flexibility, and investors able to value each business separately. There is little concrete evidence of how independence helps SPINCO, and the filing's own cost list admits loss of synergies. SPINCO is a healthy, profitable LTL business, not a dumping ground for liabilities, so the motive is not predatory. The parent retains up to 19.9% to monetize and cut its own leverage tax-efficiently, which is a mild financial-engineering element. The brand is licensed rather than owned, and the Commercial Agreements and TSA create ongoing ties. Overall this fits a generic rationale with minor parent-benefit features."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Leadership is largely insiders with long tenure at the parent or the business: the CEO ran SPINCO before, and the COO, CHRO/legal and other officers each have about three decades of service. The CFO and CTO come from outside, but the CFO has 15 years at the parent plus spin-off experience. Equity is a standard mix of options, RSUs and PSUs, and the PSUs convert into SPINCO-based goals. However, the post-spin compensation program has not yet been designed, there are no disclosed founders' grants, and personal ownership appears modest. The historical plan used parent-level metrics (adjusted EPS, CapEx/revenue, relative TSR). There is also no sign of egregious severance or cash-heavy pay. This is a standard setup with insider leadership and nothing SPINCO-specific in place yet."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "SPINCO is the largest North American LTL carrier, with $8.9B revenue, a 15.8% operating margin in FY+1, and a concentrated industry of about 10 scaled players. It has real scale and network density advantages, a rational pricing environment, and a proprietary dimensioning technology (the DIM system). The business is capital intensive and cyclical, though. Revenue has fallen for several years (FY-1 $10.1B, FY0 $9.4B, FY+1 $8.9B), margin has compressed from 18.8% to 15.8%, and the nine months of FY+2 show operating margin of 6.1% (including $287M of separation costs). Dependence on the parent persists through the Commercial Agreements, the TSA, the brand license and parent-provided insurance coverage. It is a high-quality franchise in a cyclical downturn with a moderate parent dependence, so slightly above average."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "immature",
+  "label_status_24m": "immature",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -11.6765,
+   "excess_vs_spy_pp": -13.058903,
+   "excess_vs_spin_off_etf_pp": -6.617511,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "window not yet closed",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "window not yet closed",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "window not yet closed",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "immature",
+    "excess_vs_spy_pp": null,
+    "beat_spy_and_positive": null
+   },
+   "24m": {
+    "status": "immature",
+    "excess_vs_spy_pp": null,
+    "beat_spy_and_positive": null
+   }
+  },
+  "sector_etf": "XLI",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 98,
+   "return_pct": -26.743796,
+   "window_closed": false,
+   "excess_vs_spy_pp": -28.642953,
+   "excess_vs_csd_pp": -18.138455,
+   "excess_vs_sector_pp": -23.994248,
+   "sector_etf": "XLI"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "FOCUS",
+  "net_score": 5,
+  "coverage": 0.842105,
+  "n_positive": 6,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The following summarizes the terms of the material agreements we expect to enter into with FedEx.",
+      "section": "Related party :: CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "President and Chief Executive Officer of FedEx Freight from August 2018 to February 2021",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "enable acquisitions or a sale",
+       "own capital structure",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The Spin-Off will enable FedEx and FedEx Freight to create two independent public stock listings with distinct stockholder bases.",
+      "section": "The spinoff :: Reasons for the Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; no action by written consent (a 'Classified Board' heading appears under anti-takeover effects but its text is truncated, so not counted)",
+      "period": "",
+      "status": "ok",
+      "quote": "prohibit taking action by written consent of stockholders",
+      "section": "Description of capital stock :: Certain Anti-Takeover Effects"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of common stock will be entitled to one vote per share on all matters voted on generally by the stockholders",
+      "section": "Description of capital stock :: Voting Rights"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 1531000000.0,
+     "capex": 437000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 1531,
+      "unit": "USD millions",
+      "period": "FY ended 2025-05-31",
+      "status": "ok",
+      "quote": "Cash provided by operating activities | 1,531 | 1,541 | 1,752",
+      "section": "Financial statements (Consolidated Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 437,
+      "unit": "USD millions",
+      "period": "FY ended 2025-05-31",
+      "status": "ok",
+      "quote": "Capital expenditures | (437) | (461) | (558)",
+      "section": "Financial statements (Consolidated Statements of Cash Flows)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.036838
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 1346,
+      "unit": "USD millions",
+      "period": "FY ended 2025-05-31",
+      "status": "ok",
+      "quote": "NET INCOME | $1,346 | $1,574 | $1,581",
+      "section": "Financial statements (Consolidated Statements of Income)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 1531,
+      "unit": "USD millions",
+      "period": "FY ended 2025-05-31",
+      "status": "ok",
+      "quote": "Cash provided by operating activities | 1,531 | 1,541 | 1,752",
+      "section": "Financial statements (Consolidated Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 5022,
+      "unit": "USD millions",
+      "period": "As of 2025-05-31",
+      "status": "ok",
+      "quote": "TOTAL ASSETS | $5,022 | $5,048",
+      "section": "Financial statements (Consolidated Balance Sheets)"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.093877
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 8892,
+      "unit": "USD millions",
+      "period": "FY ended 2025-05-31",
+      "status": "ok",
+      "quote": "REVENUE | $8,892 | $9,424 | $10,084",
+      "section": "Financial statements (FedEx Freight, Inc. Consolidated Statements of Income)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "FOCUS",
+  "net_score": 5,
+  "coverage": 0.842105,
+  "n_positive": 6,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P2",
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model does not remember this spinoff",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (32% of it)"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1069 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "INSW",
+  "name": "International Seaways",
+  "registrant_name": "International Seaways, Inc.",
+  "parent": "Overseas Shipholding Group",
+  "parent_ticker": "OSG",
+  "sector": "Water Transportation",
+  "sic": 4400,
+  "filing_date": null,
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2016-12-01"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (45% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (45% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 0.808759,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 240956000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -7.8,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 0.808759,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.024419,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (45% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 221775000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.024419,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.515947,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 377.6,
+  "ev_to_ebitda_day0": 2.076091,
+  "revenue_relative_to_parent": 0.515947,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "FOCUS",
+  "tier_label": "Focus",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 4,
+  "missing_inputs": [
+   "D9",
+   "F21",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The following summarizes the terms of the material agreements we expect to enter into with OSG.",
+      "section": "CERTAIN RELATIONSHIPS AND TRANSACTIONS WITH RELATED PERSONS, AFFILIATES AND AFFILIATED ENTITIES"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Ms. Zabrocky joined the Company in 1992.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The spin-off will improve the ability of both OSG and INSW to use their respective stock as acquisition currency.",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 222739000.0,
+     "capex": 964000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 222739,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided by/(used in) operating activities | 222,739 | (253,295) | 101,695",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 964,
+      "unit": "USD thousands; expenditures for vessels and vessel improvements (excludes drydocking payments of 20,728)",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Expenditures for vessels and vessel improvements | (964) | (21,454) | (33,725)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.024419
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 173170,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net Income/(Loss) | $173,170 | $(119,099) | $(723,805)",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 222739,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided by/(used in) operating activities | 222,739 | (253,295) | 101,695",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2029950,
+      "unit": "USD thousands",
+      "period": "2015-12-31",
+      "status": "ok",
+      "quote": "Total Assets | $2,029,950 | $2,035,183",
+      "section": "Financial statements"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 497634,
+   "unit": "USD thousands",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Shipping revenues | $497,634 | $517,018 | $585,360",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 297933,
+   "unit": "USD thousands; reported EBITDA (net income before interest, taxes, D&A)",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "EBITDA (d) | 297,933 | 22,834 | (610,563) | (349,641) | (40,005) | 151,111 | 144,529",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 519901,
+   "unit": "USD thousands",
+   "period": "as of 2016-06-30 (actual capitalization, not pro forma)",
+   "status": "ok",
+   "quote": "Total debt | $519,901",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 278945,
+   "unit": "USD thousands",
+   "period": "as of 2016-06-30 (actual capitalization, not pro forma)",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $278,945",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 29156750,
+   "unit": "shares",
+   "period": "immediately following the spin-off (estimate)",
+   "status": "ok",
+   "quote": "we estimate that approximately 29,156,750 shares of our common stock will be issued and outstanding",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "After the Distribution Date, OSG will not own any shares of the Company’s Common Stock.",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 173170,
+   "unit": "USD thousands",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net Income/(Loss) | $173,170 | $(119,099) | $(723,805)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 222739,
+   "unit": "USD thousands",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net cash provided by/(used in) operating activities | 222,739 | (253,295) | 101,695",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 2029950,
+   "unit": "USD thousands",
+   "period": "2015-12-31",
+   "status": "ok",
+   "quote": "Total Assets | $2,029,950 | $2,035,183",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 964,
+   "unit": "USD thousands; expenditures for vessels and vessel improvements (excludes drydocking payments of 20,728)",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Expenditures for vessels and vessel improvements | (964) | (21,454) | (33,725)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -7.8,
+   "unit": "% CAGR (derived: (497634/585360)^0.5 - 1)",
+   "period": "FY2013-FY2015",
+   "status": "ok",
+   "quote": "Shipping revenues | $497,634 | $517,018 | $585,360",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Ms. Zabrocky joined the Company in 1992.",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "anticipated post-distribution",
+   "status": "ok",
+   "quote": "Executive Officers and Directors as a Group (16 Persons) | 40,061 | *",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The holders of our common stock are entitled to one vote per share.",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The spin-off will improve the ability of both OSG and INSW to use their respective stock as acquisition currency.",
+   "section": "THE SPIN-OFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The following summarizes the terms of the material agreements we expect to enter into with OSG.",
+   "section": "CERTAIN RELATIONSHIPS AND TRANSACTIONS WITH RELATED PERSONS, AFFILIATES AND AFFILIATED ENTITIES",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "INSW prepared its consolidated financial statements in accordance with Accounting Standards Codification (“ASC”) 852, Reorganizations, and on a going-concern basis",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "taxable",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "OSG intends to treat the Distribution as a taxable dividend to OSG stockholders and warrantholders.",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE SPIN-OFF",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is generic (focus, investor base, capital market access, acquisition currency) with no concrete operating examples. The spin-off is taxable, so there is no tax motive. The spinco paid a $100 million dividend to the parent shortly before the spin and carries significant debt, and the parent's guarantees stay in place. It also exits a post-bankruptcy structure. These signals lower the score slightly from a plain 3 but do not show a dumping ground."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The spinco CEO and General Counsel come from the international business, so insiders lead. Pay is a standard mix of salary, cash bonus, options, time-based RSUs and performance RSUs. The disclosed awards are parent-level, with no spinco-specific founders' grants. Bonus metrics blend parent and business-unit measures, and the plan has no ROIC or FCF-per-share targets. Good governance features (no tax gross-ups, ownership requirements, clawback) are present. This is a standard plan."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "This is a commodity tanker owner with about 78-90% spot exposure, a highly cyclical business with no pricing power in a fragmented market. Rates have recently been strong, with income from vessel operations of $176m in FY-1 versus $5m in FY-2, but earnings are falling in H1 FY0 and impairments are emerging. The company emerged from bankruptcy and carries significant debt, and its fleet is slightly older than average. Dependence on the parent is limited: technical management is outsourced to V.Ships, commercial management runs through third-party pools, and the company has about 35 shore staff. It has $329m of liquidity. Overall it is a cyclical, capital-intensive, mid-to-lower quality business."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 44.8649,
+   "excess_vs_spy_pp": 35.965208,
+   "excess_vs_spin_off_etf_pp": 37.105053,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 53.3591,
+   "excess_vs_spy_pp": 41.096134,
+   "excess_vs_spin_off_etf_pp": 41.382163,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 29.3436,
+   "excess_vs_spy_pp": 6.461934,
+   "excess_vs_spin_off_etf_pp": 7.660257,
+   "excess_vs_sector_etf_pp": 9.841825,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 50.1931,
+   "excess_vs_spy_pp": 18.046628,
+   "excess_vs_spin_off_etf_pp": 34.765179,
+   "excess_vs_sector_etf_pp": 28.836237,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -9.609302,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -23.186053,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLI",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2483,
+   "return_pct": 1387.088576,
+   "window_closed": true,
+   "excess_vs_spy_pp": 1076.954382,
+   "excess_vs_csd_pp": 1170.663736,
+   "excess_vs_sector_pp": 1172.589937,
+   "sector_etf": "XLI"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "FOCUS",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The following summarizes the terms of the material agreements we expect to enter into with OSG.",
+      "section": "CERTAIN RELATIONSHIPS AND TRANSACTIONS WITH RELATED PERSONS, AFFILIATES AND AFFILIATED ENTITIES"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Ms. Zabrocky joined the Company in 1992.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The spin-off will improve the ability of both OSG and INSW to use their respective stock as acquisition currency.",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 222739000.0,
+     "capex": 964000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 222739,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided by/(used in) operating activities | 222,739 | (253,295) | 101,695",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 964,
+      "unit": "USD thousands; expenditures for vessels and vessel improvements (excludes drydocking payments of 20,728)",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Expenditures for vessels and vessel improvements | (964) | (21,454) | (33,725)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.024419
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 173170,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net Income/(Loss) | $173,170 | $(119,099) | $(723,805)",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 222739,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided by/(used in) operating activities | 222,739 | (253,295) | 101,695",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2029950,
+      "unit": "USD thousands",
+      "period": "2015-12-31",
+      "status": "ok",
+      "quote": "Total Assets | $2,029,950 | $2,035,183",
+      "section": "Financial statements"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "FOCUS",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P2",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (45% of it)"
+    ]
+   }
+  ]
+ }
+}

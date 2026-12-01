@@ -1,0 +1,1023 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "SOLV",
+  "name": "Solventum",
+  "registrant_name": "Solventum Corp",
+  "parent": "3M",
+  "parent_ticker": "MMM",
+  "sector": "Surgical & Medical Instruments & Apparatus",
+  "sic": 3841,
+  "filing_date": "2024-03-11",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2024-04-01",
+  "name_source": "Solventum healthcare",
+  "legal_name": "Solventum healthcare"
+ },
+ "sample_status": "out-of-sample, test year 2024",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2024,
+  "selection_model": "out-of-sample, test year 2024",
+  "day90_model": "out-of-sample, test year 2024",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Regulatory or legal rationale",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Regulatory or legal rationale: Regulatory or legal reason: not available (stated reason for the spin not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (36% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.354819,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 3.332889,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 7509000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 0.16,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 3.332889,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.040809,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (stated reason for the spin not disclosed)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (36% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (dual class or controlled not disclosed)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 1625000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.040809,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.250819,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (dual class or controlled not disclosed)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 11937.5,
+  "ev_to_ebitda_day0": 8.631393,
+  "revenue_relative_to_parent": 0.250819,
+  "parent_retained_stake_pct": 19.9
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 2,
+  "coverage": 0.684211,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 3,
+  "missing_inputs": [
+   "F25",
+   "F21",
+   "F22",
+   "F17",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Solventum recognized operating expense of $144 million and $231 million, respectively, related to services received under the above transition agreements",
+      "section": "Related party"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "after serving as the Chief Executive Officer of 3M’s Health Care Business Group from September 2023 to the Spin-Off",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 1915000000.0,
+     "capex": 290000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 1915,
+      "unit": "USD millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 1,915 | 1,679 | 2,202",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 290,
+      "unit": "USD millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "Purchases of property, plant and equipment (PP&E) | (290) | (251) | (277)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.040809
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 1346,
+      "unit": "USD millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "Net income | $1,346 | $1,343 | $1,460",
+      "section": "Financial statements - Combined Statements of Income"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 1915,
+      "unit": "USD millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 1,915 | 1,679 | 2,202",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 13943,
+      "unit": "USD millions",
+      "period": "As of 2023-12-31",
+      "status": "ok",
+      "quote": "Total assets | $13,943 | $13,594",
+      "section": "Financial statements - Combined Balance Sheets"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 8197,
+   "unit": "USD millions",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "Total net sales | 8,197 | 8,130 | 8,171",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Income",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 2253,
+   "unit": "USD millions; operating income + D&A (1,692 + 561)",
+   "period": "FY2023",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 8109,
+   "unit": "USD millions",
+   "period": "As of 2024-09-30 (actual carrying value post-Spin-Off financing, not a pro forma table)",
+   "status": "ok",
+   "quote": "Total long-term debt | 8,109",
+   "section": "FINANCIAL_STATEMENTS - NOTE 8. Long-Term Debt and Short-Term Borrowings",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 600,
+   "unit": "USD millions (retained cash target)",
+   "period": "At Spin-Off",
+   "status": "ok",
+   "quote": "other than amounts retained in order to achieve the $600 million retained cash target",
+   "section": "FINANCIAL_STATEMENTS - NOTE 8. Long-Term Debt and Short-Term Borrowings",
+   "confidence": "low"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 6900,
+   "unit": "USD millions (aggregate principal of senior notes, net proceeds paid to 3M less retained cash)",
+   "period": "At Spin-Off (February 2024 notes issuance)",
+   "status": "ok",
+   "quote": "All of the net proceeds from the offering of the notes were paid to 3M, other than amounts retained",
+   "section": "FINANCIAL_STATEMENTS - NOTE 8. Long-Term Debt and Short-Term Borrowings",
+   "confidence": "low"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 172757294,
+   "unit": "shares",
+   "period": "As of 2024-11-01",
+   "status": "ok",
+   "quote": "The percentage of beneficial ownership in the following tables is based on 172,757,294 shares of Solventum common stock outstanding.",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 19.9,
+   "unit": "%",
+   "period": "As of 2024-11-01",
+   "status": "ok",
+   "quote": "3M Corporation 3M Center St. Paul, MN 55144 (2) | 34,369,190 | 19.9%",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 1346,
+   "unit": "USD millions",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "Net income | $1,346 | $1,343 | $1,460",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Income",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 1915,
+   "unit": "USD millions",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 1,915 | 1,679 | 2,202",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 13943,
+   "unit": "USD millions",
+   "period": "As of 2023-12-31",
+   "status": "ok",
+   "quote": "Total assets | $13,943 | $13,594",
+   "section": "FINANCIAL_STATEMENTS - Combined Balance Sheets",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 290,
+   "unit": "USD millions",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "Purchases of property, plant and equipment (PP&E) | (290) | (251) | (277)",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 0.16,
+   "unit": "% CAGR (8,171 to 8,197)",
+   "period": "FY2021-FY2023",
+   "status": "ok",
+   "quote": "Total net sales | 8,197 | 8,130 | 8,171",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Income",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "after serving as the Chief Executive Officer of 3M’s Health Care Business Group from September 2023 to the Spin-Off",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1.0",
+   "unit": "%",
+   "period": "As of 2024-11-01",
+   "status": "ok",
+   "quote": "All current directors and named executive officers as a group (12 persons) | 40,860 | (5) | 42,285 | (6) | *",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Solventum recognized operating expense of $144 million and $231 million, respectively, related to services received under the above transition agreements",
+   "section": "RELATED_PARTY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the continuing validity of a private letter ruling received from the Internal Revenue Service and receipt by 3M of one or more tax opinions",
+   "section": "FINANCIAL_STATEMENTS - Note 1",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The filing is an exchange-offer prospectus for notes, so it gives no explicit strategic rationale for the spin. The evidence is mixed. SPINCO carries substantial spin-related debt ($6.9B of notes plus term loans), which suggests leverage was loaded onto it. Against that, the parent assumed pre-spin PFAS liabilities, and indemnifies certain post-spin PFAS product liabilities through FY+1. The business is not a declining legacy unit. SPINCO is left dependent on 3M through supply, transition and tax restrictions. Overall this reads as a generic separation with a notable debt burden and little operating rationale in the text."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The compensation section is a placeholder that points to the Form 10, so the incentive structure cannot be assessed. The CEO is a 3M executive who stayed with SPINCO. The filing mentions equity-based awards but gives no founders' grants, ownership levels or performance metrics. The related-party section discloses a CEO's brother-in-law employed in sales, which is a small negative. This looks like a standard plan, with nothing specific tying pay to SPINCO returns visible."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The business is large, with leading positions in wound care, dental bonding and computer-assisted coding, and about $1.7B of annual operating income. Growth is low (organic about 1%) and the Purification segment is weak. Nine-month operating income fell 30% on standalone and transition costs, higher cost of product from 3M supply, and heavy interest expense. Dependence on 3M is large: it is sole supplier for inputs behind about $3B of revenue, and SPINCO relies on transition services, distribution and manufacturing agreements. There are also PFAS phase-out risks after FY+1 and the loss of the 3M brand. A decent business with real separation risk."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -25.5427,
+   "excess_vs_spy_pp": -30.318892,
+   "excess_vs_spin_off_etf_pp": -23.864423,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 0.8973,
+   "excess_vs_spy_pp": -9.677357,
+   "excess_vs_spin_off_etf_pp": -13.382335,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 10.8828,
+   "excess_vs_spy_pp": 1.394341,
+   "excess_vs_spin_off_etf_pp": 0.745849,
+   "excess_vs_sector_etf_pp": 10.774099,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -8.466,
+   "excess_vs_spy_pp": -37.730285,
+   "excess_vs_spin_off_etf_pp": -72.396158,
+   "excess_vs_sector_etf_pp": -11.758206,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 0.27243,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -2.668556,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLV",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 641,
+   "return_pct": 25.02171,
+   "window_closed": true,
+   "excess_vs_spy_pp": -26.609396,
+   "excess_vs_csd_pp": -55.160206,
+   "excess_vs_sector_pp": -3.002074,
+   "sector_etf": "XLV"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Solventum recognized operating expense of $144 million and $231 million, respectively, related to services received under the above transition agreements",
+      "section": "Related party"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "after serving as the Chief Executive Officer of 3M’s Health Care Business Group from September 2023 to the Spin-Off",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 1915000000.0,
+     "capex": 290000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 1915,
+      "unit": "USD millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 1,915 | 1,679 | 2,202",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 290,
+      "unit": "USD millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "Purchases of property, plant and equipment (PP&E) | (290) | (251) | (277)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.040809
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 1346,
+      "unit": "USD millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "Net income | $1,346 | $1,343 | $1,460",
+      "section": "Financial statements - Combined Statements of Income"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 1915,
+      "unit": "USD millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 1,915 | 1,679 | 2,202",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 13943,
+      "unit": "USD millions",
+      "period": "As of 2023-12-31",
+      "status": "ok",
+      "quote": "Total assets | $13,943 | $13,594",
+      "section": "Financial statements - Combined Balance Sheets"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P2",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Regulatory or legal rationale",
+    "why": [
+     "Regulatory or legal reason: not available (stated reason for the spin not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (36% of it)"
+    ]
+   }
+  ]
+ }
+}

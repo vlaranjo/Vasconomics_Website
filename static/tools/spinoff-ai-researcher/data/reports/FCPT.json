@@ -1,0 +1,1182 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "FCPT",
+  "name": "Four Corners Property Trust",
+  "registrant_name": "Four Corners Property Trust, Inc.",
+  "parent": "Darden",
+  "parent_ticker": "DRI",
+  "sector": "Real Estate Investment Trusts",
+  "sic": 6798,
+  "filing_date": "2015-10-21",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2015-11-10"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "High leverage",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Net debt to EBITDA: not available (EBITDA source sentence not found in the filing)",
+   "High leverage: Net debt to EBITDA: not available (EBITDA source sentence not found in the filing)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (17% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 4,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.295142,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA source sentence not found in the filing)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 318000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 3.48,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.077747,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (17% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 906000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.077747,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.002641,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 871.6,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.002641,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 5,
+  "missing_inputs": [
+   "D2",
+   "F21",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "As our revenues will predominately consist of rental payments under the Leases, we will be dependent on Darden for substantially all of our revenues.",
+      "section": "Selected paragraphs"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "PARENT will use the cash it receives from us and the proceeds from other, unrelated sale-leaseback transactions that have occurred prior to the Spin-Off, to retire approximately $1 billion of its outstanding debt. / In connection with the separation, $351.1 million in cash funded from the proceeds of our term loan borrowings will be transferred to PARENT.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The motive is largely financial engineering: a REIT spin of owned restaurant real estate to capture a multiple arbitrage, with SPINCO borrowing $351.1M under a term loan to pay cash to PARENT for debt paydown. The filing also gives some operating rationale (a non-competitor landlord for sale-leasebacks, management focus, real-estate-specific incentives). However, SPINCO is tied to PARENT as sole tenant, with a ROFO and restrictions on selling to restaurant brands. The tax-free spin is also exposed to the IRS's REIT-spin concerns. The cash extraction plus leverage pushed onto SPINCO and the continuing burdensome agreements put this at 2. The assets themselves are not a problem business."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 6798,
+     "parent": 5812.0
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "unlock value",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "position both Darden and Four Corners to more efficiently dedicate financial resources, access capital markets, pursue appropriate growth opportunities",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 961000.0,
+     "capex": 55000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 961,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 961 | 914 | 806",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 55,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Purchases of land, buildings and equipment | (55) | (26) | (131)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.077747
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 32,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net income (loss) and comprehensive income (loss) | $32 | $29 | $(39)",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 961,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 961 | 914 | 806",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 11949,
+      "unit": "USD thousands",
+      "period": "2014-12-31",
+      "status": "ok",
+      "quote": "Total assets | $11,949 | $12,807",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.002641
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 17695,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Sales, net | $17,695 | $16,907 | $16,524",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": 6.7,
+      "unit": "USD billions",
+      "period": "Darden FY ended 2015-05-31",
+      "status": "ok",
+      "quote": "For its fiscal year ended May 31, 2015, Darden generated revenue of approximately $6.7 billion and net cash from operations of $874.3 million.",
+      "section": "Selected paragraphs"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 17695,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Sales, net | $17,695 | $16,907 | $16,524",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 6.7,
+   "unit": "USD billions",
+   "period": "Darden FY ended 2015-05-31",
+   "status": "ok",
+   "quote": "For its fiscal year ended May 31, 2015, Darden generated revenue of approximately $6.7 billion and net cash from operations of $874.3 million.",
+   "section": "KEYWORD-SELECTED PARAGRAPHS",
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 753,
+   "unit": "USD thousands; operating income + D&A (loss before income taxes -110, no interest reported, + depreciation 863)",
+   "period": "FY2014",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 392500,
+   "unit": "USD thousands",
+   "period": "As of June 30, 2015 pro forma",
+   "status": "ok",
+   "quote": "Total debt | — | $392,500",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 74500,
+   "unit": "USD thousands",
+   "period": "As of June 30, 2015 pro forma",
+   "status": "ok",
+   "quote": "Cash | $7 | $74,500",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 351.1,
+   "unit": "USD millions",
+   "period": "at separation",
+   "status": "ok",
+   "quote": "In connection with the separation, $351.1 million in cash funded from the proceeds of our term loan borrowings will be transferred to Darden.",
+   "section": "SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 42767200,
+   "unit": "shares",
+   "period": "at distribution (fully diluted, based on Darden shares at Oct 19, 2015)",
+   "status": "ok",
+   "quote": "we expect to have 42,767,200 shares of our common stock outstanding on a fully diluted basis",
+   "section": "THE_SPINOFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "After the Spin-Off, Darden will not own any of our common stock.",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 32,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net income (loss) and comprehensive income (loss) | $32 | $29 | $(39)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 961,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 961 | 914 | 806",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 11949,
+   "unit": "USD thousands",
+   "period": "2014-12-31",
+   "status": "ok",
+   "quote": "Total assets | $11,949 | $12,807",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 55,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Purchases of land, buildings and equipment | (55) | (26) | (131)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 3.48,
+   "unit": "%",
+   "period": "FY2012-FY2014 CAGR (17,695 / 16,524)",
+   "status": "ok",
+   "quote": "Sales, net | $17,695 | $16,907 | $16,524",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Lenehan joined Darden’s board in October 2014.",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "expected post Spin-Off",
+   "status": "ok",
+   "quote": "All directors, nominees and executive officers as a group (1 person) | 702 | *",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "each outstanding share of our common stock will entitle the holder to one vote on all matters submitted to a vote of the shareholders",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "unlock value",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "position both Darden and Four Corners to more efficiently dedicate financial resources, access capital markets, pursue appropriate growth opportunities",
+   "section": "THE_SPINOFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "As our revenues will predominately consist of rental payments under the Leases, we will be dependent on Darden for substantially all of our revenues.",
+   "section": "KEYWORD-SELECTED PARAGRAPHS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "present fairly, in all material respects, the financial position of the LongHorn San Antonio Business",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The motive is largely financial engineering: a REIT spin of owned restaurant real estate to capture a multiple arbitrage, with SPINCO borrowing $351.1M under a term loan to pay cash to PARENT for debt paydown. The filing also gives some operating rationale (a non-competitor landlord for sale-leasebacks, management focus, real-estate-specific incentives). However, SPINCO is tied to PARENT as sole tenant, with a ROFO and restrictions on selling to restaurant brands. The tax-free spin is also exposed to the IRS's REIT-spin concerns. The cash extraction plus leverage pushed onto SPINCO and the continuing burdensome agreements put this at 2. The assets themselves are not a problem business."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The filing claims pay will be tied exclusively to real estate performance and that an equity plan will be adopted, which is a plus. But grant sizes, metrics and severance terms are not yet determined. The CEO (Mr. Lenehan) appears to be a former PARENT insider who holds PARENT stock, which creates a conflict-of-interest risk. The reported ~350 employees are mostly Kerrow restaurant staff. This is a generic equity plan with a spinco-specific narrative but no concrete alignment evidence."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The triple-net leases are long (~15 years), guaranteed by PARENT, with 1.5% escalators and pro forma AFFO of about $80M, which gives stable, contractual cash flow. But the business depends on a single tenant, and the brand 1 brand is about 74% of rent. There is also a lack of lessor experience, a small and weak LongHorn San Antonio operating business, reliance on transition services, a modest 1.5% escalator, and high leverage ($400M term loan against ~$94M rent). Competitors are larger with a lower cost of capital, and growth requires external acquisitions. Quality is mid-range, with only moderate stability and heavy parent dependence."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 17.4409,
+   "excess_vs_spy_pp": 29.24169,
+   "excess_vs_spin_off_etf_pp": 35.192271,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 46.4201,
+   "excess_vs_spy_pp": 46.275804,
+   "excess_vs_spin_off_etf_pp": 47.407748,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 46.6156,
+   "excess_vs_spy_pp": 40.632113,
+   "excess_vs_spin_off_etf_pp": 39.221366,
+   "excess_vs_sector_etf_pp": 43.294684,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 117.6818,
+   "excess_vs_spy_pp": 88.67067,
+   "excess_vs_spin_off_etf_pp": 87.895767,
+   "excess_vs_sector_etf_pp": 96.442728,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 8.169908,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 1.886937,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLRE",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2750,
+   "return_pct": 187.876132,
+   "window_closed": true,
+   "excess_vs_spy_pp": -153.206682,
+   "excess_vs_csd_pp": -57.715092,
+   "excess_vs_sector_pp": 81.78712,
+   "sector_etf": "XLRE"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "As our revenues will predominately consist of rental payments under the Leases, we will be dependent on Darden for substantially all of our revenues.",
+      "section": "Selected paragraphs"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "PARENT will use the cash it receives from us and the proceeds from other, unrelated sale-leaseback transactions that have occurred prior to the Spin-Off, to retire approximately $1 billion of its outstanding debt. / In connection with the separation, $351.1 million in cash funded from the proceeds of our term loan borrowings will be transferred to PARENT.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The motive is largely financial engineering: a REIT spin of owned restaurant real estate to capture a multiple arbitrage, with SPINCO borrowing $351.1M under a term loan to pay cash to PARENT for debt paydown. The filing also gives some operating rationale (a non-competitor landlord for sale-leasebacks, management focus, real-estate-specific incentives). However, SPINCO is tied to PARENT as sole tenant, with a ROFO and restrictions on selling to restaurant brands. The tax-free spin is also exposed to the IRS's REIT-spin concerns. The cash extraction plus leverage pushed onto SPINCO and the continuing burdensome agreements put this at 2. The assets themselves are not a problem business."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 6798,
+     "parent": 5812.0
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "unlock value",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "position both Darden and Four Corners to more efficiently dedicate financial resources, access capital markets, pursue appropriate growth opportunities",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 961000.0,
+     "capex": 55000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 961,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 961 | 914 | 806",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 55,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Purchases of land, buildings and equipment | (55) | (26) | (131)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.077747
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 32,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net income (loss) and comprehensive income (loss) | $32 | $29 | $(39)",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 961,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 961 | 914 | 806",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 11949,
+      "unit": "USD thousands",
+      "period": "2014-12-31",
+      "status": "ok",
+      "quote": "Total assets | $11,949 | $12,807",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.002641
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 17695,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Sales, net | $17,695 | $16,907 | $16,524",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": 6.7,
+      "unit": "USD billions",
+      "period": "Darden FY ended 2015-05-31",
+      "status": "ok",
+      "quote": "For its fiscal year ended May 31, 2015, Darden generated revenue of approximately $6.7 billion and net cash from operations of $874.3 million.",
+      "section": "Selected paragraphs"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M7",
+   "P1",
+   "P4",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-13",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Net debt to EBITDA: not available (EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (17% of it)"
+    ]
+   }
+  ]
+ }
+}

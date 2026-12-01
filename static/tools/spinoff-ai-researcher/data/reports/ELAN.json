@@ -1,0 +1,1208 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "ELAN",
+  "name": "Elanco Animal Health",
+  "registrant_name": "Elanco Animal Health Inc",
+  "parent": "Eli Lilly",
+  "parent_ticker": "LLY",
+  "sector": "Pharmaceutical Preparations",
+  "sic": 2834,
+  "filing_date": null,
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2018-09-20"
+ },
+ "sample_status": "out-of-sample, test year 2018",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2018,
+  "selection_model": "out-of-sample, test year 2018",
+  "day90_model": "out-of-sample, test year 2018",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "High leverage",
+   "Regulatory or legal rationale",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (67% of it); Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+   "Regulatory or legal rationale: Regulatory or legal reason: not available (stated reason for the spin not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (67% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (67% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -0.35,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.054193,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (stated reason for the spin not disclosed)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (67% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (insider ownership not disclosed)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 2.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 75200000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.054193,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.126316,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 2.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "size unknown (no first close or share count)",
+  "size_label": "size unknown (no first close or share count)",
+  "market_value_day0_musd": null,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.126316,
+  "parent_retained_stake_pct": null
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 1,
+  "coverage": 0.631579,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 3,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "D2",
+   "F17",
+   "F16",
+   "F12",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 2.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 2,
+      "unit": "count; classified board and supermajority vote (66 2/3% to remove directors for cause). No poison pill, written-consent bar or dual-class in the text provided",
+      "period": "",
+      "status": "ok",
+      "quote": "will provide for our board of directors to be divided into three classes of directors, as nearly equal in number as possible, serving staggered terms of office",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Upon completion of this offering, Lilly will continue to own a controlling interest in us.",
+      "section": "PROSPECTUS SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we expect Lilly to continue to provide us with some of the services related to these functions on a transitional basis in exchange for agreed-upon fees",
+      "section": "THE SEPARATION AND DISTRIBUTION TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "We intend to pay to PARENT as consideration for the portion of its SPINCO health businesses PARENT is contributing to us in connection with the Separation all of the net proceeds / all of the net proceeds ($ million) we received in the Debt Transactions",
+      "section": "anonymised copy of the filing",
+      "rationale": "The structure is an IPO with all net proceeds, plus all debt proceeds from new Senior Notes and Credit Facilities, paid to PARENT. That is a clear cash extraction funded by spinco leverage. The filing gives no specific operating rationale for independence; the strategic review is mentioned only in the underwriting section. The business is not a pure dumping ground, since it is a real franchise with growth categories. But it carries post-separation transitional agreements, a continuing PARENT stake, and a possible later distribution, and it loses the parent's scale. This is mainly financial engineering, with a weak or generic rationale."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Simmons has served as the President of the Elanco Animal Health division of Lilly and Senior Vice President of Lilly since 2008.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 173800000.0,
+     "capex": 98600000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 173.8,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 173.8 | 155.9 | 6.6",
+      "section": "Financial statements - CASH FLOW"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 98.6,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Purchases of property and equipment | (98.6) | (110.3) | (100.1)",
+      "section": "Financial statements - CASH FLOW"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.054193
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -310.7,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net loss | $(310.7) | $(47.9) | $(210.8)",
+      "section": "INCOME STATEMENT (first in filing)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 173.8,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 173.8 | 155.9 | 6.6",
+      "section": "Financial statements - CASH FLOW"
+     },
+     {
+      "fact": "Total assets",
+      "value": 8940.3,
+      "unit": "USD millions",
+      "period": "December 31, 2017",
+      "status": "ok",
+      "quote": "Total assets | $8,940.3 | $8,099.7",
+      "section": "Financial statements - BALANCE SHEET"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.126316
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 2889.0,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Revenue | $2,889.0 | $2,913.5 | $2,909.1",
+      "section": "INCOME STATEMENT (first in filing)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 2889.0,
+   "unit": "USD millions",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Revenue | $2,889.0 | $2,913.5 | $2,909.1",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 498.9,
+   "unit": "USD millions; adjusted EBITDA as reported (no unadjusted EBITDA is reported, and the income statement has no operating income line)",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "our adjusted EBITDA was $498.9 million, $540.4 million and $393.7 million, respectively",
+   "section": "PROSPECTUS SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Net income",
+   "value": -310.7,
+   "unit": "USD millions",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Net loss | $(310.7) | $(47.9) | $(210.8)",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 173.8,
+   "unit": "USD millions",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Net Cash Provided by Operating Activities | 173.8 | 155.9 | 6.6",
+   "section": "FINANCIAL_STATEMENTS - CASH FLOW",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 8940.3,
+   "unit": "USD millions",
+   "period": "December 31, 2017",
+   "status": "ok",
+   "quote": "Total assets | $8,940.3 | $8,099.7",
+   "section": "FINANCIAL_STATEMENTS - BALANCE SHEET",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 98.6,
+   "unit": "USD millions",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Purchases of property and equipment | (98.6) | (110.3) | (100.1)",
+   "section": "FINANCIAL_STATEMENTS - CASH FLOW",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -0.35,
+   "unit": "% CAGR; (2889.0/2909.1)^(1/2)-1",
+   "period": "FY2015-FY2017",
+   "status": "ok",
+   "quote": "Revenue | $2,889.0 | $2,913.5 | $2,909.1",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Simmons has served as the President of the Elanco Animal Health division of Lilly and Senior Vice President of Lilly since 2008.",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 2,
+   "unit": "count; classified board and supermajority vote (66 2/3% to remove directors for cause). No poison pill, written-consent bar or dual-class in the text provided",
+   "period": "",
+   "status": "ok",
+   "quote": "will provide for our board of directors to be divided into three classes of directors, as nearly equal in number as possible, serving staggered terms of office",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Upon completion of this offering, Lilly will continue to own a controlling interest in us.",
+   "section": "PROSPECTUS SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we expect Lilly to continue to provide us with some of the services related to these functions on a transitional basis in exchange for agreed-upon fees",
+   "section": "THE SEPARATION AND DISTRIBUTION TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the receipt of an opinion of counsel to the effect that such Distribution would be tax-free to Lilly and its shareholders",
+   "section": "THE SEPARATION AND DISTRIBUTION TRANSACTIONS",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The structure is an IPO with all net proceeds, plus all debt proceeds from new Senior Notes and Credit Facilities, paid to PARENT. That is a clear cash extraction funded by spinco leverage. The filing gives no specific operating rationale for independence; the strategic review is mentioned only in the underwriting section. The business is not a pure dumping ground, since it is a real franchise with growth categories. But it carries post-separation transitional agreements, a continuing PARENT stake, and a possible later distribution, and it loses the parent's scale. This is mainly financial engineering, with a weak or generic rationale."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The executives are long-tenured divisional insiders, with 8 to 22 years in pension plans, which is a plus. Current pay is PARENT-based: PARENT PAs, SVAs and RSUs tied to PARENT EPS and stock price. The annual bonus is partly SPINCO-specific (revenue, IBT, innovation), though 25% rests on PARENT performance. Their holdings are in PARENT stock, not spinco stock. There is no disclosed founders' grant and no spinco-specific return metric such as ROIC or FCF per share. Post-spin plans are unspecified and the CFO is acting, which counts against alignment. This is a standard equity plan with a modest SPINCO-linked bonus component."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Strengths: $2.9B revenue, a fourth-place global position, #1 in medicinal feed additives, diversified brands (top 10 products are 41% of revenue), long-lived brands and positive adjusted EBITDA of roughly $500M. Weaknesses: GAAP losses for three years, flat revenue, a 10% decline in FA Ruminants & Swine in FY-1, 75% of revenue without patent protection, generic ractopamine erosion, an innovation lag in parasiticides, declining shared-class antibiotics, and heavy restructuring and impairment charges. The post-spin debt burden and TSA dependence are further drags. Overall this is a mid-quality, restructuring business with some solid franchises."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -12.9722,
+   "excess_vs_spy_pp": 2.454967,
+   "excess_vs_spin_off_etf_pp": 12.435025,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -9.4444,
+   "excess_vs_spy_pp": -5.902597,
+   "excess_vs_spin_off_etf_pp": 1.864484,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -22.0278,
+   "excess_vs_spy_pp": -26.092386,
+   "excess_vs_spin_off_etf_pp": -6.050027,
+   "excess_vs_sector_etf_pp": -20.862775,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -24.8611,
+   "excess_vs_spy_pp": -42.352857,
+   "excess_vs_spin_off_etf_pp": -2.544697,
+   "excess_vs_sector_etf_pp": -38.724746,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -15.552648,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -42.513066,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLV",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2030,
+   "return_pct": -36.944442,
+   "window_closed": true,
+   "excess_vs_spy_pp": -233.547963,
+   "excess_vs_csd_pp": -173.315294,
+   "excess_vs_sector_pp": -155.91491,
+   "sector_etf": "XLV"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 1,
+  "coverage": 0.631579,
+  "n_positive": 4,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 2.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 2,
+      "unit": "count; classified board and supermajority vote (66 2/3% to remove directors for cause). No poison pill, written-consent bar or dual-class in the text provided",
+      "period": "",
+      "status": "ok",
+      "quote": "will provide for our board of directors to be divided into three classes of directors, as nearly equal in number as possible, serving staggered terms of office",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Upon completion of this offering, Lilly will continue to own a controlling interest in us.",
+      "section": "PROSPECTUS SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we expect Lilly to continue to provide us with some of the services related to these functions on a transitional basis in exchange for agreed-upon fees",
+      "section": "THE SEPARATION AND DISTRIBUTION TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "We intend to pay to PARENT as consideration for the portion of its SPINCO health businesses PARENT is contributing to us in connection with the Separation all of the net proceeds / all of the net proceeds ($ million) we received in the Debt Transactions",
+      "section": "anonymised copy of the filing",
+      "rationale": "The structure is an IPO with all net proceeds, plus all debt proceeds from new Senior Notes and Credit Facilities, paid to PARENT. That is a clear cash extraction funded by spinco leverage. The filing gives no specific operating rationale for independence; the strategic review is mentioned only in the underwriting section. The business is not a pure dumping ground, since it is a real franchise with growth categories. But it carries post-separation transitional agreements, a continuing PARENT stake, and a possible later distribution, and it loses the parent's scale. This is mainly financial engineering, with a weak or generic rationale."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Simmons has served as the President of the Elanco Animal Health division of Lilly and Senior Vice President of Lilly since 2008.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 173800000.0,
+     "capex": 98600000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 173.8,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 173.8 | 155.9 | 6.6",
+      "section": "Financial statements - CASH FLOW"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 98.6,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Purchases of property and equipment | (98.6) | (110.3) | (100.1)",
+      "section": "Financial statements - CASH FLOW"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.054193
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -310.7,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net loss | $(310.7) | $(47.9) | $(210.8)",
+      "section": "INCOME STATEMENT (first in filing)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 173.8,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 173.8 | 155.9 | 6.6",
+      "section": "Financial statements - CASH FLOW"
+     },
+     {
+      "fact": "Total assets",
+      "value": 8940.3,
+      "unit": "USD millions",
+      "period": "December 31, 2017",
+      "status": "ok",
+      "quote": "Total assets | $8,940.3 | $8,099.7",
+      "section": "Financial statements - BALANCE SHEET"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.126316
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 2889.0,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Revenue | $2,889.0 | $2,913.5 | $2,909.1",
+      "section": "INCOME STATEMENT (first in filing)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 1,
+  "coverage": 0.631579,
+  "n_positive": 4,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M4",
+   "M7",
+   "P2",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (67% of it)",
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "Regulatory or legal rationale",
+    "why": [
+     "Regulatory or legal reason: not available (stated reason for the spin not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (67% of it)"
+    ]
+   }
+  ]
+ }
+}

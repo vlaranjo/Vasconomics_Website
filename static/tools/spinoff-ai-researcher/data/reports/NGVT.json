@@ -1,0 +1,1027 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "NGVT",
+  "name": "Ingevity",
+  "registrant_name": "Ingevity Corp",
+  "parent": "WestRock",
+  "parent_ticker": "WRK",
+  "sector": "Chemicals & Allied Products",
+  "sic": 2800,
+  "filing_date": "2016-04-25",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2016-05-16"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NONE_FOUND",
+  "label": "No red flags found (every check decided)",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [],
+  "pending_price": [],
+  "why_not_decided": [],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.257175,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.963918,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 575000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -0.61,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.963918,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": 0.015345,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 3.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -29000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": 0.015345,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.083748,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 3.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 1128.1,
+  "ev_to_ebitda_day0": 8.778969,
+  "revenue_relative_to_parent": 0.083748,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 1,
+  "coverage": 0.842105,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 3,
+  "missing_inputs": [
+   "F25",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 3.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 3,
+      "unit": "count; present: classified board, supermajority vote (75% to amend bylaws/charter), no action by written consent",
+      "period": "Post-separation charter and bylaws",
+      "status": "ok",
+      "quote": "Ingevity’s amended and restated certificate of incorporation will expressly eliminate the right of its stockholders to act by written consent.",
+      "section": "Description of capital stock :: Anti-Takeover Effects of Various Provisions of Delaware Law and Ingevity’s Certificate of Incorporation"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "Post-distribution",
+      "status": "ok",
+      "quote": "WestRock will not retain any ownership interest in Ingevity.",
+      "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SEPARATION"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We also intend to enter into (1) a long-term supply agreement with WestRock for the purchase and sale of CTO",
+      "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SEPARATION"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 2800,
+     "parent": 2650.0
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Enhanced strategic and management focus.",
+      "section": "The spinoff :: Reasons for the Separation"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.083748
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 968,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net sales | $968 | $1,041 | $980",
+      "section": "Financial statements (Combined Statements of Operations)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 968,
+   "unit": "USD millions",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net sales | $968 | $1,041 | $980",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 194,
+   "unit": "USD millions; income before income taxes 138 + interest expense 21 + D&A 35 (cash flow statement)",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Interest expense | 21 | 16 | 13 | Other (income) expense, net | (9 ) | (8 ) | (5 ) | Income before income taxes | 138 | 203 | 184",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 590,
+   "unit": "USD millions",
+   "period": "As of December 31, 2015 (pro forma)",
+   "status": "ok",
+   "quote": "Total debt | 89 | 590",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 15,
+   "unit": "USD millions",
+   "period": "As of December 31, 2015 (pro forma)",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $32 | $15",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 438,
+   "unit": "USD millions",
+   "period": "At or prior to the spinoff",
+   "status": "ok",
+   "quote": "the company intends to distribute an estimated $438 million to WestRock.",
+   "section": "FINANCIAL_STATEMENTS (Note 1: Unaudited Pro Forma Balance Sheet)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 42000000,
+   "unit": "shares",
+   "period": "Following the distribution (approximate, as of April 21, 2016)",
+   "status": "ok",
+   "quote": "Following the distribution, Ingevity will have outstanding an aggregate of approximately 42 million shares of common stock",
+   "section": "SECURITY_OWNERSHIP :: STOCK OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "Following the distribution, Ingevity will be a separate company from WestRock and WestRock will not retain any ownership interest in Ingevity.",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SEPARATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 85,
+   "unit": "USD millions",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net income | 85 | 133 | 118",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 73,
+   "unit": "USD millions",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 73 | 143 | 137",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 782,
+   "unit": "USD millions",
+   "period": "As of December 31, 2015",
+   "status": "ok",
+   "quote": "Total assets | 782 | 718 | 593 | 550 | 484 | 451",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA :: SELECTED HISTORICAL COMBINED FINANCIAL INFORMATION OF INGEVITY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 102,
+   "unit": "USD millions",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Capital expenditures | (102 ) | (101 ) | (63 )",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -0.61,
+   "unit": "% CAGR; (968/980)^(1/2)-1",
+   "period": "FY2013-FY2015",
+   "status": "ok",
+   "quote": "Net sales | $968 | $1,041 | $980",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Wilson came to Ingevity from Albemarle Corporation, where he served as Executive Vice President of Albemarle",
+   "section": "MANAGEMENT :: Executive Officers Following the Distribution",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "As of April 21, 2016, immediately following the separation",
+   "status": "ok",
+   "quote": "All directors and officers as a group (11 persons) | 4,308 | *",
+   "section": "SECURITY_OWNERSHIP :: STOCK OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 3,
+   "unit": "count; present: classified board, supermajority vote (75% to amend bylaws/charter), no action by written consent",
+   "period": "Post-separation charter and bylaws",
+   "status": "ok",
+   "quote": "Ingevity’s amended and restated certificate of incorporation will expressly eliminate the right of its stockholders to act by written consent.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: Anti-Takeover Effects of Various Provisions of Delaware Law and Ingevity’s Certificate of Incorporation",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "WestRock will not retain any ownership interest in Ingevity.",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SEPARATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Enhanced strategic and management focus.",
+   "section": "THE_SPINOFF :: Reasons for the Separation",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "We also intend to enter into (1) a long-term supply agreement with WestRock for the purchase and sale of CTO",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SEPARATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "WestRock received a private letter ruling from the IRS on January 4, 2016, regarding certain U.S. federal income tax matters",
+   "section": "THE_SPINOFF :: CERTAIN MATERIAL U.S. FEDERAL INCOME TAX CONSEQUENCES OF THE DISTRIBUTION",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is a fairly generic focus, capital allocation, capital markets access and incentive alignment story, with few concrete examples. The separation was originally planned by the pre-merger parent and carried through after the merger. Nothing in the text points to dumping litigation or environmental liabilities, and no debt-funded payout to the parent is mentioned (the cut-off summary may hold more). PARENT retains no stake, but several ongoing agreements remain, including a long-term CTO supply agreement, plant services and a lease. Uncapped tax indemnification also applies. Overall this is a middling generic rationale with no obvious red flags."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The named executives appear to be divisional insiders, including the heads of the two business units, which is favorable. However, the provided text gives no information on founders' grants, ownership, or spinco-specific return metrics. Existing awards stay as PARENT equity, and SPINCO reimburses PARENT for their cost. The incentive alignment is stated only as an aspiration, so this is a standard to slightly positive case."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The business is described as a leading specialty chemicals and carbon materials manufacturer, but the business, risk and MD&A sections are essentially empty in the provided text. Margins, growth, returns and FCF cannot be assessed. There is real operational dependence on the parent: CTO supply, a site adjoining the parent's Covington facility, a TSA and plant services. That is moderate, not extreme. With no evidence of quality or decline, a mid score is appropriate."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 64.9293,
+   "excess_vs_spy_pp": 58.425108,
+   "excess_vs_spin_off_etf_pp": 55.386031,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 81.6456,
+   "excess_vs_spy_pp": 75.907942,
+   "excess_vs_spin_off_etf_pp": 72.204413,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 117.6471,
+   "excess_vs_spy_pp": 99.14507,
+   "excess_vs_spin_off_etf_pp": 96.694064,
+   "excess_vs_sector_etf_pp": 101.805471,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 208.4512,
+   "excess_vs_spy_pp": 171.509853,
+   "excess_vs_spin_off_etf_pp": 166.680736,
+   "excess_vs_sector_etf_pp": 175.829446,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 12.450745,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 75.366422,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLB",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2622,
+   "return_pct": 162.844367,
+   "window_closed": true,
+   "excess_vs_spy_pp": -177.134085,
+   "excess_vs_csd_pp": -85.392586,
+   "excess_vs_sector_pp": -7.400026,
+   "sector_etf": "XLB"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 1,
+  "coverage": 0.842105,
+  "n_positive": 3,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 3.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 3,
+      "unit": "count; present: classified board, supermajority vote (75% to amend bylaws/charter), no action by written consent",
+      "period": "Post-separation charter and bylaws",
+      "status": "ok",
+      "quote": "Ingevity’s amended and restated certificate of incorporation will expressly eliminate the right of its stockholders to act by written consent.",
+      "section": "Description of capital stock :: Anti-Takeover Effects of Various Provisions of Delaware Law and Ingevity’s Certificate of Incorporation"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "Post-distribution",
+      "status": "ok",
+      "quote": "WestRock will not retain any ownership interest in Ingevity.",
+      "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SEPARATION"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We also intend to enter into (1) a long-term supply agreement with WestRock for the purchase and sale of CTO",
+      "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SEPARATION"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 2800,
+     "parent": 2650.0
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Enhanced strategic and management focus.",
+      "section": "The spinoff :: Reasons for the Separation"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.083748
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 968,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net sales | $968 | $1,041 | $980",
+      "section": "Financial statements (Combined Statements of Operations)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 1,
+  "coverage": 0.842105,
+  "n_positive": 3,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M4",
+   "P1",
+   "P4",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": []
+ }
+}

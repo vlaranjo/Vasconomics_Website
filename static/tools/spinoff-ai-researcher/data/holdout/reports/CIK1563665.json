@@ -1,0 +1,1206 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1563665",
+  "ticker": "HRGN",
+  "name": "Harvard Apparatus Regenerative Technology",
+  "legal_name": "Harvard Apparatus Regenerative Technology, Inc.",
+  "registrant_name": "Harvard Apparatus Regenerative Technology, Inc.",
+  "parent": "Harvard Bioscience",
+  "parent_ticker": "HBIO",
+  "sector": null,
+  "sic": "3841",
+  "cik": "1563665",
+  "filing_date": "2013-10-11",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2013-10-21",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (42% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (42% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.254283,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": -15000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (revenue growth, 2 years not applicable)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.254283,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -1.863014,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (42% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 5.1,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 4.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -6207000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -1.863014,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 4.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "size_label": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "market_value_day0_musd": null,
+  "ev_to_ebitda_day0": -136.609558,
+  "revenue_relative_to_parent": 0.0,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 5,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F23",
+   "F16"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 4.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 4,
+      "unit": "classified board; poison pill (rights plan); supermajority vote (75% director removal after parent stops holding a majority); no action by written consent",
+      "period": "",
+      "status": "ok",
+      "quote": "expressly eliminate the right of our stockholders to act by written consent",
+      "section": "DESCRIPTION OF SECURITIES"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Each outstanding share of common stock will be entitled to one vote per share on all matters submitted to a vote of the stockholders.",
+      "section": "DESCRIPTION OF SECURITIES"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "a transition services agreement, a tax sharing agreement, a sublicense agreement, a commercial agreement, and a sublease agreement",
+      "section": "NOTES TO UNAUDITED FINANCIAL STATEMENTS"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "his experience founding the regenerative medicine business at Harvard Bioscience",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 5.1,
+     "F11": 27.3
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 5.1,
+      "unit": "%",
+      "period": "post-distribution (anticipated)",
+      "status": "ok",
+      "quote": "All Executive Officers and Directors, as a group (6 persons) | 391,034 | 5.1%",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": 27.3,
+      "unit": "% of shares outstanding (2,100,000 option shares / ~7.7 million shares; grants go to executives and employees combined)",
+      "period": "at distribution",
+      "status": "ok",
+      "quote": "approximately 2,100,000 shares of our common stock reserved for issuance in connection with the exercise of the initial option grants to our executives and employees",
+      "section": "CAPITALIZATION"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "is the best way to unlock the full value of these businesses for the benefit of Harvard Bioscience",
+      "section": "THE SEPARATION"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -1.863014
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -6713,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net loss | $(6,713) | $(3,751) | $(1,352) | $(12,398)",
+      "section": "STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -5897,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net cash used in operating activities | (5,897) | (3,573) | (1,048) | (10,999)",
+      "section": "STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 438,
+      "unit": "USD thousands",
+      "period": "December 31, 2012",
+      "status": "ok",
+      "quote": "Total assets | $438 | $187",
+      "section": "BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 0,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Revenues | $— | $— | $— | $—",
+      "section": "STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 0,
+   "unit": "USD thousands",
+   "period": "FY2012",
+   "status": "ok",
+   "quote": "Revenues | $— | $— | $— | $—",
+   "section": "STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": -6654,
+   "unit": "USD thousands; operating income + D&A (-6,713 + 59 depreciation)",
+   "period": "FY2012",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 0,
+   "unit": "USD thousands",
+   "period": "pro forma as of June 30, 2013",
+   "status": "ok",
+   "quote": "Long-term debt | $— | $—",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 15,
+   "unit": "USD millions",
+   "period": "pro forma as of June 30, 2013",
+   "status": "ok",
+   "quote": "on a pro forma “as adjusted” basis to reflect the receipt of approximately $15 million in cash from Harvard Bioscience",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not applicable",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 7700000,
+   "unit": "shares",
+   "period": "at distribution (estimate)",
+   "status": "ok",
+   "quote": "Upon completion of the Distribution, we expect that approximately 7.7 million shares of our common stock will be issued and outstanding.",
+   "section": "DESCRIPTION OF SECURITIES",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "After the Distribution, Harvard Bioscience will not own any shares of our common stock.",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -6713,
+   "unit": "USD thousands",
+   "period": "FY2012",
+   "status": "ok",
+   "quote": "Net loss | $(6,713) | $(3,751) | $(1,352) | $(12,398)",
+   "section": "STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": -5897,
+   "unit": "USD thousands",
+   "period": "FY2012",
+   "status": "ok",
+   "quote": "Net cash used in operating activities | (5,897) | (3,573) | (1,048) | (10,999)",
+   "section": "STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 438,
+   "unit": "USD thousands",
+   "period": "December 31, 2012",
+   "status": "ok",
+   "quote": "Total assets | $438 | $187",
+   "section": "BALANCE SHEETS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 310,
+   "unit": "USD thousands",
+   "period": "FY2012",
+   "status": "ok",
+   "quote": "Additions to property, plant and equipment | (310) | (207) | (1) | (518)",
+   "section": "STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": null,
+   "unit": "",
+   "period": "2010-2012",
+   "status": "not applicable",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "his experience founding the regenerative medicine business at Harvard Bioscience",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 5.1,
+   "unit": "%",
+   "period": "post-distribution (anticipated)",
+   "status": "ok",
+   "quote": "All Executive Officers and Directors, as a group (6 persons) | 391,034 | 5.1%",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": 27.3,
+   "unit": "% of shares outstanding (2,100,000 option shares / ~7.7 million shares; grants go to executives and employees combined)",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "approximately 2,100,000 shares of our common stock reserved for issuance in connection with the exercise of the initial option grants to our executives and employees",
+   "section": "CAPITALIZATION",
+   "confidence": "low"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 4,
+   "unit": "classified board; poison pill (rights plan); supermajority vote (75% director removal after parent stops holding a majority); no action by written consent",
+   "period": "",
+   "status": "ok",
+   "quote": "expressly eliminate the right of our stockholders to act by written consent",
+   "section": "DESCRIPTION OF SECURITIES",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Each outstanding share of common stock will be entitled to one vote per share on all matters submitted to a vote of the stockholders.",
+   "section": "DESCRIPTION OF SECURITIES",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value",
+    "own capital structure",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "is the best way to unlock the full value of these businesses for the benefit of Harvard Bioscience",
+   "section": "THE SEPARATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "a transition services agreement, a tax sharing agreement, a sublicense agreement, a commercial agreement, and a sublease agreement",
+   "section": "NOTES TO UNAUDITED FINANCIAL STATEMENTS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "including the private letter and supplemental rulings Harvard Bioscience received from the IRS substantially to the effect that",
+   "section": "THE SEPARATION",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The parent funds the spinco with $15 million cash and takes no debt payout, which is favorable. Stated reasons (focus, capital access, incentives) are largely generic, though the capital allocation conflict point has some specificity. Against that, the business is a cash-burning clinical-stage unit with no revenue, and the parent keeps the NOLs. The spin follows an abandoned IPO, and the cash covers only about 18 months. Parent also keeps ongoing agreements: 10-year non-competes, cross-licenses, exclusive distribution, a sublicense and a sublease. This is an unprofitable development unit separated with a modest cash dowry, not a clean value-unlock case. The motive reads as generic with some mixed signals."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Management comes from inside the parent's division and will resign parent roles at the distribution, with the CEO staying on the parent board. Plans include options at spinco with some milestone-based performance options, which is a modest plus. No founders' grant size or ownership figures are visible, and the metrics are clinical milestones rather than ROIC or FCF. Overlapping directors and legacy parent equity create conflict-of-interest risk. Overall an ordinary equity plan with some alignment, with the disclosed detail limited."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 1,
+   "scale": "1 to 5",
+   "rationale": "Pre-revenue, loss-making clinical-stage company with about $15M of cash funding roughly 18 months. It depends heavily on a single surgeon who faces fraud and extortion charges, on collaborators without formal agreements, and on a single-source supplier. It also faces IP challenges from NFS and UCLB, plus transition services and distribution agreements with the parent. Patient outcomes are small-sample and the approval timeline runs to FY+4. Orphan exclusivity and a first-in-field position are positives, but there is no demonstrated durable advantage, no returns and no FCF."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -19.000003,
+   "excess_vs_spy_pp": -25.250347,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 61.333338,
+   "excess_vs_spy_pp": 52.790071,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 6.666667,
+   "excess_vs_spy_pp": -6.776221,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -90.0,
+   "excess_vs_spy_pp": -110.373727,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2013-10-21",
+   "anchor_basis": "day0",
+   "window_end": "2016-10-21",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 4.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 4,
+      "unit": "classified board; poison pill (rights plan); supermajority vote (75% director removal after parent stops holding a majority); no action by written consent",
+      "period": "",
+      "status": "ok",
+      "quote": "expressly eliminate the right of our stockholders to act by written consent",
+      "section": "DESCRIPTION OF SECURITIES"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Each outstanding share of common stock will be entitled to one vote per share on all matters submitted to a vote of the stockholders.",
+      "section": "DESCRIPTION OF SECURITIES"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "a transition services agreement, a tax sharing agreement, a sublicense agreement, a commercial agreement, and a sublease agreement",
+      "section": "NOTES TO UNAUDITED FINANCIAL STATEMENTS"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "his experience founding the regenerative medicine business at Harvard Bioscience",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 5.1,
+     "F11": 27.3
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 5.1,
+      "unit": "%",
+      "period": "post-distribution (anticipated)",
+      "status": "ok",
+      "quote": "All Executive Officers and Directors, as a group (6 persons) | 391,034 | 5.1%",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": 27.3,
+      "unit": "% of shares outstanding (2,100,000 option shares / ~7.7 million shares; grants go to executives and employees combined)",
+      "period": "at distribution",
+      "status": "ok",
+      "quote": "approximately 2,100,000 shares of our common stock reserved for issuance in connection with the exercise of the initial option grants to our executives and employees",
+      "section": "CAPITALIZATION"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "is the best way to unlock the full value of these businesses for the benefit of Harvard Bioscience",
+      "section": "THE SEPARATION"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -1.863014
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -6713,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net loss | $(6,713) | $(3,751) | $(1,352) | $(12,398)",
+      "section": "STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -5897,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net cash used in operating activities | (5,897) | (3,573) | (1,048) | (10,999)",
+      "section": "STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 438,
+      "unit": "USD thousands",
+      "period": "December 31, 2012",
+      "status": "ok",
+      "quote": "Total assets | $438 | $187",
+      "section": "BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 0,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Revenues | $— | $— | $— | $—",
+      "section": "STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M4",
+   "P2",
+   "P3",
+   "P4",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1563665",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "unknown",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-18",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (42% of it)"
+    ]
+   }
+  ]
+ }
+}

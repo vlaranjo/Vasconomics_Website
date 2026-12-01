@@ -1,0 +1,1159 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "MACT",
+  "name": "MachTen",
+  "registrant_name": "MachTen, Inc.",
+  "parent": "LICT",
+  "parent_ticker": "LICT",
+  "sector": "Telephone Communications (No Radiotelephone)",
+  "sic": 4813,
+  "filing_date": "2023-08-02",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2023-09-05",
+  "name_source": "MachTen telecom",
+  "legal_name": "MachTen telecom"
+ },
+ "sample_status": "out-of-sample, test year 2023",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2023,
+  "selection_model": "out-of-sample, test year 2023",
+  "day90_model": "out-of-sample, test year 2023",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (74% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 4,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.353844,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.435813,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 18500000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -0.95,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.435813,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.101128,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (74% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 436000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.101128,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "below $300m at the first close",
+  "size_label": "below $300m at the first close",
+  "market_value_day0_musd": 23.9,
+  "ev_to_ebitda_day0": 5.581505,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": 19.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "FOCUS",
+  "tier_label": "Focus",
+  "net_score": 4,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 5,
+  "missing_inputs": [
+   "F25",
+   "F16",
+   "F11",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "We expect that approximately $15\nmillion of the net proceeds of the revolver will be transferred to PARENT substantially concurrently\nwith or shortly after the consummation of the spin-off. / The Michigan Businesses have historically required a disproportionate share of\nPARENT’s managerial oversight",
+      "section": "anonymised copy of the filing",
+      "rationale": "The parent is pushing roughly $15M of new secured debt onto a small spinco (about $4M of annual net income) and taking it as a dividend. That is a cash extraction. The rationale offered is generic fit-and-focus, with the Michigan units described as a geographic outlier and a drag on management time. The operating case for independence is thin, though the unit is not a litigation or pension dumping ground. PARENT keeps 19% and a TSA, and the terms were negotiated while MAC was still wholly owned by PARENT."
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 1.0,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 1.0,
+      "unit": "%",
+      "period": "post-spin-off (anticipated)",
+      "status": "ok",
+      "quote": "All executive officers and directors as a group (6 persons) | 32,700 | 1.0%",
+      "section": "Security ownership"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "enable acquisitions or a sale",
+       "own capital structure",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "will help to provide a sharper fit and focus for the business models of both LICT and MAC and unlock more intrinsic value",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 0.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 0,
+      "unit": "count; none of the five listed defenses found in the provided text",
+      "period": "",
+      "status": "ok",
+      "quote": "Our bylaws permit our stockholders to act by written consent with the same vote as would otherwise be required",
+      "section": "Description of capital stock"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "As a result, LICT will not be able to exert any control over us through the shares of MAC Common Stock it retains.",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 6618000.0,
+     "capex": 6182000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 6618,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 6,618 | 6,613",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 6182,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Capital expenditures | (6,182) | (2,603)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.101128
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 4017,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net Income | $4,017 | $5,705",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 6618,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 6,618 | 6,613",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 25720,
+      "unit": "USD thousands",
+      "period": "December 31, 2022",
+      "status": "ok",
+      "quote": "Total assets | $25,720 | $18,561",
+      "section": "Financial statements"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 15815,
+   "unit": "USD thousands",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Revenues | $15,815 | $15,966",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 7595,
+   "unit": "USD thousands; operating income + depreciation (5,409 + 2,186)",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Depreciation | 2,186 | 1,560 Total Costs and Expenses | 10,406 | 8,456 Operating Profit | 5,409 | 7,510",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 20,
+   "unit": "USD millions",
+   "period": "at distribution (expected)",
+   "status": "ok",
+   "quote": "intends to incur indebtedness in an aggregate principal amount of approximately $20 million",
+   "section": "THE_SPINOFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 1.5,
+   "unit": "USD millions",
+   "period": "at time of spin-off (estimate)",
+   "status": "ok",
+   "quote": "We estimate that our cash balance at the time of the spin-off will be approximately $1.5 million.",
+   "section": "THE_SPINOFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 15,
+   "unit": "USD millions",
+   "period": "at separation",
+   "status": "ok",
+   "quote": "These funds will be used to pay a dividend to LICT in connection with the spin-off of $15.0 million.",
+   "section": "MDA :: Liquidity and Capital Resources",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 3181296,
+   "unit": "shares",
+   "period": "immediately following the spin-off (approximate)",
+   "status": "ok",
+   "quote": "Immediately following the spin-off, we expect that there will be approximately 3,181,296 shares of MAC Common Stock issued and outstanding",
+   "section": "THE_SPINOFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 19,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "Following the spin-off, we will be an independent, publicly traded company, and LICT will continue to retain 19% of the outstanding shares of MAC Common Stock.",
+   "section": "SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 4017,
+   "unit": "USD thousands",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Net Income | $4,017 | $5,705",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 6618,
+   "unit": "USD thousands",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 6,618 | 6,613",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 25720,
+   "unit": "USD thousands",
+   "period": "December 31, 2022",
+   "status": "ok",
+   "quote": "Total assets | $25,720 | $18,561",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 6182,
+   "unit": "USD thousands",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Capital expenditures | (6,182) | (2,603)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -0.95,
+   "unit": "%",
+   "period": "FY2021-FY2022 (two fiscal years shown; one-year change 15,966 to 15,815)",
+   "status": "ok",
+   "quote": "Revenues | $15,815 | $15,966",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Miller has served as Executive Vice President of Gabelli Funds, LLC, a registered investment advisor (since 2016)",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 1.0,
+   "unit": "%",
+   "period": "post-spin-off (anticipated)",
+   "status": "ok",
+   "quote": "All executive officers and directors as a group (6 persons) | 32,700 | 1.0%",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 0,
+   "unit": "count; none of the five listed defenses found in the provided text",
+   "period": "",
+   "status": "ok",
+   "quote": "Our bylaws permit our stockholders to act by written consent with the same vote as would otherwise be required",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "As a result, LICT will not be able to exert any control over us through the shares of MAC Common Stock it retains.",
+   "section": "THE_SPINOFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value",
+    "enable acquisitions or a sale",
+    "own capital structure",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "will help to provide a sharper fit and focus for the business models of both LICT and MAC and unlock more intrinsic value",
+   "section": "THE_SPINOFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The Transitional Services Agreement is terminable by either party on 10 days’ prior written notice to the other party.",
+   "section": "SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "LICT has received such opinion from its tax advisor, but we and LICT have not sought and have not received, and do not plan on seeking or obtaining, a ruling from the IRS",
+   "section": "SUMMARY",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The parent is pushing roughly $15M of new secured debt onto a small spinco (about $4M of annual net income) and taking it as a dividend. That is a cash extraction. The rationale offered is generic fit-and-focus, with the Michigan units described as a geographic outlier and a drag on management time. The operating case for independence is thin, though the unit is not a litigation or pension dumping ground. PARENT keeps 19% and a TSA, and the terms were negotiated while MAC was still wholly owned by PARENT."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "Both officers come from the parent or its principal shareholder, not from the operating business. The CEO still holds an outside role at Gabelli Funds, and the CFO is interim and shared with PARENT. The CEO receives a modest salary plus 100,000 time-based restricted shares, with no spinco-specific performance metrics such as ROIC or FCF per share. Equity is meaningful relative to the salary, and there is no heavy cash pay or generous severance. Change-in-control acceleration is a mild negative. The structure is ordinary, with conflicts of interest and divided attention weighing against it."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "This is a small rural telecom with about $16M of revenue that is flat to slightly declining. Net income fell 30% in FY-1 and EBITDA fell 16%, as costs rose 23%. Over half of revenue depends on the A-CAM subsidy, which expires in FY+5 and carries clawback risk. Access lines are declining and broadband subscribers are flat. Competition and BEAD-funded overbuilds are real threats. Operating cash flow of about $6.6M is positive, but capex of $6.4M absorbs nearly all of it, leaving near-zero FCF before the new $20M debt. Dependence on the parent is moderate (TSA, shared management). The profile is stable but subsidy-dependent and eroding."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -1.4647,
+   "excess_vs_spy_pp": -3.481648,
+   "excess_vs_spin_off_etf_pp": -7.200408,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -2.1305,
+   "excess_vs_spy_pp": -16.461836,
+   "excess_vs_spin_off_etf_pp": -22.501053,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -13.4487,
+   "excess_vs_spy_pp": -37.502129,
+   "excess_vs_spin_off_etf_pp": -43.125721,
+   "excess_vs_sector_etf_pp": -42.297683,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -6.7909,
+   "excess_vs_spy_pp": -55.406262,
+   "excess_vs_spin_off_etf_pp": -64.73453,
+   "excess_vs_sector_etf_pp": -82.607259,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -48.159399,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -60.857088,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLC",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 784,
+   "return_pct": -2.796272,
+   "window_closed": true,
+   "excess_vs_spy_pp": -80.930458,
+   "excess_vs_csd_pp": -124.82963,
+   "excess_vs_sector_pp": -73.243141,
+   "sector_etf": "XLC"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "FOCUS",
+  "net_score": 4,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "We expect that approximately $15\nmillion of the net proceeds of the revolver will be transferred to PARENT substantially concurrently\nwith or shortly after the consummation of the spin-off. / The Michigan Businesses have historically required a disproportionate share of\nPARENT’s managerial oversight",
+      "section": "anonymised copy of the filing",
+      "rationale": "The parent is pushing roughly $15M of new secured debt onto a small spinco (about $4M of annual net income) and taking it as a dividend. That is a cash extraction. The rationale offered is generic fit-and-focus, with the Michigan units described as a geographic outlier and a drag on management time. The operating case for independence is thin, though the unit is not a litigation or pension dumping ground. PARENT keeps 19% and a TSA, and the terms were negotiated while MAC was still wholly owned by PARENT."
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 1.0,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 1.0,
+      "unit": "%",
+      "period": "post-spin-off (anticipated)",
+      "status": "ok",
+      "quote": "All executive officers and directors as a group (6 persons) | 32,700 | 1.0%",
+      "section": "Security ownership"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "enable acquisitions or a sale",
+       "own capital structure",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "will help to provide a sharper fit and focus for the business models of both LICT and MAC and unlock more intrinsic value",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 0.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 0,
+      "unit": "count; none of the five listed defenses found in the provided text",
+      "period": "",
+      "status": "ok",
+      "quote": "Our bylaws permit our stockholders to act by written consent with the same vote as would otherwise be required",
+      "section": "Description of capital stock"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "As a result, LICT will not be able to exert any control over us through the shares of MAC Common Stock it retains.",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 6618000.0,
+     "capex": 6182000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 6618,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 6,618 | 6,613",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 6182,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Capital expenditures | (6,182) | (2,603)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.101128
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 4017,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net Income | $4,017 | $5,705",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 6618,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 6,618 | 6,613",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 25720,
+      "unit": "USD thousands",
+      "period": "December 31, 2022",
+      "status": "ok",
+      "quote": "Total assets | $25,720 | $18,561",
+      "section": "Financial statements"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "FOCUS",
+  "net_score": 4,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M7",
+   "P3",
+   "P4",
+   "P5",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model does not remember this spinoff",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (74% of it)"
+    ]
+   }
+  ]
+ }
+}

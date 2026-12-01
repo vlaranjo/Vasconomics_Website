@@ -1,0 +1,1133 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "GEV",
+  "name": "GE Vernova",
+  "registrant_name": "GE Vernova Inc.",
+  "parent": "General Electric",
+  "parent_ticker": "GE",
+  "sector": "Electronic & Other Electrical Equipment (No Computer Equip)",
+  "sic": 3600,
+  "filing_date": "2024-03-05",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2024-04-02",
+  "name_source": "GE Aerospace"
+ },
+ "sample_status": "out-of-sample, test year 2024",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2024,
+  "selection_model": "out-of-sample, test year 2024",
+  "day90_model": "out-of-sample, test year 2024",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (68% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (68% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -4.297398,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": -3468000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 0.35,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -4.297398,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.035992,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (68% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 442000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.035992,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.48914,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 38091.7,
+  "ev_to_ebitda_day0": 42.904214,
+  "revenue_relative_to_parent": 0.48914,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "FOCUS",
+  "tier_label": "Focus",
+  "net_score": 4,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 5,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The following summarizes the terms of the material agreements we expect to enter into with GE.",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Strazik has been the Chief Executive Officer (“CEO”) of the GE Vernova business since November 2021",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "to use its securities to pursue and achieve strategic objectives including executing on acquisitions and other growth opportunities",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; classified board (only visible portion of the capital stock section reviewed; other provisions not seen)",
+      "period": "",
+      "status": "ok",
+      "quote": "our Board will be divided into three classes of directors, with each class serving a three-year term",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The holders of our common stock will be entitled to one vote for each share held of record on all matters submitted to a vote of the stockholders.",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 1186000000.0,
+     "capex": 744000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 1186,
+      "unit": "USD millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "Cash from (used for) operating activities | $1,186 | $(114) | $(1,660)",
+      "section": "PROSPECTUS SUMMARY (summary financial tables)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 744,
+      "unit": "USD millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "Additions to property, plant and equipment and internal-use software | (744) | (513) | (577)",
+      "section": "COMBINED STATEMENT OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.035992
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -474,
+      "unit": "USD millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "Net income (loss) | (474) | (2,722) | (724)",
+      "section": "COMBINED STATEMENT OF INCOME (LOSS)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 1186,
+      "unit": "USD millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "Cash from (used for) operating activities | $1,186 | $(114) | $(1,660)",
+      "section": "PROSPECTUS SUMMARY (summary financial tables)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 46121,
+      "unit": "USD millions",
+      "period": "2023-12-31",
+      "status": "ok",
+      "quote": "Total assets | $46,121 | $44,471",
+      "section": "COMBINED STATEMENT OF FINANCIAL POSITION"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 33239,
+   "unit": "USD millions",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "Total revenues | 33,239 | 29,654 | 33,006",
+   "section": "COMBINED STATEMENT OF INCOME (LOSS)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 807,
+   "unit": "USD millions; Adjusted EBITDA (non-GAAP, as reported by the company)",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "Adjusted EBITDA* | $807 | $(428) | $654",
+   "section": "PROSPECTUS SUMMARY (summary financial tables)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 129,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2023-12-31",
+   "status": "ok",
+   "quote": "Total debt(a) | 129 | 129",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 3597,
+   "unit": "USD millions; cash, cash equivalents and restricted cash",
+   "period": "Pro forma as of 2023-12-31",
+   "status": "ok",
+   "quote": "Cash, cash equivalents and restricted cash(a) | $1,551 | $3,597",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not applicable",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 272083576,
+   "unit": "shares",
+   "period": "Immediately following the Spin-Off (estimate)",
+   "status": "ok",
+   "quote": "we estimate that approximately 272,083,576 shares of our common stock will be issued and outstanding",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "At distribution",
+   "status": "ok",
+   "quote": "will distribute all of the outstanding shares of our common stock to holders of GE’s common stock on a pro rata basis",
+   "section": "THE SPIN-OFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -474,
+   "unit": "USD millions",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "Net income (loss) | (474) | (2,722) | (724)",
+   "section": "COMBINED STATEMENT OF INCOME (LOSS)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 1186,
+   "unit": "USD millions",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "Cash from (used for) operating activities | $1,186 | $(114) | $(1,660)",
+   "section": "PROSPECTUS SUMMARY (summary financial tables)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Total assets",
+   "value": 46121,
+   "unit": "USD millions",
+   "period": "2023-12-31",
+   "status": "ok",
+   "quote": "Total assets | $46,121 | $44,471",
+   "section": "COMBINED STATEMENT OF FINANCIAL POSITION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 744,
+   "unit": "USD millions",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "Additions to property, plant and equipment and internal-use software | (744) | (513) | (577)",
+   "section": "COMBINED STATEMENT OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 0.35,
+   "unit": "%",
+   "period": "FY2021-FY2023 CAGR; (33239/33006)^(1/2)-1",
+   "status": "ok",
+   "quote": "Total revenues | 33,239 | 29,654 | 33,006",
+   "section": "COMBINED STATEMENT OF INCOME (LOSS)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Strazik has been the Chief Executive Officer (“CEO”) of the GE Vernova business since November 2021",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Anticipated at Spin-Off",
+   "status": "ok",
+   "quote": "Directors and Executive Officers as a group | 61,810 | *",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "count; classified board (only visible portion of the capital stock section reviewed; other provisions not seen)",
+   "period": "",
+   "status": "ok",
+   "quote": "our Board will be divided into three classes of directors, with each class serving a three-year term",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The holders of our common stock will be entitled to one vote for each share held of record on all matters submitted to a vote of the stockholders.",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "to use its securities to pursue and achieve strategic objectives including executing on acquisitions and other growth opportunities",
+   "section": "THE SPIN-OFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The following summarizes the terms of the material agreements we expect to enter into with GE.",
+   "section": "CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is a fairly standard focus, capital-allocation and incentive-alignment story. It is somewhat concrete: the spinco can use its own securities for M&A, set its own incentives, and attract management talent. The parent also evaluated sales and other alternatives. There is no sign of heavy debt pushed onto the spinco to fund a parent payout. The parent keeps the PTC investments, which is a mild positive. Against that, the spinco takes on about $65B of credit-support obligations with an indemnity to the parent, a credit support fee, and restrictions on change of control and contract amendments. It also inherits pension deficits and a business with recent heavy losses in Wind. Overall this is above a generic rationale but short of a clean, burden-free separation."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO is an insider with 20 years of service and the annual bonus is tied to spinco metrics: FCF, operating profit and organic growth. Equity awards are standard, ordinary RSU, PSU and option grants of about $2-4M for the CEO, and they convert into spinco equity. The CFO appears to be an outside hire with a $2M sign-on bonus and $5.2M of RSUs. The GC and CPO received large relocation packages and sign-on or other cash. Programs are described as 'similar to TICKER', with no founders' grant and no ROIC or FCF-per-share LTI metric disclosed. The result is a standard plan with some spinco-specific bonus metrics, and an insider CEO who holds meaningful unvested equity."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "This is a mixed picture. Power is a high-quality franchise: a 7,000-unit gas turbine installed base, 68% of segment revenue from services, roughly 70% renewal rates and 10+ year remaining contract lives, and a $73B RPO. RPO grew to $116B and Electrification has strong HVDC orders. Against this, the consolidated business is loss-making, with an operating loss of $0.9B, a 2.4% Adjusted EBITDA margin, and a $(2.7)B net loss in FY-2. Wind shows structural problems: warranty charges, offshore project losses and a fleet-quality problem. FCF is only modestly positive at $0.4B. There is heavy dependence on parent credit support, transition services and pension liabilities. Overall it is mid-quality, with a strong Power core offset by weak profitability in other segments."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 21.2929,
+   "excess_vs_spy_pp": 15.136641,
+   "excess_vs_spin_off_etf_pp": 21.767172,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 83.2357,
+   "excess_vs_spy_pp": 72.950425,
+   "excess_vs_spin_off_etf_pp": 68.921236,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 112.7742,
+   "excess_vs_spy_pp": 108.015346,
+   "excess_vs_spin_off_etf_pp": 110.723736,
+   "excess_vs_sector_etf_pp": 110.112857,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 552.9512,
+   "excess_vs_spy_pp": 522.802543,
+   "excess_vs_spin_off_etf_pp": 487.330015,
+   "excess_vs_sector_etf_pp": 517.13476,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 232.334585,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 447.032453,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLI",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 640,
+   "return_pct": 538.637429,
+   "window_closed": true,
+   "excess_vs_spy_pp": 486.03605,
+   "excess_vs_csd_pp": 456.565151,
+   "excess_vs_sector_pp": 500.026803,
+   "sector_etf": "XLI"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "FOCUS",
+  "net_score": 4,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The following summarizes the terms of the material agreements we expect to enter into with GE.",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Strazik has been the Chief Executive Officer (“CEO”) of the GE Vernova business since November 2021",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "to use its securities to pursue and achieve strategic objectives including executing on acquisitions and other growth opportunities",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; classified board (only visible portion of the capital stock section reviewed; other provisions not seen)",
+      "period": "",
+      "status": "ok",
+      "quote": "our Board will be divided into three classes of directors, with each class serving a three-year term",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The holders of our common stock will be entitled to one vote for each share held of record on all matters submitted to a vote of the stockholders.",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 1186000000.0,
+     "capex": 744000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 1186,
+      "unit": "USD millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "Cash from (used for) operating activities | $1,186 | $(114) | $(1,660)",
+      "section": "PROSPECTUS SUMMARY (summary financial tables)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 744,
+      "unit": "USD millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "Additions to property, plant and equipment and internal-use software | (744) | (513) | (577)",
+      "section": "COMBINED STATEMENT OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.035992
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -474,
+      "unit": "USD millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "Net income (loss) | (474) | (2,722) | (724)",
+      "section": "COMBINED STATEMENT OF INCOME (LOSS)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 1186,
+      "unit": "USD millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "Cash from (used for) operating activities | $1,186 | $(114) | $(1,660)",
+      "section": "PROSPECTUS SUMMARY (summary financial tables)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 46121,
+      "unit": "USD millions",
+      "period": "2023-12-31",
+      "status": "ok",
+      "quote": "Total assets | $46,121 | $44,471",
+      "section": "COMBINED STATEMENT OF FINANCIAL POSITION"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "FOCUS",
+  "net_score": 4,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P2",
+   "P4",
+   "P5",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (68% of it)"
+    ]
+   }
+  ]
+ }
+}

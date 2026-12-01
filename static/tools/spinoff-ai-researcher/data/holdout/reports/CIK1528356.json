@@ -1,0 +1,1258 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1528356",
+  "ticker": "GNE",
+  "name": "Genie Energy",
+  "legal_name": "Genie Energy Ltd.",
+  "registrant_name": "Genie Energy Ltd.",
+  "parent": "IDT",
+  "parent_ticker": "IDT",
+  "sector": null,
+  "sic": "4931",
+  "cik": "1528356",
+  "filing_date": "2011-10-07",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2011-10-26",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "High leverage",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (60% of it); Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)",
+   "High leverage: Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (60% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 4,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (60% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -12.31,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.119144,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (60% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 26.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 5325000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.119144,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "below $300m at the first close: outside the universe the portfolios hold; shown for completeness",
+  "size_label": "below $300m at the first close: outside the universe the portfolios hold; shown for completeness",
+  "market_value_day0_musd": 195.1,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 4,
+  "coverage": 0.684211,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 6,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "D2",
+   "F16",
+   "F11",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "dual-class",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of shares of Class A common stock are entitled to three votes for each share on all matters to be voted on by the stockholders.",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of shares of Class A common stock are entitled to three votes for each share on all matters to be voted on by the stockholders.",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we and IDT will enter into a Transition Services Agreement pursuant to which IDT will provide us, among other things, certain administrative",
+      "section": "OUR RELATIONSHIP WITH IDT AFTER THE SPIN-OFF AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "4931",
+     "parent": "4813"
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Claude Pupkin has served as Chief Executive Officer of Genie since August 2011 and has been an Executive Vice President of IDT Corporation",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 26.0,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 26,
+      "unit": "% of Class B common stock (directors and executive officers as a group)",
+      "period": "projected post-distribution",
+      "status": "ok",
+      "quote": "All directors, Named Executive Officers and as a group (7 persons) (6) | 6,058,685 | 26% | 75.3%",
+      "section": "SECURITY OWNERSHIP BY CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "enable acquisitions or a sale"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Investors will have the ability to independently value our company, a high-growth energy company, in contrast to IDT’s more mature business.",
+      "section": "THE SPIN-OFF (Reasons for the Spin-Off)"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 5476000.0,
+     "capex": 151000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 5476,
+      "unit": "USD thousands",
+      "period": "FY ended 2011-07-31",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 5,476 | 16,858 | 39,631",
+      "section": "Financial statements (Consolidated Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 151,
+      "unit": "USD thousands",
+      "period": "FY ended 2011-07-31",
+      "status": "ok",
+      "quote": "Capital expenditures | (151) | (147) | (36)",
+      "section": "Financial statements (Consolidated Statements of Cash Flows)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.119144
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -2555,
+      "unit": "USD thousands (consolidated net loss; $1,630 attributable to Genie)",
+      "period": "FY ended 2011-07-31",
+      "status": "ok",
+      "quote": "NET (LOSS) INCOME | (2,555) | 14,081 | 22,728",
+      "section": "Financial statements (Consolidated Statements of Operations)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 5476,
+      "unit": "USD thousands",
+      "period": "FY ended 2011-07-31",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 5,476 | 16,858 | 39,631",
+      "section": "Financial statements (Consolidated Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 67406,
+      "unit": "USD thousands",
+      "period": "2011-07-31",
+      "status": "ok",
+      "quote": "TOTAL ASSETS | $67,406 | $56,998",
+      "section": "Financial statements (Consolidated Balance Sheets)"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 203561,
+   "unit": "USD thousands",
+   "period": "FY ended 2011-07-31",
+   "status": "ok",
+   "quote": "REVENUES | $203,561 | $201,358 | $264,709",
+   "section": "FINANCIAL_STATEMENTS (Consolidated Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 6998,
+   "unit": "USD thousands; operating income + D&A (6,974 + 24)",
+   "period": "FY ended 2011-07-31",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 22683296,
+   "unit": "shares (Class A 1,574,326 + Class B 21,108,970)",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "we anticipate that upon the distribution, there will be 21,108,970 shares of our Class B common stock outstanding.",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "all of the Genie shares held by IDT Corporation",
+   "section": "FINANCIAL_STATEMENTS (Note 1 — Description of Business)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -2555,
+   "unit": "USD thousands (consolidated net loss; $1,630 attributable to Genie)",
+   "period": "FY ended 2011-07-31",
+   "status": "ok",
+   "quote": "NET (LOSS) INCOME | (2,555) | 14,081 | 22,728",
+   "section": "FINANCIAL_STATEMENTS (Consolidated Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 5476,
+   "unit": "USD thousands",
+   "period": "FY ended 2011-07-31",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 5,476 | 16,858 | 39,631",
+   "section": "FINANCIAL_STATEMENTS (Consolidated Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 67406,
+   "unit": "USD thousands",
+   "period": "2011-07-31",
+   "status": "ok",
+   "quote": "TOTAL ASSETS | $67,406 | $56,998",
+   "section": "FINANCIAL_STATEMENTS (Consolidated Balance Sheets)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 151,
+   "unit": "USD thousands",
+   "period": "FY ended 2011-07-31",
+   "status": "ok",
+   "quote": "Capital expenditures | (151) | (147) | (36)",
+   "section": "FINANCIAL_STATEMENTS (Consolidated Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -12.31,
+   "unit": "% CAGR; (203,561 / 264,709)^(1/2) - 1",
+   "period": "FY2009 to FY2011 (years ended July 31)",
+   "status": "ok",
+   "quote": "REVENUES | $203,561 | $201,358 | $264,709",
+   "section": "FINANCIAL_STATEMENTS (Consolidated Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Claude Pupkin has served as Chief Executive Officer of Genie since August 2011 and has been an Executive Vice President of IDT Corporation",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 26,
+   "unit": "% of Class B common stock (directors and executive officers as a group)",
+   "period": "projected post-distribution",
+   "status": "ok",
+   "quote": "All directors, Named Executive Officers and as a group (7 persons) (6) | 6,058,685 | 26% | 75.3%",
+   "section": "SECURITY OWNERSHIP BY CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "dual-class",
+   "period": "",
+   "status": "ok",
+   "quote": "Holders of shares of Class A common stock are entitled to three votes for each share on all matters to be voted on by the stockholders.",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Holders of shares of Class A common stock are entitled to three votes for each share on all matters to be voted on by the stockholders.",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value",
+    "own capital structure",
+    "enable acquisitions or a sale"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Investors will have the ability to independently value our company, a high-growth energy company, in contrast to IDT’s more mature business.",
+   "section": "THE SPIN-OFF (Reasons for the Spin-Off)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we and IDT will enter into a Transition Services Agreement pursuant to which IDT will provide us, among other things, certain administrative",
+   "section": "OUR RELATIONSHIP WITH IDT AFTER THE SPIN-OFF AND RELATED PERSON TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "IDT has received a private letter ruling from the IRS substantially to the effect that",
+   "section": "THE SPIN-OFF (Material U.S. Federal Income Tax Consequences)",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The filing gives a reasonably specific operating rationale: capital competition between a mature telecom parent and a capital-hungry energy/oil shale business, direct access to capital markets, equity currency, and incentive alignment. Parent pays the separation costs and no debt is pushed onto the spinco. Against this, the spinco inherits a cash-consuming, pre-revenue oil shale business, and the parent will not fund it afterward. Agreements are not negotiated at arm's length, a controlling shareholder chairs both companies, and the language is partly generic ('unlock value'). The rationale is clearly better than generic, but it is not a clean 5 because the parent keeps ties (TSA, chairman) and the spinco looks like a funding burden."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Positives: a controlling chairman with about 74.7% of the vote has large personal exposure to the spinco's stock. Subsidiary-level equity plans are anticipated, and a 5% LTIP pool with roughly half to be granted is planned. Negatives: no specific founders' grants are committed, employment agreements are not finalized, performance metrics are generic and discretionary (no ROIC/FCF per share), and executives are paid by the parent, with the chairman also leading the parent (split attention). Pay appears to be a standard cash-plus-equity structure with a strongly aligned controlling holder, so it is roughly average, slightly above because of the control stake."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The only revenue source is a commoditized retail energy reseller (ESCO). It has thin differentiation, heavy competition, no long-term contracts, weather and regulatory exposure, and concentrated utility customers (about 47% from one utility). Revenue is flat and operating income fell 41% (from $37.8M to $22.5M), with revenue down from $264.7M two years earlier. It relies on BP for supply and credit and on utilities' purchase-of-receivables programs. Oil shale is pre-revenue technology risk that consumes cash, depends on Total's funding (which has completed its committed contributions), and is subject to a lawsuit over the Israeli license and BLM regulatory discretion. Standalone costs of $3.5-5.0M annually and no NOL benefit add to the burden. Mixed: the ESCO is profitable with positive operating income, but quality is below average and shrinking."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 21.056029,
+   "excess_vs_spy_pp": 14.333557,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 1.359957,
+   "excess_vs_spy_pp": -12.798939,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -17.349227,
+   "excess_vs_spy_pp": -33.566749,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 32.550905,
+   "excess_vs_spy_pp": -16.220927,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2011-10-26",
+   "anchor_basis": "day0",
+   "window_end": "2014-10-26",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 4,
+  "coverage": 0.684211,
+  "n_positive": 6,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "dual-class",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of shares of Class A common stock are entitled to three votes for each share on all matters to be voted on by the stockholders.",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of shares of Class A common stock are entitled to three votes for each share on all matters to be voted on by the stockholders.",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we and IDT will enter into a Transition Services Agreement pursuant to which IDT will provide us, among other things, certain administrative",
+      "section": "OUR RELATIONSHIP WITH IDT AFTER THE SPIN-OFF AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "4931",
+     "parent": "4813"
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Claude Pupkin has served as Chief Executive Officer of Genie since August 2011 and has been an Executive Vice President of IDT Corporation",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 26.0,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 26,
+      "unit": "% of Class B common stock (directors and executive officers as a group)",
+      "period": "projected post-distribution",
+      "status": "ok",
+      "quote": "All directors, Named Executive Officers and as a group (7 persons) (6) | 6,058,685 | 26% | 75.3%",
+      "section": "SECURITY OWNERSHIP BY CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "enable acquisitions or a sale"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Investors will have the ability to independently value our company, a high-growth energy company, in contrast to IDT’s more mature business.",
+      "section": "THE SPIN-OFF (Reasons for the Spin-Off)"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 5476000.0,
+     "capex": 151000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 5476,
+      "unit": "USD thousands",
+      "period": "FY ended 2011-07-31",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 5,476 | 16,858 | 39,631",
+      "section": "Financial statements (Consolidated Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 151,
+      "unit": "USD thousands",
+      "period": "FY ended 2011-07-31",
+      "status": "ok",
+      "quote": "Capital expenditures | (151) | (147) | (36)",
+      "section": "Financial statements (Consolidated Statements of Cash Flows)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.119144
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -2555,
+      "unit": "USD thousands (consolidated net loss; $1,630 attributable to Genie)",
+      "period": "FY ended 2011-07-31",
+      "status": "ok",
+      "quote": "NET (LOSS) INCOME | (2,555) | 14,081 | 22,728",
+      "section": "Financial statements (Consolidated Statements of Operations)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 5476,
+      "unit": "USD thousands",
+      "period": "FY ended 2011-07-31",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 5,476 | 16,858 | 39,631",
+      "section": "Financial statements (Consolidated Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 67406,
+      "unit": "USD thousands",
+      "period": "2011-07-31",
+      "status": "ok",
+      "quote": "TOTAL ASSETS | $67,406 | $56,998",
+      "section": "Financial statements (Consolidated Balance Sheets)"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 4,
+  "coverage": 0.684211,
+  "n_positive": 6,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M4",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1528356",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "below",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-18",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (60% of it)",
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (60% of it)"
+    ]
+   }
+  ]
+ }
+}

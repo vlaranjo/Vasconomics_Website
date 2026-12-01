@@ -1,0 +1,1120 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "NVT",
+  "name": "nVent Electric",
+  "registrant_name": "nVent Electric plc",
+  "parent": "Pentair",
+  "parent_ticker": "PNR",
+  "sector": "Special Industry Machinery (No Metalworking Machinery)",
+  "sic": 3550,
+  "filing_date": "2018-04-04",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2018-04-30"
+ },
+ "sample_status": "out-of-sample, test year 2018",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2018,
+  "selection_model": "out-of-sample, test year 2018",
+  "day90_model": "out-of-sample, test year 2018",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NONE_FOUND",
+  "label": "No red flags found (every check decided)",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [],
+  "pending_price": [],
+  "why_not_decided": [],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (42% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.288527,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 941500000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 7.68,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.288527,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.010159,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 1.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 377900000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.010159,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.428143,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 3940.4,
+  "ev_to_ebitda_day0": 11.866626,
+  "revenue_relative_to_parent": 0.428143,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "FOCUS",
+  "tier_label": "Focus",
+  "net_score": 4,
+  "coverage": 0.842105,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 5,
+  "missing_inputs": [
+   "D9",
+   "F21",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "tax matters agreement, a transition services agreement and an employee matters agreement",
+      "section": "Related party :: CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Ms. Wozniak is currently President of Pentair’s Electrical segment and has served in that role since 2017.",
+      "section": "MANAGEMENT :: MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 1.5,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 1.5,
+      "unit": "%",
+      "period": "As of March 5, 2018 (post-distribution estimate)",
+      "status": "ok",
+      "quote": "Directors and executive officers as a group (19) | 608,7654 | 75,132 | 2,077,062 | 3,287 | 2,764,235 | 1.5%",
+      "section": "Security ownership :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Strategic Focus. Enable enhanced strategic focus and simplified corporate structure with improved clarity into business performance and growth opportunities",
+      "section": "The spinoff :: THE SEPARATION (Reasons for the Separation)"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 409700000.0,
+     "capex": 31800000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 409.7,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net cash provided by (used for) operating activities | 409.7 | 364.0 | 343.9",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 31.8,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Capital expenditures | (31.8) | (74.5) | (47.4)",
+      "section": "Financial statements (Cash Flow)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.010159
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 361.7,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net income | $361.7 | $259.1 | $210.1",
+      "section": "Financial statements (Income Statement)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 409.7,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net cash provided by (used for) operating activities | 409.7 | 364.0 | 343.9",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 4725.0,
+      "unit": "USD millions",
+      "period": "2017-12-31",
+      "status": "ok",
+      "quote": "Total assets | $4,725.0 | $4,493.8",
+      "section": "Financial statements (Balance Sheet)"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 2097.9,
+   "unit": "USD millions",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Net sales | $2,097.9 | $2,116.0 | $1,809.3",
+   "section": "FINANCIAL_STATEMENTS (Income Statement)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 4.9,
+   "unit": "USD billions",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Pentair’s revenue for 2017 was $4.9 billion.",
+   "section": "KEYWORD-SELECTED PARAGRAPHS (executive_compensation)",
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 411.4,
+   "unit": "USD millions; operating income + D&A (313.5 + 36.5 + 61.4)",
+   "period": "FY2017",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 991.5,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2017-12-31",
+   "status": "ok",
+   "quote": "Total debt (4) | — | 991.5",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 50.0,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2017-12-31",
+   "status": "ok",
+   "quote": "Cash and cash equivalents (1) | $26.9 | $50.0",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 178.3,
+   "unit": "shares (millions)",
+   "period": "At distribution (based on March 5, 2018 Pentair shares)",
+   "status": "ok",
+   "quote": "we expect to have outstanding an aggregate of approximately 178.3 million ordinary shares",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "At distribution",
+   "status": "ok",
+   "quote": "Immediately following the distribution, the persons entitled to receive nVent ordinary shares in the distribution will own all of the outstanding nVent ordinary shares.",
+   "section": "THE_SPINOFF :: THE SEPARATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 361.7,
+   "unit": "USD millions",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Net income | $361.7 | $259.1 | $210.1",
+   "section": "FINANCIAL_STATEMENTS (Income Statement)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 409.7,
+   "unit": "USD millions",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Net cash provided by (used for) operating activities | 409.7 | 364.0 | 343.9",
+   "section": "FINANCIAL_STATEMENTS (Cash Flow)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 4725.0,
+   "unit": "USD millions",
+   "period": "2017-12-31",
+   "status": "ok",
+   "quote": "Total assets | $4,725.0 | $4,493.8",
+   "section": "FINANCIAL_STATEMENTS (Balance Sheet)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 31.8,
+   "unit": "USD millions",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Capital expenditures | (31.8) | (74.5) | (47.4)",
+   "section": "FINANCIAL_STATEMENTS (Cash Flow)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 7.68,
+   "unit": "%",
+   "period": "2015-2017 CAGR: (2097.9/1809.3)^(1/2)-1",
+   "status": "ok",
+   "quote": "Net sales | $2,097.9 | $2,116.0 | $1,809.3",
+   "section": "FINANCIAL_STATEMENTS (Income Statement)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Ms. Wozniak is currently President of Pentair’s Electrical segment and has served in that role since 2017.",
+   "section": "MANAGEMENT :: MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 1.5,
+   "unit": "%",
+   "period": "As of March 5, 2018 (post-distribution estimate)",
+   "status": "ok",
+   "quote": "Directors and executive officers as a group (19) | 608,7654 | 75,132 | 2,077,062 | 3,287 | 2,764,235 | 1.5%",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "400,000,000 ordinary shares with a nominal value of $0.01 per share and 20,000,000 preferred shares with a nominal value of $0.01 per share",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF NVENT’S SHARE CAPITAL",
+   "confidence": "low"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Strategic Focus. Enable enhanced strategic focus and simplified corporate structure with improved clarity into business performance and growth opportunities",
+   "section": "THE_SPINOFF :: THE SEPARATION (Reasons for the Separation)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "tax matters agreement, a transition services agreement and an employee matters agreement",
+   "section": "RELATED_PARTY :: CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Trian Fund Management, L.P. (2) | 15,676,837 | 8.8%",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the financial statements present fairly, in all material respects, the financial position of the Company",
+   "section": "FINANCIAL_STATEMENTS (Auditor's report)",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the receipt of a private letter ruling from the IRS, which remains in full force and effect",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SEPARATION",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The rationale is mostly the standard pure-play, focus, capital allocation and incentive-flexibility list, with little concrete evidence of conflicts or specific constraints. The business is not a problem unit. However, SPINCO takes about $1.0 billion of new debt and passes nearly all of the proceeds to PARENT to repay PARENT's debt, which is a cash extraction. That debt is moderate relative to the roughly $400M of operating cash flow, but it is still a payout to the parent."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The compensation disclosed is PARENT's historical plan, with PARENT stock grants, a MIP built on segment income and cash flow, and ROIC-based performance units at the parent level. SPINCO's own plan is not yet formed. Several named executives are recent external hires, with sign-on awards, small holdings of 160 to 296 shares and little personal ownership. The CEO holds a meaningful stake in PARENT shares. The structure is a standard equity plan and is not tied to SPINCO stock, so it scores a little below average."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The business is profitable and diversified, with 40% gross margin, about 15% operating margin, operating cash flow of $410M, strong brands and low dependence on the parent beyond a TSA. Against that, core growth is negative for two years (-2.1% and -2.5%), Enclosures segment margin has fallen from 21.3% to 17.2%, the energy segment is cyclical and project-driven, and competition from low-cost local players is increasing. Goodwill and intangibles are 74% of assets, so returns on the $1.8B ERICO price are modest. This is a stable, mid-to-good quality business, but not one with demonstrated pricing power."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 21.8099,
+   "excess_vs_spy_pp": 15.49748,
+   "excess_vs_spin_off_etf_pp": 19.681034,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 9.6875,
+   "excess_vs_spy_pp": 8.470947,
+   "excess_vs_spin_off_etf_pp": 17.214584,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 29.3908,
+   "excess_vs_spy_pp": 16.929573,
+   "excess_vs_spin_off_etf_pp": 29.528106,
+   "excess_vs_sector_etf_pp": 19.832211,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -10.4586,
+   "excess_vs_spy_pp": -24.694677,
+   "excess_vs_spin_off_etf_pp": 22.722045,
+   "excess_vs_sector_etf_pp": -3.278302,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -27.399102,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -51.338411,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLI",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2130,
+   "return_pct": 645.492059,
+   "window_closed": true,
+   "excess_vs_spy_pp": 414.8131,
+   "excess_vs_csd_pp": 491.733741,
+   "excess_vs_sector_pp": 479.844516,
+   "sector_etf": "XLI"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "FOCUS",
+  "net_score": 4,
+  "coverage": 0.842105,
+  "n_positive": 5,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "tax matters agreement, a transition services agreement and an employee matters agreement",
+      "section": "Related party :: CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Ms. Wozniak is currently President of Pentair’s Electrical segment and has served in that role since 2017.",
+      "section": "MANAGEMENT :: MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 1.5,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 1.5,
+      "unit": "%",
+      "period": "As of March 5, 2018 (post-distribution estimate)",
+      "status": "ok",
+      "quote": "Directors and executive officers as a group (19) | 608,7654 | 75,132 | 2,077,062 | 3,287 | 2,764,235 | 1.5%",
+      "section": "Security ownership :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Strategic Focus. Enable enhanced strategic focus and simplified corporate structure with improved clarity into business performance and growth opportunities",
+      "section": "The spinoff :: THE SEPARATION (Reasons for the Separation)"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 409700000.0,
+     "capex": 31800000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 409.7,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net cash provided by (used for) operating activities | 409.7 | 364.0 | 343.9",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 31.8,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Capital expenditures | (31.8) | (74.5) | (47.4)",
+      "section": "Financial statements (Cash Flow)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.010159
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 361.7,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net income | $361.7 | $259.1 | $210.1",
+      "section": "Financial statements (Income Statement)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 409.7,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net cash provided by (used for) operating activities | 409.7 | 364.0 | 343.9",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 4725.0,
+      "unit": "USD millions",
+      "period": "2017-12-31",
+      "status": "ok",
+      "quote": "Total assets | $4,725.0 | $4,493.8",
+      "section": "Financial statements (Balance Sheet)"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "FOCUS",
+  "net_score": 4,
+  "coverage": 0.842105,
+  "n_positive": 5,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P2",
+   "P3",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": []
+ }
+}

@@ -1,0 +1,1094 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1555074",
+  "ticker": null,
+  "name": "Altisource Asset Management",
+  "legal_name": "Altisource Asset Management Corp",
+  "registrant_name": "Altisource Asset Management Corp",
+  "parent": "Altisource Portfolio Solutions",
+  "parent_ticker": "ASPS",
+  "sector": null,
+  "sic": "6500",
+  "cik": "1555074",
+  "filing_date": "2012-12-05",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": null,
+  "first_trading_day_note": "No confirmed first trading day: the three-year failure window starts on the information statement's filing date."
+ },
+ "sample_status": "Earlier holdout 2010–2014, supplement cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "supplement",
+  "cohort_label": "supplement: a labelled secondary line, not independent of the registered cohort",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Going concern / material weakness",
+   "Debt-dump pattern",
+   "Loss-making, indebted, shrinking",
+   "High leverage",
+   "High accruals",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Going concern / material weakness: Going concern or material weakness: not available (going concern or material weakness source sentence not found in the filing)",
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (79% of it); Net debt to EBITDA: not available (pro forma debt not disclosed; EBITDA not disclosed)",
+   "Loss-making, indebted, shrinking: EBITDA at or below zero: not available (EBITDA not disclosed); Net debt: not available (pro forma debt not disclosed); Two-year revenue growth: not available (revenue growth, 2 years not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (pro forma debt not disclosed; EBITDA not disclosed)",
+   "High accruals: Accruals: not available (net income not disclosed; operating cash flow not disclosed)",
+   "Activist involvement: Activist involvement: not available (activist involvement source sentence not found in the filing)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 3,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (going concern or material weakness source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (79% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (revenue growth, 2 years not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (net income not disclosed; operating cash flow not disclosed)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (activist involvement source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 27.71,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed; capital expenditure not disclosed)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (net income not disclosed; operating cash flow not disclosed)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (spinoff revenue not disclosed; parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "size_label": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "market_value_day0_musd": null,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 3,
+  "coverage": 0.473684,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "D2",
+   "F23",
+   "D5",
+   "F16",
+   "F11",
+   "F19_cfo",
+   "F20_capex",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we expect to enter into a two year “Support Services Agreement” under which Altisource will provide certain services to us.",
+      "section": "QUESTIONS AND ANSWERS ABOUT ALTISOURCE ASSET MANAGEMENT CORPORATION AND THE SEPARATION"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "6500",
+     "parent": "7380"
+    }
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 27.71,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 27.71,
+      "unit": "%",
+      "period": "As of 2012-11-30",
+      "status": "ok",
+      "quote": "All Directors and Named Executive Officers as a Group | 668,057 | 27.71%",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the Separation will allow Altisource and AAMC to focus on their core businesses and be better positioned to respond to initiatives and market challenges",
+      "section": "THE SEPARATION"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 0.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 0,
+      "unit": "count; none present (no staggered board, poison pill, supermajority or dual-class; written consent permitted only if unanimous)",
+      "period": "",
+      "status": "ok",
+      "quote": "typical provisions that would be considered to have an anti-takeover effect (e.g., staggered board of directors, poison pill or shareholder rights plan, etc.)",
+      "section": "QUESTIONS AND ANSWERS ABOUT ALTISOURCE ASSET MANAGEMENT CORPORATION AND THE SEPARATION"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The holders of AAMC common stock will be entitled to one vote for each share on all matters voted on by shareholders",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 5000000,
+   "unit": "USD",
+   "period": "Pro forma as of 2012-09-30 (impact of the Separation)",
+   "status": "ok",
+   "quote": "Cash | $380,999 | $5,000,000 | $5,500,000 | $105,000,000",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not applicable",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 2336300,
+   "unit": "shares",
+   "period": "At distribution (approximate, based on Altisource shares at 2012-09-30)",
+   "status": "ok",
+   "quote": "approximately 2,336,300 shares of AAMC common stock will be distributed to Altisource shareholders",
+   "section": "THE SEPARATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "At distribution",
+   "status": "ok",
+   "quote": "As a result of the Separation, 100% of the outstanding AAMC common stock will be distributed to Altisource shareholders on a pro rata basis.",
+   "section": "THE SEPARATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Total assets",
+   "value": 500000,
+   "unit": "USD",
+   "period": "As of 2012-09-30",
+   "status": "ok",
+   "quote": "Total assets | $500,000",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Pandey currently serves as the Chief Executive Officer of Correspondent One, an affiliate of Altisource engaged in the acquisition and secondary marketing of government loans",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 27.71,
+   "unit": "%",
+   "period": "As of 2012-11-30",
+   "status": "ok",
+   "quote": "All Directors and Named Executive Officers as a Group | 668,057 | 27.71%",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 0,
+   "unit": "count; none present (no staggered board, poison pill, supermajority or dual-class; written consent permitted only if unanimous)",
+   "period": "",
+   "status": "ok",
+   "quote": "typical provisions that would be considered to have an anti-takeover effect (e.g., staggered board of directors, poison pill or shareholder rights plan, etc.)",
+   "section": "QUESTIONS AND ANSWERS ABOUT ALTISOURCE ASSET MANAGEMENT CORPORATION AND THE SEPARATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The holders of AAMC common stock will be entitled to one vote for each share on all matters voted on by shareholders",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the Separation will allow Altisource and AAMC to focus on their core businesses and be better positioned to respond to initiatives and market challenges",
+   "section": "THE SEPARATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we expect to enter into a two year “Support Services Agreement” under which Altisource will provide certain services to us.",
+   "section": "QUESTIONS AND ANSWERS ABOUT ALTISOURCE ASSET MANAGEMENT CORPORATION AND THE SEPARATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "taxable",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The Distribution is a taxable distribution for U.S. federal income tax purposes.",
+   "section": "THE SEPARATION",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is generic (different business models, focus on core businesses) and gives no concrete examples of how independence helps. Nothing is being dumped on the spinco: no significant liabilities or debt transfer, and the parent contributes cash. There is also no parent payout. However, the spinco is essentially a newly created fee vehicle built around the parent's affiliated entities and a shared Chairman, which weakens any claim of independence. That points to a middling score."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The visible equity alignment comes from the Chairman's pro-rata stake and from standard conversion of parent options. The filing excerpt gives no founders' grants, no spinco-specific return metrics (ROIC or FCF per share), and no compensation or severance terms. The CEO comes from an affiliate of the parent rather than from a spinco division. The Chairman's overlapping roles at the parent, Ocwen, HLSS and Residential dilute his alignment with the spinco alone. The excerpt is silent on pay design, so a middling score is the most defensible."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 1,
+   "scale": "1 to 5",
+   "rationale": "The business has no revenue, no operating history and an untested model. It has a single customer, itself a pre-revenue development stage company. The business depends on the parent and Ocwen for services, systems and the competitive edge it claims, through a 15-year technology agreement and a two-year support services agreement. The asset-light fee model, the 15-year contract and the low USVI tax rate are positives, but there is no evidence of durable advantages or returns. The industry is described as intensely competitive with few barriers to entry."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "missing",
+  "label_status_24m": "missing",
+  "exit_type": null,
+  "price_basis": "none",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2012-12-05",
+   "anchor_basis": "statement_filed",
+   "window_end": "2015-12-05",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.473684,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we expect to enter into a two year “Support Services Agreement” under which Altisource will provide certain services to us.",
+      "section": "QUESTIONS AND ANSWERS ABOUT ALTISOURCE ASSET MANAGEMENT CORPORATION AND THE SEPARATION"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "6500",
+     "parent": "7380"
+    }
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 27.71,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 27.71,
+      "unit": "%",
+      "period": "As of 2012-11-30",
+      "status": "ok",
+      "quote": "All Directors and Named Executive Officers as a Group | 668,057 | 27.71%",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the Separation will allow Altisource and AAMC to focus on their core businesses and be better positioned to respond to initiatives and market challenges",
+      "section": "THE SEPARATION"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 0.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 0,
+      "unit": "count; none present (no staggered board, poison pill, supermajority or dual-class; written consent permitted only if unanimous)",
+      "period": "",
+      "status": "ok",
+      "quote": "typical provisions that would be considered to have an anti-takeover effect (e.g., staggered board of directors, poison pill or shareholder rights plan, etc.)",
+      "section": "QUESTIONS AND ANSWERS ABOUT ALTISOURCE ASSET MANAGEMENT CORPORATION AND THE SEPARATION"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The holders of AAMC common stock will be entitled to one vote for each share on all matters voted on by shareholders",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.473684,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P1",
+   "P3",
+   "P4",
+   "P5"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1555074",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "supplement",
+ "size_class": "unknown",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-19",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Going concern / material weakness",
+    "why": [
+     "Going concern or material weakness: not available (going concern or material weakness source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (79% of it)",
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "Loss-making, indebted, shrinking",
+    "why": [
+     "EBITDA at or below zero: not available (EBITDA not disclosed)",
+     "Net debt: not available (pro forma debt not disclosed)",
+     "Two-year revenue growth: not available (revenue growth, 2 years not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "High accruals",
+    "why": [
+     "Accruals: not available (net income not disclosed; operating cash flow not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: not available (activist involvement source sentence not found in the filing)"
+    ]
+   }
+  ]
+ }
+}

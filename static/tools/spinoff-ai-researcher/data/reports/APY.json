@@ -1,0 +1,1043 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "APY",
+  "name": "Apergy",
+  "registrant_name": "ChampionX Corp",
+  "parent": "Dover",
+  "parent_ticker": "DOV",
+  "sector": "Construction, Mining & Materials Handling Machinery & Equip",
+  "sic": 3530,
+  "filing_date": "2018-04-12",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2018-05-09",
+  "name_source": "Apergy wellsite energy",
+  "legal_name": "Apergy wellsite energy"
+ },
+ "sample_status": "out-of-sample, test year 2018",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2018,
+  "selection_model": "out-of-sample, test year 2018",
+  "day90_model": "out-of-sample, test year 2018",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (48% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.182906,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 3.224414,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 679800000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -3.17,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 3.224414,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": 0.025816,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (48% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 2.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 35706000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": 0.025816,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.128932,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 2.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 3166.4,
+  "ev_to_ebitda_day0": 18.243382,
+  "revenue_relative_to_parent": 0.128932,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "FOCUS",
+  "tier_label": "Focus",
+  "net_score": 3,
+  "coverage": 0.842105,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Some of these services will continue to be provided to Apergy on a temporary basis following the distribution.",
+      "section": "NOTES TO COMBINED FINANCIAL STATEMENTS (Note 3 Related Party Transactions)"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Somasundaram currently serves as a Vice President of Dover Corporation and as President and CEO of Dover Energy",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "unlock value",
+       "enable acquisitions or a sale"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Enhanced strategic and management focus —The separation will allow each company to more effectively pursue its own distinct operating priorities and strategies",
+      "section": "THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 62394000.0,
+     "capex": 26688000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 62394,
+      "unit": "USD thousands",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 62,394 | 128,580 | 207,903",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 26688,
+      "unit": "USD thousands",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Additions to property, plant and equipment | (26,688) | (25,725) | (24,217)",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.128932
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 1009591,
+      "unit": "USD thousands",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Revenue | $1,009,591 | $751,337 | $1,076,680",
+      "section": "COMBINED STATEMENTS OF EARNINGS (LOSS)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 1009591,
+   "unit": "USD thousands",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Revenue | $1,009,591 | $751,337 | $1,076,680",
+   "section": "COMBINED STATEMENTS OF EARNINGS (LOSS)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 210829,
+   "unit": "USD thousands; operating income + D&A",
+   "period": "FY2017",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 703.5,
+   "unit": "USD millions",
+   "period": "Pro forma at December 31, 2017",
+   "status": "ok",
+   "quote": "Total debt | $— | $703.5",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 23.7,
+   "unit": "USD millions",
+   "period": "Pro forma at December 31, 2017",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $23.7 | $23.7",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 703.5,
+   "unit": "USD millions",
+   "period": "At separation (pro forma)",
+   "status": "ok",
+   "quote": "The proceeds of this borrowing will be paid to Dover.",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 77.4,
+   "unit": "shares (millions)",
+   "period": "At distribution",
+   "status": "ok",
+   "quote": "Following the distribution, Apergy is expected to have outstanding an aggregate of approximately 77.4 million shares of common stock",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "After distribution",
+   "status": "ok",
+   "quote": "After the distribution, Dover will not directly or indirectly own any shares of Apergy’s common stock.",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 111568,
+   "unit": "USD thousands",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Net earnings (loss) | 111,568 | (10,791) | 53,134",
+   "section": "COMBINED STATEMENTS OF EARNINGS (LOSS)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 62394,
+   "unit": "USD thousands",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 62,394 | 128,580 | 207,903",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 1904775,
+   "unit": "USD thousands",
+   "period": "December 31, 2017",
+   "status": "ok",
+   "quote": "Total assets | $1,904,775 | $1,850,895",
+   "section": "COMBINED BALANCE SHEETS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 26688,
+   "unit": "USD thousands",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Additions to property, plant and equipment | (26,688) | (25,725) | (24,217)",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -3.17,
+   "unit": "% CAGR",
+   "period": "FY2015-FY2017",
+   "status": "ok",
+   "quote": "Revenue | $1,009,591 | $751,337 | $1,076,680",
+   "section": "COMBINED STATEMENTS OF EARNINGS (LOSS)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Somasundaram currently serves as a Vice President of Dover Corporation and as President and CEO of Dover Energy",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Expected upon distribution",
+   "status": "ok",
+   "quote": "Directors and executive officers as a group (14 persons) | 39,851 | *",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 2,
+   "unit": "count; classified board, no action by written consent (other provisions not seen in excerpt)",
+   "period": "",
+   "status": "ok",
+   "quote": "Apergy’s amended and restated certificate of incorporation will expressly eliminate the right of its stockholders to act by written consent.",
+   "section": "DESCRIPTION OF APERGY CAPITAL STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Each holder of Apergy’s common stock will be entitled to one vote for each share on all matters to be voted upon",
+   "section": "DESCRIPTION OF APERGY CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "unlock value",
+    "enable acquisitions or a sale"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Enhanced strategic and management focus —The separation will allow each company to more effectively pursue its own distinct operating priorities and strategies",
+   "section": "THE SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Some of these services will continue to be provided to Apergy on a temporary basis following the distribution.",
+   "section": "NOTES TO COMBINED FINANCIAL STATEMENTS (Note 3 Related Party Transactions)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "not stated",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Dover believes that a tax-free distribution of shares in the United States of Apergy to the Dover stockholders is an efficient way",
+   "section": "SUMMARY",
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The rationale is mostly generic: focus, capital allocation, distinct investor base, equity currency and incentives. There are no concrete examples of customer conflicts removed or specific capital allocation constraints. The business is not a dumping ground, since it is an operating, cash-generative unit with no litigation or environmental problem. The spinco does take on new debt and some indemnities, and a two-year tax-matters restriction limits its freedom. The filing is candid about the one-time costs and about about $12 million of added overhead. The generic rationale with modest negatives fits a 3."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The management team appears to be largely divisional insiders, with the segment presidents named and an average of 24 years of experience. The filing says independence enables equity incentives tied to spinco stock. The visible excerpts, however, give no founders' grants, ownership figures, or return-metric targets such as ROIC or FCF per share. The filing also mentions hiring some key senior personnel new to SPINCO, and executives hold PARENT equity. This supports a standard equity plan with an insider-led team, so slightly above the midpoint."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The business has real strengths: leading brands, custom-engineered PDCs, about 40% recurring revenue, gross margin in the mid-30s, positive adjusted FCF through the downturn, and no customer above 10% of revenue. Against that, it is highly cyclical, 84% of revenue comes from North America and over 75% from oil. Revenue fell 30% in FY-1 with a pre-tax loss, then rebounded 34% in FY0. SG&A is heavy at 26% of revenue, and overhead will rise by about $12 million. Dependence on PARENT is limited to a TSA and royalty arrangements that fall away. This is a decent but cyclical business, so a 3."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 4.057688,
+   "excess_vs_spy_pp": -1.864387,
+   "excess_vs_spin_off_etf_pp": 2.317265,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -1.319971,
+   "excess_vs_spy_pp": -3.405312,
+   "excess_vs_spin_off_etf_pp": 5.863879,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -7.430946,
+   "excess_vs_spy_pp": -14.332618,
+   "excess_vs_spin_off_etf_pp": -0.672942,
+   "excess_vs_sector_etf_pp": -10.428912,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -77.120508,
+   "excess_vs_spy_pp": -85.654831,
+   "excess_vs_spin_off_etf_pp": -39.960723,
+   "excess_vs_sector_etf_pp": -61.279856,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -35.242255,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -93.807779,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLI",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "FOCUS",
+  "net_score": 3,
+  "coverage": 0.842105,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Some of these services will continue to be provided to Apergy on a temporary basis following the distribution.",
+      "section": "NOTES TO COMBINED FINANCIAL STATEMENTS (Note 3 Related Party Transactions)"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Somasundaram currently serves as a Vice President of Dover Corporation and as President and CEO of Dover Energy",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "unlock value",
+       "enable acquisitions or a sale"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Enhanced strategic and management focus —The separation will allow each company to more effectively pursue its own distinct operating priorities and strategies",
+      "section": "THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 62394000.0,
+     "capex": 26688000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 62394,
+      "unit": "USD thousands",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 62,394 | 128,580 | 207,903",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 26688,
+      "unit": "USD thousands",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Additions to property, plant and equipment | (26,688) | (25,725) | (24,217)",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.128932
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 1009591,
+      "unit": "USD thousands",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Revenue | $1,009,591 | $751,337 | $1,076,680",
+      "section": "COMBINED STATEMENTS OF EARNINGS (LOSS)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "FOCUS",
+  "net_score": 3,
+  "coverage": 0.842105,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P2",
+   "P4",
+   "P6",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (48% of it)"
+    ]
+   }
+  ]
+ }
+}

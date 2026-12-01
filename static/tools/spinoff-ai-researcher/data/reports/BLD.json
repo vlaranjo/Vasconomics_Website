@@ -1,0 +1,1168 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "BLD",
+  "name": "TopBuild",
+  "registrant_name": "QXO Insulation, LLC",
+  "parent": "Masco",
+  "parent_ticker": "MAS",
+  "sector": "Construction - Special Trade Contractors",
+  "sic": 1700,
+  "filing_date": "2015-06-08",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2015-07-01"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "High leverage",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: cash payment stated, but enterprise value cannot be computed (missing: pro forma cash); Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)",
+   "High leverage: Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 4,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "cash payment stated, but enterprise value cannot be computed (missing: pro forma cash)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 11.9,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.042305,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences source sentence not found in the filing)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 58720000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.042305,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.177453,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences source sentence not found in the filing)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 1028.7,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.177453,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 5,
+  "coverage": 0.684211,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 6,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "D2",
+   "F21",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Some of these services will continue to be provided to us on a temporary basis following the Separation.",
+      "section": "NOTES TO COMBINED FINANCIAL STATEMENTS - C. RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 1700,
+     "parent": 3430.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Gerald Volas | Chief Executive Officer | Masco Group President—North American Diversified Businesses",
+      "section": "COMPENSATION DISCUSSION AND ANALYSIS"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Permit the management team of each company to focus on its own strategic priorities with financial targets that best fit its own business",
+      "section": "THE SEPARATION - Background and Reasons for the Separation"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 71860000.0,
+     "capex": 13140000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 71860,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash from (for) operating activities | 71,860 | 24,670 | (101,920)",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 13140,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Capital expenditures | (13,140) | (14,010) | (11,280)",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.042305
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 9400,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net income (loss) | $9,400 | $(12,730) | $(192,100)",
+      "section": "COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 71860,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash from (for) operating activities | 71,860 | 24,670 | (101,920)",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1476430,
+      "unit": "USD thousands",
+      "period": "December 31, 2014",
+      "status": "ok",
+      "quote": "Total Assets | $1,476,430 | $1,466,950",
+      "section": "COMBINED BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.177453
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 1512080,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net sales | $1,512,080 | $1,411,530 | $1,207,890",
+      "section": "COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 1512080,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net sales | $1,512,080 | $1,411,530 | $1,207,890",
+   "section": "COMBINED STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 66800,
+   "unit": "USD thousands; operating income + D&A",
+   "period": "FY2014",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 200000,
+   "unit": "USD thousands",
+   "period": "Pro forma as of March 31, 2015",
+   "status": "ok",
+   "quote": "Bank term loan(a) | $— | $200,000",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 200,
+   "unit": "USD millions",
+   "period": "At Separation",
+   "status": "ok",
+   "quote": "$200 million of indebtedness under a bank term loan facility on the Separation date, which we intend to use to fund a cash distribution",
+   "section": "THE SEPARATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 38100000,
+   "unit": "shares",
+   "period": "At distribution (based on Masco shares outstanding March 31, 2015)",
+   "status": "ok",
+   "quote": "approximately 38.1 million shares of TopBuild common stock outstanding",
+   "section": "THE SEPARATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "Masco will retain no ownership interest in TopBuild.",
+   "section": "THE SEPARATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 9400,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net income (loss) | $9,400 | $(12,730) | $(192,100)",
+   "section": "COMBINED STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 71860,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net cash from (for) operating activities | 71,860 | 24,670 | (101,920)",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 1476430,
+   "unit": "USD thousands",
+   "period": "December 31, 2014",
+   "status": "ok",
+   "quote": "Total Assets | $1,476,430 | $1,466,950",
+   "section": "COMBINED BALANCE SHEETS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 13140,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Capital expenditures | (13,140) | (14,010) | (11,280)",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 11.9,
+   "unit": "%",
+   "period": "FY2012-FY2014 CAGR (1,207,890 to 1,512,080 USD thousands)",
+   "status": "ok",
+   "quote": "Net sales | $1,512,080 | $1,411,530 | $1,207,890",
+   "section": "COMBINED STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Gerald Volas | Chief Executive Officer | Masco Group President—North American Diversified Businesses",
+   "section": "COMPENSATION DISCUSSION AND ANALYSIS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Expected, post-distribution",
+   "status": "ok",
+   "quote": "All executive officers and directors as a group (14 individuals) | 103,912 | *",
+   "section": "OWNERSHIP OF OUR STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 3,
+   "unit": "count; classified board, supermajority vote, no action by written consent",
+   "period": "",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The holders of common stock are entitled to one vote per share on all matters to be voted on by stockholders.",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value",
+    "own capital structure"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Permit the management team of each company to focus on its own strategic priorities with financial targets that best fit its own business",
+   "section": "THE SEPARATION - Background and Reasons for the Separation",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Some of these services will continue to be provided to us on a temporary basis following the Separation.",
+   "section": "NOTES TO COMBINED FINANCIAL STATEMENTS - C. RELATED PARTY TRANSACTIONS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Masco does not intend to obtain a ruling from the IRS on the tax consequences of the Separation or any of the related transactions.",
+   "section": "THE SEPARATION",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is a fairly generic focus/investor choice/capital allocation story. The one concrete element is that PARENT wants to concentrate on brand and manufacturing businesses, while the services unit has different operating characteristics and customers. Against that, the spinco borrows $200M to pay a cash distribution to the parent, which is a payout extracted from it. PARENT retains no stake and the spinco does not take the frozen pension obligations, so it is not a clear dumping ground. The tax-matters restrictions for two years limit its freedom. Overall this is a mid-level motive with a modest negative from the cash extraction."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The team is led by divisional insiders with long tenure. Pay consists of salary, bonus, restricted stock and options, with initial SPINCO equity grants (about $2.0M for the CEO, $0.3M-$1.0M for the others). The plan follows PARENT's standard approach with no spinco-specific return metrics such as ROIC or FCF per share disclosed. Positives are no excise tax gross-ups, double-trigger vesting and no repricing. The grants are modest relative to salary, and personal ownership is mostly in PARENT equity, which is converted. This fits a standard, slightly better-than-average plan."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "It is the leading installer and distributor of insulation, with scale, a diversified customer base (no customer above 10%), low capex and improving operating cash flow ($71.9M in FY-1). It is, though, a thin-margin, cyclical, fragmented, competitive business with price-driven competition and no evidence of durable pricing power. Returns are low (three-year ROIC about 8.5% in the parent's metric), and there is a cumulative loss position with a full tax valuation allowance. Contractor Services missed its operating profit threshold in FY-1, and the Q1 operating loss is seasonal. Dependence on the parent is limited to a transition services agreement, insurance and bonding. This is mid-quality and cyclical, recovering from the downturn."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 14.703704,
+   "excess_vs_spy_pp": 22.351894,
+   "excess_vs_spin_off_etf_pp": 31.794376,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 14.0,
+   "excess_vs_spy_pp": 14.75663,
+   "excess_vs_spin_off_etf_pp": 29.764296,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 34.074074,
+   "excess_vs_spy_pp": 33.119859,
+   "excess_vs_spin_off_etf_pp": 48.316307,
+   "excess_vs_sector_etf_pp": 30.981866,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 96.555556,
+   "excess_vs_spy_pp": 80.025434,
+   "excess_vs_spin_off_etf_pp": 92.837358,
+   "excess_vs_sector_etf_pp": 71.192039,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 4.341597,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 91.351853,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLI",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 5,
+  "coverage": 0.684211,
+  "n_positive": 6,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Some of these services will continue to be provided to us on a temporary basis following the Separation.",
+      "section": "NOTES TO COMBINED FINANCIAL STATEMENTS - C. RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 1700,
+     "parent": 3430.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Gerald Volas | Chief Executive Officer | Masco Group President—North American Diversified Businesses",
+      "section": "COMPENSATION DISCUSSION AND ANALYSIS"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Permit the management team of each company to focus on its own strategic priorities with financial targets that best fit its own business",
+      "section": "THE SEPARATION - Background and Reasons for the Separation"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 71860000.0,
+     "capex": 13140000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 71860,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash from (for) operating activities | 71,860 | 24,670 | (101,920)",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 13140,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Capital expenditures | (13,140) | (14,010) | (11,280)",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.042305
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 9400,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net income (loss) | $9,400 | $(12,730) | $(192,100)",
+      "section": "COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 71860,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash from (for) operating activities | 71,860 | 24,670 | (101,920)",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1476430,
+      "unit": "USD thousands",
+      "period": "December 31, 2014",
+      "status": "ok",
+      "quote": "Total Assets | $1,476,430 | $1,466,950",
+      "section": "COMBINED BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.177453
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 1512080,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net sales | $1,512,080 | $1,411,530 | $1,207,890",
+      "section": "COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 5,
+  "coverage": 0.684211,
+  "n_positive": 6,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P1",
+   "P2",
+   "P4",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-13",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: cash payment stated, but enterprise value cannot be computed (missing: pro forma cash)",
+     "Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)"
+    ]
+   }
+  ]
+ }
+}

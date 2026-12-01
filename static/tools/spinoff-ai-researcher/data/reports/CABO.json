@@ -1,0 +1,1164 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "CABO",
+  "name": "Cable One",
+  "registrant_name": "Cable One, Inc.",
+  "parent": "Graham Holdings",
+  "parent_ticker": "GHC",
+  "sector": "Cable & Other Pay Television Services",
+  "sic": 4841,
+  "filing_date": "2015-06-04",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2015-07-01"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (59% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.162133,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 1.50794,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 449336000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 0.61,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 1.50794,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.046373,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (59% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 3.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 28433000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.046373,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.230488,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 3.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 2326.2,
+  "ev_to_ebitda_day0": 9.314404,
+  "revenue_relative_to_parent": 0.230488,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 3,
+  "coverage": 0.894737,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 5,
+  "missing_inputs": [
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 3.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 3,
+      "unit": "count: classified board; no action by written consent; supermajority vote (66 2/3% to amend by-laws)",
+      "period": "",
+      "status": "ok",
+      "quote": "Our Amended and Restated Certificate of Incorporation will provide that our Board will be divided into three classes of directors.",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Every holder of our common stock will be entitled to one vote for each share standing in its name",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We intend to enter into a Transition Services Agreement pursuant to which Graham will provide us, and we will provide Graham, with specified services",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 4841,
+     "parent": 8200.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Might has been Chief Executive Officer of Cable ONE since 1994, and served as President of Cable ONE from 1994 to 2014.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Strategic Clarity and Flexibility . Following the Spin-Off, Graham and Cable ONE will each have a more focused business",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 205833000.0,
+     "capex": 177400000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 205833,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 205,833 | 236,647 | 230,997",
+      "section": "Financial statements - STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 177400,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Purchases of property, plant and equipment | (177,400) | (141,949) | (156,605)",
+      "section": "Financial statements - STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.046373
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 147309,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net Income | $147,309 | $104,511 | $93,911",
+      "section": "Financial statements - STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 205833,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 205,833 | 236,647 | 230,997",
+      "section": "Financial statements - STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1262040,
+      "unit": "USD thousands",
+      "period": "December 31, 2014",
+      "status": "ok",
+      "quote": "Total Assets | $1,262,040 | $1,248,344",
+      "section": "Financial statements - BALANCE SHEETS"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 814812,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Revenues | $814,812 | $825,707 | $804,992",
+   "section": "FINANCIAL_STATEMENTS - STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 297980,
+   "unit": "USD thousands; operating income + D&A",
+   "period": "FY2014",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 550000,
+   "unit": "USD thousands",
+   "period": "As adjusted, March 31, 2015",
+   "status": "ok",
+   "quote": "Total indebtedness | $— | $550,000",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 100664,
+   "unit": "USD thousands",
+   "period": "As adjusted, March 31, 2015",
+   "status": "ok",
+   "quote": "Cash | $9,064 | $100,664",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 450,
+   "unit": "USD millions",
+   "period": "prior to the Spin-Off",
+   "status": "ok",
+   "quote": "of which approximately $450 million will be distributed to Graham prior to the consummation of the Spin-Off",
+   "section": "SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 5.83,
+   "unit": "shares (millions)",
+   "period": "Immediately following the Spin-Off (estimate)",
+   "status": "ok",
+   "quote": "we estimate that 5.83 million shares of our common stock will be issued and outstanding",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-Distribution",
+   "status": "ok",
+   "quote": "After the Spin-Off, Graham will not own any shares of our common stock.",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 147309,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net Income | $147,309 | $104,511 | $93,911",
+   "section": "FINANCIAL_STATEMENTS - STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 205833,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net Cash Provided by Operating Activities | 205,833 | 236,647 | 230,997",
+   "section": "FINANCIAL_STATEMENTS - STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 1262040,
+   "unit": "USD thousands",
+   "period": "December 31, 2014",
+   "status": "ok",
+   "quote": "Total Assets | $1,262,040 | $1,248,344",
+   "section": "FINANCIAL_STATEMENTS - BALANCE SHEETS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 177400,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Purchases of property, plant and equipment | (177,400) | (141,949) | (156,605)",
+   "section": "FINANCIAL_STATEMENTS - STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 0.61,
+   "unit": "%",
+   "period": "FY2012-FY2014 CAGR (804,992 to 814,812)",
+   "status": "ok",
+   "quote": "Revenues | $814,812 | $825,707 | $804,992",
+   "section": "FINANCIAL_STATEMENTS - STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Might has been Chief Executive Officer of Cable ONE since 1994, and served as President of Cable ONE from 1994 to 2014.",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "anticipated at Distribution",
+   "status": "ok",
+   "quote": "All directors, named executed officers and remaining officers as a group, eliminating duplications (individuals) | 33,707 | *",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 3,
+   "unit": "count: classified board; no action by written consent; supermajority vote (66 2/3% to amend by-laws)",
+   "period": "",
+   "status": "ok",
+   "quote": "Our Amended and Restated Certificate of Incorporation will provide that our Board will be divided into three classes of directors.",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Every holder of our common stock will be entitled to one vote for each share standing in its name",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Strategic Clarity and Flexibility . Following the Spin-Off, Graham and Cable ONE will each have a more focused business",
+   "section": "THE SPIN-OFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "We intend to enter into a Transition Services Agreement pursuant to which Graham will provide us, and we will provide Graham, with specified services",
+   "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The Company does not expect this guidance to have an impact on its financial statements.",
+   "section": "FINANCIAL_STATEMENTS - NOTES (Note 2)",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Completion of the Spin-Off is conditioned upon Graham’s receipt of a written opinion of Cravath, Swaine & Moore LLP, counsel to Graham",
+   "section": "THE SPIN-OFF",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale mixes generic benefits (strategic clarity, tailored capital structures, focused management) with some specifics: the spinco was the most capital-intensive unit funded by the parent, it gains the ability to make debt-financed acquisitions, and it can use equity-based incentives. However, about $450M of $550M new debt is passed to the parent, which is a cash extraction. The business is also not a dumped problem unit, since it is profitable and generates cash. Pension liabilities mostly stay with the parent, and the spinco assumes the SERP and insurance liabilities, which is moderate. Overall this is a mid-to-slightly-below-average motive."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Management consists of long-tenured divisional insiders with no employment agreements or guaranteed severance, which is a positive. Pay is tied to SPINCO-specific cash flow and free cash flow metrics through the annual bonus and performance units. However, the mix is cash-heavy: the CEO's FY-1 stock awards were zero and all pay is salary plus non-equity incentives. Equity holdings are in PARENT stock (some options and restricted shares), the plans are PARENT's, and the filing shows no founders' grants of spinco stock or ROIC-style metrics. Unvested awards are largely forfeited at the spin. Alignment is decent but not strong."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The business is profitable and cash generative: it reports high operating cash flow, net income of about $22M per quarter, low-cost operations, and high-speed plant in non-metropolitan markets with little fiber-to-the-home competition. Residential data and business services are growing, and capex should decline as large upgrade projects finish. Offsetting this, total revenue is shrinking (-1.3% in FY-1, -2.7% in Q1), customers are falling (-5%), and video, 44% of revenue, is in structural decline. About 25% of markets are overbuilt, and net neutrality, Title II, municipal and Google Fiber competition are threats. The shift to Internet-only customers is a mixed signal. Parent dependence is modest, limited to TSAs, shared services and a centralized cash function. This is a solid but challenged mid-to-upper-quality business."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 5.1178,
+   "excess_vs_spy_pp": 12.285894,
+   "excess_vs_spin_off_etf_pp": 22.208482,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 10.1678,
+   "excess_vs_spy_pp": 9.814774,
+   "excess_vs_spin_off_etf_pp": 23.777731,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 29.4431,
+   "excess_vs_spy_pp": 26.299981,
+   "excess_vs_spin_off_etf_pp": 41.492034,
+   "excess_vs_sector_etf_pp": 26.944694,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 81.7408,
+   "excess_vs_spy_pp": 60.264246,
+   "excess_vs_spin_off_etf_pp": 73.656424,
+   "excess_vs_sector_etf_pp": 62.182911,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 24.448779,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 26.10818,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLY",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2842,
+   "return_pct": -98.242822,
+   "window_closed": true,
+   "excess_vs_spy_pp": -443.883707,
+   "excess_vs_csd_pp": -302.579477,
+   "excess_vs_sector_pp": -335.539351,
+   "sector_etf": "XLY"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.894737,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 3.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 3,
+      "unit": "count: classified board; no action by written consent; supermajority vote (66 2/3% to amend by-laws)",
+      "period": "",
+      "status": "ok",
+      "quote": "Our Amended and Restated Certificate of Incorporation will provide that our Board will be divided into three classes of directors.",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Every holder of our common stock will be entitled to one vote for each share standing in its name",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We intend to enter into a Transition Services Agreement pursuant to which Graham will provide us, and we will provide Graham, with specified services",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 4841,
+     "parent": 8200.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Might has been Chief Executive Officer of Cable ONE since 1994, and served as President of Cable ONE from 1994 to 2014.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Strategic Clarity and Flexibility . Following the Spin-Off, Graham and Cable ONE will each have a more focused business",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 205833000.0,
+     "capex": 177400000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 205833,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 205,833 | 236,647 | 230,997",
+      "section": "Financial statements - STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 177400,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Purchases of property, plant and equipment | (177,400) | (141,949) | (156,605)",
+      "section": "Financial statements - STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.046373
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 147309,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net Income | $147,309 | $104,511 | $93,911",
+      "section": "Financial statements - STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 205833,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 205,833 | 236,647 | 230,997",
+      "section": "Financial statements - STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1262040,
+      "unit": "USD thousands",
+      "period": "December 31, 2014",
+      "status": "ok",
+      "quote": "Total Assets | $1,262,040 | $1,248,344",
+      "section": "Financial statements - BALANCE SHEETS"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.894737,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M4",
+   "P1",
+   "P2",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-13",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (59% of it)"
+    ]
+   }
+  ]
+ }
+}

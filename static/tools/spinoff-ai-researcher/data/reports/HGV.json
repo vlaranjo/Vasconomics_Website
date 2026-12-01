@@ -1,0 +1,1052 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "HGV",
+  "name": "Hilton Grand Vacations",
+  "registrant_name": "Hilton Grand Vacations Inc.",
+  "parent": "Hilton",
+  "parent_ticker": "HLT",
+  "sector": "Hotels, Rooming Houses, Camps & Other Lodging Places",
+  "sic": 7000,
+  "filing_date": "2016-11-30",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2017-01-04"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (21% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (21% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 3.142091,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 1172000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 9.8,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 3.142091,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": 0.024942,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (21% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 119000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": 0.024942,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.126468,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 2558.6,
+  "ev_to_ebitda_day0": 10.001581,
+  "revenue_relative_to_parent": 0.126468,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "FOCUS",
+  "tier_label": "Focus",
+  "net_score": 3,
+  "coverage": 0.736842,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F21",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We also will maintain an exclusive, long-term relationship with Hilton",
+      "section": "SUMMARY :: SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Wang has served as Executive Vice President and President, Hilton Grand Vacations for Hilton Parent since March 2008",
+      "section": "MANAGEMENT :: MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "own capital structure",
+       "unlock value",
+       "strategic focus",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Direct and Differentiated Access to Capital Resources to Pursue Tailored Growth Strategies.",
+      "section": "The spinoff :: THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 131000000.0,
+     "capex": 12000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 131,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 131 | 213 | 196",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 12,
+      "unit": "USD millions; property and equipment only, excludes $6 million capitalized software",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Capital expenditures for property and equipment | (12) | (12) | (9)",
+      "section": "Financial statements (Cash Flow)"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.126468
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 1475,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Total revenues | 1,475 | 1,317 | 1,224",
+      "section": "INCOME STATEMENT (first in filing)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 1475,
+   "unit": "USD millions",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Total revenues | 1,475 | 1,317 | 1,224",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 373,
+   "unit": "USD millions; Adjusted EBITDA as reported by the company (not plain EBITDA)",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Total revenues of $1.5 billion, net income of $174 million and Adjusted EBITDA of $373 million for the year ended December 31, 2015",
+   "section": "SUMMARY :: SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 1220,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2016-09-30",
+   "status": "ok",
+   "quote": "Total debt | 1,163 | 1,220",
+   "section": "CAPITALIZATION :: CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 48,
+   "unit": "USD millions (excludes $90 million restricted cash)",
+   "period": "Pro forma as of 2016-09-30",
+   "status": "ok",
+   "quote": "Cash | $7 | $48",
+   "section": "CAPITALIZATION :: CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 98978319,
+   "unit": "shares",
+   "period": "Pro forma at distribution",
+   "status": "ok",
+   "quote": "98,978,319 shares issued and\noutstanding, pro forma",
+   "section": "CAPITALIZATION :: CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "After the spin-off, Hilton will not own any shares of our common stock.",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 174,
+   "unit": "USD millions",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net income | $174 | $167 | $128",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 131,
+   "unit": "USD millions",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 131 | 213 | 196",
+   "section": "FINANCIAL_STATEMENTS (Cash Flow)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 1724,
+   "unit": "USD millions",
+   "period": "2015-12-31",
+   "status": "ok",
+   "quote": "TOTAL ASSETS (variable interest entities—$368 and $495) | $1,724 | $1,621",
+   "section": "FINANCIAL_STATEMENTS (Balance Sheet)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 12,
+   "unit": "USD millions; property and equipment only, excludes $6 million capitalized software",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Capital expenditures for property and equipment | (12) | (12) | (9)",
+   "section": "FINANCIAL_STATEMENTS (Cash Flow)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 9.8,
+   "unit": "%",
+   "period": "FY2013-FY2015 (CAGR: (1475/1224)^0.5 - 1)",
+   "status": "ok",
+   "quote": "Total revenues | 1,475 | 1,317 | 1,224",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Wang has served as Executive Vice President and President, Hilton Grand Vacations for Hilton Parent since March 2008",
+   "section": "MANAGEMENT :: MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Anticipated post-spin-off",
+   "status": "ok",
+   "quote": "Directors and executive officers as a group (13 persons) | 145,470 | (9)(10) | *",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Holders of shares of our common stock are entitled to one vote for each share held of record",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "own capital structure",
+    "unlock value",
+    "strategic focus",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Direct and Differentiated Access to Capital Resources to Pursue Tailored Growth Strategies.",
+   "section": "THE_SPINOFF :: THE SPIN-OFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "We also will maintain an exclusive, long-term relationship with Hilton",
+   "section": "SUMMARY :: SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the ruling received by Hilton from the Internal Revenue Service regarding certain U.S. federal\nincome tax aspects of the spin-off remaining in effect",
+   "section": "FINANCIAL_STATEMENTS (Note 1: Organization)",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The filing gives a reasonably concrete operating rationale. Independence would give the timeshare business direct access to capital to shift its inventory mix, and it would allow incentives tied to a pure-play unit. The parent also bears the roughly $450M of one-time spin costs. There is no sign of a problem business being dumped. Against that, the spinco is tied to the parent through a long-term license, brand dependence, and a 9% share of Shared Contingent Liabilities. The spinco is not set up to compete entirely freely, and the pro forma debt load is not visible in the excerpts."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Insiders lead: the CEO has run the timeshare unit since FY-8 and the executives average 29 years in the industry. The incentive design is partly unit-specific. The CEO's bonus includes a Timeshare Segment Adjusted EBITDA component, and the NEOs' bonuses weight return on invested capital. But the long-term awards on file are parent-based, tied to parent relative TSR and parent EBITDA CAGR. The spinco's own plan is only stated as an intention, with no founders' grants or ownership data in the excerpts. The CEO's cash severance is about 4x base salary, and the CEO's total pay mix is moderate, with equity a meaningful share. This is a standard equity plan with some tilt toward unit metrics."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The business is growing and profitable, with contract sales CAGR of 7.9% against an industry decline. Operating cash flow was over $1B across five years, the capital-light fee-for-service model is lifting ROIC, and the recurring cost-plus management fees are stable. Customer credit quality looks good, with a 745 FICO and about 3% defaults. Weaknesses are heavy dependence on the parent's brand, loyalty program, and marketing databases through a license (royalty fee about $61M over nine months), exposure to the discretionary-spending cycle, and geographic concentration. The business has a competitive position but not demonstrated pricing power, and it carries a consumer-loan book and secondary-market pressure. Dependence on the parent is a real, though contractual, constraint, so this is above average but short of a 5."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 19.9226,
+   "excess_vs_spy_pp": 15.852812,
+   "excess_vs_spin_off_etf_pp": 17.848208,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 36.5184,
+   "excess_vs_spy_pp": 29.370981,
+   "excess_vs_spin_off_etf_pp": 30.362821,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 62.4371,
+   "excess_vs_spy_pp": 40.232847,
+   "excess_vs_spin_off_etf_pp": 41.824093,
+   "excess_vs_sector_etf_pp": 39.142749,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 6.9246,
+   "excess_vs_spy_pp": -9.701404,
+   "excess_vs_spin_off_etf_pp": 5.553842,
+   "excess_vs_sector_etf_pp": -20.548797,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -7.417082,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -47.344237,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLY",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2461,
+   "return_pct": 39.999993,
+   "window_closed": true,
+   "excess_vs_spy_pp": -255.116537,
+   "excess_vs_csd_pp": -162.842008,
+   "excess_vs_sector_pp": -166.609498,
+   "sector_etf": "XLY"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "FOCUS",
+  "net_score": 3,
+  "coverage": 0.736842,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We also will maintain an exclusive, long-term relationship with Hilton",
+      "section": "SUMMARY :: SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Wang has served as Executive Vice President and President, Hilton Grand Vacations for Hilton Parent since March 2008",
+      "section": "MANAGEMENT :: MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "own capital structure",
+       "unlock value",
+       "strategic focus",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Direct and Differentiated Access to Capital Resources to Pursue Tailored Growth Strategies.",
+      "section": "The spinoff :: THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 131000000.0,
+     "capex": 12000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 131,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 131 | 213 | 196",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 12,
+      "unit": "USD millions; property and equipment only, excludes $6 million capitalized software",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Capital expenditures for property and equipment | (12) | (12) | (9)",
+      "section": "Financial statements (Cash Flow)"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.126468
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 1475,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Total revenues | 1,475 | 1,317 | 1,224",
+      "section": "INCOME STATEMENT (first in filing)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "FOCUS",
+  "net_score": 3,
+  "coverage": 0.736842,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P2",
+   "P4",
+   "P6",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (21% of it)"
+    ]
+   }
+  ]
+ }
+}

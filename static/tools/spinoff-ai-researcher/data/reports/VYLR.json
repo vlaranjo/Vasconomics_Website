@@ -1,0 +1,970 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "ledger",
+ "identity": {
+  "ticker": "VYLR",
+  "name": "Vylor",
+  "registrant_name": null,
+  "parent": "Corteva",
+  "parent_ticker": null,
+  "sector": "agriculture / fishing",
+  "sic": "0100",
+  "filing_date": "2026-09-21",
+  "filing_date_note": "from the ledger row",
+  "first_trading_day": "2026-10-01",
+  "sector_etf": "XLP",
+  "sector_note": "sector from the SIC-to-sector-ETF mapping rule (EDGAR's own SIC description is not stored for forward names)",
+  "parent_source": "Corteva, Inc.",
+  "name_source": "Vylor Inc.",
+  "legal_name": "Vylor Inc."
+ },
+ "sample_status": "live",
+ "sample": {
+  "kind": "live",
+  "test_year": null,
+  "selection_model": "live (forward ledger)",
+  "day90_model": "live (day-90 rescore pending)",
+  "screen": "live: scored within 30 days of the first trading day and appended to the hash-chained ledger"
+ },
+ "section": "recent",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Going concern / material weakness",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Going concern / material weakness: Going concern or material weakness: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (88% of it)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (19% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (88% of it)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.014989,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.753019,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 4559000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 2.22,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.753019,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.087697,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (19% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 2160000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.087697,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.568818,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the facts stored when this name was scored (with the statement-table fallback of the latest correction, if any); no AI score is an input",
+  "record": "computed after listing; information only; not part of the record (the ledger row of this name holds the screen v1.0 result)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 45542.8,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.568818,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 1,
+  "coverage": 0.578947,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 2,
+  "missing_inputs": [
+   "F25",
+   "D2",
+   "D5",
+   "F21",
+   "F16",
+   "F11",
+   "F19_cfo",
+   "F20_capex"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We expect to enter into certain long-term commercial agreements with New Corteva including certain revenue and commission sharing arrangements.",
+      "section": "selected or summary financials"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Magro was named Chief Executive Officer and Director of Corteva effective November 2021.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "enable acquisitions or a sale",
+       "own capital structure",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Ability to Pursue Strategic Opportunities. Each company’s business is expected to be better situated to pursue future acquisitions, joint ventures",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   }
+  ],
+  "latest_correction": {
+   "inputs_version": "1.2",
+   "tier": "FOCUS",
+   "net_score": 3,
+   "coverage": 0.7895,
+   "note": "re-score from the stored extraction with the statement-table fallback; the original ledger row is unchanged and stays the official record"
+  }
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 9898,
+   "unit": "USD millions",
+   "period": "FY2025",
+   "status": "ok",
+   "quote": "Net sales | $9,898 | $9,545 | $9,472",
+   "section": "INCOME STATEMENT (annual) - Combined Statements of Operations (Seed Business)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 17401,
+   "unit": "USD millions",
+   "period": "FY2025",
+   "status": "ok",
+   "quote": "Net sales | $17,401 | $16,908 | $17,226",
+   "section": "INCOME STATEMENT (annual) - Corteva Consolidated Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 1656.0,
+   "unit": "USD millions; income before income taxes + interest expense + D&A",
+   "period": "FY2025",
+   "status": "ok",
+   "quote": "| Income (loss) before income taxes | $845 | $1,116 | $951 | … | Interest expense | 5 | 2 | 1 | … | Depreciation and amortization | 806 | 829 | 832 |",
+   "section": "table_parser: The Seed Business / Combined Statements of Cash Flows",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 5659,
+   "unit": "USD millions",
+   "period": "Pro forma as of June 30, 2026",
+   "status": "ok",
+   "quote": "Total borrowings | 4,875 | 5,659",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 1100,
+   "unit": "USD millions",
+   "period": "Pro forma as of June 30, 2026",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $2,365 | $1,100",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": "726-776",
+   "unit": "USD millions (approximate range)",
+   "period": "At separation",
+   "status": "ok",
+   "quote": "a cash distribution by Vylor to EIDP in an aggregate amount equal to approximately $726 million to $776 million",
+   "section": "THE SPIN-OFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 667196000,
+   "unit": "shares",
+   "period": "Immediately following the distribution (estimate)",
+   "status": "ok",
+   "quote": "we expect that approximately 667,196,000 shares of our common stock will be issued and outstanding",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Following the distribution",
+   "status": "ok",
+   "quote": "Following the distribution, New Corteva will not retain any ownership in Vylor.",
+   "section": "SUMMARY OF THE SPIN-OFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 575,
+   "unit": "USD millions",
+   "period": "FY2025",
+   "status": "ok",
+   "quote": "Net income (loss) | $575 | $774 | $654",
+   "section": "INCOME STATEMENT (annual) - Combined Statements of Operations (Seed Business)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 2506.0,
+   "unit": "USD millions",
+   "period": "FY2025",
+   "status": "ok",
+   "quote": "| Cash provided by (used for) operating activities | 2,506 | 1,777 | 732 |",
+   "section": "table_parser: The Seed Business / Combined Statements of Cash Flows",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Total assets",
+   "value": 22019.0,
+   "unit": "USD millions",
+   "period": "FY2025",
+   "status": "ok",
+   "quote": "| Total Assets | $22,019 | $21,969 |",
+   "section": "table_parser: The Seed Business / Combined Balance Sheets",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 346.0,
+   "unit": "USD millions",
+   "period": "FY2025",
+   "status": "ok",
+   "quote": "| Capital expenditures | (346) | (338) | (303) |",
+   "section": "table_parser: The Seed Business / Combined Statements of Cash Flows",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 2.22,
+   "unit": "%",
+   "period": "FY2023-FY2025 (Seed Business net sales 9,472 to 9,898 USD millions)",
+   "status": "ok",
+   "quote": "Net sales | $9,898 | $9,545 | $9,472",
+   "section": "INCOME STATEMENT (annual) - Combined Statements of Operations (Seed Business)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Magro was named Chief Executive Officer and Director of Corteva effective November 2021.",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Expected, based on Corteva holdings at August 31, 2026",
+   "status": "ok",
+   "quote": "Directors and executive officers as a group (12 persons) | 399,455 | 524,656 | 924,111 | 924,111 | *",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Each holder of a share of our common stock will be entitled to one vote for each such share held",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "enable acquisitions or a sale",
+    "own capital structure",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Ability to Pursue Strategic Opportunities. Each company’s business is expected to be better situated to pursue future acquisitions, joint ventures",
+   "section": "THE SPIN-OFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "We expect to enter into certain long-term commercial agreements with New Corteva including certain revenue and commission sharing arrangements.",
+   "section": "selected_or_summary_financials",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Corteva having received the tax opinion of Cravath, Swaine & Moore LLP (the “Tax Opinion”)",
+   "section": "SUMMARY OF THE SPIN-OFF",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is mostly the standard menu: investment profile, focus, capital allocation, and incentive tools. Some of it is specific, such as the different growth strategies for seed and the other business, and the end of internal capital competition. SPINCO is the larger and healthier business, so this is not a dump of a problem unit. The legacy PFAS and Chemours/DuPont liabilities sit in discontinued operations and the filing does not show them being pushed onto SPINCO. Negatives: SPINCO takes on new debt and pays a $726-776 million cash distribution to the parent entity, which is modest relative to the business. Spinco also remains tied to the parent through several agreements. Overall this is a generic-to-moderately specific rationale with a minor payout offset."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The leadership team is made up of insiders from the seed business: the current parent CEO becomes SPINCO CEO, and the seed business unit head is also named. Pay is equity-heavy, with roughly 91% of CEO pay at risk, PSUs, options and RSUs, and prior awards convert into SPINCO equity. This is a standard plan carried over from the parent. There is no evidence of special founders' grants or of SPINCO-specific return metrics such as ROIC or FCF per share in the shown text. Double-trigger change-in-control terms and a 2.99x CEO severance multiple are standard. The filing also cites improved incentive tools as a benefit, but gives no specifics. Better than ordinary because the team is insiders and pay is largely equity, but not specifically structured for SPINCO."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The business is scaled and has leading shares in major crops, premium brands, and a direct channel to farmers. Margins are improving: first-half segment EBITDA was $3.0 billion on $7.6 billion of sales, up 11%. It also has a large patent estate and a substantial pipeline in gene editing and hybrid wheat. Weaknesses: it is highly seasonal and weather-exposed, it depends on third-party trait licences (with net royalty cost of $439 million in FY-1, though trending toward neutral), the royalty-income targets are forward-looking, and corn volume is soft. It also needs transition services and other agreements from the parent, and it will carry new leverage. Overall this is a high-quality franchise, with moderate rather than complete independence and some unproven growth assumptions."
+  }
+ ],
+ "outcomes": {
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 13,
+   "return_pct": 7.134478,
+   "window_closed": false,
+   "excess_vs_spy_pp": 6.472166,
+   "excess_vs_csd_pp": 8.32384,
+   "excess_vs_sector_pp": -2.102417,
+   "sector_etf": "XLP"
+  },
+  "sector_etf": "XLP",
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "official_outcomes": "12- and 24-month outcomes are measured by the annual review once those windows have closed"
+ },
+ "verdict_current": {
+  "tier": "FOCUS",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We expect to enter into certain long-term commercial agreements with New Corteva including certain revenue and commission sharing arrangements.",
+      "section": "selected or summary financials"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Magro was named Chief Executive Officer and Director of Corteva effective November 2021.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "enable acquisitions or a sale",
+       "own capital structure",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Ability to Pursue Strategic Opportunities. Each company’s business is expected to be better situated to pursue future acquisitions, joint ventures",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 2506000000.0,
+     "capex": 346000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 2506.0,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "| Cash provided by (used for) operating activities | 2,506 | 1,777 | 732 |",
+      "section": "table parser: The Seed Business / Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 346.0,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "| Capital expenditures | (346) | (338) | (303) |",
+      "section": "table parser: The Seed Business / Combined Statements of Cash Flows"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.087697
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 575,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "Net income (loss) | $575 | $774 | $654",
+      "section": "INCOME STATEMENT (annual) - Combined Statements of Operations (Seed Business)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 2506.0,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "| Cash provided by (used for) operating activities | 2,506 | 1,777 | 732 |",
+      "section": "table parser: The Seed Business / Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 22019.0,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "| Total Assets | $22,019 | $21,969 |",
+      "section": "table parser: The Seed Business / Combined Balance Sheets"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.2",
+  "source": "latest correction",
+  "corrected_utc": "2026-10-17T19:25:41+00:00",
+  "correction_hash": "91d02f803c77ea543f3dbde141f94d395d81adc8c2997ba63256b8772afcc66d"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 1,
+  "coverage": 0.5789,
+  "n_positive": 2,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P2",
+   "P4"
+  ],
+  "inputs_version": "1.0",
+  "source": "ledger row",
+  "row_hash": "4e65f55c2d8393c6ba4cdb47e9a4f665f66e209e0097363abda3123f4ce57c96"
+ },
+ "outcomes_note": "Forward-ledger name: official 12- and 24-month outcomes come at the annual review, once those windows have closed.",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-17",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model does not remember this spinoff",
+  "undecided": [
+   {
+    "label": "Going concern / material weakness",
+    "why": [
+     "Going concern or material weakness: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (88% of it)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (19% of it)"
+    ]
+   }
+  ]
+ }
+}

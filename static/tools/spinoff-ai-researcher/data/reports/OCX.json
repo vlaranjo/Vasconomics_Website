@@ -1,0 +1,1156 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "OCX",
+  "name": "OncoCyte",
+  "registrant_name": "Insight Molecular Diagnostics Inc.",
+  "parent": "Biotime",
+  "parent_ticker": "BTX",
+  "sector": "In Vitro & In Vivo Diagnostic Substances",
+  "sic": 2835,
+  "filing_date": "2015-12-29",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2016-01-04",
+  "name_source": "76% stake in OncoCyte"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Loss-making, indebted, shrinking",
+   "High leverage"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Loss-making, indebted, shrinking: Net debt: not available (pro forma debt not disclosed); Two-year revenue growth: not available (revenue growth, 2 years not applicable)",
+   "High leverage: Net debt to EBITDA: not available (pro forma debt not disclosed)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "no cash payment to the parent: nothing stated; the part of the filing that would contain it was read in full"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (revenue growth, 2 years not applicable)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.601322,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 4.2,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -1173000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.601322,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 4576.0,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.0,
+  "parent_retained_stake_pct": 58.55
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 2,
+  "coverage": 0.684211,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 4,
+  "missing_inputs": [
+   "D9",
+   "D2",
+   "F23",
+   "F21",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": null,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Accordingly, OncoCyte will remain a majority-owned subsidiary of BioTime immediately after the Distribution.",
+      "section": "INFORMATION STATEMENT SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "BioTime will continue to provide OncoCyte with use of office and laboratory facilities and equipment; laboratory and office supplies",
+      "section": "INFORMATION STATEMENT SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 4.2,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 4.2,
+      "unit": "%",
+      "period": "Pro forma after Distribution",
+      "status": "ok",
+      "quote": "All executive officers and directors as a group (10 persons) (10) | 672,500 | 2.6% | 1,107,314 | 4.2%",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "better enable OncoCyte to focus on maximizing opportunities for its cancer diagnosis business, to hire and retain scientists and managers",
+      "section": "QUESTIONS AND ANSWERS ABOUT ONCOCYTE AND THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.601322
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -4986,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "NET LOSS | $(4,986) | $(3,495)",
+      "section": "Financial statements (Income Statement)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -1164,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash used in operating activities | (1,164) | (710)",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 6356,
+      "unit": "USD thousands",
+      "period": "December 31, 2014",
+      "status": "ok",
+      "quote": "TOTAL ASSETS | $6,356 | $8,287",
+      "section": "Financial statements (Balance Sheet)"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 0,
+      "unit": "USD thousands",
+      "period": "FY2014 and FY2013",
+      "status": "ok",
+      "quote": "For all periods presented, OncoCyte had generated no revenues.",
+      "section": "Financial statements (Note 1)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 0,
+   "unit": "USD thousands",
+   "period": "FY2014 and FY2013",
+   "status": "ok",
+   "quote": "For all periods presented, OncoCyte had generated no revenues.",
+   "section": "FINANCIAL_STATEMENTS (Note 1)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": -4692,
+   "unit": "USD thousands; operating income + D&A (loss from operations -4,973 + depreciation 39 + amortization 242 from cash flow statement)",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Loss from operations | (4,973) | (3,495)",
+   "section": "FINANCIAL_STATEMENTS (Income Statement; Cash Flow)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 9410,
+   "unit": "USD thousands",
+   "period": "September 30, 2015 (actual, unaudited; not adjusted pro forma)",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $9,410 | $257",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 25421952,
+   "unit": "shares",
+   "period": "As of December 10, 2015 (pre-distribution count; post-distribution count not stated and will be slightly lower because of reverting shares)",
+   "status": "ok",
+   "quote": "of which 25,421,952 shares were outstanding at December 10, 2015",
+   "section": "DESCRIPTION OF SECURITIES",
+   "confidence": "low"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 58.55,
+   "unit": "%",
+   "period": "Immediately after the Distribution",
+   "status": "ok",
+   "quote": "which will represent approximately 58.55% of the OncoCyte common stock outstanding after the Distribution",
+   "section": "INFORMATION STATEMENT SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -4986,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "NET LOSS | $(4,986) | $(3,495)",
+   "section": "FINANCIAL_STATEMENTS (Income Statement)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": -1164,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net cash used in operating activities | (1,164) | (710)",
+   "section": "FINANCIAL_STATEMENTS (Cash Flow)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 6356,
+   "unit": "USD thousands",
+   "period": "December 31, 2014",
+   "status": "ok",
+   "quote": "TOTAL ASSETS | $6,356 | $8,287",
+   "section": "FINANCIAL_STATEMENTS (Balance Sheet)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 9,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Purchase of equipment | (9) | (25)",
+   "section": "FINANCIAL_STATEMENTS (Cash Flow)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": null,
+   "unit": "",
+   "period": "FY2013-FY2014",
+   "status": "not applicable",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "June 2015",
+   "status": "ok",
+   "quote": "William Annett, 61, joined OncoCyte as Chief Executive Officer in June 2015.",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 4.2,
+   "unit": "%",
+   "period": "Pro forma after Distribution",
+   "status": "ok",
+   "quote": "All executive officers and directors as a group (10 persons) (10) | 672,500 | 2.6% | 1,107,314 | 4.2%",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Accordingly, OncoCyte will remain a majority-owned subsidiary of BioTime immediately after the Distribution.",
+   "section": "INFORMATION STATEMENT SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "better enable OncoCyte to focus on maximizing opportunities for its cancer diagnosis business, to hire and retain scientists and managers",
+   "section": "QUESTIONS AND ANSWERS ABOUT ONCOCYTE AND THE DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "BioTime will continue to provide OncoCyte with use of office and laboratory facilities and equipment; laboratory and office supplies",
+   "section": "INFORMATION STATEMENT SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we believe that we will be able to fund our ongoing operations through December 31, 2016",
+   "section": "MDA :: Liquidity and Capital Resources",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "taxable",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "BioTime should recognize gain (but not loss) on the Distribution in an amount equal to the excess of the fair market value",
+   "section": "CERTAIN FEDERAL INCOME TAX CONSIDERATIONS",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The motive is largely operating and financing: PARENT has been funding SPINCO by selling its own shares, which dilutes PARENT holders, and a spin gives SPINCO direct market access and its own incentives. That is a concrete rationale. No debt is pushed onto SPINCO and no payout is extracted. The spin is a partial one, though. PARENT keeps 58.55%, keeps control of the board, keeps the Shared Facilities Agreement and the right to withhold opportunities, and its agreements are explicitly not arm's-length. The rationale is therefore reasonable but not clean, and SPINCO is not set up to compete freely."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The pay is a standard setup: salary, a cash bonus target, and time-vested options in a SPINCO-specific plan (4,000,000 shares authorized). The CEO and other executives received options in FY0 (e.g. 605,000 to the CEO), which ties some pay to SPINCO stock. The CEO is a newly hired outsider, and the CFO is shared with PARENT. Severance is modest (6-12 months). Nothing is tied to ROIC or other return metrics, and the filing says there are no quantified performance measures. Share ownership by insiders is not shown. Overall it is ordinary."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 1,
+   "scale": "1 to 5",
+   "rationale": "This is a pre-revenue development-stage diagnostics company with accumulated losses of about $20.6M and no products on the market. It still needs a CLIA lab, regulatory and reimbursement approval, and further financing, and it has only about $9.4M of cash plus PARENT shares. Its core lung IP is owned by Wistar and not yet licensed. It depends on PARENT for facilities, services, financing and finance systems. There is some promising early data (ROC 0.88-0.91, large sample banks, patents), but nothing is proven commercially and there are no durable advantages shown."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -38.111111,
+   "excess_vs_spy_pp": -39.688068,
+   "excess_vs_spin_off_etf_pp": -38.506998,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -63.888889,
+   "excess_vs_spy_pp": -67.56514,
+   "excess_vs_spin_off_etf_pp": -67.504616,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -25.0,
+   "excess_vs_spy_pp": -37.048553,
+   "excess_vs_spin_off_etf_pp": -40.228294,
+   "excess_vs_sector_etf_pp": -23.741684,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -50.0,
+   "excess_vs_spy_pp": -84.548799,
+   "excess_vs_spin_off_etf_pp": -89.904986,
+   "excess_vs_sector_etf_pp": -69.341156,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 19.408729,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -80.816987,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLV",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.684211,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": null,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Accordingly, OncoCyte will remain a majority-owned subsidiary of BioTime immediately after the Distribution.",
+      "section": "INFORMATION STATEMENT SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "BioTime will continue to provide OncoCyte with use of office and laboratory facilities and equipment; laboratory and office supplies",
+      "section": "INFORMATION STATEMENT SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 4.2,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 4.2,
+      "unit": "%",
+      "period": "Pro forma after Distribution",
+      "status": "ok",
+      "quote": "All executive officers and directors as a group (10 persons) (10) | 672,500 | 2.6% | 1,107,314 | 4.2%",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "better enable OncoCyte to focus on maximizing opportunities for its cancer diagnosis business, to hire and retain scientists and managers",
+      "section": "QUESTIONS AND ANSWERS ABOUT ONCOCYTE AND THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.601322
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -4986,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "NET LOSS | $(4,986) | $(3,495)",
+      "section": "Financial statements (Income Statement)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -1164,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash used in operating activities | (1,164) | (710)",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 6356,
+      "unit": "USD thousands",
+      "period": "December 31, 2014",
+      "status": "ok",
+      "quote": "TOTAL ASSETS | $6,356 | $8,287",
+      "section": "Financial statements (Balance Sheet)"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 0,
+      "unit": "USD thousands",
+      "period": "FY2014 and FY2013",
+      "status": "ok",
+      "quote": "For all periods presented, OncoCyte had generated no revenues.",
+      "section": "Financial statements (Note 1)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.684211,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M4",
+   "P3",
+   "P4",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-13",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Loss-making, indebted, shrinking",
+    "why": [
+     "Net debt: not available (pro forma debt not disclosed)",
+     "Two-year revenue growth: not available (revenue growth, 2 years not applicable)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma debt not disclosed)"
+    ]
+   }
+  ]
+ }
+}

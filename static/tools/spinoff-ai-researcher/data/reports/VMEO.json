@@ -1,0 +1,987 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "VMEO",
+  "name": "Vimeo",
+  "registrant_name": "Vimeo, Inc.",
+  "parent": "IAC",
+  "parent_ticker": "IAC",
+  "sector": "Services-Computer Programming, Data Processing, Etc.",
+  "sic": 7370,
+  "filing_date": null,
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2021-05-25"
+ },
+ "sample_status": "out-of-sample, test year 2021",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2021,
+  "selection_model": "out-of-sample, test year 2021",
+  "day90_model": "out-of-sample, test year 2021",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Going concern / material weakness",
+   "Debt-dump pattern",
+   "High leverage",
+   "High accruals"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Going concern / material weakness: Going concern or material weakness: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (87% of it)",
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (34% of it); Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA not disclosed)",
+   "High accruals: Accruals: not available (operating cash flow not disclosed)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 1,
+  "quality_signals_checked": 3,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (87% of it)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (34% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 44.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (insider ownership not disclosed)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed; capital expenditure not disclosed)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.092929,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "size unknown (no first close or share count)",
+  "size_label": "size unknown (no first close or share count)",
+  "market_value_day0_musd": null,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.092929,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 1,
+  "coverage": 0.473684,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 2,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "D2",
+   "D5",
+   "F24",
+   "F10",
+   "F12",
+   "F11",
+   "F19_cfo",
+   "F20_capex"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; dual-class only (others not shown in the provided text)",
+      "period": "",
+      "status": "ok",
+      "quote": "a public Vimeo would have a dual class capital structure replicating that of IAC",
+      "section": "The spinoff :: THE SPIN-OFF"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "a public Vimeo would have a dual class capital structure replicating that of IAC",
+      "section": "The spinoff :: THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The Spin-off would permit each of IAC and SpinCo to implement its own optimal capital structure and business plan",
+      "section": "The spinoff :: THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.092929
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 283218,
+      "unit": "USD thousands",
+      "period": "FY2020",
+      "status": "ok",
+      "quote": "Revenue | $196,015 | $283,218",
+      "section": "SUMMARY FINANCIAL TABLES :: SUMMARY"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": 3047681,
+      "unit": "USD thousands",
+      "period": "FY2020",
+      "status": "ok",
+      "quote": "Revenue | $2,705,801 | $3,047,681",
+      "section": "SUMMARY FINANCIAL TABLES :: SUMMARY"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 283218,
+   "unit": "USD thousands",
+   "period": "FY2020",
+   "status": "ok",
+   "quote": "Revenue | $196,015 | $283,218",
+   "section": "SUMMARY FINANCIAL TABLES :: SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 3047681,
+   "unit": "USD thousands",
+   "period": "FY2020",
+   "status": "ok",
+   "quote": "Revenue | $2,705,801 | $3,047,681",
+   "section": "SUMMARY FINANCIAL TABLES :: SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "approved a plan to spin-off its full stake in Vimeo to IAC shareholders",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -50628,
+   "unit": "USD thousands",
+   "period": "FY2020",
+   "status": "ok",
+   "quote": "Net loss | (75,577 ) | (50,628 )",
+   "section": "SUMMARY FINANCIAL TABLES :: SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Total assets",
+   "value": 371079,
+   "unit": "USD thousands",
+   "period": "December 31, 2020",
+   "status": "ok",
+   "quote": "Total assets | $271,500 | $371,079",
+   "section": "SUMMARY FINANCIAL TABLES :: SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 44.5,
+   "unit": "%",
+   "period": "FY2019-FY2020 (only two years shown; one-year growth)",
+   "status": "ok",
+   "quote": "Revenue | $196,015 | $283,218",
+   "section": "SUMMARY FINANCIAL TABLES :: SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "count; dual-class only (others not shown in the provided text)",
+   "period": "",
+   "status": "ok",
+   "quote": "a public Vimeo would have a dual class capital structure replicating that of IAC",
+   "section": "THE_SPINOFF :: THE SPIN-OFF",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "a public Vimeo would have a dual class capital structure replicating that of IAC",
+   "section": "THE_SPINOFF :: THE SPIN-OFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The Spin-off would permit each of IAC and SpinCo to implement its own optimal capital structure and business plan",
+   "section": "THE_SPINOFF :: THE SPIN-OFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "including disruption due to activist investors or opportunistic takeover attempts",
+   "section": "THE_SPINOFF :: THE SPIN-OFF",
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The filing gives a fairly concrete operating rationale. SPINCO is a SaaS business that does not fit the parent's operating model. It competes with other businesses for parent capital, and its ability to issue equity is constrained by the parent's control. A pure-play currency would support M&A and employee compensation. The spin is not a dump of liabilities and there is no big debt load pushed onto SpinCo. Against this, SpinCo must repay intercompany debt, which is a mild negative. The dual-class structure entrenches Diller control, and a tax matters agreement limits SpinCo's actions for two years. Agreement terms were set while SpinCo was still the parent's subsidiary. Overall this is a clear strategic rationale with some entrenchment and a few burdensome terms, which keeps it at 4 rather than 5."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The supplied text has no SpinCo-specific compensation plan, founders' grants or ownership data. Management comes from within the SPINCO business, which is a positive. But it has no public-company experience, and the filing's own wording about insulating management from short-term pressures reads as weak accountability. Dual-class control by Diller (about 41% of the vote), and an explicit risk that Class B holders could seek benefits for themselves, add to the concern. Equity awards are mentioned as a tool, and the shareholders agreement adjusts for TICKER options, which suggests a standard equity plan. With no evidence of spinco-specific return metrics, this sits slightly below average."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "SpinCo has sustained growth, helped by the pandemic, and its metrics are said to compare favorably with SaaS peers. But it has never been profitable in a full year and it may need additional funding. It faces intense competition with low barriers to entry, and only a small share of free users convert to paying subscribers. It depends heavily on Apple, Google and Amazon for hosting and distribution, with no backup for GCS or S3. The total addressable market is not validated by third parties. Dependence on the parent is limited, mainly a TSA and an office lease, but there are no demonstrated durable moats or positive free cash flow. This is a growth-stage, loss-making business with mixed quality."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -20.885658,
+   "excess_vs_spy_pp": -27.994019,
+   "excess_vs_spin_off_etf_pp": -22.046648,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -55.23243,
+   "excess_vs_spy_pp": -67.027098,
+   "excess_vs_spin_off_etf_pp": -54.489403,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -81.846222,
+   "excess_vs_spy_pp": -76.024211,
+   "excess_vs_spin_off_etf_pp": -67.480898,
+   "excess_vs_sector_etf_pp": -77.107677,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -91.716237,
+   "excess_vs_spy_pp": -90.857879,
+   "excess_vs_spin_off_etf_pp": -75.586209,
+   "excess_vs_sector_etf_pp": -107.28061,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -70.801323,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -86.285913,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLK",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 1,
+  "coverage": 0.473684,
+  "n_positive": 2,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; dual-class only (others not shown in the provided text)",
+      "period": "",
+      "status": "ok",
+      "quote": "a public Vimeo would have a dual class capital structure replicating that of IAC",
+      "section": "The spinoff :: THE SPIN-OFF"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "a public Vimeo would have a dual class capital structure replicating that of IAC",
+      "section": "The spinoff :: THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The Spin-off would permit each of IAC and SpinCo to implement its own optimal capital structure and business plan",
+      "section": "The spinoff :: THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.092929
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 283218,
+      "unit": "USD thousands",
+      "period": "FY2020",
+      "status": "ok",
+      "quote": "Revenue | $196,015 | $283,218",
+      "section": "SUMMARY FINANCIAL TABLES :: SUMMARY"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": 3047681,
+      "unit": "USD thousands",
+      "period": "FY2020",
+      "status": "ok",
+      "quote": "Revenue | $2,705,801 | $3,047,681",
+      "section": "SUMMARY FINANCIAL TABLES :: SUMMARY"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 1,
+  "coverage": 0.473684,
+  "n_positive": 2,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "P4",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "Going concern / material weakness",
+    "why": [
+     "Going concern or material weakness: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (87% of it)"
+    ]
+   },
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (34% of it)",
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "High accruals",
+    "why": [
+     "Accruals: not available (operating cash flow not disclosed)"
+    ]
+   }
+  ]
+ }
+}

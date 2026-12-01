@@ -1,0 +1,1162 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1528558",
+  "ticker": "RSE",
+  "name": "Rouse Properties",
+  "legal_name": "Rouse Properties, Inc.",
+  "registrant_name": "Rouse Properties, Inc.",
+  "parent": "General Growth Properties",
+  "parent_ticker": null,
+  "sector": null,
+  "sic": "6500",
+  "cik": "1528558",
+  "filing_date": "2011-12-20",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2011-12-27",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "High leverage",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (20% of it); Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (20% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 4,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (20% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -9.07,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.04401,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (20% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (could not be computed from the verified facts)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 24993000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.04401,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "size_label": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "market_value_day0_musd": 590.6,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": 1.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 0,
+  "coverage": 0.578947,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 3,
+  "n_positive": 3,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "D2",
+   "F21",
+   "F16",
+   "D3",
+   "F11",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": null,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Our Class B Common Stock is identical to our Common Stock except that holders of our Class B Common Stock do not have voting rights.",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "GGP or its subsidiaries will provide to us, on a transitional basis, certain specified services for various terms not exceeding 18 months following the separation.",
+      "section": "THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "GGP believes that the separation of its interests in the SPINCO Portfolio will lead to greater operational efficiencies / SPINCO owns malls that generally have differing physical, operating, geographic and strategic characteristics than GGP's core mall portfolio.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The parent's stated rationale is largely generic (focus, efficiencies). There is a real operating logic: B malls with a dedicated team and dedicated capital, which the filing ties to specific redevelopment plans such as Bayshore and Boulevard. But the portfolio is the weaker, below-peer, declining tail of the parent. It carries about $1.13B of debt, was carved out with a history of losses, and needs outside capital via a Brookfield backstop. This looks partly like shedding lower-quality assets. Debt is not clearly pushed on to fund a parent payout, and the parent keeps no ongoing commitments."
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The transfer of the Rouse Portfolio will allow GGP's management team to focus on its core business of owning and operating premier malls.",
+      "section": "THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 48468000.0,
+     "capex": 23475000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 48468,
+      "unit": "USD thousands (7,365 successor + 41,103 predecessor)",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 7,365 | 41,103 | 85,708 | 113,894",
+      "section": "Financial statements - CASH FLOW"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 23475,
+      "unit": "USD thousands (14,271 successor + 9,204 predecessor)",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Acquisition/development of real estate and property additions/improvements | (14,271) | (9,204) | (8,307) | (20,281)",
+      "section": "Financial statements - CASH FLOW"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.04401
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -23896,
+      "unit": "USD thousands (net loss; -2,866 successor + -21,030 predecessor)",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Net (loss) income | $(2,866) | $(21,030) | $(30,152) | $49,090",
+      "section": "INCOME STATEMENT (first in filing)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 48468,
+      "unit": "USD thousands (7,365 successor + 41,103 predecessor)",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 7,365 | 41,103 | 85,708 | 113,894",
+      "section": "Financial statements - CASH FLOW"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1644264,
+      "unit": "USD thousands",
+      "period": "December 31, 2010",
+      "status": "ok",
+      "quote": "Total assets | $1,644,264 | $1,722,045",
+      "section": "Financial statements - BALANCE SHEET"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 255281,
+   "unit": "USD thousands",
+   "period": "FY2010 (Successor Nov 10-Dec 31, 2010 plus Predecessor Jan 1-Nov 9, 2010)",
+   "status": "ok",
+   "quote": "Total revenues | 35,540 | 219,741 | 276,232 | 308,756",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 149630,
+   "unit": "USD thousands; operating income + D&A (operating income 7,609+77,589; D&A 11,019+53,413)",
+   "period": "FY2010 (Successor + Predecessor combined)",
+   "status": "ok",
+   "quote": "Operating income | 7,609 | 77,589 | 10,125 | 125,084",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 35.54,
+   "unit": "shares (millions); Common Stock only, excludes 0.36 million Class B",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "approximately 35.54 million shares of our Common Stock outstanding",
+   "section": "THE DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 1.0,
+   "unit": "%",
+   "period": "immediately following distribution",
+   "status": "ok",
+   "quote": "approximately 35.54 million Common Stock and 0.36 million Class B Common Stock",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Net income",
+   "value": -23896,
+   "unit": "USD thousands (net loss; -2,866 successor + -21,030 predecessor)",
+   "period": "FY2010",
+   "status": "ok",
+   "quote": "Net (loss) income | $(2,866) | $(21,030) | $(30,152) | $49,090",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 48468,
+   "unit": "USD thousands (7,365 successor + 41,103 predecessor)",
+   "period": "FY2010",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 7,365 | 41,103 | 85,708 | 113,894",
+   "section": "FINANCIAL_STATEMENTS - CASH FLOW",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Total assets",
+   "value": 1644264,
+   "unit": "USD thousands",
+   "period": "December 31, 2010",
+   "status": "ok",
+   "quote": "Total assets | $1,644,264 | $1,722,045",
+   "section": "FINANCIAL_STATEMENTS - BALANCE SHEET",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 23475,
+   "unit": "USD thousands (14,271 successor + 9,204 predecessor)",
+   "period": "FY2010",
+   "status": "ok",
+   "quote": "Acquisition/development of real estate and property additions/improvements | (14,271) | (9,204) | (8,307) | (20,281)",
+   "section": "FINANCIAL_STATEMENTS - CASH FLOW",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -9.07,
+   "unit": "% CAGR; 2008 revenue 308,756 to 2010 combined 255,281 (35,540+219,741), USD thousands",
+   "period": "2008-2010",
+   "status": "ok",
+   "quote": "Total revenues | 35,540 | 219,741 | 276,232 | 308,756",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Silberfein previously held the position of Executive Vice President—Retail and Finance for Forest City Ratner Companies",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "immediately following distribution",
+   "status": "ok",
+   "quote": "All Directors and Executive Officers as a Group | — | *",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Our Class B Common Stock is identical to our Common Stock except that holders of our Class B Common Stock do not have voting rights.",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The transfer of the Rouse Portfolio will allow GGP's management team to focus on its core business of owning and operating premier malls.",
+   "section": "THE DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "GGP or its subsidiaries will provide to us, on a transitional basis, certain specified services for various terms not exceeding 18 months following the separation.",
+   "section": "THE DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The parent's stated rationale is largely generic (focus, efficiencies). There is a real operating logic: B malls with a dedicated team and dedicated capital, which the filing ties to specific redevelopment plans such as Bayshore and Boulevard. But the portfolio is the weaker, below-peer, declining tail of the parent. It carries about $1.13B of debt, was carved out with a history of losses, and needs outside capital via a Brookfield backstop. This looks partly like shedding lower-quality assets. Debt is not clearly pushed on to fund a parent payout, and the parent keeps no ongoing commitments."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO is an outsider, from Forest City Ratner, though the COO and the leasing and development heads come from the parent's mall operations. He gets a large equity grant ($10M in options plus $1.9M in restricted stock) tied to SPINCO stock, which helps alignment. That is offset by a guaranteed bonus, a signing bonus, 2x severance, and a CFO supplied by Brookfield under a services agreement. The equity plan is a generic omnibus plan with a long menu of possible metrics. There are no founders' grants for divisional insiders and no spinco-specific return metrics are committed."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "Revenue and NOI are falling: NOI is down 17% in FY0 after 11% and 13% declines in earlier years. Occupancy has slid from 93.7% to 87.6%. Rents on expiring leases are above market, and net losses are recurring. FFO is thin relative to debt, and about $1.13B of debt is outstanding. Redevelopment needs about $200M of equity plus a subordinated facility from Brookfield. The malls rely heavily on declining department-store anchors such as Sears and JC Penney. Positives include no tenant above 4% of revenue and some one-mall markets. Dependence on the parent is limited to a TSA of up to 18 months. Overall this is a below-average business in structural pressure."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 13.0,
+   "excess_vs_spy_pp": 1.461078,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 9.083333,
+   "excess_vs_spy_pp": 2.792993,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 42.395297,
+   "excess_vs_spy_pp": 29.236112,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 89.900287,
+   "excess_vs_spy_pp": 38.354393,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2011-12-27",
+   "anchor_basis": "day0",
+   "window_end": "2014-12-27",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "yes",
+    "date": "2011-12-30",
+    "kind": "bankruptcy"
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": true,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 0,
+  "coverage": 0.578947,
+  "n_positive": 3,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": null,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Our Class B Common Stock is identical to our Common Stock except that holders of our Class B Common Stock do not have voting rights.",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "GGP or its subsidiaries will provide to us, on a transitional basis, certain specified services for various terms not exceeding 18 months following the separation.",
+      "section": "THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "GGP believes that the separation of its interests in the SPINCO Portfolio will lead to greater operational efficiencies / SPINCO owns malls that generally have differing physical, operating, geographic and strategic characteristics than GGP's core mall portfolio.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The parent's stated rationale is largely generic (focus, efficiencies). There is a real operating logic: B malls with a dedicated team and dedicated capital, which the filing ties to specific redevelopment plans such as Bayshore and Boulevard. But the portfolio is the weaker, below-peer, declining tail of the parent. It carries about $1.13B of debt, was carved out with a history of losses, and needs outside capital via a Brookfield backstop. This looks partly like shedding lower-quality assets. Debt is not clearly pushed on to fund a parent payout, and the parent keeps no ongoing commitments."
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The transfer of the Rouse Portfolio will allow GGP's management team to focus on its core business of owning and operating premier malls.",
+      "section": "THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 48468000.0,
+     "capex": 23475000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 48468,
+      "unit": "USD thousands (7,365 successor + 41,103 predecessor)",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 7,365 | 41,103 | 85,708 | 113,894",
+      "section": "Financial statements - CASH FLOW"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 23475,
+      "unit": "USD thousands (14,271 successor + 9,204 predecessor)",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Acquisition/development of real estate and property additions/improvements | (14,271) | (9,204) | (8,307) | (20,281)",
+      "section": "Financial statements - CASH FLOW"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.04401
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -23896,
+      "unit": "USD thousands (net loss; -2,866 successor + -21,030 predecessor)",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Net (loss) income | $(2,866) | $(21,030) | $(30,152) | $49,090",
+      "section": "INCOME STATEMENT (first in filing)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 48468,
+      "unit": "USD thousands (7,365 successor + 41,103 predecessor)",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 7,365 | 41,103 | 85,708 | 113,894",
+      "section": "Financial statements - CASH FLOW"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1644264,
+      "unit": "USD thousands",
+      "period": "December 31, 2010",
+      "status": "ok",
+      "quote": "Total assets | $1,644,264 | $1,722,045",
+      "section": "Financial statements - BALANCE SHEET"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 0,
+  "coverage": 0.578947,
+  "n_positive": 3,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M4",
+   "M7",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1528558",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "in",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-18",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (20% of it)",
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (20% of it)"
+    ]
+   }
+  ]
+ }
+}

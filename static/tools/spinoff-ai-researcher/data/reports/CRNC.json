@@ -1,0 +1,1252 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "CRNC",
+  "name": "Cerence",
+  "registrant_name": "Cerence Inc.",
+  "parent": "Nuance Communications",
+  "parent_ticker": "NUAN",
+  "sector": "Services-Prepackaged Software",
+  "sic": 7372,
+  "filing_date": "2019-09-04",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2019-10-01",
+  "name_source": "Cerence auto",
+  "legal_name": "Cerence auto"
+ },
+ "sample_status": "out-of-sample, test year 2019",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2019,
+  "selection_model": "out-of-sample, test year 2019",
+  "day90_model": "out-of-sample, test year 2019",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "SEVERE",
+  "label": "High risk: red flags found",
+  "stage": "first trading day",
+  "severe_found": [
+   "Debt-dump pattern"
+  ],
+  "warning_found": [
+   "High leverage"
+  ],
+  "not_decided": [],
+  "pending_price": [],
+  "why_not_decided": [],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.332235,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.789035,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 314.2,
+      "unit": "USD millions",
+      "period": "At Spin-Off (2019)",
+      "status": "ok",
+      "quote": "We plan to distribute $314.2 million of the proceeds to Nuance in connection with the Spin-Off.",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Shares after the spin",
+      "value": 36385336,
+      "unit": "shares",
+      "period": "Immediately following the Spin-Off (estimate)",
+      "status": "ok",
+      "quote": "we estimate that approximately 36,385,336 shares of our common stock will be issued and outstanding",
+      "section": "Description of capital stock"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 409875,
+      "unit": "USD thousands",
+      "period": "As adjusted, 2019-06-30",
+      "status": "ok",
+      "quote": "Total indebtedness | $— | (1) | $409,875",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 110000,
+      "unit": "USD thousands",
+      "period": "As adjusted, 2019-06-30",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $— | (1) | $110,000",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 62617,
+      "unit": "USD thousands; operating income + D&A",
+      "period": "FY ended 2018-09-30",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 299875000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 14.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.789035,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 409875,
+      "unit": "USD thousands",
+      "period": "As adjusted, 2019-06-30",
+      "status": "ok",
+      "quote": "Total indebtedness | $— | (1) | $409,875",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 110000,
+      "unit": "USD thousands",
+      "period": "As adjusted, 2019-06-30",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $— | (1) | $110,000",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 62617,
+      "unit": "USD thousands; operating income + D&A",
+      "period": "FY ended 2018-09-30",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.078264,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 2.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 108749000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.078264,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.151931,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 2.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 645.8,
+  "ev_to_ebitda_day0": 15.103162,
+  "revenue_relative_to_parent": 0.151931,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 3,
+  "coverage": 0.947368,
+  "low_coverage": false,
+  "severe_flag": true,
+  "n_severe": 1,
+  "n_moderate": 1,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "D9 >= 0.20 AND D2 >= 4",
+    "evidence_grade": "A- / C",
+    "values": {
+     "D9": 0.332235,
+     "D2": 4.789035
+    },
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 314.2,
+      "unit": "USD millions",
+      "period": "At Spin-Off (2019)",
+      "status": "ok",
+      "quote": "We plan to distribute $314.2 million of the proceeds to Nuance in connection with the Spin-Off.",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 409875,
+      "unit": "USD thousands",
+      "period": "As adjusted, 2019-06-30",
+      "status": "ok",
+      "quote": "Total indebtedness | $— | (1) | $409,875",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 110000,
+      "unit": "USD thousands",
+      "period": "As adjusted, 2019-06-30",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $— | (1) | $110,000",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 62617,
+      "unit": "USD thousands; operating income + D&A",
+      "period": "FY ended 2018-09-30",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we and Nuance intend to enter into agreements providing for various services and rights following the Spin-Off",
+      "section": "Related party"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Capital Structure. The Spin-Off will enable each of Nuance and SpinCo to leverage its distinct growth profile and cash flow characteristics",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 115259000.0,
+     "capex": 6510000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 115259,
+      "unit": "USD thousands",
+      "period": "FY ended 2018-09-30",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 115,259 | 96,784 | 113,916",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 6510,
+      "unit": "USD thousands",
+      "period": "FY ended 2018-09-30",
+      "status": "ok",
+      "quote": "Capital expenditures | (6,510) | (4,714) | (8,294)",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.078264
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 5881,
+      "unit": "USD thousands",
+      "period": "FY ended 2018-09-30",
+      "status": "ok",
+      "quote": "Net income | $5,881 | $47,276 | $34,939",
+      "section": "Financial statements (Combined Statements of Operations)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 115259,
+      "unit": "USD thousands",
+      "period": "FY ended 2018-09-30",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 115,259 | 96,784 | 113,916",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1397548,
+      "unit": "USD thousands",
+      "period": "As of 2018-09-30",
+      "status": "ok",
+      "quote": "Total assets | $1,397,548 | $1,335,752 | $1,293,040",
+      "section": "Financial statements (Combined Balance Sheets)"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.151931
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 276984,
+      "unit": "USD thousands",
+      "period": "FY ended 2018-09-30",
+      "status": "ok",
+      "quote": "Total revenues | 276,984 | 244,729 | 211,136",
+      "section": "Financial statements (Combined Statements of Operations)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 276984,
+   "unit": "USD thousands",
+   "period": "FY ended 2018-09-30",
+   "status": "ok",
+   "quote": "Total revenues | 276,984 | 244,729 | 211,136",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 62617,
+   "unit": "USD thousands; operating income + D&A",
+   "period": "FY ended 2018-09-30",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 409875,
+   "unit": "USD thousands",
+   "period": "As adjusted, 2019-06-30",
+   "status": "ok",
+   "quote": "Total indebtedness | $— | (1) | $409,875",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 110000,
+   "unit": "USD thousands",
+   "period": "As adjusted, 2019-06-30",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $— | (1) | $110,000",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 314.2,
+   "unit": "USD millions",
+   "period": "At Spin-Off (2019)",
+   "status": "ok",
+   "quote": "We plan to distribute $314.2 million of the proceeds to Nuance in connection with the Spin-Off.",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 36385336,
+   "unit": "shares",
+   "period": "Immediately following the Spin-Off (estimate)",
+   "status": "ok",
+   "quote": "we estimate that approximately 36,385,336 shares of our common stock will be issued and outstanding",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "Nuance will not retain any ownership interest in us following the Sale Transaction and the Distribution.",
+   "section": "THE_SPINOFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 5881,
+   "unit": "USD thousands",
+   "period": "FY ended 2018-09-30",
+   "status": "ok",
+   "quote": "Net income | $5,881 | $47,276 | $34,939",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 115259,
+   "unit": "USD thousands",
+   "period": "FY ended 2018-09-30",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 115,259 | 96,784 | 113,916",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 1397548,
+   "unit": "USD thousands",
+   "period": "As of 2018-09-30",
+   "status": "ok",
+   "quote": "Total assets | $1,397,548 | $1,335,752 | $1,293,040",
+   "section": "FINANCIAL_STATEMENTS (Combined Balance Sheets)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 6510,
+   "unit": "USD thousands",
+   "period": "FY ended 2018-09-30",
+   "status": "ok",
+   "quote": "Capital expenditures | (6,510) | (4,714) | (8,294)",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 14.5,
+   "unit": "% CAGR",
+   "period": "FY2016 to FY2018 (211,136 to 276,984 USD thousands)",
+   "status": "ok",
+   "quote": "Total revenues | 276,984 | 244,729 | 211,136",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "From 2015 to 2019, Mr. Dhawan served as President of the Connected Services Division and Chief Technology Officer of Harman Industries International.",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Anticipated at Distribution",
+   "status": "ok",
+   "quote": "Directors, nominees and executive officers as a group (10 persons) | 10,982 | *",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 2,
+   "unit": "classified board; no action by written consent",
+   "period": "",
+   "status": "ok",
+   "quote": "No Stockholder Action by Written Consent . Our Amended and Restated Certificate of Incorporation will expressly exclude the right of our stockholders to act by written consent.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The holders of our common stock will be entitled to one vote for each share held of record on all matters submitted to a vote of the stockholders.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Capital Structure. The Spin-Off will enable each of Nuance and SpinCo to leverage its distinct growth profile and cash flow characteristics",
+   "section": "THE_SPINOFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we and Nuance intend to enter into agreements providing for various services and rights following the Spin-Off",
+   "section": "RELATED_PARTY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "In 2018, the Nuance Board authorized a review of Nuance’s business portfolio and capital allocation options, with the goal of enhancing stockholder value.",
+   "section": "THE_SPINOFF",
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "As discussed in Notes 2 and 16, the Cerence business is dependent upon its Parent for substantially all of its operations.",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Nuance does not intend to obtain a private letter ruling from the IRS regarding the U.S. federal income tax consequences of the Spin-Off.",
+   "section": "THE_SPINOFF",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is fairly concrete: SpinCo is the only automotive-focused business in PARENT, independence allows focused investment, partnerships, M&A and retention of management talent. PARENT also evaluated a sale and chose the spin. Offsetting this, SpinCo takes on $425M of secured debt and about $314M of proceeds goes to PARENT. That is a meaningful cash extraction, and PARENT keeps IP cross-licenses and restrictions on SpinCo's technology use for five years. The business is not a problem or declining unit, so this does not reach the score-1 pattern. The rationale is better than generic but the payout and burdensome agreements hold it back."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The CEO and CFO are outside hires who were not employed by PARENT. The risk factors also describe a first-ever senior management team. Equity grants are modest, $3M for the CEO with half in RSUs and half in PSUs, and $1.2M for the CFO. The $5M make-whole RSU grant suggests compensation for forfeited pay elsewhere. Severance is generous: 24 months of salary plus bonus for a CEO termination without cause, and 30 months plus 200% of target bonus after a change of control. All initial PSUs are deemed earned on a change of control. PSU metrics are undefined and there is no spin-specific ROIC or FCF target. Only the division head (executive 2) is an insider, and he is not the CEO. This leans toward the weak end."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The business has real franchise strengths: roughly 50% of shipped cars carry its technology, relationships with all major OEMs and tier 1s, 20+ years of incumbency, a $404M fixed backlog and 13-16% revenue growth. Operating cash flow is solidly positive at $115M on $277M of revenue. However, margins are compressing sharply, with operating margin falling from 26% to 13.3% in FY-1 and to 2.8% in the nine months to FY0 as R&D and restructuring costs rise. Net income is only $5.9M, and FY-1 had a heavy tax provision. There is intense competition from large tech firms, pricing pressure from OEMs, customer concentration, and a shift away from higher-margin professional services and legacy connected services. Dependence on PARENT is moderate: a TSA, IP licenses and five-year technology restrictions. Overall this is a good but mid-to-upper quality business with deteriorating profitability."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 27.493,
+   "excess_vs_spy_pp": 17.193451,
+   "excess_vs_spin_off_etf_pp": 15.16027,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 4.6761,
+   "excess_vs_spy_pp": 19.825874,
+   "excess_vs_spin_off_etf_pp": 45.598064,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 175.3239,
+   "excess_vs_spy_pp": 158.912044,
+   "excess_vs_spin_off_etf_pp": 178.794222,
+   "excess_vs_sector_etf_pp": 127.068877,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 441.4648,
+   "excess_vs_spy_pp": 390.1891,
+   "excess_vs_spin_off_etf_pp": 400.379407,
+   "excess_vs_sector_etf_pp": 350.241309,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 403.829861,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 58.884586,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLK",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 1772,
+   "return_pct": -49.97183,
+   "window_closed": true,
+   "excess_vs_spy_pp": -239.82138,
+   "excess_vs_csd_pp": -240.507805,
+   "excess_vs_sector_pp": -442.807043,
+   "sector_etf": "XLK"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 3,
+  "coverage": 0.947368,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 1,
+  "triggered": [
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "D9 >= 0.20 AND D2 >= 4",
+    "evidence_grade": "A- / C",
+    "values": {
+     "D9": 0.332235,
+     "D2": 4.789035
+    },
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 314.2,
+      "unit": "USD millions",
+      "period": "At Spin-Off (2019)",
+      "status": "ok",
+      "quote": "We plan to distribute $314.2 million of the proceeds to Nuance in connection with the Spin-Off.",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 409875,
+      "unit": "USD thousands",
+      "period": "As adjusted, 2019-06-30",
+      "status": "ok",
+      "quote": "Total indebtedness | $— | (1) | $409,875",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 110000,
+      "unit": "USD thousands",
+      "period": "As adjusted, 2019-06-30",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $— | (1) | $110,000",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 62617,
+      "unit": "USD thousands; operating income + D&A",
+      "period": "FY ended 2018-09-30",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we and Nuance intend to enter into agreements providing for various services and rights following the Spin-Off",
+      "section": "Related party"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Capital Structure. The Spin-Off will enable each of Nuance and SpinCo to leverage its distinct growth profile and cash flow characteristics",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 115259000.0,
+     "capex": 6510000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 115259,
+      "unit": "USD thousands",
+      "period": "FY ended 2018-09-30",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 115,259 | 96,784 | 113,916",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 6510,
+      "unit": "USD thousands",
+      "period": "FY ended 2018-09-30",
+      "status": "ok",
+      "quote": "Capital expenditures | (6,510) | (4,714) | (8,294)",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.078264
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 5881,
+      "unit": "USD thousands",
+      "period": "FY ended 2018-09-30",
+      "status": "ok",
+      "quote": "Net income | $5,881 | $47,276 | $34,939",
+      "section": "Financial statements (Combined Statements of Operations)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 115259,
+      "unit": "USD thousands",
+      "period": "FY ended 2018-09-30",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 115,259 | 96,784 | 113,916",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1397548,
+      "unit": "USD thousands",
+      "period": "As of 2018-09-30",
+      "status": "ok",
+      "quote": "Total assets | $1,397,548 | $1,335,752 | $1,293,040",
+      "section": "Financial statements (Combined Balance Sheets)"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.151931
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 276984,
+      "unit": "USD thousands",
+      "period": "FY ended 2018-09-30",
+      "status": "ok",
+      "quote": "Total revenues | 276,984 | 244,729 | 211,136",
+      "section": "Financial statements (Combined Statements of Operations)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 3,
+  "coverage": 0.947368,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 1,
+  "triggered": [
+   "S2",
+   "M4",
+   "P4",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": []
+ }
+}

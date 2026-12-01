@@ -1,0 +1,1133 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "CC",
+  "name": "Chemours",
+  "registrant_name": "Chemours Co",
+  "parent": "DuPont",
+  "parent_ticker": "DD",
+  "sector": "Chemicals & Allied Products",
+  "sic": 2800,
+  "filing_date": "2015-06-05",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2015-07-01"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "Loss-making, indebted, shrinking",
+   "High leverage",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it); Net debt to EBITDA: not available (EBITDA not disclosed)",
+   "Loss-making, indebted, shrinking: EBITDA at or below zero: not available (EBITDA not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (EBITDA not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 3723000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -6.55,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.017397,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -99000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.017397,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.185237,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 2987.0,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.185237,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 2,
+  "coverage": 0.684211,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "D2",
+   "F21",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "DuPont will continue its own manufacturing operations after separation, as well as contract manufacture for Chemours",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "the Performance Chemicals Segment is highly cyclical and its performance is volatile as compared to PARENT’s other businesses. / The separation and distribution will allow PARENT to continue its transformation into a higher growth, less cyclical company",
+      "section": "anonymised copy of the filing",
+      "rationale": "The parent's stated motive is portfolio reshaping away from a cyclical, volatile chemicals unit, with generic 'direct access to capital markets' benefits and no concrete evidence of how independence helps the spinco. Meanwhile SPINCO is loaded with about $4.0 billion of debt, $3.9 billion of which is paid up to PARENT. It also takes on environmental liabilities, antitrust litigation and PFOA-related legal liabilities. This is close to dumping a cyclical, liability-laden unit while extracting cash, though the business is a strong one and the filing gives some rationale. It scores a 1 or 2, and the large debt-funded payout plus legacy liabilities put it at the low end."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Vergnano was appointed Executive Vice President of DuPont and was responsible for businesses in the Chemours segment",
+      "section": "MANAGEMENT :: MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Closer alignment of DuPont’s businesses with its evolving strategic direction",
+      "section": "The spinoff :: THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.017397
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 401,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net income | 401 | 424 | 1,058",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 505,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Cash provided by operating activities | 505 | 798 | 1,390",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 5978,
+      "unit": "USD millions",
+      "period": "2014-12-31",
+      "status": "ok",
+      "quote": "Total assets | $5,978 | $5,621",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.185237
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 6432,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net sales | $6,432 | $6,859 | $7,365",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 6432,
+   "unit": "USD millions",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net sales | $6,432 | $6,859 | $7,365",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 3923,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2015-03-31",
+   "status": "ok",
+   "quote": "Total debt | $— | $3,923",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 200,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2015-03-31",
+   "status": "ok",
+   "quote": "Cash and cash equivalents: | $— | $200",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 180920858,
+   "unit": "shares",
+   "period": "Immediately following the distribution",
+   "status": "ok",
+   "quote": "Chemours expects that approximately 180,920,858 shares of its common stock will be issued and outstanding",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "At distribution",
+   "status": "ok",
+   "quote": "approved the distribution of all of the issued and outstanding shares of Chemours common stock",
+   "section": "THE_SPINOFF :: THE DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 401,
+   "unit": "USD millions",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net income | 401 | 424 | 1,058",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 505,
+   "unit": "USD millions",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Cash provided by operating activities | 505 | 798 | 1,390",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 5978,
+   "unit": "USD millions",
+   "period": "2014-12-31",
+   "status": "ok",
+   "quote": "Total assets | $5,978 | $5,621",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 604,
+   "unit": "USD millions",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Purchases of property, plant and equipment | (604) | (438) | (432)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -6.55,
+   "unit": "% CAGR",
+   "period": "FY2012-FY2014",
+   "status": "ok",
+   "quote": "Net sales | $6,432 | $6,859 | $7,365",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Vergnano was appointed Executive Vice President of DuPont and was responsible for businesses in the Chemours segment",
+   "section": "MANAGEMENT :: MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Expected, as of May 1, 2015",
+   "status": "ok",
+   "quote": "Directors and executive officers as a group | 27,239 | 951 | 49,772 | 77,962 | *",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The holders of common stock are entitled to one vote for each share held of record",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Closer alignment of DuPont’s businesses with its evolving strategic direction",
+   "section": "THE_SPINOFF :: THE DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "DuPont will continue its own manufacturing operations after separation, as well as contract manufacture for Chemours",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "not stated",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The distribution is intended to be generally tax free for U.S. federal income tax purposes.",
+   "section": "THE_SPINOFF :: THE DISTRIBUTION",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The parent's stated motive is portfolio reshaping away from a cyclical, volatile chemicals unit, with generic 'direct access to capital markets' benefits and no concrete evidence of how independence helps the spinco. Meanwhile SPINCO is loaded with about $4.0 billion of debt, $3.9 billion of which is paid up to PARENT. It also takes on environmental liabilities, antitrust litigation and PFOA-related legal liabilities. This is close to dumping a cyclical, liability-laden unit while extracting cash, though the business is a strong one and the filing gives some rationale. It scores a 1 or 2, and the large debt-funded payout plus legacy liabilities put it at the low end."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO and segment presidents are long-tenured PARENT insiders, which is positive. The CFO and HR head are outside new hires with signing bonuses and special stock awards. Pay is a standard mix of PSUs, options and RSUs based on PARENT's plan, with PARENT metrics (operating EPS, relative TSR). Existing PARENT awards convert into SPINCO equity, but nothing yet ties pay to SPINCO-specific return metrics such as ROIC or FCF per share. There are no large founders' grants disclosed, and change-in-control severance exists. Overall this is a standard plan."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Global leadership in TiO2 and fluoroproducts, a proprietary chloride process with a cost advantage, diversified customers (no customer above 10% of sales) and strong cumulative operating cash flow all support quality. Offsetting this, revenue is falling (7.4B to 6.4B), pretax income dropped from 1,485 to 550 and the latest quarter fell 56%, and the business is cyclical with currency headwinds and Chinese competition. The $4.0B debt load is heavy relative to earnings. There is moderate dependence on PARENT through shared sites and contract manufacturing at three sites. Overall a decent but cyclical, leveraged business."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -58.96,
+   "excess_vs_spy_pp": -51.791906,
+   "excess_vs_spin_off_etf_pp": -41.869318,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -66.5425,
+   "excess_vs_spy_pp": -66.895526,
+   "excess_vs_spin_off_etf_pp": -52.932569,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -47.066,
+   "excess_vs_spy_pp": -50.209119,
+   "excess_vs_spin_off_etf_pp": -35.017066,
+   "excess_vs_sector_etf_pp": -44.364389,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 144.9639,
+   "excess_vs_spy_pp": 123.487346,
+   "excess_vs_spin_off_etf_pp": 136.879524,
+   "excess_vs_sector_etf_pp": 129.751662,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 187.228483,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 643.906649,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLB",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2842,
+   "return_pct": 16.069152,
+   "window_closed": true,
+   "excess_vs_spy_pp": -329.571733,
+   "excess_vs_csd_pp": -188.267503,
+   "excess_vs_sector_pp": -147.824306,
+   "sector_etf": "XLB"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.684211,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "DuPont will continue its own manufacturing operations after separation, as well as contract manufacture for Chemours",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "the Performance Chemicals Segment is highly cyclical and its performance is volatile as compared to PARENT’s other businesses. / The separation and distribution will allow PARENT to continue its transformation into a higher growth, less cyclical company",
+      "section": "anonymised copy of the filing",
+      "rationale": "The parent's stated motive is portfolio reshaping away from a cyclical, volatile chemicals unit, with generic 'direct access to capital markets' benefits and no concrete evidence of how independence helps the spinco. Meanwhile SPINCO is loaded with about $4.0 billion of debt, $3.9 billion of which is paid up to PARENT. It also takes on environmental liabilities, antitrust litigation and PFOA-related legal liabilities. This is close to dumping a cyclical, liability-laden unit while extracting cash, though the business is a strong one and the filing gives some rationale. It scores a 1 or 2, and the large debt-funded payout plus legacy liabilities put it at the low end."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Vergnano was appointed Executive Vice President of DuPont and was responsible for businesses in the Chemours segment",
+      "section": "MANAGEMENT :: MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Closer alignment of DuPont’s businesses with its evolving strategic direction",
+      "section": "The spinoff :: THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.017397
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 401,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net income | 401 | 424 | 1,058",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 505,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Cash provided by operating activities | 505 | 798 | 1,390",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 5978,
+      "unit": "USD millions",
+      "period": "2014-12-31",
+      "status": "ok",
+      "quote": "Total assets | $5,978 | $5,621",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.185237
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 6432,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net sales | $6,432 | $6,859 | $7,365",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.684211,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M7",
+   "P2",
+   "P4",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-13",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)",
+     "Net debt to EBITDA: not available (EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "Loss-making, indebted, shrinking",
+    "why": [
+     "EBITDA at or below zero: not available (EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)"
+    ]
+   }
+  ]
+ }
+}

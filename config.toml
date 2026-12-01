@@ -71,6 +71,13 @@ enableRobotsTXT = true
   url = "/tools/macro-dashboard/"
 
 [[menu.main]]
+  name = "Spinoff AI Researcher"
+  parent = "tools"
+  weight = 3
+  identifier = "spinoff-ai-researcher"
+  url = "/tools/spinoff-ai-researcher/"
+
+[[menu.main]]
   name = "Privacy"
   weight = 4
   identifier = "Privacy"

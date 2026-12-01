@@ -1,0 +1,1164 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "QHC",
+  "name": "Quorum Health",
+  "registrant_name": "Quorum Health Corp",
+  "parent": "Community Health Systems",
+  "parent_ticker": "CYH",
+  "sector": "Services-General Medical & Surgical Hospitals, NEC",
+  "sic": 8062,
+  "filing_date": "2016-04-01",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2016-04-29"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [
+   "High leverage"
+  ],
+  "not_decided": [
+   "Debt-dump pattern",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (22% of it)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (22% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 1,
+  "quality_signals_checked": 4,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (22% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.798132,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 1265109000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 5.98,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.798132,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 1286215,
+      "unit": "USD thousands",
+      "period": "Pro forma as of 2015-12-31",
+      "status": "ok",
+      "quote": "Other long-term debt, including current maturities | 23,415 | 1,286,215",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 21106,
+      "unit": "USD thousands",
+      "period": "Pro forma as of 2015-12-31",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $1,106 | $21,106",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 263667,
+      "unit": "USD thousands; Adjusted EBITDA as reported by company",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Adjusted EBITDA: | Hospital operations | $249,375 | $251,309 | $181,694 | All other | 14,292 | 13,516 | 15,425 | Total | $263,667 | $264,825 | $197,119",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.016626,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (22% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -16566000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.016626,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 380.7,
+  "ev_to_ebitda_day0": 6.241998,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 0,
+  "coverage": 0.684211,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 3,
+  "n_positive": 3,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F21",
+   "F16",
+   "F11",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M1",
+    "kind": "moderate",
+    "label": "High leverage",
+    "rule": "D2 >= 4 (only if S2 not triggered)",
+    "evidence_grade": "A-",
+    "values": {
+     "D2": 4.798132
+    },
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 1286215,
+      "unit": "USD thousands",
+      "period": "Pro forma as of 2015-12-31",
+      "status": "ok",
+      "quote": "Other long-term debt, including current maturities | 23,415 | 1,286,215",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 21106,
+      "unit": "USD thousands",
+      "period": "Pro forma as of 2015-12-31",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $1,106 | $21,106",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 263667,
+      "unit": "USD thousands; Adjusted EBITDA as reported by company",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Adjusted EBITDA: | Hospital operations | $249,375 | $251,309 | $181,694 | All other | 14,292 | 13,516 | 15,425 | Total | $263,667 | $264,825 | $197,119",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we and CHS intend to enter into agreements pursuant to which certain services and rights will be provided for following the spin-off",
+      "section": "Related party"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "financing transactions that will result in the incurrence of a total of approximately $1.28 billion in new funded indebtedness / (i) distribution of approximately $1.21 billion of net cash proceeds to CHS",
+      "section": "anonymised copy of the filing",
+      "rationale": "The parent offers a real operating rationale: small-market hospitals versus a larger-hospital network strategy, capital competition, and incentives. But the spinco takes on about $1.28B of new debt and sends about $1.21B of cash to the parent, so this is a large cash extraction. The spinco also inherits a Corporate Integrity Agreement from the parent's settlement, and it has loss-making hospitals earmarked for sale. Together these point to some dumping of a weaker business. The tax matters agreement restrictions and the parent's reserved discretion add to the burden."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "He currently serves as Division President—Division V Operations for Community Health Systems and oversees the operations of affiliated hospitals in Indiana, New Jersey, Ohio and Pennsylvania.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Sharpen Management Focus and Eliminate Internal Competition for Capital and Other Resources",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.016626
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 4735,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net income (loss) | 4,735 | 7,353 | (25,345)",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 42889,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 42,889 | 43,044 | 90,114",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2294856,
+      "unit": "USD thousands",
+      "period": "2015-12-31",
+      "status": "ok",
+      "quote": "Total assets | $2,294,856 | $2,368,439",
+      "section": "Financial statements"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 2187338,
+   "unit": "USD thousands",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net operating revenues | 2,187,338 | 2,145,500 | 1,947,615",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 263667,
+   "unit": "USD thousands; Adjusted EBITDA as reported by company",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Adjusted EBITDA: | Hospital operations | $249,375 | $251,309 | $181,694 | All other | 14,292 | 13,516 | 15,425 | Total | $263,667 | $264,825 | $197,119",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 1286215,
+   "unit": "USD thousands",
+   "period": "Pro forma as of 2015-12-31",
+   "status": "ok",
+   "quote": "Other long-term debt, including current maturities | 23,415 | 1,286,215",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 21106,
+   "unit": "USD thousands",
+   "period": "Pro forma as of 2015-12-31",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $1,106 | $21,106",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 28200000,
+   "unit": "shares",
+   "period": "Immediately following the distribution",
+   "status": "ok",
+   "quote": "we estimate that approximately 28.2 million shares of our common stock will be issued and outstanding",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "After the spin-off, CHS will not own any shares of our common stock.",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 4735,
+   "unit": "USD thousands",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net income (loss) | 4,735 | 7,353 | (25,345)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 42889,
+   "unit": "USD thousands",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 42,889 | 43,044 | 90,114",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 2294856,
+   "unit": "USD thousands",
+   "period": "2015-12-31",
+   "status": "ok",
+   "quote": "Total assets | $2,294,856 | $2,368,439",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 59455,
+   "unit": "USD thousands; purchases of property and equipment (excludes $8,845 IT development)",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Purchases of property and equipment | (59,455) | (69,066) | (82,467)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 5.98,
+   "unit": "%",
+   "period": "FY2013-FY2015 CAGR (net operating revenues)",
+   "status": "ok",
+   "quote": "Net operating revenues | 2,187,338 | 2,145,500 | 1,947,615",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "He currently serves as Division President—Division V Operations for Community Health Systems and oversees the operations of affiliated hospitals in Indiana, New Jersey, Ohio and Pennsylvania.",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "projected post-spin-off",
+   "status": "ok",
+   "quote": "Directors and Executive Officers as a Group (13 persons ) | 156,569 | *%",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Holders of our common stock will be entitled to one vote for each share on all matters voted on by our stockholders.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Sharpen Management Focus and Eliminate Internal Competition for Capital and Other Resources",
+   "section": "THE_SPINOFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we and CHS intend to enter into agreements pursuant to which certain services and rights will be provided for following the spin-off",
+   "section": "RELATED_PARTY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "not stated",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The Distribution is expected to qualify as a tax-free transaction.",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The parent offers a real operating rationale: small-market hospitals versus a larger-hospital network strategy, capital competition, and incentives. But the spinco takes on about $1.28B of new debt and sends about $1.21B of cash to the parent, so this is a large cash extraction. The spinco also inherits a Corporate Integrity Agreement from the parent's settlement, and it has loss-making hospitals earmarked for sale. Together these point to some dumping of a weaker business. The tax matters agreement restrictions and the parent's reserved discretion add to the burden."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The executives are divisional insiders, such as division presidents, and they hold restricted stock grants. But those grants are in CHS stock, and bonuses are tied to CHS corporate EBITDA and EPS. No spinco-specific founders' grants or return metrics (ROIC, FCF per share) are described. The compensation committee does not yet exist, and the plans are only a stated intention. Change-in-control severance and an excise tax gross-up are generous, although they are CHS arrangements. Overall this is a standard to slightly below-average setup."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The business has real local-market positions and a improving payor mix. But returns are thin: operating margin is about 4.8%, net income is $4.7M on $2.2B of revenue, and operating cash flow is only $42.9M versus $263.7M of Adjusted EBITDA. Admissions are falling (same-store -3.6%), and same-store revenue growth is 1.4%. Impairments are recurring, HITECH incentives are falling from $25.8M to about $12M, and about $250M of revenue sits in hospitals slated for divestiture. Post-spin leverage of about $1.28B against roughly $98M of current interest expense adds strain. There is a dependence on the parent for transition services and indemnities. This is a below-average, levered, low-return business despite its moat."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -19.333333,
+   "excess_vs_spy_pp": -24.562817,
+   "excess_vs_spin_off_etf_pp": -26.319559,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -68.0,
+   "excess_vs_spy_pp": -71.315076,
+   "excess_vs_spin_off_etf_pp": -73.150434,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -69.037037,
+   "excess_vs_spy_pp": -84.715799,
+   "excess_vs_spin_off_etf_pp": -88.083435,
+   "excess_vs_sector_etf_pp": -77.462309,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -46.592593,
+   "excess_vs_spy_pp": -75.017935,
+   "excess_vs_spin_off_etf_pp": -80.631343,
+   "excess_vs_sector_etf_pp": -64.403167,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -53.377086,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -65.697669,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLV",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 0,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M1",
+    "kind": "moderate",
+    "label": "High leverage",
+    "rule": "D2 >= 4 (only if S2 not triggered)",
+    "evidence_grade": "A-",
+    "values": {
+     "D2": 4.798132
+    },
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 1286215,
+      "unit": "USD thousands",
+      "period": "Pro forma as of 2015-12-31",
+      "status": "ok",
+      "quote": "Other long-term debt, including current maturities | 23,415 | 1,286,215",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 21106,
+      "unit": "USD thousands",
+      "period": "Pro forma as of 2015-12-31",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $1,106 | $21,106",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 263667,
+      "unit": "USD thousands; Adjusted EBITDA as reported by company",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Adjusted EBITDA: | Hospital operations | $249,375 | $251,309 | $181,694 | All other | 14,292 | 13,516 | 15,425 | Total | $263,667 | $264,825 | $197,119",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we and CHS intend to enter into agreements pursuant to which certain services and rights will be provided for following the spin-off",
+      "section": "Related party"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "financing transactions that will result in the incurrence of a total of approximately $1.28 billion in new funded indebtedness / (i) distribution of approximately $1.21 billion of net cash proceeds to CHS",
+      "section": "anonymised copy of the filing",
+      "rationale": "The parent offers a real operating rationale: small-market hospitals versus a larger-hospital network strategy, capital competition, and incentives. But the spinco takes on about $1.28B of new debt and sends about $1.21B of cash to the parent, so this is a large cash extraction. The spinco also inherits a Corporate Integrity Agreement from the parent's settlement, and it has loss-making hospitals earmarked for sale. Together these point to some dumping of a weaker business. The tax matters agreement restrictions and the parent's reserved discretion add to the burden."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "He currently serves as Division President—Division V Operations for Community Health Systems and oversees the operations of affiliated hospitals in Indiana, New Jersey, Ohio and Pennsylvania.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Sharpen Management Focus and Eliminate Internal Competition for Capital and Other Resources",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.016626
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 4735,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net income (loss) | 4,735 | 7,353 | (25,345)",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 42889,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 42,889 | 43,044 | 90,114",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2294856,
+      "unit": "USD thousands",
+      "period": "2015-12-31",
+      "status": "ok",
+      "quote": "Total assets | $2,294,856 | $2,368,439",
+      "section": "Financial statements"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 0,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   "M1",
+   "M4",
+   "M7",
+   "P2",
+   "P4",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (22% of it)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (22% of it)"
+    ]
+   }
+  ]
+ }
+}

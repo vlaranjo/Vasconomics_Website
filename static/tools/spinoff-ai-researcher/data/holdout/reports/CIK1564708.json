@@ -1,0 +1,1132 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1564708",
+  "ticker": "NWSA",
+  "name": "New Newscorp",
+  "legal_name": "New Newscorp Inc",
+  "registrant_name": "New Newscorp Inc",
+  "parent": "New Newscorp",
+  "parent_ticker": null,
+  "sector": null,
+  "sic": "2711",
+  "cik": "1564708",
+  "filing_date": "2013-06-13",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2013-06-19",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NONE_FOUND",
+  "label": "No red flags found (every check decided)",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [],
+  "pending_price": [],
+  "why_not_decided": [],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 4,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (36% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -3.273657,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": -2560000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -0.56,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -3.273657,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.220856,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (insider ownership not disclosed)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 2.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 476000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.220856,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 2.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "size_label": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "market_value_day0_musd": 9148.2,
+  "ev_to_ebitda_day0": 8.41479,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 2,
+  "coverage": 0.736842,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F12",
+   "F11",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 2.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 2,
+      "unit": "count; dual-class, poison pill (stockholder rights agreement); classified board, supermajority vote and no action by written consent not visible in the provided text",
+      "period": "",
+      "status": "ok",
+      "quote": "Each share of our common stock will have attached to it a preferred stock purchase right",
+      "section": "The spinoff - THE DISTRIBUTION"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "will beneficially own less than one percent of our outstanding Class A Common Stock and 38.4% of our Class B Common Stock",
+      "section": "Description of capital stock"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "including with regards to various commercial, transition services and shared services arrangements",
+      "section": "The spinoff - THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "He has served as Editor-in-Chief of Dow Jones and Managing Editor of The Wall Street Journal since 2008.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "allowing each company to focus on and pursue distinct strategic priorities and industry-specific opportunities that would maximize each company’s long-term potential",
+      "section": "The spinoff - THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 851000000.0,
+     "capex": 375000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 851,
+      "unit": "USD millions",
+      "period": "FY ended June 30, 2012",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 851 | 1,331 | 1,047",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 375,
+      "unit": "USD millions; property, plant and equipment, net of acquisitions",
+      "period": "FY ended June 30, 2012",
+      "status": "ok",
+      "quote": "Property, plant and equipment, net of acquisitions | (375) | (549) | (328)",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.220856
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -2040,
+      "unit": "USD millions; combined net loss (net loss attributable to New News Corporation: -2,075)",
+      "period": "FY ended June 30, 2012",
+      "status": "ok",
+      "quote": "Net (loss) income | $(2,040) | $704 | $259",
+      "section": "Financial statements - COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 851,
+      "unit": "USD millions",
+      "period": "FY ended June 30, 2012",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 851 | 1,331 | 1,047",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 13090,
+      "unit": "USD millions",
+      "period": "As of June 30, 2012",
+      "status": "ok",
+      "quote": "Total assets | $13,090 | $17,008",
+      "section": "Financial statements - COMBINED BALANCE SHEETS"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 8654,
+   "unit": "USD millions",
+   "period": "FY ended June 30, 2012",
+   "status": "ok",
+   "quote": "Total Revenues | 8,654 | 9,095 | 8,752",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 782,
+   "unit": "USD millions; Total Segment EBITDA as reported (non-GAAP)",
+   "period": "FY ended June 30, 2012",
+   "status": "ok",
+   "quote": "we recorded combined revenue of $8,654 million, loss before income tax benefit of $2,377 million and Total Segment EBITDA of $782 million",
+   "section": "INFORMATION STATEMENT SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 0,
+   "unit": "USD millions; total borrowings (a separate $20 million of redeemable preferred stock is shown pro forma)",
+   "period": "Pro forma as of March 31, 2013",
+   "status": "ok",
+   "quote": "Total borrowings | — | —",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 2560,
+   "unit": "USD millions",
+   "period": "Pro forma as of March 31, 2013",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $1,539 | $2,560",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 578504146,
+   "unit": "shares (Class A 378,873,908 + Class B 199,630,238)",
+   "period": "Expected immediately following the distribution, based on May 20, 2013 Parent shares",
+   "status": "ok",
+   "quote": "approximately 378,873,908 shares of New News Corporation Class A Common Stock and 199,630,238 shares of Class B Common Stock outstanding",
+   "section": "THE_SPINOFF - THE DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "After the distribution",
+   "status": "ok",
+   "quote": "After the distribution, Parent will not own any equity interest in New News Corporation",
+   "section": "THE_SPINOFF - THE DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -2040,
+   "unit": "USD millions; combined net loss (net loss attributable to New News Corporation: -2,075)",
+   "period": "FY ended June 30, 2012",
+   "status": "ok",
+   "quote": "Net (loss) income | $(2,040) | $704 | $259",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 851,
+   "unit": "USD millions",
+   "period": "FY ended June 30, 2012",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 851 | 1,331 | 1,047",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 13090,
+   "unit": "USD millions",
+   "period": "As of June 30, 2012",
+   "status": "ok",
+   "quote": "Total assets | $13,090 | $17,008",
+   "section": "FINANCIAL_STATEMENTS - COMBINED BALANCE SHEETS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 375,
+   "unit": "USD millions; property, plant and equipment, net of acquisitions",
+   "period": "FY ended June 30, 2012",
+   "status": "ok",
+   "quote": "Property, plant and equipment, net of acquisitions | (375) | (549) | (328)",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -0.56,
+   "unit": "% CAGR; (8,654/8,752)^(1/2)-1",
+   "period": "FY2010 to FY2012 (years ended June 30)",
+   "status": "ok",
+   "quote": "Total Revenues | 8,654 | 9,095 | 8,752",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "He has served as Editor-in-Chief of Dow Jones and Managing Editor of The Wall Street Journal since 2008.",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 2,
+   "unit": "count; dual-class, poison pill (stockholder rights agreement); classified board, supermajority vote and no action by written consent not visible in the provided text",
+   "period": "",
+   "status": "ok",
+   "quote": "Each share of our common stock will have attached to it a preferred stock purchase right",
+   "section": "THE_SPINOFF - THE DISTRIBUTION",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "will beneficially own less than one percent of our outstanding Class A Common Stock and 38.4% of our Class B Common Stock",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "allowing each company to focus on and pursue distinct strategic priorities and industry-specific opportunities that would maximize each company’s long-term potential",
+   "section": "THE_SPINOFF - THE DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "including with regards to various commercial, transition services and shared services arrangements",
+   "section": "THE_SPINOFF - THE DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The board of directors of Parent regularly reviews Parent’s businesses to ensure that Parent’s resources are utilized in a manner that is in the best interest of Parent and its stockholders.",
+   "section": "THE_SPINOFF - THE DISTRIBUTION",
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "legal requirements (including compliance with the IRS private letter ruling)",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is generic (focus, flexibility, tailored capital structures) with no concrete examples of how independence helps. The spinco inherits the declining newspaper business, the phone-hacking legacy, and the loss-making Amplify unit, which suggests some problem-business shedding. Mitigating points: Parent keeps its own debt, indemnifies post-distribution U.K. Newspaper Matters civil claims and investigations, and retains certain legacy employee liabilities. Criminal fines and penalties are not indemnified. The mix is mostly generic with some offloading of problem assets, partly offset by Parent's indemnities, so it sits at 3."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Insiders lead: the Chairman is the controlling family figure and the CEO and CFO are existing executives of the businesses. The equity design is explicitly not finalized, so no spinco-specific return metrics such as ROIC or FCF per share are named. Equity grants are modest, with targets of $4M for the CEO and $1M for the CFO. Cash salary and bonus are material. Termination terms include two years of salary and bonus for the CEO, continued vesting, and an equity payout if the contract is not renewed, which is moderately generous. Family control through the Class B stock aligns ownership but does not tie pay to spinco performance. The plan is a standard equity framework with some generous severance terms, so it sits at 3."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The core newspaper segment is in secular decline, with falling advertising and circulation revenue, large goodwill and intangible impairments (about $2.6B in the prior year and $1.2-1.4B more expected), and $3.6B of assets at risk of further impairment. Amplify is loss-making, with an estimated loss of about $180M. Combined pre-tax result was a $2.4B loss in the prior year. Strengths include the Dow Jones franchise, REA's leading digital property position, HarperCollins's book portfolio, and dominant Australian newspaper share. Dependence on Parent is modest: a transition services agreement and the General Counsel supplied by Parent. Overall this is a mixed business with a structural-decline segment and several valuable assets, which puts it at 2."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 7.911374,
+   "excess_vs_spy_pp": 1.477777,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 9.810147,
+   "excess_vs_spy_pp": -0.603274,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 11.835469,
+   "excess_vs_spy_pp": -10.795773,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -5.25316,
+   "excess_vs_spy_pp": -40.058637,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2013-06-19",
+   "anchor_basis": "day0",
+   "window_end": "2016-06-19",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.736842,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 2.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 2,
+      "unit": "count; dual-class, poison pill (stockholder rights agreement); classified board, supermajority vote and no action by written consent not visible in the provided text",
+      "period": "",
+      "status": "ok",
+      "quote": "Each share of our common stock will have attached to it a preferred stock purchase right",
+      "section": "The spinoff - THE DISTRIBUTION"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "will beneficially own less than one percent of our outstanding Class A Common Stock and 38.4% of our Class B Common Stock",
+      "section": "Description of capital stock"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "including with regards to various commercial, transition services and shared services arrangements",
+      "section": "The spinoff - THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "He has served as Editor-in-Chief of Dow Jones and Managing Editor of The Wall Street Journal since 2008.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "allowing each company to focus on and pursue distinct strategic priorities and industry-specific opportunities that would maximize each company’s long-term potential",
+      "section": "The spinoff - THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 851000000.0,
+     "capex": 375000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 851,
+      "unit": "USD millions",
+      "period": "FY ended June 30, 2012",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 851 | 1,331 | 1,047",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 375,
+      "unit": "USD millions; property, plant and equipment, net of acquisitions",
+      "period": "FY ended June 30, 2012",
+      "status": "ok",
+      "quote": "Property, plant and equipment, net of acquisitions | (375) | (549) | (328)",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.220856
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -2040,
+      "unit": "USD millions; combined net loss (net loss attributable to New News Corporation: -2,075)",
+      "period": "FY ended June 30, 2012",
+      "status": "ok",
+      "quote": "Net (loss) income | $(2,040) | $704 | $259",
+      "section": "Financial statements - COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 851,
+      "unit": "USD millions",
+      "period": "FY ended June 30, 2012",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 851 | 1,331 | 1,047",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 13090,
+      "unit": "USD millions",
+      "period": "As of June 30, 2012",
+      "status": "ok",
+      "quote": "Total assets | $13,090 | $17,008",
+      "section": "Financial statements - COMBINED BALANCE SHEETS"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.736842,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M4",
+   "P2",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1564708",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "in",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-18",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": []
+ }
+}

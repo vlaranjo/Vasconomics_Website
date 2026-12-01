@@ -1,0 +1,1138 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "FOX",
+  "name": "Fox Corporation",
+  "registrant_name": "Fox Corp",
+  "parent": "Disney",
+  "parent_ticker": "DIS/FOX",
+  "sector": "Television Broadcasting Stations",
+  "sic": 4833,
+  "filing_date": "2019-01-25",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2019-03-20",
+  "name_source": "Fox broadcasting",
+  "legal_name": "Fox broadcasting"
+ },
+ "sample_status": "out-of-sample, test year 2019",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2019,
+  "selection_model": "out-of-sample, test year 2019",
+  "day90_model": "out-of-sample, test year 2019",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (37% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.303441,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 1.88,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 4700000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 6.84,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 1.88,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": 0.069431,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (37% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 38.9,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 1102000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": 0.069431,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 23312.0,
+  "ev_to_ebitda_day0": 11.2048,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 1,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 3,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "F16",
+   "F11",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "dual-class only; a stockholder rights plan is only 'considered', not adopted, and no classified board or supermajority provisions appear in the provided text",
+      "period": "",
+      "status": "ok",
+      "quote": "A holder of FOX class A common stock may only vote under the following circumstances:",
+      "section": "Description of capital stock :: DESCRIPTION OF OUR CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "a holder of a share of FOX class A common stock will have no right to vote.",
+      "section": "Description of capital stock :: DESCRIPTION OF OUR CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the lease of office space to RemainCo and the operation of studio facilities for third party productions, which initially will predominantly be to Disney",
+      "section": "SUMMARY :: INFORMATION STATEMENT SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "TICKER will pay to 21CF a dividend in the amount of $8.5 billion, which we refer to as the dividend, in immediately available funds. / TICKER will arrange to incur indebtedness that will be, together with available cash, sufficient to fund the dividend",
+      "section": "anonymised copy of the filing",
+      "rationale": "The spin-off is a condition of the PARENT/21CF merger, so the motive is driven by the acquirer wanting to leave out these assets rather than by an operating rationale. The spinco has to borrow to pay an $8.5B dividend to the parent, with only a capped partial offset of up to $2B tied to the transaction tax. It also assumes some legacy liabilities, such as environmental liabilities and supplemental executive retirement arrangements. The independence rationale (focus, management incentives) is generic. The business itself is not a dumping ground, though, since it is profitable and leading in its categories."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 4833,
+     "parent": 7990.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "He has been Executive Chairman of 21CF since 2015 after serving as Co-Chairman since 2014.",
+      "section": "MANAGEMENT :: MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 38.9,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 38.9,
+      "unit": "% of FOX class B common stock (directors and executive officers as a group); less than 1% of class A",
+      "period": "Anticipated immediately following the distribution",
+      "status": "ok",
+      "quote": "All current directors and executive officers as a group (total of 6) | 3,150,064 | 103,632,168 | — | * | 38.9%",
+      "section": "Security ownership :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT AND RELATED STOCKHOLDER MATTERS"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 1317000000.0,
+     "capex": 215000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 1317,
+      "unit": "USD millions",
+      "period": "FY ended 2018-06-30",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 1,317 | 1,655 | 1,097",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 215,
+      "unit": "USD millions",
+      "period": "FY ended 2018-06-30",
+      "status": "ok",
+      "quote": "Property, plant and equipment | (215) | (191) | (107)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 10153,
+   "unit": "USD millions",
+   "period": "FY ended 2018-06-30",
+   "status": "ok",
+   "quote": "Revenues | $10,153 | $9,921 | $8,894",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 2.5,
+   "unit": "USD billions; total segment OIBDA as reported (operating income before D&A), not computed from operating income + D&A",
+   "period": "FY ended 2018-06-30",
+   "status": "ok",
+   "quote": "total segment operating income before depreciation and amortization, or OIBDA1, of $2.5 billion",
+   "section": "SUMMARY :: INFORMATION STATEMENT SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 6449,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2018-09-30",
+   "status": "ok",
+   "quote": "Total borrowings | — | 6,449",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 1749,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2018-09-30",
+   "status": "ok",
+   "quote": "Cash and cash equivalents (1) | $2,756 | $1,749",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 8500,
+   "unit": "USD millions",
+   "period": "At separation, immediately prior to the distribution",
+   "status": "ok",
+   "quote": "FOX will pay to 21CF a dividend in the amount of $8.5 billion",
+   "section": "THE_SPINOFF :: THE TRANSACTIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 620000000,
+   "unit": "shares",
+   "period": "Immediately following the distribution",
+   "status": "ok",
+   "quote": "FOX expects that approximately 620 million shares of its common stock will be issued and outstanding",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "21CF will distribute all of the issued and outstanding common stock of FOX to 21CF stockholders",
+   "section": "THE_SPINOFF :: THE TRANSACTIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 2228,
+   "unit": "USD millions",
+   "period": "FY ended 2018-06-30",
+   "status": "ok",
+   "quote": "Net income | 2,228 | 1,409 | 1,107",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 1317,
+   "unit": "USD millions",
+   "period": "FY ended 2018-06-30",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 1,317 | 1,655 | 1,097",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 13121,
+   "unit": "USD millions",
+   "period": "As of 2018-06-30",
+   "status": "ok",
+   "quote": "Total assets | $13,121 | $10,348",
+   "section": "FINANCIAL_STATEMENTS - Combined Balance Sheets",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 215,
+   "unit": "USD millions",
+   "period": "FY ended 2018-06-30",
+   "status": "ok",
+   "quote": "Property, plant and equipment | (215) | (191) | (107)",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 6.84,
+   "unit": "% CAGR; computed as (10153/8894)^(1/2)-1",
+   "period": "FY2016 to FY2018 (years ended June 30)",
+   "status": "ok",
+   "quote": "Revenues | $10,153 | $9,921 | $8,894",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "He has been Executive Chairman of 21CF since 2015 after serving as Co-Chairman since 2014.",
+   "section": "MANAGEMENT :: MANAGEMENT",
+   "confidence": "low"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 38.9,
+   "unit": "% of FOX class B common stock (directors and executive officers as a group); less than 1% of class A",
+   "period": "Anticipated immediately following the distribution",
+   "status": "ok",
+   "quote": "All current directors and executive officers as a group (total of 6) | 3,150,064 | 103,632,168 | — | * | 38.9%",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT AND RELATED STOCKHOLDER MATTERS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "dual-class only; a stockholder rights plan is only 'considered', not adopted, and no classified board or supermajority provisions appear in the provided text",
+   "period": "",
+   "status": "ok",
+   "quote": "A holder of FOX class A common stock may only vote under the following circumstances:",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "a holder of a share of FOX class A common stock will have no right to vote.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "enable acquisitions or a sale"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "which includes as a condition to the consummation of the mergers that the distribution shall have been consummated",
+   "section": "THE_SPINOFF :: THE TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the lease of office space to RemainCo and the operation of studio facilities for third party productions, which initially will predominantly be to Disney",
+   "section": "SUMMARY :: INFORMATION STATEMENT SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "taxable",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "FOX expects to receive a step-up in tax basis based on the amount of the taxable gain recognized in",
+   "section": "FINANCIAL_STATEMENTS - Note 1",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The spin-off is a condition of the PARENT/21CF merger, so the motive is driven by the acquirer wanting to leave out these assets rather than by an operating rationale. The spinco has to borrow to pay an $8.5B dividend to the parent, with only a capped partial offset of up to $2B tied to the transaction tax. It also assumes some legacy liabilities, such as environmental liabilities and supplemental executive retirement arrangements. The independence rationale (focus, management incentives) is generic. The business itself is not a dumping ground, though, since it is profitable and leading in its categories."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Leadership is insiders from the business, and there is a sizeable founders' grant of about $150M in spinco stock and options, with no severance triggered by the spin. However, the vesting is time-based only, with no stated spinco-specific return metrics such as ROIC or FCF per share. The compensation design is still being finalized and mirrors the parent's program, and it keeps enhanced retirement benefits. Pay is not clearly tied to spinco performance targets. Controlling family leadership adds some alignment but also related-party concerns."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "This is a profitable business with strong franchises, leading news and sports positions, rising affiliate fees, and strong margins. It has relatively low dependence on the parent, with a TSA of up to two years, and the studio lot is leased back to the parent. Risks remain: cord-cutting is shrinking subscriber counts, programming-rights costs are escalating, advertising revenue is cyclical, and the company leans on talent and the sports leagues. The $8.5B dividend adds leverage. Overall it is above average in quality but exposed to secular linear-TV decline."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -4.341,
+   "excess_vs_spy_pp": -8.429101,
+   "excess_vs_spin_off_etf_pp": -1.312496,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -12.3987,
+   "excess_vs_spy_pp": -19.862542,
+   "excess_vs_spin_off_etf_pp": -6.024973,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -40.4314,
+   "excess_vs_spy_pp": -27.090814,
+   "excess_vs_spin_off_etf_pp": 8.905492,
+   "excess_vs_sector_etf_pp": -30.353572,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 11.1055,
+   "excess_vs_spy_pp": -32.319009,
+   "excess_vs_spin_off_etf_pp": -17.703406,
+   "excess_vs_sector_etf_pp": -51.422966,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -39.4682,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -57.825537,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLC",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 1907,
+   "return_pct": 77.316098,
+   "window_closed": true,
+   "excess_vs_spy_pp": -127.437126,
+   "excess_vs_csd_pp": -84.235246,
+   "excess_vs_sector_pp": -74.426522,
+   "sector_etf": "XLC"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 1,
+  "coverage": 0.789474,
+  "n_positive": 4,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "dual-class only; a stockholder rights plan is only 'considered', not adopted, and no classified board or supermajority provisions appear in the provided text",
+      "period": "",
+      "status": "ok",
+      "quote": "A holder of FOX class A common stock may only vote under the following circumstances:",
+      "section": "Description of capital stock :: DESCRIPTION OF OUR CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "a holder of a share of FOX class A common stock will have no right to vote.",
+      "section": "Description of capital stock :: DESCRIPTION OF OUR CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the lease of office space to RemainCo and the operation of studio facilities for third party productions, which initially will predominantly be to Disney",
+      "section": "SUMMARY :: INFORMATION STATEMENT SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "TICKER will pay to 21CF a dividend in the amount of $8.5 billion, which we refer to as the dividend, in immediately available funds. / TICKER will arrange to incur indebtedness that will be, together with available cash, sufficient to fund the dividend",
+      "section": "anonymised copy of the filing",
+      "rationale": "The spin-off is a condition of the PARENT/21CF merger, so the motive is driven by the acquirer wanting to leave out these assets rather than by an operating rationale. The spinco has to borrow to pay an $8.5B dividend to the parent, with only a capped partial offset of up to $2B tied to the transaction tax. It also assumes some legacy liabilities, such as environmental liabilities and supplemental executive retirement arrangements. The independence rationale (focus, management incentives) is generic. The business itself is not a dumping ground, though, since it is profitable and leading in its categories."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 4833,
+     "parent": 7990.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "He has been Executive Chairman of 21CF since 2015 after serving as Co-Chairman since 2014.",
+      "section": "MANAGEMENT :: MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 38.9,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 38.9,
+      "unit": "% of FOX class B common stock (directors and executive officers as a group); less than 1% of class A",
+      "period": "Anticipated immediately following the distribution",
+      "status": "ok",
+      "quote": "All current directors and executive officers as a group (total of 6) | 3,150,064 | 103,632,168 | — | * | 38.9%",
+      "section": "Security ownership :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT AND RELATED STOCKHOLDER MATTERS"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 1317000000.0,
+     "capex": 215000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 1317,
+      "unit": "USD millions",
+      "period": "FY ended 2018-06-30",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 1,317 | 1,655 | 1,097",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 215,
+      "unit": "USD millions",
+      "period": "FY ended 2018-06-30",
+      "status": "ok",
+      "quote": "Property, plant and equipment | (215) | (191) | (107)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 1,
+  "coverage": 0.789474,
+  "n_positive": 4,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M4",
+   "M7",
+   "P1",
+   "P2",
+   "P3",
+   "P6"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (37% of it)"
+    ]
+   }
+  ]
+ }
+}

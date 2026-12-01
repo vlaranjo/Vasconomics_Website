@@ -1,0 +1,1036 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "FIP",
+  "name": "FTAI Infrastructure",
+  "registrant_name": "FTAI Infrastructure Inc.",
+  "parent": "FTAI Aviation",
+  "parent_ticker": "FTAI",
+  "sector": "Railroads, Line-Haul Operating",
+  "sic": 4011,
+  "filing_date": "2022-07-12",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2022-08-01"
+ },
+ "sample_status": "out-of-sample, test year 2022",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2022,
+  "selection_model": "out-of-sample, test year 2022",
+  "day90_model": "out-of-sample, test year 2022",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "Loss-making, indebted, shrinking",
+   "High leverage",
+   "Regulatory or legal rationale",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: cash payment stated, but enterprise value cannot be computed (missing: pro forma debt, pro forma cash); Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+   "Loss-making, indebted, shrinking: Net debt: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+   "Regulatory or legal rationale: Regulatory or legal reason: not available (stated reason for the spin not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (90% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "cash payment stated, but enterprise value cannot be computed (missing: pro forma debt, pro forma cash)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -27.6,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.018272,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (stated reason for the spin not disclosed)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (90% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -202613000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.018272,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.263753,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 327.3,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.263753,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 2,
+  "coverage": 0.684211,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 3,
+  "missing_inputs": [
+   "D9",
+   "D2",
+   "F24",
+   "F17",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 1,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "the net proceeds of which will be paid to SPINCO in connection with the spin-off (the “New Financing”) / expects to raise approximately $450.0 million of debt financing from the issuance of 10.5% Senior Secured Notes due FY+5",
+      "section": "anonymised copy of the filing",
+      "rationale": "The parent has the spinco raise $450M of 10.5% secured notes plus $300M of 14% preferred, and the net proceeds go to the parent. That is a cash extraction funded by heavy, expensive financing at the spinco, with pro forma leverage near 55% of capital. The stated reasons are generic (transparency, tailored capital structure). The spinco also stays under the same external manager, so the parent's affiliate keeps fee-bearing control. The spinco is loss-making, though no litigation or liability dump is described. The motive looks mostly like financial engineering with debt pushed onto the spinco."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 4011,
+     "parent": 7350.0
+    }
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "classified board (other provisions not visible in the provided text)",
+      "period": "",
+      "status": "ok",
+      "quote": "Our board of directors is divided into three classes that are, as nearly as possible, of equal size.",
+      "section": "MANAGEMENT - Directors and Officers"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of common stock are entitled to one vote per share on all matters submitted to a vote of holders of common stock.",
+      "section": "Description of capital stock - DESCRIPTION OF OUR CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.018272
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -106341,
+      "unit": "USD thousands",
+      "period": "FY2021",
+      "status": "ok",
+      "quote": "Net loss | ( 50,288 ) | (14,290 ) | (106,341 ) | (71,723 ) | (11,139 )",
+      "section": "Financial statements - Combined Consolidated Statements of Operations"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -61716,
+      "unit": "USD thousands",
+      "period": "FY2021",
+      "status": "ok",
+      "quote": "Net cash used in operating activities | (1 4,149 ) | (33,628 ) | (61,716 ) | (46,860 ) | (52,672 )",
+      "section": "Financial statements - Combined Consolidated Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2442301,
+      "unit": "USD thousands",
+      "period": "December 31, 2021",
+      "status": "ok",
+      "quote": "Total assets | $2,437,696 | $2,442,301 | $1,399,010",
+      "section": "Financial statements - Combined Consolidated Balance Sheets"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 120219,
+   "unit": "USD thousands",
+   "period": "FY2021",
+   "status": "ok",
+   "quote": "Total revenues | 11 | $ 46,148 | $ 20,542 | $ 120,219 | $ 68,562 | $229,452",
+   "section": "FINANCIAL_STATEMENTS - Combined Consolidated Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": -17523,
+   "unit": "USD thousands; operating income + D&A (operating income derived as total revenues 120,219 less total expenses 191,758 = -71,539; D&A 54,016)",
+   "period": "FY2021",
+   "status": "ok",
+   "quote": "Total expenses | 65,891 | 33,482 | 191,758 | 123,758 | 331,907",
+   "section": "FINANCIAL_STATEMENTS - Combined Consolidated Statements of Operations",
+   "confidence": "low"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 750,
+   "unit": "USD millions (gross New Financing: $450.0M notes + $300.0M preferred; net proceeds go to FTAI)",
+   "period": "at spin-off",
+   "status": "ok",
+   "quote": "$450.0 million of debt financing from the issuance of 10.5% Senior Secured Notes due 2027 (the “Notes”) and $300.0 million of preferred equity financing",
+   "section": "SUMMARY - Overview of the Separation",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 99188696,
+   "unit": "shares",
+   "period": "at distribution (based on FTAI shares as of April 1, 2022)",
+   "status": "ok",
+   "quote": "Upon completion of the distribution, there will be 99,188,696 outstanding shares of common stock",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK - DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "After the distribution, FTAI will not own any of our common stock.",
+   "section": "SECURITY_OWNERSHIP - PRINCIPAL STOCKHOLDERS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -106341,
+   "unit": "USD thousands",
+   "period": "FY2021",
+   "status": "ok",
+   "quote": "Net loss | ( 50,288 ) | (14,290 ) | (106,341 ) | (71,723 ) | (11,139 )",
+   "section": "FINANCIAL_STATEMENTS - Combined Consolidated Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": -61716,
+   "unit": "USD thousands",
+   "period": "FY2021",
+   "status": "ok",
+   "quote": "Net cash used in operating activities | (1 4,149 ) | (33,628 ) | (61,716 ) | (46,860 ) | (52,672 )",
+   "section": "FINANCIAL_STATEMENTS - Combined Consolidated Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 2442301,
+   "unit": "USD thousands",
+   "period": "December 31, 2021",
+   "status": "ok",
+   "quote": "Total assets | $2,437,696 | $2,442,301 | $1,399,010",
+   "section": "FINANCIAL_STATEMENTS - Combined Consolidated Balance Sheets",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 140897,
+   "unit": "USD thousands",
+   "period": "FY2021",
+   "status": "ok",
+   "quote": "Acquisition of property, plant and equipment | (51,728) | (31,773) | (140,897) | (247,524) | (323,037)",
+   "section": "FINANCIAL_STATEMENTS - Combined Consolidated Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -27.6,
+   "unit": "%",
+   "period": "FY2019 to FY2021 (CAGR: (120,219/229,452)^(1/2)-1)",
+   "status": "ok",
+   "quote": "Total revenues | 11 | $ 46,148 | $ 20,542 | $ 120,219 | $ 68,562 | $229,452",
+   "section": "FINANCIAL_STATEMENTS - Combined Consolidated Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Nicholson is a Managing Director at Fortress focusing on investments in the transportation, infrastructure and energy industries, including investments made by FTAI.",
+   "section": "MANAGEMENT - Directors and Officers",
+   "confidence": "low"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "expected post-distribution, April 1, 2022 basis",
+   "status": "ok",
+   "quote": "All directors, nominees and executive officers as a group (6 persons) | 602,605 | *",
+   "section": "SECURITY_OWNERSHIP - PRINCIPAL STOCKHOLDERS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "classified board (other provisions not visible in the provided text)",
+   "period": "",
+   "status": "ok",
+   "quote": "Our board of directors is divided into three classes that are, as nearly as possible, of equal size.",
+   "section": "MANAGEMENT - Directors and Officers",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Holders of common stock are entitled to one vote per share on all matters submitted to a vote of holders of common stock.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK - DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the combined consolidated financial statements present fairly, in all material respects, the financial position of the Company at December 31, 2021 and 2020",
+   "section": "FINANCIAL_STATEMENTS - Report of Independent Registered Public Accounting Firm",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "not stated",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "No advance ruling from the IRS has been or will be sought regarding any matter discussed in this information statement.",
+   "section": "THE_SPINOFF - U.S. FEDERAL INCOME TAX CONSIDERATIONS",
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 1,
+   "scale": "1 to 5",
+   "rationale": "The parent has the spinco raise $450M of 10.5% secured notes plus $300M of 14% preferred, and the net proceeds go to the parent. That is a cash extraction funded by heavy, expensive financing at the spinco, with pro forma leverage near 55% of capital. The stated reasons are generic (transparency, tailored capital structure). The spinco also stays under the same external manager, so the parent's affiliate keeps fee-bearing control. The spinco is loss-making, though no litigation or liability dump is described. The motive looks mostly like financial engineering with debt pushed onto the spinco."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 1,
+   "scale": "1 to 5",
+   "rationale": "The spinco is externally managed. Its officers are employees of the Manager, so they are outside the business. The Manager is paid a fee of 1.50% of equity, which rewards growing equity rather than returns per share. Termination carries a fee equal to the prior 12 months of fees, and the contract has a six-year initial term with automatic renewal. There is no spinco-specific equity plan tied to ROIC or FCF per share in the text shown. The fee-based structure is the opposite of an aligned insider-led setup."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The business is loss-making, with a net loss attributable to SPINCO of $79.9M in FY-1. Revenue is concentrated: one customer accounted for 70% of Transtar revenue and a large share of Jefferson revenue. Transtar relies on its seller for customers and transition services. Jefferson Terminal is still being built out and depends on contracts not yet signed, and the Energy Transition investments produce no revenue. The assets are real (a long-term U.S. Steel contract with minimum volumes, a sole-handler concession at the Port of Beaumont), and Adjusted EBITDA turned positive. Even so, the business is immature, levered and dependent on a parent affiliate for management."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -20.303028,
+   "excess_vs_spy_pp": -15.397129,
+   "excess_vs_spin_off_etf_pp": -18.324285,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 1.501859,
+   "excess_vs_spy_pp": 1.683473,
+   "excess_vs_spin_off_etf_pp": -6.007294,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 7.949297,
+   "excess_vs_spy_pp": -3.422172,
+   "excess_vs_spin_off_etf_pp": -0.613149,
+   "excess_vs_sector_etf_pp": -8.552026,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 215.676098,
+   "excess_vs_spy_pp": 181.981389,
+   "excess_vs_spin_off_etf_pp": 184.468188,
+   "excess_vs_sector_etf_pp": 183.096895,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 11.499427,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 138.061719,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLI",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 1059,
+   "return_pct": -21.91638,
+   "window_closed": true,
+   "excess_vs_spy_pp": -119.914729,
+   "excess_vs_csd_pp": -157.258192,
+   "excess_vs_sector_pp": -107.563034,
+   "sector_etf": "XLI"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 1,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "the net proceeds of which will be paid to SPINCO in connection with the spin-off (the “New Financing”) / expects to raise approximately $450.0 million of debt financing from the issuance of 10.5% Senior Secured Notes due FY+5",
+      "section": "anonymised copy of the filing",
+      "rationale": "The parent has the spinco raise $450M of 10.5% secured notes plus $300M of 14% preferred, and the net proceeds go to the parent. That is a cash extraction funded by heavy, expensive financing at the spinco, with pro forma leverage near 55% of capital. The stated reasons are generic (transparency, tailored capital structure). The spinco also stays under the same external manager, so the parent's affiliate keeps fee-bearing control. The spinco is loss-making, though no litigation or liability dump is described. The motive looks mostly like financial engineering with debt pushed onto the spinco."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 4011,
+     "parent": 7350.0
+    }
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "classified board (other provisions not visible in the provided text)",
+      "period": "",
+      "status": "ok",
+      "quote": "Our board of directors is divided into three classes that are, as nearly as possible, of equal size.",
+      "section": "MANAGEMENT - Directors and Officers"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of common stock are entitled to one vote per share on all matters submitted to a vote of holders of common stock.",
+      "section": "Description of capital stock - DESCRIPTION OF OUR CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.018272
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -106341,
+      "unit": "USD thousands",
+      "period": "FY2021",
+      "status": "ok",
+      "quote": "Net loss | ( 50,288 ) | (14,290 ) | (106,341 ) | (71,723 ) | (11,139 )",
+      "section": "Financial statements - Combined Consolidated Statements of Operations"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -61716,
+      "unit": "USD thousands",
+      "period": "FY2021",
+      "status": "ok",
+      "quote": "Net cash used in operating activities | (1 4,149 ) | (33,628 ) | (61,716 ) | (46,860 ) | (52,672 )",
+      "section": "Financial statements - Combined Consolidated Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2442301,
+      "unit": "USD thousands",
+      "period": "December 31, 2021",
+      "status": "ok",
+      "quote": "Total assets | $2,437,696 | $2,442,301 | $1,399,010",
+      "section": "Financial statements - Combined Consolidated Balance Sheets"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M7",
+   "P1",
+   "P5",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: cash payment stated, but enterprise value cannot be computed (missing: pro forma debt, pro forma cash)",
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "Loss-making, indebted, shrinking",
+    "why": [
+     "Net debt: not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "Regulatory or legal rationale",
+    "why": [
+     "Regulatory or legal reason: not available (stated reason for the spin not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (90% of it)"
+    ]
+   }
+  ]
+ }
+}

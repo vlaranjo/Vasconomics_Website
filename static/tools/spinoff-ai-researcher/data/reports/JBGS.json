@@ -1,0 +1,1187 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "JBGS",
+  "name": "JBG SMITH Properties",
+  "registrant_name": "JBG SMITH Properties",
+  "parent": "Vornado Realty Trust",
+  "parent_ticker": "VNO",
+  "sector": "Real Estate Investment Trusts",
+  "sic": 6798,
+  "filing_date": "2017-06-21",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2017-07-18",
+  "name_source": "DC portfolio with JBG Companies"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [
+   "High leverage"
+  ],
+  "not_decided": [
+   "Debt-dump pattern",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 4,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 6.924197,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 1716266000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 0.59,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 6.924197,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 2226784,
+      "unit": "USD thousands",
+      "period": "Pro forma as of March 31, 2017",
+      "status": "ok",
+      "quote": "Total debt | — | 2,226,784 | 2,226,784",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 510518,
+      "unit": "USD thousands",
+      "period": "Pro forma as of March 31, 2017",
+      "status": "ok",
+      "quote": "Cash and cash equivalents (1) | $1 | $510,517 | $510,518",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 247865,
+      "unit": "USD thousands; operating income + D&A (cash-flow statement, incl. amortization of debt issuance costs)",
+      "period": "FY2016",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.026653,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 13.2,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -78273000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.026653,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 4412.9,
+  "ev_to_ebitda_day0": 24.728002,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 2,
+  "coverage": 0.736842,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 4,
+  "missing_inputs": [
+   "D9",
+   "F21",
+   "F16",
+   "F11",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M1",
+    "kind": "moderate",
+    "label": "High leverage",
+    "rule": "D2 >= 4 (only if S2 not triggered)",
+    "evidence_grade": "A-",
+    "values": {
+     "D2": 6.924197
+    },
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 2226784,
+      "unit": "USD thousands",
+      "period": "Pro forma as of March 31, 2017",
+      "status": "ok",
+      "quote": "Total debt | — | 2,226,784 | 2,226,784",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 510518,
+      "unit": "USD thousands",
+      "period": "Pro forma as of March 31, 2017",
+      "status": "ok",
+      "quote": "Cash and cash equivalents (1) | $1 | $510,517 | $510,518",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 247865,
+      "unit": "USD thousands; operating income + D&A (cash-flow statement, incl. amortization of debt issuance costs)",
+      "period": "FY2016",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Vornado will provide various services to it, including information technology, financial reporting and SEC compliance, and possibly other matters.",
+      "section": "NOTES TO COMBINED FINANCIAL STATEMENTS"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 13.2,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 13.2,
+      "unit": "% of all common shares",
+      "period": "Immediately following separation and combination, as of May 31, 2017",
+      "status": "ok",
+      "quote": "All trustees and executive officers as a group (19 people) | 15,647,264 | 13.2% | 11.4%",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "unlock value",
+       "strategic focus",
+       "enable acquisitions or a sale"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Provides potential for a higher aggregate market value for shareholders.",
+      "section": "THE SEPARATION AND THE COMBINATION"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.026653
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 61974,
+      "unit": "USD thousands",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net income attributable to the Vornado Included Assets | $61,974 | $49,628 | $81,299",
+      "section": "COMBINED STATEMENTS OF INCOME"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 159541,
+      "unit": "USD thousands",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 159,541 | 178,230 | 187,386",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 3660640,
+      "unit": "USD thousands",
+      "period": "December 31, 2016",
+      "status": "ok",
+      "quote": "Total assets | $3,686,203 | $3,660,640 | $3,575,878 | $3,357,744",
+      "section": "SUMMARY HISTORICAL COMBINED FINANCIAL DATA"
+     }
+    ]
+   },
+   {
+    "id": "P9",
+    "kind": "positive",
+    "label": "Aligned management incentives",
+    "rule": "J2 >= 4",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J2": 4.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: management incentives",
+      "value": 4,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "JBG SMITH will be led by a dedicated management team composed of the current executive management team of the JBG Management Entities. / \"FY0 Equity Grant\" amounts will consist of 50% LTIP Units and 50% OPP Units",
+      "section": "anonymised copy of the filing",
+      "rationale": "Insiders from JBG lead the company, and they are long-tenured partners who keep large economic interests. Founders' Formation Unit grants of $4-7.4M each vest over 3-5 years, and the annual grants are half performance-based OPP units, all tied to JBG SMITH securities. The stated rationale is that equity pay should depend only on this business's performance. Offsetting this, severance is generous (3x for the CEO and 2x for the others on a change-in-control termination, with full acceleration of equity). The performance metrics are a broad menu, with no commitment to specific ROIC or FCF targets. Overall this is above standard but not top-tier."
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 478519,
+   "unit": "USD thousands",
+   "period": "FY2016",
+   "status": "ok",
+   "quote": "Total revenues | 478,519 | 470,607 | 472,923",
+   "section": "COMBINED STATEMENTS OF INCOME",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 247865,
+   "unit": "USD thousands; operating income + D&A (cash-flow statement, incl. amortization of debt issuance costs)",
+   "period": "FY2016",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 2226784,
+   "unit": "USD thousands",
+   "period": "Pro forma as of March 31, 2017",
+   "status": "ok",
+   "quote": "Total debt | — | 2,226,784 | 2,226,784",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 510518,
+   "unit": "USD thousands",
+   "period": "Pro forma as of March 31, 2017",
+   "status": "ok",
+   "quote": "Cash and cash equivalents (1) | $1 | $510,517 | $510,518",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not applicable",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 118.5,
+   "unit": "shares (millions, approximate)",
+   "period": "Immediately following distribution and combination",
+   "status": "ok",
+   "quote": "JBG SMITH expects to have outstanding approximately 118.5 million common shares",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "At distribution",
+   "status": "ok",
+   "quote": "Vornado will distribute 100% of the common shares of JBG SMITH on a pro rata basis to the holders of its common shares",
+   "section": "NOTES TO COMBINED FINANCIAL STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 61974,
+   "unit": "USD thousands",
+   "period": "FY2016",
+   "status": "ok",
+   "quote": "Net income attributable to the Vornado Included Assets | $61,974 | $49,628 | $81,299",
+   "section": "COMBINED STATEMENTS OF INCOME",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 159541,
+   "unit": "USD thousands",
+   "period": "FY2016",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 159,541 | 178,230 | 187,386",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 3660640,
+   "unit": "USD thousands",
+   "period": "December 31, 2016",
+   "status": "ok",
+   "quote": "Total assets | $3,686,203 | $3,660,640 | $3,575,878 | $3,357,744",
+   "section": "SUMMARY HISTORICAL COMBINED FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 237814,
+   "unit": "USD thousands",
+   "period": "FY2016",
+   "status": "ok",
+   "quote": "Development costs, construction in progress and real estate additions | (237,814) | (234,285) | (126,323)",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 0.59,
+   "unit": "% CAGR",
+   "period": "FY2014-FY2016",
+   "status": "ok",
+   "quote": "Total revenues | 478,519 | 470,607 | 472,923",
+   "section": "COMBINED STATEMENTS OF INCOME",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "JBG SMITH will be led by W. Matthew Kelly, a managing partner of JBG, as Chief Executive Officer",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 13.2,
+   "unit": "% of all common shares",
+   "period": "Immediately following separation and combination, as of May 31, 2017",
+   "status": "ok",
+   "quote": "All trustees and executive officers as a group (19 people) | 15,647,264 | 13.2% | 11.4%",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the holders of common shares will be entitled to one vote for each share on all matters on which shareholders are entitled to vote",
+   "section": "DESCRIPTION OF SHARES OF BENEFICIAL INTEREST",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "unlock value",
+    "strategic focus",
+    "enable acquisitions or a sale"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Provides potential for a higher aggregate market value for shareholders.",
+   "section": "THE SEPARATION AND THE COMBINATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Vornado will provide various services to it, including information technology, financial reporting and SEC compliance, and possibly other matters.",
+   "section": "NOTES TO COMBINED FINANCIAL STATEMENTS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "is not aware of any material uncertainties related to events or conditions that may cause substantial doubt on the Company's ability to continue as a going concern",
+   "section": "NOTES TO COMBINED FINANCIAL STATEMENTS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The motive is a fairly clear strategic one: separating two geographically and operationally distinct businesses, combining the DC segment with the JBG management platform and assets, and aligning compensation with each business. It is not a pure dump of liabilities, and the spinco is not saddled with heavy debt for a parent payout. There are some soft spots: the softer DC market is cited as overshadowing NYC performance, there are ongoing parent ties (TSA, cleaning services, a receivable and payable with PARENT, Steven Roth as chairman), and much of the rationale is generic 'higher aggregate value'. The Placemaking and Crystal City rationale gives concrete examples, so this scores above generic but short of the top anchor."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "Insiders from JBG lead the company, and they are long-tenured partners who keep large economic interests. Founders' Formation Unit grants of $4-7.4M each vest over 3-5 years, and the annual grants are half performance-based OPP units, all tied to JBG SMITH securities. The stated rationale is that equity pay should depend only on this business's performance. Offsetting this, severance is generous (3x for the CEO and 2x for the others on a change-in-control termination, with full acceleration of equity). The performance metrics are a broad menu, with no commitment to specific ROIC or FCF targets. Overall this is above standard but not top-tier."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "This is a high-quality, Metro-served urban-infill portfolio with a large development pipeline, and the platform is self-managed with limited parent dependence beyond transitional services. There are weaknesses, however. Revenue is concentrated in a single geography and in federal tenants (22.3%), leverage is meaningful ($2.2B consolidated debt), and office, which is 77% of rent, is only 87% leased. Near-term Crystal City lease expirations are flagged, and the carve-out shows flat to slightly growing revenue, a net loss in the 'Other' segment (including transaction costs), and rising interest expense. This is a stable, above-average-quality real estate business without clear evidence of high returns on capital or pricing power."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -12.4329,
+   "excess_vs_spy_pp": -16.868667,
+   "excess_vs_spin_off_etf_pp": -18.623769,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -9.4744,
+   "excess_vs_spy_pp": -24.443857,
+   "excess_vs_spin_off_etf_pp": -22.474376,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -1.1088,
+   "excess_vs_spy_pp": -17.658316,
+   "excess_vs_spin_off_etf_pp": -16.219373,
+   "excess_vs_sector_etf_pp": -5.21058,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 9.8294,
+   "excess_vs_spy_pp": -15.837991,
+   "excess_vs_spin_off_etf_pp": 6.532028,
+   "excess_vs_sector_etf_pp": -12.416029,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 20.396659,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 0.748616,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLRE",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2327,
+   "return_pct": -58.809819,
+   "window_closed": true,
+   "excess_vs_spy_pp": -319.898822,
+   "excess_vs_csd_pp": -235.055032,
+   "excess_vs_sector_pp": -138.406369,
+   "sector_etf": "XLRE"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.736842,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M1",
+    "kind": "moderate",
+    "label": "High leverage",
+    "rule": "D2 >= 4 (only if S2 not triggered)",
+    "evidence_grade": "A-",
+    "values": {
+     "D2": 6.924197
+    },
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 2226784,
+      "unit": "USD thousands",
+      "period": "Pro forma as of March 31, 2017",
+      "status": "ok",
+      "quote": "Total debt | — | 2,226,784 | 2,226,784",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 510518,
+      "unit": "USD thousands",
+      "period": "Pro forma as of March 31, 2017",
+      "status": "ok",
+      "quote": "Cash and cash equivalents (1) | $1 | $510,517 | $510,518",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 247865,
+      "unit": "USD thousands; operating income + D&A (cash-flow statement, incl. amortization of debt issuance costs)",
+      "period": "FY2016",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Vornado will provide various services to it, including information technology, financial reporting and SEC compliance, and possibly other matters.",
+      "section": "NOTES TO COMBINED FINANCIAL STATEMENTS"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 13.2,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 13.2,
+      "unit": "% of all common shares",
+      "period": "Immediately following separation and combination, as of May 31, 2017",
+      "status": "ok",
+      "quote": "All trustees and executive officers as a group (19 people) | 15,647,264 | 13.2% | 11.4%",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "unlock value",
+       "strategic focus",
+       "enable acquisitions or a sale"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Provides potential for a higher aggregate market value for shareholders.",
+      "section": "THE SEPARATION AND THE COMBINATION"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.026653
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 61974,
+      "unit": "USD thousands",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net income attributable to the Vornado Included Assets | $61,974 | $49,628 | $81,299",
+      "section": "COMBINED STATEMENTS OF INCOME"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 159541,
+      "unit": "USD thousands",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 159,541 | 178,230 | 187,386",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 3660640,
+      "unit": "USD thousands",
+      "period": "December 31, 2016",
+      "status": "ok",
+      "quote": "Total assets | $3,686,203 | $3,660,640 | $3,575,878 | $3,357,744",
+      "section": "SUMMARY HISTORICAL COMBINED FINANCIAL DATA"
+     }
+    ]
+   },
+   {
+    "id": "P9",
+    "kind": "positive",
+    "label": "Aligned management incentives",
+    "rule": "J2 >= 4",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J2": 4.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: management incentives",
+      "value": 4,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "JBG SMITH will be led by a dedicated management team composed of the current executive management team of the JBG Management Entities. / \"FY0 Equity Grant\" amounts will consist of 50% LTIP Units and 50% OPP Units",
+      "section": "anonymised copy of the filing",
+      "rationale": "Insiders from JBG lead the company, and they are long-tenured partners who keep large economic interests. Founders' Formation Unit grants of $4-7.4M each vest over 3-5 years, and the annual grants are half performance-based OPP units, all tied to JBG SMITH securities. The stated rationale is that equity pay should depend only on this business's performance. Offsetting this, severance is generous (3x for the CEO and 2x for the others on a change-in-control termination, with full acceleration of equity). The performance metrics are a broad menu, with no commitment to specific ROIC or FCF targets. Overall this is above standard but not top-tier."
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.736842,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M1",
+   "M4",
+   "P3",
+   "P4",
+   "P7",
+   "P9"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)"
+    ]
+   }
+  ]
+ }
+}

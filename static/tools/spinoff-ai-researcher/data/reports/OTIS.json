@@ -1,0 +1,1269 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "OTIS",
+  "name": "Otis Worldwide",
+  "registrant_name": "Otis Worldwide Corp",
+  "parent": "United Technologies",
+  "parent_ticker": "UTX",
+  "sector": "Electronic & Other Electrical Equipment (No Computer Equip)",
+  "sic": 3600,
+  "filing_date": "2020-03-11",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2020-04-03",
+  "name_source": "Otis Elevator"
+ },
+ "sample_status": "out-of-sample, test year 2020",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2020,
+  "selection_model": "out-of-sample, test year 2020",
+  "day90_model": "out-of-sample, test year 2020",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (28% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 5,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.248503,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.435807,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 4857000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 3.17,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.435807,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.020853,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (28% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 1324000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.020853,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.170262,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 20494.8,
+  "ev_to_ebitda_day0": 12.714065,
+  "revenue_relative_to_parent": 0.170262,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 5,
+  "coverage": 0.842105,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 7,
+  "missing_inputs": [
+   "F25",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "certain functions that will be provided for a limited time pursuant to the transition services agreement",
+      "section": "The spinoff :: THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "SPINCO will distribute an aggregate of approximately $6.3 billion of cash to UTC / after the separation, the SPINCO Business will no longer need to compete within UTC with the UTC Aerospace Businesses and the Carrier Business for capital",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale (focus, separate capital allocation, own equity currency, aligned incentives) is largely generic. The one concrete point is that SPINCO no longer competes internally for capital. SPINCO is also loaded with about $6.3B of new debt that goes straight to the parent as a cash payout. The amount can be adjusted by UTC to hit a $24.3B net debt target for the aerospace businesses under the Raytheon merger agreement. The separation is a required step of a merger, so it is partly financing-driven. The business is not a problem unit, and the debt is moderate for its cash flow, so this is not a clear dumping case. The cash extraction and merger-driven structure pull the score down from a generic 3."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 3600,
+     "parent": 3724.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "She joined UTC as President of Otis in 2017 from Siemens",
+      "section": "MANAGEMENT :: Management"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Greater Focus and Enhanced Operational Agility. The separation will permit each company to more effectively focus on pursuing its own distinct operating priorities",
+      "section": "The spinoff :: THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 0.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 0,
+      "unit": "count; none of the five identified in the provided text",
+      "period": "",
+      "status": "ok",
+      "quote": "At each annual meeting of shareowners, the entire Board will be elected for a term of one year.",
+      "section": "Description of capital stock :: DESCRIPTION OF OTIS CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Common shareowners will be entitled to one vote for each share held on all matters submitted to a vote of shareowners.",
+      "section": "Description of capital stock :: DESCRIPTION OF OTIS CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 1469000000.0,
+     "capex": 145000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 1469,
+      "unit": "USD millions",
+      "period": "FY2019",
+      "status": "ok",
+      "quote": "| Net cash flows provided by operating activities | 1,469 | 1,550 | 1,450 |",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 145,
+      "unit": "USD millions",
+      "period": "FY2019",
+      "status": "ok",
+      "quote": "| Capital expenditures | (145) | (172) | (133) |",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.020853
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 1267,
+      "unit": "USD millions",
+      "period": "FY2019",
+      "status": "ok",
+      "quote": "| Net income | 1,267 | 1,210 | 809 |",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 1469,
+      "unit": "USD millions",
+      "period": "FY2019",
+      "status": "ok",
+      "quote": "| Net cash flows provided by operating activities | 1,469 | 1,550 | 1,450 |",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 9687,
+      "unit": "USD millions",
+      "period": "As of 2019-12-31",
+      "status": "ok",
+      "quote": "| Total Assets | $9,687 | $9,135 |",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.170262
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 13118,
+      "unit": "USD millions",
+      "period": "FY2019",
+      "status": "ok",
+      "quote": "| Net sales | $13,118 | $12,915 | $12,323 | $11,886 | $11,980 |",
+      "section": "SELECTED HISTORICAL FINANCIAL DATA :: Selected Historical Combined Financial Data of Otis"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 13118,
+   "unit": "USD millions",
+   "period": "FY2019",
+   "status": "ok",
+   "quote": "| Net sales | $13,118 | $12,915 | $12,323 | $11,886 | $11,980 |",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA :: Selected Historical Combined Financial Data of Otis",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 1994,
+   "unit": "USD millions; operating profit + D&A",
+   "period": "FY2019",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 6303,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2019-12-31",
+   "status": "ok",
+   "quote": "| Total Indebtedness | $39 | $6,303 |",
+   "section": "CAPITALIZATION :: Capitalization",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 1446,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2019-12-31",
+   "status": "ok",
+   "quote": "| Cash and cash equivalents | $1,446 | $1,446 |",
+   "section": "CAPITALIZATION :: Capitalization",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 6300,
+   "unit": "USD millions",
+   "period": "At separation",
+   "status": "ok",
+   "quote": "Otis will distribute an aggregate of approximately $6.3 billion of cash to UTC",
+   "section": "THE_SPINOFF :: THE SEPARATION AND DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 433111717,
+   "unit": "shares",
+   "period": "Immediately following distribution",
+   "status": "ok",
+   "quote": "we expect that approximately 433,111,717 shares of our common stock will be issued and outstanding",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF OTIS CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "pro rata distributions to UTC shareowners of 100 percent of the shares of common stock of Otis",
+   "section": "THE_SPINOFF :: THE SEPARATION AND DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 1267,
+   "unit": "USD millions",
+   "period": "FY2019",
+   "status": "ok",
+   "quote": "| Net income | 1,267 | 1,210 | 809 |",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 1469,
+   "unit": "USD millions",
+   "period": "FY2019",
+   "status": "ok",
+   "quote": "| Net cash flows provided by operating activities | 1,469 | 1,550 | 1,450 |",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 9687,
+   "unit": "USD millions",
+   "period": "As of 2019-12-31",
+   "status": "ok",
+   "quote": "| Total Assets | $9,687 | $9,135 |",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 145,
+   "unit": "USD millions",
+   "period": "FY2019",
+   "status": "ok",
+   "quote": "| Capital expenditures | (145) | (172) | (133) |",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 3.17,
+   "unit": "%",
+   "period": "FY2017-FY2019 CAGR; (13,118/12,323)^(1/2)-1",
+   "status": "ok",
+   "quote": "| 13,118 | 12,915 | 12,323 |",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "She joined UTC as President of Otis in 2017 from Siemens",
+   "section": "MANAGEMENT :: Management",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Immediately following distribution",
+   "status": "ok",
+   "quote": "None of these individuals, or the group as a whole, would be expected to beneficially own more than 1 percent of our common stock",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 0,
+   "unit": "count; none of the five identified in the provided text",
+   "period": "",
+   "status": "ok",
+   "quote": "At each annual meeting of shareowners, the entire Board will be elected for a term of one year.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF OTIS CAPITAL STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Common shareowners will be entitled to one vote for each share held on all matters submitted to a vote of shareowners.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF OTIS CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Greater Focus and Enhanced Operational Agility. The separation will permit each company to more effectively focus on pursuing its own distinct operating priorities",
+   "section": "THE_SPINOFF :: THE SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "certain functions that will be provided for a limited time pursuant to the transition services agreement",
+   "section": "THE_SPINOFF :: THE SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the IRS ruling regarding certain U.S. federal income tax matters relating to the separation and distribution received by UTC continuing to be valid",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale (focus, separate capital allocation, own equity currency, aligned incentives) is largely generic. The one concrete point is that SPINCO no longer competes internally for capital. SPINCO is also loaded with about $6.3B of new debt that goes straight to the parent as a cash payout. The amount can be adjusted by UTC to hit a $24.3B net debt target for the aerospace businesses under the Raytheon merger agreement. The separation is a required step of a merger, so it is partly financing-driven. The business is not a problem unit, and the debt is moderate for its cash flow, so this is not a clear dumping case. The cash extraction and merger-driven structure pull the score down from a generic 3."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The named executives (CEO, CFO, regional presidents, HR head) appear to be UTC divisional insiders, which is positive. Existing UTC awards convert into SPINCO equity. Directors get 60% of their retainer in deferred stock units and must hold five times the cash retainer. The text does not show a founders' grant or SPINCO-specific return metrics such as ROIC or FCF per share. The executive compensation section in the excerpt is only the introduction, so the plan details are missing. The picture is a standard equity structure with insider leadership and some ownership requirements, slightly above ordinary."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "This is a market-leading business. Service is 57% of sales and 80% of segment profit, at roughly 21% margins, with a large recurring maintenance base, about $16.4B of RPO, and operating cash flow of roughly $1.4-1.55B. Dependence on the parent is limited to a transition services agreement, and customers are not concentrated. Weaknesses: New Equipment margins are thin (about 7%) and fell in FY-1 on price and mix in Asia. The business is exposed to China, where over half of New Equipment units are sold. Service contracts can be cancelled on short notice, competition is intense, and there are legacy antitrust and FCPA matters. Overall it is a durable, cash-generative franchise, held back from a 5 by the weak New Equipment segment, China exposure and growth of only about 2% reported (5% organic)."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 20.6142,
+   "excess_vs_spy_pp": -7.692818,
+   "excess_vs_spin_off_etf_pp": -29.035068,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 34.4053,
+   "excess_vs_spy_pp": -1.237271,
+   "excess_vs_spin_off_etf_pp": -38.275917,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 49.2688,
+   "excess_vs_spy_pp": -16.988006,
+   "excess_vs_spin_off_etf_pp": -101.254084,
+   "excess_vs_sector_etf_pp": -30.566699,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 66.0012,
+   "excess_vs_spy_pp": -23.463775,
+   "excess_vs_spin_off_etf_pp": -73.498281,
+   "excess_vs_sector_etf_pp": -20.45693,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 6.838885,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -1.143913,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLI",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 1644,
+   "return_pct": 68.632004,
+   "window_closed": true,
+   "excess_vs_spy_pp": -170.161547,
+   "excess_vs_csd_pp": -340.783503,
+   "excess_vs_sector_pp": -157.543522,
+   "sector_etf": "XLI"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 5,
+  "coverage": 0.842105,
+  "n_positive": 7,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "certain functions that will be provided for a limited time pursuant to the transition services agreement",
+      "section": "The spinoff :: THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "SPINCO will distribute an aggregate of approximately $6.3 billion of cash to UTC / after the separation, the SPINCO Business will no longer need to compete within UTC with the UTC Aerospace Businesses and the Carrier Business for capital",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale (focus, separate capital allocation, own equity currency, aligned incentives) is largely generic. The one concrete point is that SPINCO no longer competes internally for capital. SPINCO is also loaded with about $6.3B of new debt that goes straight to the parent as a cash payout. The amount can be adjusted by UTC to hit a $24.3B net debt target for the aerospace businesses under the Raytheon merger agreement. The separation is a required step of a merger, so it is partly financing-driven. The business is not a problem unit, and the debt is moderate for its cash flow, so this is not a clear dumping case. The cash extraction and merger-driven structure pull the score down from a generic 3."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 3600,
+     "parent": 3724.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "She joined UTC as President of Otis in 2017 from Siemens",
+      "section": "MANAGEMENT :: Management"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Greater Focus and Enhanced Operational Agility. The separation will permit each company to more effectively focus on pursuing its own distinct operating priorities",
+      "section": "The spinoff :: THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 0.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 0,
+      "unit": "count; none of the five identified in the provided text",
+      "period": "",
+      "status": "ok",
+      "quote": "At each annual meeting of shareowners, the entire Board will be elected for a term of one year.",
+      "section": "Description of capital stock :: DESCRIPTION OF OTIS CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Common shareowners will be entitled to one vote for each share held on all matters submitted to a vote of shareowners.",
+      "section": "Description of capital stock :: DESCRIPTION OF OTIS CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 1469000000.0,
+     "capex": 145000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 1469,
+      "unit": "USD millions",
+      "period": "FY2019",
+      "status": "ok",
+      "quote": "| Net cash flows provided by operating activities | 1,469 | 1,550 | 1,450 |",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 145,
+      "unit": "USD millions",
+      "period": "FY2019",
+      "status": "ok",
+      "quote": "| Capital expenditures | (145) | (172) | (133) |",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.020853
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 1267,
+      "unit": "USD millions",
+      "period": "FY2019",
+      "status": "ok",
+      "quote": "| Net income | 1,267 | 1,210 | 809 |",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 1469,
+      "unit": "USD millions",
+      "period": "FY2019",
+      "status": "ok",
+      "quote": "| Net cash flows provided by operating activities | 1,469 | 1,550 | 1,450 |",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 9687,
+      "unit": "USD millions",
+      "period": "As of 2019-12-31",
+      "status": "ok",
+      "quote": "| Total Assets | $9,687 | $9,135 |",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.170262
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 13118,
+      "unit": "USD millions",
+      "period": "FY2019",
+      "status": "ok",
+      "quote": "| Net sales | $13,118 | $12,915 | $12,323 | $11,886 | $11,980 |",
+      "section": "SELECTED HISTORICAL FINANCIAL DATA :: Selected Historical Combined Financial Data of Otis"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 5,
+  "coverage": 0.842105,
+  "n_positive": 7,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M7",
+   "P1",
+   "P2",
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (28% of it)"
+    ]
+   }
+  ]
+ }
+}

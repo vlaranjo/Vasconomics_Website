@@ -1,0 +1,1149 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1573516",
+  "ticker": "MUSA",
+  "name": "Murphy USA",
+  "legal_name": "Murphy USA Inc.",
+  "registrant_name": "Murphy USA Inc.",
+  "parent": "Murphy Oil",
+  "parent_ticker": "MUR",
+  "sector": null,
+  "sic": "5500",
+  "cik": "1573516",
+  "filing_date": "2013-08-15",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2013-08-19",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "High leverage",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: cash payment stated, but enterprise value cannot be computed (missing: pro forma cash); Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)",
+   "High leverage: Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (72% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 4,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "cash payment stated, but enterprise value cannot be computed (missing: pro forma cash)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 12.28,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.07722,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (72% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 6.16,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (dual class or controlled not disclosed)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 125834000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.07722,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.686628,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (dual class or controlled not disclosed)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "size_label": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "market_value_day0_musd": 1816.0,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.686628,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 4,
+  "coverage": 0.684211,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 5,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "D2",
+   "F22",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Murphy USA and Murphy Oil will also enter into a Transition Services Agreement which will provide for various corporate services.",
+      "section": "The Separation"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "5500",
+     "parent": "1311"
+    }
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 6.16,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 6.16,
+      "unit": "%",
+      "period": "as of July 31, 2013",
+      "status": "ok",
+      "quote": "Directors and executive officers as a group | 568,752 | 912,387 | 1,399,445 | — | 2,880,584 | 6.16",
+      "section": "STOCK OWNERSHIP"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Strategic and Management Focus . Permit the management team of each company to focus on its own strategic priorities",
+      "section": "Reasons for the Separation"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 237427000.0,
+     "capex": 111593000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 237427,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 237,427 | 188,373 | 355,883",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 111593,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Property additions for continuing operations, excluding ethanol plant acquisitions | (111,593)",
+      "section": "Financial statements (Cash Flow)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.07722
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 83568,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net Income and Comprehensive Income | $83,568 | $324,020 | $157,441",
+      "section": "Financial statements (Income Statement)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 237427,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 237,427 | 188,373 | 355,883",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1992465,
+      "unit": "USD thousands",
+      "period": "December 31, 2012",
+      "status": "ok",
+      "quote": "Total assets | $1,992,465 | $1,784,983",
+      "section": "Financial statements (Balance Sheet)"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 19655436,
+   "unit": "USD thousands",
+   "period": "FY2012",
+   "status": "ok",
+   "quote": "Total revenues | 19,655,436 | 19,273,455 | 15,592,117",
+   "section": "FINANCIAL_STATEMENTS (Income Statement)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 223608,
+   "unit": "USD thousands; operating income + D&A",
+   "period": "FY2012",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 651147,
+   "unit": "USD thousands",
+   "period": "As adjusted, June 30, 2013",
+   "status": "ok",
+   "quote": "Total Debt | 1,147 | 651,147",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 650,
+   "unit": "USD millions",
+   "period": "at separation",
+   "status": "ok",
+   "quote": "We expect to incur $650 million of new debt, which we intend to use in part to fund a cash dividend to Murphy Oil",
+   "section": "Questions and Answers About the Separation and Distribution",
+   "confidence": "low"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 46726569,
+   "unit": "shares",
+   "period": "at distribution (based on Murphy Oil shares outstanding July 31, 2013)",
+   "status": "ok",
+   "quote": "Murphy USA will have outstanding an aggregate of approximately 46,726,569 shares of common stock",
+   "section": "STOCK OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "Murphy Oil will not retain any ownership interest in our Company.",
+   "section": "Questions and Answers About the Separation and Distribution",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 83568,
+   "unit": "USD thousands",
+   "period": "FY2012",
+   "status": "ok",
+   "quote": "Net Income and Comprehensive Income | $83,568 | $324,020 | $157,441",
+   "section": "FINANCIAL_STATEMENTS (Income Statement)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 237427,
+   "unit": "USD thousands",
+   "period": "FY2012",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 237,427 | 188,373 | 355,883",
+   "section": "FINANCIAL_STATEMENTS (Cash Flow)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 1992465,
+   "unit": "USD thousands",
+   "period": "December 31, 2012",
+   "status": "ok",
+   "quote": "Total assets | $1,992,465 | $1,784,983",
+   "section": "FINANCIAL_STATEMENTS (Balance Sheet)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 111593,
+   "unit": "USD thousands",
+   "period": "FY2012",
+   "status": "ok",
+   "quote": "Property additions for continuing operations, excluding ethanol plant acquisitions | (111,593)",
+   "section": "FINANCIAL_STATEMENTS (Cash Flow)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 12.28,
+   "unit": "%",
+   "period": "FY2010-FY2012 CAGR (15,592,117 to 19,655,436)",
+   "status": "ok",
+   "quote": "Total revenues | 19,655,436 | 19,273,455 | 15,592,117",
+   "section": "FINANCIAL_STATEMENTS (Income Statement)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Prior to August 1, 2013, Mr. Clyde was an employee of Booz & Company.",
+   "section": "COMPENSATION DISCUSSION AND ANALYSIS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 6.16,
+   "unit": "%",
+   "period": "as of July 31, 2013",
+   "status": "ok",
+   "quote": "Directors and executive officers as a group | 568,752 | 912,387 | 1,399,445 | — | 2,880,584 | 6.16",
+   "section": "STOCK OWNERSHIP",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "classified board (other defenses not visible in the provided text)",
+   "period": "",
+   "status": "ok",
+   "quote": "Our Board of Directors is divided into three classes, each of roughly equal size.",
+   "section": "Board of Directors",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Strategic and Management Focus . Permit the management team of each company to focus on its own strategic priorities",
+   "section": "Reasons for the Separation",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Murphy USA and Murphy Oil will also enter into a Transition Services Agreement which will provide for various corporate services.",
+   "section": "The Separation",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Murphy Oil has received a private letter ruling from the IRS to the effect that, for United States",
+   "section": "Material U.S. Federal Income Tax Consequences of the Distribution",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The parent gives a real operating rationale: an E&P company and a retail fuel business attract different investors and need different capital allocation. The filing also notes that analysts underweight the retail business. Against that, the spinco borrows $650M, partly to pay a cash dividend to the parent. It also takes the weak, written-down ethanol plants so the parent can be a pure E&P company. The rationale is more specific than boilerplate, but the debt-funded payout and the ethanol assets offset it."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO comes from outside, from consulting, and received no parent compensation or equity. The CFO and General Counsel come from the parent, and two division officers are insiders. The pay shown is parent-era pay: standard options, RSUs, and cash bonuses. Change-of-control terms accelerate all unvested awards. The downstream plan does use a ROIC metric, which is a mild plus, but no spinco-specific founders' grants or ownership are shown. The spinco's own compensation program is not described in the visible text. Overall this is a standard plan."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "This is a large, low-margin, high-volume fuel retailer. FY-1 net income was $84M on $19.7B of revenue, though the six months to FY0 earned $100M. The store base is growing, with 1,179 stations, but gallons per store month have fallen from about 324k in FY-5 to about 265k. Dependence is high, though on Walmart rather than the parent. Walmart holds rights of first refusal, leases that can be terminated, a change-of-control option, and control over the discount program. More than 80% of merchandise comes from a single vendor. The ethanol segment has weak margins and a writedown. No durable advantages are evidenced, so this is a mid-quality business with concentrated dependencies."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 12.226506,
+   "excess_vs_spy_pp": 2.420357,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 1.158306,
+   "excess_vs_spy_pp": -11.065129,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 37.451705,
+   "excess_vs_spy_pp": 14.681361,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 32.561123,
+   "excess_vs_spy_pp": 1.110723,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2013-08-19",
+   "anchor_basis": "day0",
+   "window_end": "2016-08-19",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 4,
+  "coverage": 0.684211,
+  "n_positive": 5,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Murphy USA and Murphy Oil will also enter into a Transition Services Agreement which will provide for various corporate services.",
+      "section": "The Separation"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "5500",
+     "parent": "1311"
+    }
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 6.16,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 6.16,
+      "unit": "%",
+      "period": "as of July 31, 2013",
+      "status": "ok",
+      "quote": "Directors and executive officers as a group | 568,752 | 912,387 | 1,399,445 | — | 2,880,584 | 6.16",
+      "section": "STOCK OWNERSHIP"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Strategic and Management Focus . Permit the management team of each company to focus on its own strategic priorities",
+      "section": "Reasons for the Separation"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 237427000.0,
+     "capex": 111593000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 237427,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 237,427 | 188,373 | 355,883",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 111593,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Property additions for continuing operations, excluding ethanol plant acquisitions | (111,593)",
+      "section": "Financial statements (Cash Flow)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.07722
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 83568,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net Income and Comprehensive Income | $83,568 | $324,020 | $157,441",
+      "section": "Financial statements (Income Statement)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 237427,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 237,427 | 188,373 | 355,883",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1992465,
+      "unit": "USD thousands",
+      "period": "December 31, 2012",
+      "status": "ok",
+      "quote": "Total assets | $1,992,465 | $1,784,983",
+      "section": "Financial statements (Balance Sheet)"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 4,
+  "coverage": 0.684211,
+  "n_positive": 5,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P1",
+   "P3",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1573516",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "in",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-18",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: cash payment stated, but enterprise value cannot be computed (missing: pro forma cash)",
+     "Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (72% of it)"
+    ]
+   }
+  ]
+ }
+}

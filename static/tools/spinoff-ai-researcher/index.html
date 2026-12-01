@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spinoff Research — Vasconomics</title>
+<meta name="description" content="A large language model reads the Form 10 of every US spinoff we could find and gives it a score of Focus, Watch or Avoid.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vasconomics.com/tools/spinoff-ai-researcher/">
+<meta property="og:site_name" content="Vasconomics">
+<meta property="og:title" content="Spinoff Research — Vasconomics">
+<meta property="og:description" content="A large language model reads the Form 10 of every US spinoff we could find and gives it a score of Focus, Watch or Avoid.">
+<meta property="og:image" content="https://vasconomics.com/tools/spinoff-ai-researcher/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spinoff Research: What We Learned Screening US Spinoffs with an AI Agent — Vasco Laranjo, CFA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spinoff Research — Vasconomics">
+<meta name="twitter:description" content="A large language model reads the Form 10 of every US spinoff we could find and gives it a score of Focus, Watch or Avoid.">
+<meta name="twitter:image" content="https://vasconomics.com/tools/spinoff-ai-researcher/assets/share.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#summary">Skip to the research</a>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Vasconomics Spinoff Research, home"><span class="v">Vasconomics</span> <span class="t">Spinoff Research</span></a>
+    <nav class="site" aria-label="Site">
+      <a href="index.html" aria-current="page">Research</a>
+      <a href="database.html">Database</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button">Theme</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Research note · <span id="noteDate">November 2026</span></div>
+    <h1>Spinoff Research: What We Learned Screening US Spinoffs with an AI Agent</h1>
+    <p class="stand">A large language model reads the Form 10 of every US spinoff we could find and gives it a score of Focus, Watch or Avoid.</p>
+    <div class="hero-search" id="heroSearch" role="search">
+      <label for="heroQ">Find a spinoff research report</label>
+      <div class="field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+        <input id="heroQ" type="search" placeholder="Company, ticker or parent (e.g. GEV)" autocomplete="off" spellcheck="false"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="heroList">
+        <ul id="heroList" role="listbox" aria-label="Matching spinoffs" hidden></ul>
+      </div>
+      <a class="browse" href="database.html">Browse all spinoffs →</a>
+    </div>
+    <div class="by"><span>Vasco Laranjo, CFA</span><span>Research screen, not investment advice</span><span><a href="#methods" style="color:inherit">Methods and disclosures</a></span></div>
+  </div>
+</section>
+
+<!-- Live now: unnumbered, directly under the hero -->
+<section class="live-now" id="live" aria-labelledby="h-live">
+  <div class="wrap">
+    <div class="live-box">
+      <div class="lv-head"><h2 id="h-live"><span class="dot" aria-hidden="true"></span>Live now</h2>
+        <p class="small muted">Spinoffs scored after the screen was locked, before any return existed: the only clean test.</p></div>
+      <div class="live-cards" id="liveCards" data-loading></div>
+      <details class="more"><summary>Show details</summary><div class="body">
+        <p class="small"><b>When the answers arrive.</b> The first 12-month result comes in October 2027; a firm reading on red flags needs several years of listings.</p>
+        <ol class="timeline" id="liveCal"></ol>
+        <div id="liveNotes"></div>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<nav class="chapters" aria-label="Chapters">
+  <div class="wrap">
+    <span class="lbl">Contents</span>
+    <div class="strip">
+      <button class="ch-arrow prev" type="button" aria-label="Scroll the chapters left">‹</button>
+      <ol>
+        <li><a href="#summary"><span class="n">1</span>Summary</a></li>
+        <li><a href="#spinoffs"><span class="n">2</span>Spinoffs</a></li>
+        <li><a href="#screen"><span class="n">3</span>How the model works</a></li>
+        <li><a href="#timing"><span class="n">4</span>Timing</a></li>
+        <li><a href="#red-flags"><span class="n">5</span>Red flags and failure</a></li>
+        <li><a href="#performance"><span class="n">6</span>Performance</a></li>
+        <li><a href="#methods">Methods</a></li>
+      </ol>
+      <button class="ch-arrow next" type="button" aria-label="Scroll the chapters right">›</button>
+    </div>
+  </div>
+</nav>
+
+<main class="note wrap" id="note">
+
+<!-- 1 Summary -->
+<section class="chapter" id="summary" aria-labelledby="h-summary">
+  <div class="ch-head"><span class="eyebrow">Chapter 1</span><h2 id="h-summary">Summary</h2></div>
+  <p class="lede motivation">Joel Greenblatt’s <i>You Can Be a Stock Market Genius</i> (1997) made spinoffs a classic hunting ground. The new shares land with investors who never chose them, forced selling follows, and management is newly paid to make the business work. We asked whether an AI agent reading every Form 10 could separate the good spinoffs from the bad.</p>
+  <div class="findings">
+    <div class="finding">
+      <p><b>Spinoffs as a group beat the market over 2010–2026:</b> excluding red-flagged names, a 12-month buy-and-hold book returned <b><span data-h="full_record.long_focus_watch.ann" data-f="pct">16.0%</span></b> a year against <b><span data-h="full_record.spy.ann" data-f="pct">14.2%</span></b> for SPY, though with higher volatility and deeper drawdowns (half of the period was used to build the rules).</p>
+      <details class="more"><summary>Show details</summary><div class="body">
+        <ul>
+          <li>$100 grew to <span data-h="full_record.long_focus_watch.growth" data-f="usd100">$1,202</span> in the Focus + Watch book, against <span data-h="full_record.spy.growth" data-f="usd100">$928</span> for SPY and <span data-h="full_record.csd.growth" data-f="usd100">$765</span> for the spinoff ETF CSD.</li>
+          <li>The extra return did not pay for the extra risk: Sharpe ratio <span data-h="full_record.long_focus_watch.sharpe" data-f="r2">0.65</span> against <span data-h="full_record.spy.sharpe" data-f="r2">0.89</span> for SPY. Volatility <span data-h="full_record.long_focus_watch.vol" data-f="pct0">26%</span> against <span data-h="full_record.spy.vol" data-f="pct0">14%</span>; deepest fall from peak <span data-h="full_record.long_focus_watch.maxdd" data-f="pct0">51%</span> against <span data-h="full_record.spy.maxdd" data-f="pct0">24%</span>.</li>
+          <li>Buying at the close of the fifth trading day returned <span data-h="full_record.long_focus_watch.ann" data-f="pct">16.0%</span> a year; buying at the first close returned <span data-h="full_record.long_focus_watch.day0.ann" data-f="pct">16.5%</span> (Sharpe <span data-h="full_record.long_focus_watch.day0.sharpe" data-f="r2">0.67</span>, deepest fall <span data-h="full_record.long_focus_watch.day0.maxdd" data-f="pct0">47%</span>).</li>
+          <li>Leaving out red flags added little: buying every spinoff in equal weights returned <span data-h="full_record.ew_all.ann" data-f="pct">15.7%</span> a year. Focus names alone returned <span data-h="full_record.long_focus.ann" data-f="pct">11.5%</span>.</li>
+          <li>The Focus + Watch book was added after the first results on 2015–2026 were seen, and those years are the ones the rules were built on, so this is a description, not a test. Simulated results; no money was invested. See <a href="#performance">exhibits 9 to 11</a>, full-record tab.</li>
+        </ul>
+      </div></details>
+    </div>
+    <div class="finding">
+      <p><b>Picking winners did not hold up outside the years the rules were built on.</b> Focus names beat SPY by a median of <b><span data-h="design_focus_median_12m" data-f="pp">+6.5 pp</span></b> over twelve months in 2015–2026, the design years, and trailed it by <b><span data-h="holdout_focus_median_12m" data-f="pp">−14.2 pp</span></b> in 2010–2014.</p>
+      <details class="more"><summary>Show details</summary><div class="body">
+        <ul>
+          <li>In 2010–2014 the median Avoid name beat SPY by <span data-h="holdout_avoid_median_12m" data-f="pp">+26.0 pp</span>, and the Focus book held a median of <span data-h="holdout_focus_median_holdings" data-f="int">1</span> stock.</li>
+          <li>The long-only Focus book returned <span data-h="long_focus_ann.design" data-f="pct">17.5%</span> a year in 2015–2026 against <span data-h="spy_ann.design" data-f="pct">13.7%</span> for SPY; <span data-h="long_focus_ann.holdout" data-f="pct">−1.9%</span> against <span data-h="spy_ann.holdout" data-f="pct">13.1%</span> in 2010–2014; and <span data-h="long_focus_ann.full" data-f="pct">11.5%</span> against <span data-h="spy_ann.full" data-f="pct">14.2%</span> for SPY and <span data-h="csd_ann.full" data-f="pct">12.9%</span> for the spinoff ETF CSD over 2010–2026.</li>
+          <li>Statistical and machine-learning models fitted to past returns did no better than chance: their accuracy score (AUC) ranged from <span data-h="clean_auc_range.0" data-f="r2">0.51</span> to <span data-h="clean_auc_range.1" data-f="r2">0.56</span>, where 0.50 is a coin toss.</li>
+        </ul>
+      </div></details>
+    </div>
+    <div class="finding">
+      <p><b>Red flags are a “don’t own” signal, not a short.</b> A book long Focus and short Avoid returned <b><span data-h="ls_focus_avoid_ann.design" data-f="pct">−2.4%</span></b> a year in 2015–2026 and <b><span data-h="ls_focus_avoid_ann.holdout" data-f="pct">−18.6%</span></b> a year in 2010–2014.</p>
+      <details class="more"><summary>Show details</summary><div class="body">
+        <ul>
+          <li>Its deepest falls from peak were <span data-h="ls_focus_avoid_maxdd.design" data-f="pct0">84%</span> (2015–2026) and <span data-h="ls_focus_avoid_maxdd.holdout" data-f="pct0">77%</span> (2010–2014); over 2010–2026 it returned <span data-h="ls_focus_avoid_ann.full" data-f="pct">−8.4%</span> a year. The long-short equity ETF FTLS returned <span data-h="ftls_ann.design" data-f="pct">8.9%</span> a year in 2015–2026.</li>
+          <li>The short side lost because most flagged names did not fail, and those that survived often rallied: in 2010–2014 the median Avoid name beat SPY by <span data-h="holdout_avoid_median_12m" data-f="pp">+26.0 pp</span> over twelve months. Simulated results; no money was invested.</li>
+        </ul>
+      </div></details>
+    </div>
+    <div class="finding">
+      <p><b>On average, spinoffs dip in their first week — mostly the weaker ones — while the better names hold up;</b> waiting five trading days helped on average.</p>
+      <details class="more"><summary>Show details</summary><div class="body">
+        <ul>
+          <li>Five trading days after listing, Avoid names were <span data-h="path_day5.AVOID" data-f="pp">−9.1 pp</span> behind SPY on average, Watch names <span data-h="path_day5.WATCH" data-f="pp">−1.5 pp</span> and Focus names <span data-h="path_day5.FOCUS" data-f="pp">+1.8 pp</span> (2015–2026).</li>
+          <li>Buying at the fifth close instead of the first added <span data-h="day5_spy.value" data-f="pp">+3.7 pp</span> of 12-month return over SPY on average (95% range <span data-h="day5_spy.ci_low" data-f="r1">1.1</span> to <span data-h="day5_spy.ci_high" data-f="r1">6.3</span> pp).</li>
+          <li>This comes from the design years only. Choosing the entry rule year by year, using only earlier spinoffs, did not confirm it. See <a href="#timing">exhibit 4</a>.</li>
+        </ul>
+      </div></details>
+    </div>
+    <div class="finding">
+      <p><b>No Focus spinoff failed within three years in either period; Avoid names failed most often.</b> In 2010–2014, <span data-h="holdout_failure.amendment19.avoid_failed" data-f="int">3</span> of <span data-h="holdout_failure.amendment19.avoid_n" data-f="int">23</span> Avoid spinoffs failed and none of the other <span data-h="holdout_failure.amendment19.others_n" data-f="int">54</span>; in 2015–2026, <span data-h="design_failure.amendment20.avoid_failed" data-f="int">1</span> of <span data-h="design_failure.amendment20.avoid_n" data-f="int">35</span> Avoid names and <span data-h="design_failure.amendment20.others_failed" data-f="int">1</span> of the other <span data-h="design_failure.amendment20.others_n" data-f="int">99</span>.</p>
+      <details class="more"><summary>Show details</summary><div class="body">
+        <p>A failure is a bankruptcy filing, or a delisting or deregistration of the shares not explained by an acquisition or a move to another exchange, within three years of the first trading day.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Failed within three years</th><th class="num">Focus</th><th class="num">Watch</th><th class="num">Avoid</th></tr></thead>
+          <tbody>
+            <tr><td>Earlier holdout 2010–2014</td><td class="num"><span data-h="holdout_failure.amendment19.focus_failed" data-f="int">0</span> of <span data-h="holdout_failure.amendment19.focus_n" data-f="int">12</span></td><td class="num"><span data-h="holdout_failure.amendment19.watch_failed" data-f="int">0</span> of <span data-h="holdout_failure.amendment19.watch_n" data-f="int">42</span></td><td class="num"><span data-h="holdout_failure.amendment19.avoid_failed" data-f="int">3</span> of <span data-h="holdout_failure.amendment19.avoid_n" data-f="int">23</span></td></tr>
+            <tr><td>Design sample 2015–2026</td><td class="num"><span data-h="design_failure.amendment20.focus_failed" data-f="int">0</span> of <span data-h="design_failure.amendment20.focus_n" data-f="int">23</span></td><td class="num"><span data-h="design_failure.amendment20.watch_failed" data-f="int">1</span> of <span data-h="design_failure.amendment20.watch_n" data-f="int">76</span></td><td class="num"><span data-h="design_failure.amendment20.avoid_failed" data-f="int">1</span> of <span data-h="design_failure.amendment20.avoid_n" data-f="int">35</span></td></tr>
+          </tbody></table></div>
+        <p><b>How the count was checked.</b> An automated reading of SEC filings first counted <span data-h="holdout_failure.registered.avoid_failed" data-f="int">7</span> of <span data-h="holdout_failure.registered.avoid_n" data-f="int">23</span> red-flagged names in 2010–2014 as failures. Checking each filing showed <span data-h="holdout_avoid_unfailed_by_check" data-f="int">4</span> were not: three were bankruptcies of a parent or predecessor company before the listing, recounted in the spinoff’s own filings, and one deregistered a retirement-plan interest, not the shares. That leaves 3. In 2015–2026 the automated count was <span data-h="design_failure.recorded.avoid_failed" data-f="int">2</span> of <span data-h="design_failure.recorded.avoid_n" data-f="int">35</span>; one was Ferrari’s routine change of share registration at the end of its separation, leaving 1. These checks were made after the results were seen; the automated counts stay on record.</p>
+        <p>If red flags had nothing to do with failure, a gap as large as the 2010–2014 one would arise by chance about 1 time in <span data-h="holdout_failure.amendment19.p" data-f="inv">40</span>, or about 1 time in <span data-h="holdout_failure.amendment19.p_holm" data-f="inv">10</span> allowing for the four failure tests we ran. The 2015–2026 gap would arise by chance about 1 time in <span data-h="design_failure.amendment20.p" data-f="inv">2</span>. Only names whose three years have passed are counted (<span data-h="design_failure.complete_windows" data-f="int">134</span> of the design sample).</p>
+        <p>Failures are rare, so this finding rests on a handful of companies.</p>
+      </div></details>
+    </div>
+  </div>
+  <div class="investor">
+    <h3>What we would tell an investor</h3>
+    <ol>
+      <li><b>Use it as a filter.</b> Rule out Avoid names; treat Focus and Watch as a research list, not a buy list.</li>
+      <li><b>Don't short Avoid.</b> The flagged names failed more often, but the short side lost money in both periods.</li>
+      <li><b>A week's wait costs little.</b> Weak spinoffs tend to be marked down in their first five trading days.</li>
+      <li><b>Read the evidence.</b> Every red flag comes with the filing’s own sentences, so each score can be checked in minutes.</li>
+      <li><b>Expect few names</b> and wide dispersion: the screen tilts the odds, it does not remove single-name risk.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 2 The spinoffs -->
+<section class="chapter" id="spinoffs" aria-labelledby="h-spinoffs">
+  <div class="ch-head"><span class="eyebrow">Chapter 2</span><h2 id="h-spinoffs">The spinoffs</h2></div>
+  <div class="takeaway">
+    <h3>Takeaway</h3>
+    <ul>
+      <li><b><span data-h="n_total" data-f="int">295</span> US spinoffs scored</b> with one locked screen: <span data-h="n_design" data-f="int">182</span> in the design sample (2015–2026), <span data-h="n_holdout" data-f="int">110</span> in the earlier holdout (2010–2014) and <span data-h="n_live" data-f="int">3</span> live.</li>
+      <li>In all, <b><span data-h="tier_counts.total.FOCUS" data-f="int">52</span> Focus, <span data-h="tier_counts.total.WATCH" data-f="int">156</span> Watch and <span data-h="tier_counts.total.AVOID" data-f="int">87</span> Avoid.</b> Design sample <span data-h="tier_counts.design.FOCUS" data-f="int">35</span> / <span data-h="tier_counts.design.WATCH" data-f="int">94</span> / <span data-h="tier_counts.design.AVOID" data-f="int">53</span>; earlier holdout <span data-h="tier_counts.holdout.FOCUS" data-f="int">16</span> / <span data-h="tier_counts.holdout.WATCH" data-f="int">60</span> / <span data-h="tier_counts.holdout.AVOID" data-f="int">34</span>; live <span data-h="tier_counts.live.FOCUS" data-f="int">1</span> / <span data-h="tier_counts.live.WATCH" data-f="int">2</span> / <span data-h="tier_counts.live.AVOID" data-f="int">0</span>.</li>
+      <li>Avoid is about three in ten names in both periods (<span data-h="avoid_share_design" data-f="pct0">29%</span> and <span data-h="avoid_share_holdout" data-f="pct0">31%</span>), so the screen is not simply flagging a different market.</li>
+    </ul>
+  </div>
+  <div class="grid-21">
+    <figure class="exhibit" id="ex1" aria-labelledby="t-ex1">
+      <div class="ex-top"><span class="ex-no">Exhibit 1</span><span class="period" data-p="holdout">Earlier holdout 2010–2014</span><span class="period" data-p="design">Design sample 2015–2026</span><span class="period" data-p="live">Live, from 15 Oct 2026</span></div>
+      <h3 id="t-ex1">The spinoffs, by listing date, score and size</h3>
+      <div class="legend" id="ex1-legend"></div>
+      <div class="chart" data-loading></div>
+      <p class="note1">Each dot is a spinoff; its area is the market value at the first close. Every name has a <a href="database.html">report in the database</a>, with the filing’s own sentences behind its score.</p>
+      <details class="more"><summary>Show details</summary><div class="body" id="ex1-details"></div></details>
+      <p class="src"><b>Source:</b> SEC EDGAR filings; prices from Yahoo Finance, Investing.com and Tiingo; Vasconomics model. Market value is a derived figure; no price is published.</p>
+    </figure>
+    <aside class="defs" aria-labelledby="h-defs">
+      <h3 id="h-defs">The three scores</h3>
+      <dl id="tierDefs">
+        <dt><span class="pill t-FOCUS">Focus</span></dt><dd>Several quality signals and at most one moderate red flag (at least four signals, no severe flag, and enough facts found to judge).</dd>
+        <dt><span class="pill t-WATCH">Watch</span></dt><dd>Everything in between, or too little information in the filing to decide.</dd>
+        <dt><span class="pill t-AVOID">Avoid</span></dt><dd>A severe red flag, or several moderate ones (three, or two with few quality signals).</dd>
+      </dl>
+      <p class="small muted">The thresholds were set without looking at returns.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- 3 How the model works -->
+<section class="chapter" id="screen" aria-labelledby="h-screen">
+  <div class="ch-head"><span class="eyebrow">Chapter 3</span><h2 id="h-screen">How the model works</h2></div>
+  <div class="takeaway">
+    <h3>Takeaway</h3>
+    <ul>
+      <li>A large language model reads each spinoff’s Form 10 and extracts facts (explanatory variables): debt, cash flow, insider ownership, takeover defences, the stated reason for the spinoff and more.</li>
+      <li>For every fact it extracts, the model must copy the exact sentence from the filing it came from. Our software then checks that this sentence really appears in the filing, so the model cannot invent facts.</li>
+      <li>Fixed rules turn the facts into 19 screening factors: risk factors (red flags, severe or moderate) and quality factors (positive signals). Fixed thresholds, set without using outcomes, turn the factors into a score: Focus, Watch or Avoid.</li>
+      <li>Not every factor discriminates: “material dependence on the parent” is triggered for <span data-h="m4_rate_design" data-f="pct0">86%</span> of names.</li>
+    </ul>
+  </div>
+  <figure class="exhibit" id="ex2" aria-labelledby="t-ex2">
+    <div class="ex-top"><span class="ex-no">Exhibit 2</span><span class="period" data-p="full">Same process in every period</span></div>
+    <h3 id="t-ex2">From filing to score in four steps, with a source sentence for every fact</h3>
+    <div class="flow">
+      <div class="step"><span class="k">Step 1</span><h4>Form 10 filing</h4><p>The information statement every US spinoff files with the SEC before listing, often several hundred pages.</p></div>
+      <div class="step"><span class="k">Step 2</span><h4>Facts, each with its sentence</h4><p>The model extracts 25 facts, each with the exact sentence it came from. Our software finds that sentence in the filing: 96.7% are confirmed, and the rest count as missing.</p></div>
+      <div class="step"><span class="k">Step 3</span><h4>19 screening factors</h4><p>Fixed rules turn the facts into 3 severe red flags, 7 moderate red flags and 9 quality factors, each drawn from published research.</p></div>
+      <div class="step"><span class="k">Step 4</span><h4>Score</h4><p>Fixed thresholds, set without using outcomes, turn the factors into a score:</p><div class="tiers"><span class="pill t-FOCUS">Focus</span><span class="pill t-WATCH">Watch</span><span class="pill t-AVOID">Avoid</span></div></div>
+    </div>
+    <details class="more"><summary>Show details</summary><div class="body">
+      <ul>
+        <li><b>Thresholds.</b> <span id="tierRule">Avoid = any severe red flag, three or more moderate red flags, or two moderate red flags with at most two quality factors. Focus = no severe red flag, at most one moderate red flag, at least four quality factors, and at least 70% of the facts found in the filing. Watch = everything else, including names with too little information to decide.</span></li>
+        <li><b>Judgment.</b> Two factors use the model’s 1-to-5 rating of a copy of the filing with the company names removed: the parent’s motivation for the spinoff and management incentives.</li>
+        <li><b>Memory check.</b> Separately, the model is asked what it remembers about the stock, with no filing in front of it. The answer is stored and never used as an input.</li>
+        <li><b>Missing facts.</b> A factor whose facts are missing is not triggered; each report lists what could not be decided.</li>
+        <li><b>Locked.</b> The rules, the instructions to the model and the model version are fingerprinted; a scoring run refuses to start if any of them changes.</li>
+        <li>We also tested statistical and machine-learning models; none beat chance, which is why the final screen uses fixed rules.</li>
+      </ul>
+    </div></details>
+    <p class="src"><b>Source:</b> SEC EDGAR filings; Vasconomics model.</p>
+  </figure>
+  <figure class="exhibit" id="ex3" aria-labelledby="t-ex3">
+    <div class="ex-top"><span class="ex-no">Exhibit 3</span><span class="period" data-p="design">Design sample 2015–2026</span><span class="period" data-p="holdout">Earlier holdout 2010–2014</span></div>
+    <h3 id="t-ex3">The 19 screening factors, what each measures, and how often it is triggered</h3>
+    <div class="chart" data-loading></div>
+    <details class="more"><summary>Show details</summary><div class="body" id="ex3-details"></div></details>
+    <p class="src"><b>Source:</b> SEC EDGAR filings; Vasconomics model (182 design-sample names; 87 names of the earlier holdout).</p>
+  </figure>
+</section>
+
+<!-- 4 Timing: when to buy and when to sell -->
+<section class="chapter" id="timing" aria-labelledby="h-timing">
+  <div class="ch-head"><span class="eyebrow">Chapter 4</span><h2 id="h-timing">Timing: when to buy and when to sell</h2></div>
+  <div class="takeaway">
+    <h3>Takeaway</h3>
+    <ul>
+      <li>On average, spinoffs dip in their first week — mostly the weaker ones — while the better names hold up. Five days in, Avoid names were <span data-h="path_day5.AVOID" data-f="pp">−9.1 pp</span> behind SPY on average and Focus names <span data-h="path_day5.FOCUS" data-f="pp">+1.8 pp</span> ahead.</li>
+      <li>Buying at the fifth close instead of the first added <span data-h="day5_spy.value" data-f="pp">+3.7 pp</span> of 12-month return over SPY on average (95% range <span data-h="day5_spy.ci_low" data-f="r1">1.1</span> to <span data-h="day5_spy.ci_high" data-f="r1">6.3</span> pp). This is from the design years; choosing the rule year by year, using only earlier spinoffs, did not confirm it.</li>
+      <li><b>Sell within about a year.</b> Holding spinoffs for two years instead of one lowered returns for every book; most spinoffs drift behind the market over time, and the gains come from a few winners. Neither six nor twelve months was consistently better. The official books keep the 12-month exit; these runs were chosen after the results were seen.</li>
+    </ul>
+    <details class="more"><summary>Show the numbers</summary><div class="body">
+      <p><b>Annualised return of the long-only books by exit, 2010–2026</b> (SPY: <span data-h="holding.books.full.12m.spy.ann" data-f="pct">14.2%</span> a year).</p>
+      <table>
+        <thead><tr><th>Book</th><th>Sell after 6 months</th><th>12 months (official)</th><th>24 months</th></tr></thead>
+        <tbody>
+          <tr><td>Focus + Watch</td><td><span data-h="holding.books.full.6m.long_focus_watch.ann" data-f="pct">17.8%</span></td><td><span data-h="holding.books.full.12m.long_focus_watch.ann" data-f="pct">16.0%</span></td><td><span data-h="holding.books.full.24m.long_focus_watch.ann" data-f="pct">10.6%</span></td></tr>
+          <tr><td>All spinoffs, equal weight</td><td><span data-h="holding.books.full.6m.ew_all.ann" data-f="pct">12.5%</span></td><td><span data-h="holding.books.full.12m.ew_all.ann" data-f="pct">15.7%</span></td><td><span data-h="holding.books.full.24m.ew_all.ann" data-f="pct">11.1%</span></td></tr>
+        </tbody>
+      </table>
+      <p><b>Excess return over SPY, all spinoffs, 24 months after listing:</b> the median name trailed SPY by <span data-h="holding.paths.design.24m.ALL.median" data-f="pp">−22.2 pp</span> (average <span data-h="holding.paths.design.24m.ALL.mean" data-f="pp">−3.9 pp</span>, <span data-h="holding.paths.design.24m.ALL.n" data-f="int">156</span> names, 2015–2026) and by <span data-h="holding.paths.holdout.24m.ALL.median" data-f="pp">−2.3 pp</span> (average <span data-h="holding.paths.holdout.24m.ALL.mean" data-f="pp">+8.7 pp</span>, <span data-h="holding.paths.holdout.24m.ALL.n" data-f="int">33</span> names, 2010–2014). The average sits well above the median because a few large winners lift it. Per-name figures are available for the two periods separately, not for the full record.</p>
+    </div></details>
+  </div>
+  <figure class="exhibit" id="ex6" aria-labelledby="t-ex6">
+    <div class="ex-top"><span class="ex-no">Exhibit 4</span><span class="period" data-p="design">Design sample 2015–2026</span></div>
+    <h3 id="t-ex6">Avoid names drop in the first week and never recover; Focus names hold level, then rise</h3>
+    <div class="legend" id="ex6-legend"></div>
+    <div class="chart" id="ex6a" data-loading></div>
+    <div class="grid-2">
+      <div class="sub-ex">
+        <h4>Entry rule vs buying at the first close</h4>
+        <p class="note1">Average gain in 12-month return over SPY from waiting, with its 95% range.</p>
+        <div class="chart" id="ex6b"></div>
+        <dl class="rule-legend" id="ex6-rules"></dl>
+      </div>
+      <div class="sub-ex">
+        <h4>When does the trough come?</h4>
+        <p class="note1">The trough is the day a spinoff’s return relative to SPY reaches its lowest point in the first 90 trading days.</p>
+        <div class="chart" id="ex6c"></div>
+      </div>
+    </div>
+    <details class="more"><summary>Show details</summary><div class="body" id="ex6-details"></div></details>
+    <p class="src"><b>Source:</b> SEC EDGAR filings; prices from Yahoo Finance, Investing.com and Tiingo; Vasconomics calculations.</p>
+  </figure>
+  <div class="context">
+    <h3>How long does the spinoff effect last?</h3>
+    <p>Academic studies of the 1990s (Cusatis, Miles and Woolridge 1993; Desai and Jain 1999) measured spinoff outperformance over the first two to three years after listing, with no sign that it lasts indefinitely. In our data the median spinoff fell further behind SPY the longer it was held, from <span data-h="holding.paths.design.3m.ALL.median" data-f="pp">−3.4 pp</span> at three months to <span data-h="holding.paths.design.24m.ALL.median" data-f="pp">−22.2 pp</span> at two years (2015–2026), and over 2010–2026 a 24-month exit gave every long-only book a lower return than the 12-month one (Focus + Watch <span data-h="holding.books.full.24m.long_focus_watch.ann" data-f="pct">10.6%</span> a year against <span data-h="holding.books.full.12m.long_focus_watch.ann" data-f="pct">16.0%</span>). The official books keep the 12-month exit.</p>
+  </div>
+  <figure class="exhibit" id="ex15" aria-labelledby="t-ex15">
+    <div class="ex-top"><span class="ex-no">Exhibit 5</span><span class="period" data-p="design">Design sample 2015–2026</span><span class="period" data-p="holdout">Earlier holdout 2010–2014</span><span class="post-tag">Chosen after the results were seen; descriptive</span></div>
+    <h3 id="t-ex15">How long to hold</h3>
+    <div class="ctl-row"><span class="lbl">Period</span><div class="seg" id="ex15-period" role="group" aria-label="Period for exhibit 5"></div></div>
+    <div class="legend" id="ex15-legend"></div>
+    <div class="grid-2">
+      <div class="sub-ex"><h4>Median excess return over SPY</h4><div class="chart" id="ex15a" data-loading></div></div>
+      <div class="sub-ex"><h4>Average excess return over SPY</h4><div class="chart" id="ex15b" data-loading></div></div>
+    </div>
+    <p class="note1">Excess return over SPY from the first close, by score, 3 to 24 months after listing. Table: median / average, and the number of names at each horizon. Names that were delisted or acquired are measured to their last price.</p>
+    <div id="ex15-table"></div>
+    <details class="more"><summary>Show details</summary><div class="body" id="ex15-details"></div></details>
+    <p class="src"><b>Source:</b> SEC EDGAR filings; prices from Yahoo Finance, Investing.com and Tiingo; Vasconomics calculations.</p>
+  </figure>
+  <figure class="exhibit" id="ex16" aria-labelledby="t-ex16">
+    <div class="ex-top"><span class="ex-no">Exhibit 6</span><span class="period" data-p="design">Design sample 2015–2026</span><span class="period" data-p="holdout">Earlier holdout 2010–2014</span><span class="period" data-p="full">Full record 2010–2026</span><span class="post-tag">Chosen after the results were seen; descriptive</span></div>
+    <h3 id="t-ex16">Selling after 6, 12 or 24 months: the long-only books against SPY and CSD</h3>
+    <p class="note1">The long-only books run again with every rule unchanged except the exit: day-5 entry, equal weights, the same costs and universe. The official books sell after 12 months (highlighted). Benchmarks cover the same dates as each run.</p>
+    <div class="ctl-row"><span class="lbl">Period</span><div class="seg" id="ex16-period" role="group" aria-label="Period for exhibit 6"></div></div>
+    <div class="chart" id="ex16t" data-loading></div>
+    <details class="more"><summary>Show details</summary><div class="body" id="ex16-details"></div></details>
+    <p class="src"><b>Source:</b> SEC EDGAR filings; prices from Yahoo Finance, Investing.com and Tiingo; T-bill rates from FRED; Vasconomics calculations.</p>
+  </figure>
+</section>
+
+<!-- 5 Red flags and failure -->
+<section class="chapter" id="red-flags" aria-labelledby="h-rf">
+  <div class="ch-head"><span class="eyebrow">Chapter 5</span><h2 id="h-rf">Red flags and failure</h2></div>
+  <div class="takeaway">
+    <h3>Takeaway</h3>
+    <ul>
+      <li>No Focus spinoff failed within three years in either period. Avoid names failed most often in both periods: <span data-h="holdout_failure.amendment19.avoid_failed" data-f="int">3</span> of <span data-h="holdout_failure.amendment19.avoid_n" data-f="int">23</span> in the earlier holdout (2010–2014), against none of the other <span data-h="holdout_failure.amendment19.others_n" data-f="int">54</span>, and <span data-h="design_failure.amendment20.avoid_failed" data-f="int">1</span> of <span data-h="design_failure.amendment20.avoid_n" data-f="int">35</span> in the design sample (2015–2026), against <span data-h="design_failure.amendment20.others_failed" data-f="int">1</span> of <span data-h="design_failure.amendment20.others_n" data-f="int">99</span>.</li>
+      <li>An automated reading of SEC filings first counted <span data-h="holdout_failure.registered.avoid_failed" data-f="int">7</span> of <span data-h="holdout_failure.registered.avoid_n" data-f="int">23</span> red-flagged names in 2010–2014 as failures. Checking each filing showed <span data-h="holdout_avoid_unfailed_by_check" data-f="int">4</span> were not: three were earlier bankruptcies of a parent or predecessor, recounted in the spinoff’s own filings, and one deregistered a retirement-plan interest, not the shares. That leaves 3. The check was made after the results were seen.</li>
+      <li>Returns told a different story outside the design years: at twelve months the median Avoid name in 2010–2014 beat SPY by <span data-h="holdout_avoid_median_12m" data-f="pp">+26.0 pp</span> (six names), and Focus lagged. Red flags are a risk filter, not a return forecast.</li>
+    </ul>
+  </div>
+  <figure class="exhibit" id="ex7" aria-labelledby="t-ex7">
+    <div class="ex-top"><span class="ex-no">Exhibit 7</span><span class="period" data-p="design">Design sample 2015–2026</span><span class="period" data-p="holdout">Earlier holdout 2010–2014</span><span class="period" data-p="full">Both periods combined</span></div>
+    <h3 id="t-ex7">No Focus spinoff failed within three years in either period; Avoid names failed most often in both (3 of 23 and 1 of 35)</h3>
+    <p class="note1">Share of spinoffs that failed within three years of listing, by score, after each filing was checked. In 2015–2026 only names whose three years have passed are counted.</p>
+    <div class="ex7-panels" data-loading></div>
+    <details class="more"><summary>Show details: the automated and checked counts</summary><div class="body" id="ex7-details"></div></details>
+    <p class="src"><b>Source:</b> SEC EDGAR filings; Vasconomics model and calculations.</p>
+  </figure>
+</section>
+
+<!-- 6 Strategy performance -->
+<section class="chapter" id="performance" aria-labelledby="h-perf">
+  <div class="ch-head"><span class="eyebrow">Chapter 6</span><h2 id="h-perf">Strategy performance</h2></div>
+  <div class="takeaway">
+    <h3>Takeaway</h3>
+    <ul>
+      <li>Over 2010–2026 the spinoff books beat SPY, with more risk: Focus + Watch returned <span data-h="full_record.long_focus_watch.ann" data-f="pct">16.0%</span> a year against <span data-h="full_record.spy.ann" data-f="pct">14.2%</span> (half of the period was used to build the rules).</li>
+      <li>Focus alone beat SPY in 2015–2026 (<span data-h="long_focus_ann.design" data-f="pct">17.5%</span> against <span data-h="spy_ann.design" data-f="pct">13.7%</span> a year), the years the rules were built on, and lost to it in 2010–2014 (<span data-h="long_focus_ann.holdout" data-f="pct">−1.9%</span> against <span data-h="spy_ann.holdout" data-f="pct">13.1%</span>). Over 2010–2026 it returned <span data-h="long_focus_ann.full" data-f="pct">11.5%</span> a year, against <span data-h="spy_ann.full" data-f="pct">14.2%</span> for SPY and <span data-h="csd_ann.full" data-f="pct">12.9%</span> for the spinoff ETF CSD.</li>
+      <li>Long-short books lost in both periods and fell as much as <span data-h="ls_focus_avoid_maxdd.design" data-f="pct0">84%</span> and <span data-h="ls_focus_avoid_maxdd.holdout" data-f="pct0">77%</span> from their peaks. Shorting the flagged names did not pay.</li>
+      <li>Holdings are thin: in 2010–2014 the Focus book held a median of <span data-h="holdout_focus_median_holdings" data-f="int">1</span> stock.</li>
+    </ul>
+  </div>
+  <p class="bridge">From single spinoffs to portfolios: first, how each name did in its first twelve months; then the books that hold them.</p>
+  <figure class="exhibit" id="ex8" aria-labelledby="t-ex8">
+    <div class="ex-top"><span class="ex-no">Exhibit 8</span><span class="period" data-p="design">Design sample 2015–2026</span><span class="period" data-p="holdout">Earlier holdout 2010–2014</span></div>
+    <h3 id="t-ex8">Twelve-month returns did not carry over: Focus led in the design years and lagged in 2010–2014</h3>
+    <div class="legend" id="ex8-legend"></div>
+    <div class="chart" data-loading></div>
+    <details class="more"><summary>Show details</summary><div class="body" id="ex8-details"></div></details>
+    <p class="src"><b>Source:</b> SEC EDGAR filings; prices from Yahoo Finance, Investing.com and Tiingo; Vasconomics calculations.</p>
+  </figure>
+  <p class="pf-exit small">The official books sell each position 12 months after buying it; exits after 6 and 24 months are in the <a href="#timing">timing chapter</a> (exhibit 6).</p>
+  <div class="sticky-ctl">
+    <div class="ctl-row"><span class="lbl">Period</span><div class="seg" id="pf-period" role="group" aria-label="Period for exhibits 9 to 12"></div></div>
+  </div>
+  <div class="banner" id="pf-banner"></div>
+  <figure class="exhibit" id="ex9" aria-labelledby="t-ex9">
+    <div class="ex-top"><span class="ex-no">Exhibit 9a</span><span class="pf-chip"></span></div>
+    <h3 id="t-ex9">Growth of $100: long-only books against SPY and the spinoff ETF CSD</h3>
+    <p class="note1" id="ex9-note"></p>
+    <div class="legend" id="ex9-legend"></div>
+    <div class="chart" data-loading></div>
+    <p class="src"><b>Source:</b> SEC EDGAR filings; prices from Yahoo Finance, Investing.com and Tiingo; T-bill rates from FRED; Vasconomics calculations.</p>
+  </figure>
+  <figure class="exhibit" id="ex9b" aria-labelledby="t-ex9b">
+    <div class="ex-top"><span class="ex-no">Exhibit 9b</span><span class="pf-chip"></span></div>
+    <h3 id="t-ex9b">Growth of $100: long-short books against the long-short equity ETF FTLS and T-bills</h3>
+    <p class="note1" id="ex9b-note"></p>
+    <div class="legend" id="ex9b-legend"></div>
+    <div class="chart" data-loading></div>
+    <p class="src"><b>Source:</b> SEC EDGAR filings; prices from Yahoo Finance, Investing.com and Tiingo; T-bill rates from FRED; Vasconomics calculations.</p>
+  </figure>
+  <figure class="exhibit" id="ex10" aria-labelledby="t-ex10">
+    <div class="ex-top"><span class="ex-no">Exhibit 10</span><span class="pf-chip"></span></div>
+    <h3 id="t-ex10">More risk than SPY for less Sharpe in most books</h3>
+    <p class="note1">Annualised return against annualised volatility; S = Sharpe ratio over 3-month T-bills. Circles: long-only books; squares: long-short books; diamonds: benchmarks.</p>
+    <div class="chart" data-loading></div>
+    <p class="src"><b>Source:</b> SEC EDGAR filings; prices from Yahoo Finance, Investing.com and Tiingo; T-bill rates from FRED; Vasconomics calculations.</p>
+  </figure>
+  <figure class="exhibit" id="ex11" aria-labelledby="t-ex11">
+    <div class="ex-top"><span class="ex-no">Exhibit 11a</span><span class="pf-chip"></span></div>
+    <h3 id="t-ex11">Performance of the long-only books against SPY and CSD</h3>
+    <div class="chart"></div>
+    <p class="src"><b>Source:</b> SEC EDGAR filings; prices from Yahoo Finance, Investing.com and Tiingo; T-bill rates from FRED; Vasconomics calculations.</p>
+  </figure>
+  <figure class="exhibit" id="ex11b" aria-labelledby="t-ex11b">
+    <div class="ex-top"><span class="ex-no">Exhibit 11b</span><span class="pf-chip"></span></div>
+    <h3 id="t-ex11b">Performance of the long-short books against FTLS and T-bills</h3>
+    <div class="chart"></div>
+    <details class="more"><summary>Show details</summary><div class="body" id="ex11-details"></div></details>
+    <p class="src"><b>Source:</b> SEC EDGAR filings; prices from Yahoo Finance, Investing.com and Tiingo; T-bill rates from FRED; Vasconomics calculations.</p>
+  </figure>
+  <figure class="exhibit" id="ex13" aria-labelledby="t-ex13">
+    <div class="ex-top"><span class="ex-no">Exhibit 12</span><span class="pf-chip"></span></div>
+    <h3 id="t-ex13">Holdings over time: Focus alone is often one or two stocks; adding Watch broadens the book</h3>
+    <div class="legend" id="ex13-legend"></div>
+    <div class="chart" data-loading></div>
+    <p class="src"><b>Source:</b> SEC EDGAR filings; prices from Yahoo Finance, Investing.com and Tiingo; Vasconomics calculations.</p>
+  </figure>
+  <figure class="exhibit" id="ex12" aria-labelledby="t-ex12">
+    <div class="ex-top"><span class="ex-no">Exhibit 13</span><span class="period" data-p="full">Full record 2010–2026</span></div>
+    <h3 id="t-ex12">Drawdowns of every strategy, 2010–2026</h3>
+    <p class="note1" id="ex12-note">Fall from the previous peak, month by month, over the full record. This exhibit does not change with the period tabs.</p>
+    <div class="legend" id="ex12-legend"></div>
+    <div class="chart" data-loading></div>
+    <p class="src"><b>Source:</b> SEC EDGAR filings; prices from Yahoo Finance, Investing.com and Tiingo; T-bill rates from FRED; Vasconomics calculations.</p>
+  </figure>
+</section>
+
+
+<!-- Methods and disclosures -->
+<section class="chapter" id="methods" aria-labelledby="h-methods">
+  <details class="methods" id="methodsBox">
+    <summary><span id="h-methods">Methods and disclosures</span></summary>
+    <div class="body">
+      <div class="disclosure" id="disclosure">
+        <h4>Important information</h4>
+        <p><b>Not investment advice.</b> This note describes a research screen. It is not a recommendation to buy, sell or hold any security.</p>
+        <p><b>Hypothetical performance.</b> Every portfolio result is a simulation of fixed rules as of <span id="asof3">–</span>; no money was invested. Simulated results do not reflect actual trading, taxes or market impact, and they benefit from hindsight in the years the rules were built on. Past or simulated performance is not indicative of future results.</p>
+        <p><b>Data.</b> Data as of <span id="asof2">–</span>. Filings from SEC EDGAR; prices from Yahoo Finance, Tiingo and, for some delisted companies, Investing.com; 3-month T-bill rates from FRED. Only derived returns and metrics are published, never prices. Data may contain errors. Code MIT, content CC BY 4.0.</p>
+      </div>
+      <h4>Data and sample</h4>
+      <ul>
+        <li><b>Design sample:</b> US spinoffs with a first trading day from February 2015 to August 2026 (<span data-h="n_design" data-f="int">182</span> usable names; 168 with a 12-month outcome). The rules were built on these names.</li>
+        <li><b>Earlier holdout:</b> US spinoffs with a Form 10 and a first trading day in 2010–2014, found in the SEC’s filing index before any outcome was fetched: 87 names.</li>
+        <li><b>23 more names:</b> a second search of the same SEC records found 23 further 2010–2014 spinoffs, scored with the same locked screen; with them included, <span data-h="holdout_failure_supp.amendment19.avoid_failed" data-f="int">4</span> of <span data-h="holdout_failure_supp.amendment19.avoid_n" data-f="int">31</span> Avoid names failed within three years against <span data-h="holdout_failure_supp.amendment19.others_failed" data-f="int">1</span> of the other <span data-h="holdout_failure_supp.amendment19.others_n" data-f="int">69</span>, and the Focus book returned <span data-h="holdout_supp_pf.long_focus_ann" data-f="pct">−1.0%</span> a year against <span data-h="holdout_supp_pf.spy_ann" data-f="pct">13.1%</span> for SPY.</li>
+        <li><b>Live:</b> every new US spinoff, scored within 30 days of listing (or from its Form 10 before listing, recorded as a pre-listing row) and recorded in a sealed, append-only ledger. A correction is a new entry; the first entry is never edited.</li>
+        <li><b>Returns</b> run close to close from the first trading day; a company that stops trading is measured to its last trade. Excess return = the stock’s return minus SPY’s over the same dates.</li>
+      </ul>
+      <h4>How the model works</h4>
+      <ul>
+        <li>A large language model reads each Form 10 and extracts facts. For every fact it must copy the exact sentence from the filing; our software checks that the sentence is in the filing (96.7% are confirmed; the rest count as missing).</li>
+        <li>Fixed rules turn the facts into 19 screening factors (red flags and quality factors), and fixed thresholds turn the factors into a score: Focus, Watch or Avoid. The thresholds were set without looking at returns; one was adjusted so that Focus and Avoid each hold between 15% and 30% of names.</li>
+        <li>Two factors use the model’s rating of a copy of the filing with company names removed. A separate memory check records what the model remembers about each stock; it is never an input.</li>
+        <li>The rules, the instructions to the model and the model version are fingerprinted; a scoring run refuses to start if any of them changes.</li>
+      </ul>
+      <h4>How the periods were used</h4>
+      <ul>
+        <li><b>Design sample (2015–2026):</b> where the rules were built. Results there describe the same spinoffs the rules were fitted to and overstate what a new name would show.</li>
+        <li><b>Earlier holdout (2010–2014):</b> the rules were locked before any of these filings was read, and every score was recorded and sealed with a digital fingerprint before any outcome was fetched. Still a backtest, with incomplete price histories for some delisted companies.</li>
+        <li><b>Full record (2010–2026):</b> both periods simulated in one book; a description, not a test, since half of it is the design sample.</li>
+        <li><b>Live:</b> scored before any outcome existed; the only record free of hindsight.</li>
+      </ul>
+      <h4>Rules written down before testing</h4>
+      <ul>
+        <li>The outcomes, variables, models and the rules for adopting a model were written down before any model was fitted. Every model was tested year by year, trained only on spinoffs whose outcomes were known before the test year, and compared with the same procedure run on shuffled outcomes. Results were adjusted for the number of tests run. None beat chance, which is why the final screen uses fixed rules.</li>
+        <li>The timing study fixed its entry rules in advance; none was adopted, because the five-day result did not hold up when the rule was chosen year by year.</li>
+      </ul>
+      <h4>Corrected or chosen after the results were seen</h4>
+      <ul>
+        <li><b>The failure count.</b> An automated reading of SEC filings decided which spinoffs failed. After the results were seen, each failure was checked against the filing. In 2010–2014 this removed 4 of 7 Avoid failures (three earlier bankruptcies of a parent or predecessor recounted in the spinoff’s own filings, and one deregistration of a retirement-plan interest rather than the shares). In 2015–2026 it removed Ferrari’s routine change of share registration, leaving 1 of 35 Avoid failures, and settled four unclear cases (two kinds of units, rights, and a bankruptcy filed by a counterparty) as no failure. The definition of failure did not change; the automated counts stay on record, and showing the checked counts first is a choice made after the results.</li>
+        <li><b>Portfolios.</b> The Focus + Watch books and buying on the fifth trading day were chosen after the first design-sample results were seen.</li>
+        <li><b>Combined view.</b> Pooling both periods in the failure exhibit was decided after the results; it is a description, not a test.</li>
+        <li><b>How long to hold.</b> After the results were seen we added a descriptive study: the average and median excess return over SPY by score at 3, 6, 12 and 24 months after listing, from the stored returns of each spinoff, and the long-only books run again with exits after 6 and 24 months, every other rule unchanged. It tests nothing and changes no rule: the official books keep the 12-month exit.</li>
+      </ul>
+      <h4>Portfolio rules and costs (exhibits 9 to 13)</h4>
+      <p id="pfRules" class="small"></p>
+      <ul id="pfCaveats" class="small"></ul>
+    </div>
+  </details>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>Vasco Laranjo, CFA · <a href="https://vasconomics.com">vasconomics.com</a></span></div>
+</footer>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/plot.umd.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/exhibits.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/publication.js"></script>
+</body>
+</html>

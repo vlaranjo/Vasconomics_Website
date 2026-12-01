@@ -1,0 +1,1194 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "LYLT",
+  "name": "Loyalty Ventures",
+  "registrant_name": "Loyalty Ventures Inc.",
+  "parent": "ADS",
+  "parent_ticker": "ADS",
+  "sector": "Services-Business Services, NEC",
+  "sic": 7389,
+  "filing_date": "2021-10-14",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2021-11-08"
+ },
+ "sample_status": "out-of-sample, test year 2021",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2021,
+  "selection_model": "out-of-sample, test year 2021",
+  "day90_model": "out-of-sample, test year 2021",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (58% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.430409,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 3.298902,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 537312000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -15.4,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 3.298902,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.057454,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (58% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 3.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (capital expenditure not disclosed)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.057454,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.169152,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 3.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 1205.2,
+  "ev_to_ebitda_day0": 10.6985,
+  "revenue_relative_to_parent": 0.169152,
+  "parent_retained_stake_pct": 19.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 2,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 3,
+  "n_positive": 5,
+  "missing_inputs": [
+   "F25",
+   "F16",
+   "F11",
+   "F20_capex"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 3.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 3,
+      "unit": "count: classified board, supermajority vote (66 2/3% to amend charter and bylaws), no action by written consent",
+      "period": "",
+      "status": "ok",
+      "quote": "Our board of directors will initially be classified and will be divided into three classes, each of roughly equal size.",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "ADS will vote its Loyalty Ventures common stock in the same proportion as the votes cast",
+      "section": "THE SEPARATION"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "A Transition Services Agreement;",
+      "section": "THE SEPARATION"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "TICKER may transfer all or a portion of this retained ownership interest in SPINCO to one or more of TICKER’ creditors in satisfaction of TICKER third party debt within one year of the Distribution. / We expect to incur approximately $675.0 million of new debt from the proceeds of the new term loan facility, the net proceeds of which we intend to use to fund a portion of a cash transfer of $750.0 million to TICKER",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale (management focus, capital allocation, investor choice) is generic with no concrete examples. SPINCO has no debt historically and will borrow $675M to send a $750M cash transfer to the parent for debt paydown. The parent keeps 19%, which it may hand to creditors, and the SPINCO is bound by tax restrictions. This points to a parent cash extraction and deleveraging motive. The business is not an obvious dumping ground, though revenue fell sharply and the parent controls the terms."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 7389,
+     "parent": 6141.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "currently an executive vice president at ADS and has overseen the LoyaltyOne segment since August 2019",
+      "section": "SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Strategic and Management Focus. Permit the management team of each company to focus on its own strategic priorities",
+      "section": "THE SEPARATION"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.057454
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 75075,
+      "unit": "USD thousands",
+      "period": "FY2020",
+      "status": "ok",
+      "quote": "Net income | $75,075 | $75,230 | $137,609",
+      "section": "INCOME STATEMENT (first in filing)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 216.3,
+      "unit": "USD millions",
+      "period": "FY2020",
+      "status": "ok",
+      "quote": "We generated cash flow from operating activities of $216.3 million, $105.7 million, and $65.4 million",
+      "section": "Liquidity and Capital Resources"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2458064,
+      "unit": "USD thousands",
+      "period": "December 31, 2020",
+      "status": "ok",
+      "quote": "Total assets | $2,398,640 | $2,458,064",
+      "section": "BALANCE SHEET"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.169152
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 764806,
+      "unit": "USD thousands",
+      "period": "FY2020",
+      "status": "ok",
+      "quote": "Total revenue | 764,806 | 1,033,131 | 1,068,378",
+      "section": "INCOME STATEMENT (first in filing)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 764806,
+   "unit": "USD thousands",
+   "period": "FY2020",
+   "status": "ok",
+   "quote": "Total revenue | 764,806 | 1,033,131 | 1,068,378",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 162876,
+   "unit": "USD thousands; operating income + D&A (84,935 + 28,988 depreciation and other amortization + 48,953 amortization of purchased intangibles); the filing's adjusted EBITDA is $173.4 million",
+   "period": "FY2020",
+   "status": "ok",
+   "quote": "Operating income | 84,935 | 90,577 | 145,303",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 653782,
+   "unit": "USD thousands",
+   "period": "As of June 30, 2021 (pro forma)",
+   "status": "ok",
+   "quote": "Total indebtedness (2) | — | 653,782",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 116470,
+   "unit": "USD thousands",
+   "period": "As of June 30, 2021 (pro forma)",
+   "status": "ok",
+   "quote": "Cash and equivalents (1) | $205,715 | $116,470",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 750.0,
+   "unit": "USD millions",
+   "period": "At separation",
+   "status": "ok",
+   "quote": "fund a portion of a cash transfer of $750.0 million to ADS as part of the Restructuring",
+   "section": "THE SEPARATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 24556172,
+   "unit": "shares",
+   "period": "At distribution (pro forma)",
+   "status": "ok",
+   "quote": "24,556,172 shares issued and outstanding, pro forma",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 19,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "ADS will retain a 19% ownership interest in Loyalty Ventures.",
+   "section": "THE SEPARATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 75075,
+   "unit": "USD thousands",
+   "period": "FY2020",
+   "status": "ok",
+   "quote": "Net income | $75,075 | $75,230 | $137,609",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 216.3,
+   "unit": "USD millions",
+   "period": "FY2020",
+   "status": "ok",
+   "quote": "We generated cash flow from operating activities of $216.3 million, $105.7 million, and $65.4 million",
+   "section": "Liquidity and Capital Resources",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 2458064,
+   "unit": "USD thousands",
+   "period": "December 31, 2020",
+   "status": "ok",
+   "quote": "Total assets | $2,398,640 | $2,458,064",
+   "section": "BALANCE SHEET",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -15.4,
+   "unit": "% CAGR (764,806 / 1,068,378)",
+   "period": "FY2018-FY2020",
+   "status": "ok",
+   "quote": "Total revenue | 764,806 | 1,033,131 | 1,068,378",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "currently an executive vice president at ADS and has overseen the LoyaltyOne segment since August 2019",
+   "section": "SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Expected post-distribution",
+   "status": "ok",
+   "quote": "All directors and officers as a group (ten persons) | 19,625 | * |",
+   "section": "OWNERSHIP OF COMMON STOCK BY CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 3,
+   "unit": "count: classified board, supermajority vote (66 2/3% to amend charter and bylaws), no action by written consent",
+   "period": "",
+   "status": "ok",
+   "quote": "Our board of directors will initially be classified and will be divided into three classes, each of roughly equal size.",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "ADS will vote its Loyalty Ventures common stock in the same proportion as the votes cast",
+   "section": "THE SEPARATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Strategic and Management Focus. Permit the management team of each company to focus on its own strategic priorities",
+   "section": "THE SEPARATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "A Transition Services Agreement;",
+   "section": "THE SEPARATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "conditioned upon the receipt of a private letter ruling from the IRS",
+   "section": "THE SEPARATION",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale (management focus, capital allocation, investor choice) is generic with no concrete examples. SPINCO has no debt historically and will borrow $675M to send a $750M cash transfer to the parent for debt paydown. The parent keeps 19%, which it may hand to creditors, and the SPINCO is bound by tax restrictions. This points to a parent cash extraction and deleveraging motive. The business is not an obvious dumping ground, though revenue fell sharply and the parent controls the terms."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "Divisional insiders lead: the segment heads have long tenure, and the CEO has overseen the segment for a few years. However, the CEO is a near-retirement parent executive with no equity grants and a discretionary $1.3M cash bonus, so his pay is cash-heavy. The other executives' equity is parent stock tied to parent EBT, with nothing spinco-specific and no founders' grants disclosed. Severance is modest, at 100% of salary for executive 3. The result is a mixed to below-average alignment."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "There are real advantages: a coalition program with about two-thirds of Canadian households, long sponsor tenure, category exclusivity and positive profits. Against that, revenue is down 26% in FY-1 and down 6% in the first half of FY0 (partly COVID and a divestiture), and operating income is falling. Customer concentration is high, with the top 10 at 55% and Bank of Montreal at 15%, whose contract expires in FY+2. BrandLoyalty has short contracts and is exposed to supply chains. Standalone costs and transition services add dependence on the parent. Overall it is a mid-quality business with COVID-depressed results."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "exited",
+  "exit_type": "bankrupt",
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -48.329258,
+   "excess_vs_spy_pp": -44.492867,
+   "excess_vs_spin_off_etf_pp": -41.72621,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -79.767726,
+   "excess_vs_spy_pp": -64.874246,
+   "excess_vs_spin_off_etf_pp": -63.267802,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -96.719641,
+   "excess_vs_spy_pp": -78.181695,
+   "excess_vs_spin_off_etf_pp": -77.55695,
+   "excess_vs_sector_etf_pp": -87.45258,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "stopped trading (measured to its last price)",
+   "return_pct": -99.979625,
+   "excess_vs_spy_pp": -92.488101,
+   "excess_vs_spin_off_etf_pp": -86.573433,
+   "excess_vs_sector_etf_pp": -96.516174,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -89.322831,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "exited",
+    "excess_vs_spy_pp": -97.536326,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLI",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 2,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 3.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 3,
+      "unit": "count: classified board, supermajority vote (66 2/3% to amend charter and bylaws), no action by written consent",
+      "period": "",
+      "status": "ok",
+      "quote": "Our board of directors will initially be classified and will be divided into three classes, each of roughly equal size.",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "ADS will vote its Loyalty Ventures common stock in the same proportion as the votes cast",
+      "section": "THE SEPARATION"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "A Transition Services Agreement;",
+      "section": "THE SEPARATION"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "TICKER may transfer all or a portion of this retained ownership interest in SPINCO to one or more of TICKER’ creditors in satisfaction of TICKER third party debt within one year of the Distribution. / We expect to incur approximately $675.0 million of new debt from the proceeds of the new term loan facility, the net proceeds of which we intend to use to fund a portion of a cash transfer of $750.0 million to TICKER",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale (management focus, capital allocation, investor choice) is generic with no concrete examples. SPINCO has no debt historically and will borrow $675M to send a $750M cash transfer to the parent for debt paydown. The parent keeps 19%, which it may hand to creditors, and the SPINCO is bound by tax restrictions. This points to a parent cash extraction and deleveraging motive. The business is not an obvious dumping ground, though revenue fell sharply and the parent controls the terms."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 7389,
+     "parent": 6141.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "currently an executive vice president at ADS and has overseen the LoyaltyOne segment since August 2019",
+      "section": "SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Strategic and Management Focus. Permit the management team of each company to focus on its own strategic priorities",
+      "section": "THE SEPARATION"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.057454
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 75075,
+      "unit": "USD thousands",
+      "period": "FY2020",
+      "status": "ok",
+      "quote": "Net income | $75,075 | $75,230 | $137,609",
+      "section": "INCOME STATEMENT (first in filing)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 216.3,
+      "unit": "USD millions",
+      "period": "FY2020",
+      "status": "ok",
+      "quote": "We generated cash flow from operating activities of $216.3 million, $105.7 million, and $65.4 million",
+      "section": "Liquidity and Capital Resources"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2458064,
+      "unit": "USD thousands",
+      "period": "December 31, 2020",
+      "status": "ok",
+      "quote": "Total assets | $2,398,640 | $2,458,064",
+      "section": "BALANCE SHEET"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.169152
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 764806,
+      "unit": "USD thousands",
+      "period": "FY2020",
+      "status": "ok",
+      "quote": "Total revenue | 764,806 | 1,033,131 | 1,068,378",
+      "section": "INCOME STATEMENT (first in filing)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 2,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M4",
+   "M7",
+   "P1",
+   "P2",
+   "P4",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (58% of it)"
+    ]
+   }
+  ]
+ }
+}

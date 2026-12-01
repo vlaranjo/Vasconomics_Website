@@ -1,0 +1,197 @@
+{
+ "pack_version": "1",
+ "as_of": "2026-12-01",
+ "disclaimer": "A research screen and evidence card, not a validated BUY model and not investment advice. The screen tiers and the red-flag status are in-sample for the historical names; a red flag means high risk, not \"ignore\". Only the forward ledger is a clean test.",
+ "counts": {
+  "spinoffs": 185,
+  "by_section": {
+   "upcoming": 2,
+   "recent": 14,
+   "hist_12_24": 12,
+   "hist_24plus": 157
+  },
+  "by_source": {
+   "panel": 182,
+   "ledger": 1,
+   "prelisting": 2,
+   "provisional": 0
+  },
+  "by_tier": {
+   "FOCUS": 35,
+   "WATCH": 97,
+   "AVOID": 53
+  },
+  "by_red_flag_status": {
+   "SEVERE": 23,
+   "ELEVATED": 9,
+   "NONE_FOUND": 7,
+   "NOT_FULLY_CHECKED": 146
+  }
+ },
+ "tier_labels": {
+  "FOCUS": "Focus",
+  "WATCH": "Watch",
+  "AVOID": "High risk: red flags found"
+ },
+ "red_flag_status_labels": {
+  "SEVERE": "High risk: red flags found",
+  "ELEVATED": "Elevated risk: warning flags found",
+  "NONE_FOUND": "No red flags found (every check decided)",
+  "NOT_FULLY_CHECKED": "Not fully checked"
+ },
+ "what_the_evidence_supports": {
+  "title": "What the evidence supports",
+  "points": [
+   "No fitted model has shown skill at picking winners. With outcome leakage removed, four model specifications scored a within-year AUC of 0.51 to 0.56 out of sample, inside the range that shuffled outcomes produce (0.38 to 0.62).",
+   "Red flags marked deeper losses. In the historical panel (in-sample) the 23 names with a severe flag trailed the S&P 500 by a median of 44.7 pp over 12 months, against 9.1 pp for all spinoffs. Their chance of beating the market was not lower than that of the other names the old screen marked AVOID (30% against 31%).",
+   "A red flag means high risk, not \"ignore\": five of the ten best 12-month results in the panel came from names the old screen marked AVOID.",
+   "Red-flag status v2 has not been tested against outcomes. Its only clean test is the forward ledger, which is too short to say anything yet."
+  ],
+  "note": "every number is from the 182-name historical panel and is in-sample"
+ },
+ "entry_note": "In the historical panel (in-sample), entering five trading days after listing beat entering at the first close by 3.8 pp of 12-month excess return on average (registered test, adjusted p 0.011). A separate test of choosing an entry rule year by year did not confirm it (p 0.19), so no entry rule is adopted. It is an average effect, mostly from weak spinoffs being marked down in the first week. The ledger measures every return from the first trading day's close.",
+ "not_shown": "Shadow-model percentiles and the day-90 class are no longer published (owner decision of 14 November 2026): neither model showed skill out of sample. They are still written to the ledger.",
+ "headline": {
+  "success_rate_vs_spy": {
+   "12m": {
+    "all names": {
+     "success_rate": 0.404762,
+     "n": 168,
+     "median_excess_pp": -9.149614
+    },
+    "focus": {
+     "success_rate": 0.62069,
+     "n": 29,
+     "median_excess_pp": 6.461934
+    },
+    "watch": {
+     "success_rate": 0.390805,
+     "n": 87,
+     "median_excess_pp": -7.417685
+    },
+    "avoid": {
+     "success_rate": 0.307692,
+     "n": 52,
+     "median_excess_pp": -25.389741
+    }
+   },
+   "24m": {
+    "all names": {
+     "success_rate": 0.34,
+     "n": 150,
+     "median_excess_pp": -22.152656
+    },
+    "focus": {
+     "success_rate": 0.4,
+     "n": 25,
+     "median_excess_pp": -7.550397
+    },
+    "watch": {
+     "success_rate": 0.358025,
+     "n": 81,
+     "median_excess_pp": -17.166047
+    },
+    "avoid": {
+     "success_rate": 0.272727,
+     "n": 44,
+     "median_excess_pp": -49.699416
+    }
+   }
+  },
+  "focus_minus_avoid_median_excess_pp": {
+   "SPY": {
+    "12m": {
+     "spread_pp": 31.851675,
+     "ci_low_pp": 13.545557,
+     "ci_high_pp": 56.579474,
+     "n_focus": 29,
+     "n_avoid": 52
+    },
+    "24m": {
+     "spread_pp": 42.149019,
+     "ci_low_pp": 9.640725,
+     "ci_high_pp": 78.375262,
+     "n_focus": 25,
+     "n_avoid": 44
+    }
+   },
+   "Invesco S&P Spin-Off ETF (CSD)": {
+    "12m": {
+     "spread_pp": 25.848119,
+     "ci_low_pp": 5.377085,
+     "ci_high_pp": 61.690379,
+     "n_focus": 29,
+     "n_avoid": 52
+    },
+    "24m": {
+     "spread_pp": 39.433347,
+     "ci_low_pp": 1.004759,
+     "ci_high_pp": 72.064248,
+     "n_focus": 25,
+     "n_avoid": 44
+    }
+   },
+   "Sector ETF": {
+    "12m": {
+     "spread_pp": 29.743097,
+     "ci_low_pp": 13.665791,
+     "ci_high_pp": 51.458914,
+     "n_focus": 29,
+     "n_avoid": 52
+    },
+    "24m": {
+     "spread_pp": 43.151436,
+     "ci_low_pp": 8.802199,
+     "ci_high_pp": 75.810621,
+     "n_focus": 25,
+     "n_avoid": 44
+    }
+   }
+  }
+ },
+ "versions": {
+  "screen_spec": "1.0",
+  "screen_rules_hash": "629c9beca0fe7c90a61822eab762315fcfe36f84c64da5d0463295c1fb9b2086",
+  "extraction_model": "claude-sonnet-5-5",
+  "red_flag_status_spec": "2.1",
+  "red_flag_status_hash": "c77c5fad1619e18f1e8b99cf4654ae92bd35c4a3a5e72ce9cd21f66295d20219",
+  "platform": "3.1.0",
+  "returns_convention": "excess = stock return minus benchmark return over the same two dates, percentage points; success = raw return above zero and excess above zero"
+ },
+ "studies": [
+  "base_rate",
+  "benchmarks",
+  "coefficients",
+  "day90_model",
+  "entry_timing",
+  "headline_results",
+  "model_contest",
+  "sample",
+  "screen_tiers",
+  "sector_map",
+  "trough_timing",
+  "variables_vs_outcomes"
+ ],
+ "factsheet": {
+  "published": false,
+  "waits_for": [
+   "live"
+  ],
+  "note": "The portfolio factsheet is published once all three periods are computed (pre-registration, Amendment 14, item 10), so the in-sample period is never the only result on show. Waiting for: Live."
+ },
+ "publication": {
+  "files": [
+   "database.json",
+   "exhibits.json",
+   "headline.json",
+   "portfolio.json"
+  ],
+  "holdout_reports": 110,
+  "database_rows": 295,
+  "holdout_published_without_detail": []
+ },
+ "notes": [
+  "Returns and excess returns only: no price or volume series are published.",
+  "Running returns (recent and 12-24 month sections) end at the latest date on which the stock and all three benchmarks have a close."
+ ]
+}

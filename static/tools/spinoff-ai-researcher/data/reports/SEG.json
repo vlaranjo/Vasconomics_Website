@@ -1,0 +1,1081 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "SEG",
+  "name": "Seaport Entertainment",
+  "registrant_name": "Seaport Entertainment Group Inc.",
+  "parent": "Howard Hughes",
+  "parent_ticker": "HHH",
+  "sector": "Services-Miscellaneous Amusement & Recreation",
+  "sic": 7990,
+  "filing_date": "2024-07-23",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2024-07-31"
+ },
+ "sample_status": "out-of-sample, test year 2024",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2024,
+  "selection_model": "out-of-sample, test year 2024",
+  "day90_model": "out-of-sample, test year 2024",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "SEVERE",
+  "label": "High risk: red flags found",
+  "stage": "first trading day",
+  "severe_found": [
+   "Going concern / material weakness"
+  ],
+  "warning_found": [],
+  "not_decided": [
+   "High accruals"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "High accruals: Accruals: not available (operating cash flow not disclosed)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 3,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": [
+     {
+      "fact": "Going concern or material weakness",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The Company does not currently have, nor does it expect to generate from operations, adequate liquidity to fund its operations for the next twelve months.",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (54% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 0.126074,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": -89257000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 18.3,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 0.126074,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed; capital expenditure not disclosed)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.112956,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "below $300m at the first close",
+  "size_label": "below $300m at the first close",
+  "market_value_day0_musd": 175.9,
+  "ev_to_ebitda_day0": -0.122315,
+  "revenue_relative_to_parent": 0.112956,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 1,
+  "coverage": 0.684211,
+  "low_coverage": false,
+  "severe_flag": true,
+  "n_severe": 1,
+  "n_moderate": 2,
+  "n_positive": 3,
+  "missing_inputs": [
+   "D9",
+   "D5",
+   "F21",
+   "F11",
+   "F19_cfo",
+   "F20_capex"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "F25 = yes",
+    "evidence_grade": "A-",
+    "values": {
+     "F25": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Going concern or material weakness",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The Company does not currently have, nor does it expect to generate from operations, adequate liquidity to fund its operations for the next twelve months.",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "as well as a transition services agreement, a tax matters agreement and an employee matters agreement",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "Allows SPINCO to Focus on Enhancing the Value of its Existing Portfolio and to Acquire Additional Assets with a Differentiated Investment Strategy. / Historically, our portfolio has required support in the form of contributions from TICKER to fund our operations and meet our obligations, with net transfers from TICKER of $47.7 million for the quarter ended [DATE FY0] and $125.3 million and $239.6 million for the years ended [DATE FY-1] and FY-2",
+      "section": "anonymised copy of the filing",
+      "rationale": "The spinco is a cash-burning, loss-making unit (net loss of $838.1M including a $672.5M impairment, repeated parent funding of $125-240M a year, going-concern doubt). The parent keeps its core MPC business and sheds this drag, contributing only $23.4M cash. The filing does give some operating rationale (different acquisition strategy, a separate equity currency for incentives, capital market access), but the dominant pattern is offloading a problem business. The parent does not push debt onto spinco to fund a payout, and a Pershing-backstopped $175M rights offering provides capital, which softens this somewhat. Net score is low."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 7990,
+     "parent": 6798.0
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Enhanced Strategic Focus. Separating the Seaport Entertainment business into a standalone entity creates two separate companies, each focused on its distinct business strategy.",
+      "section": "THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.112956
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 115678,
+      "unit": "USD thousands",
+      "period": "FY2023 (year ended Dec 31, 2023)",
+      "status": "ok",
+      "quote": "Total revenues | 115,678 | 119,046 | 82,620",
+      "section": "INCOME STATEMENT (annual)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 115678,
+   "unit": "USD thousands",
+   "period": "FY2023 (year ended Dec 31, 2023)",
+   "status": "ok",
+   "quote": "Total revenues | 115,678 | 119,046 | 82,620",
+   "section": "INCOME STATEMENT (annual)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": -707974,
+   "unit": "USD thousands; operating income + D&A (operating loss -756,406 + D&A 48,432, D&A from income statement; includes 672,492 impairment)",
+   "period": "FY2023",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 102225,
+   "unit": "USD thousands",
+   "period": "Pro forma as of March 31, 2024",
+   "status": "ok",
+   "quote": "Total debt | 155,822 | 102,225",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 191482,
+   "unit": "USD thousands",
+   "period": "Pro forma as of March 31, 2024",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $1,955 | $191,482",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 5582637,
+   "unit": "shares",
+   "period": "At distribution (before Rights Offering), based on March 31, 2024 HHH shares",
+   "status": "ok",
+   "quote": "we expect that a total of approximately 5,582,637 shares of our common stock will be distributed by HHH",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "At distribution",
+   "status": "ok",
+   "quote": "HHH will distribute 100% of our outstanding shares of common stock to HHH stockholders on a pro rata basis",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -838065,
+   "unit": "USD thousands",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "Net loss | $(838,065) | $(111,277) | $(80,866)",
+   "section": "INCOME STATEMENT (annual)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Total assets",
+   "value": 616813,
+   "unit": "USD thousands",
+   "period": "As of December 31, 2023",
+   "status": "ok",
+   "quote": "Total assets | $614,729 | $616,813",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 18.3,
+   "unit": "%",
+   "period": "FY2021 to FY2023 CAGR (82,620 to 115,678 USD thousands)",
+   "status": "ok",
+   "quote": "Total revenues | 115,678 | 119,046 | 82,620",
+   "section": "INCOME STATEMENT (annual)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Prior to joining the Company, he served as President and Chief Operating Officer of CityCenter for MGM Resorts International",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 0,
+   "unit": "%",
+   "period": "Expected after the distribution",
+   "status": "ok",
+   "quote": "All directors and executive officers as a group (7 persons) | — | — | — | —",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "low"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Each share of common stock will be entitled to one vote on all matters submitted to a vote of stockholders.",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Enhanced Strategic Focus. Separating the Seaport Entertainment business into a standalone entity creates two separate companies, each focused on its distinct business strategy.",
+   "section": "THE SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "as well as a transition services agreement, a tax matters agreement and an employee matters agreement",
+   "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the Rights Offering backstop agreement with Pershing Square will have been duly executed and delivered by the parties thereto",
+   "section": "THE SEPARATION AND DISTRIBUTION",
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The Company does not currently have, nor does it expect to generate from operations, adequate liquidity to fund its operations for the next twelve months.",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "HHH will have received an opinion of Latham & Watkins LLP, tax counsel to HHH, regarding the qualification of the distribution",
+   "section": "THE SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The spinco is a cash-burning, loss-making unit (net loss of $838.1M including a $672.5M impairment, repeated parent funding of $125-240M a year, going-concern doubt). The parent keeps its core MPC business and sheds this drag, contributing only $23.4M cash. The filing does give some operating rationale (different acquisition strategy, a separate equity currency for incentives, capital market access), but the dominant pattern is offloading a problem business. The parent does not push debt onto spinco to fund a payout, and a Pershing-backstopped $175M rights offering provides capital, which softens this somewhat. Net score is low."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO and CFO were recruited from outside (an MGM executive and a REIT CFO), not divisional insiders. The CEO's package has a $10M spinco-specific LTI (restricted stock plus options at 100% and 150% strike, five-year cliff vest), which is a real alignment feature. Offsetting that: a $1.25M salary, a 100% target bonus, a $1M one-time cash bonus, relocation perks, a 2x salary-plus-bonus change-in-control severance, and single-trigger-style full vesting on termination without cause. The CFO's annual LTI is 50% performance-based, but the metrics are not specified as ROIC or FCF. This is a mix of decent equity alignment and outsider-heavy cash and severance terms."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 1,
+   "scale": "1 to 5",
+   "rationale": "The business is loss-making with negative operating cash flow ($50.8M in FY-1), a $709M impairment, 67% leased, a Landlord Operations Adjusted EBITDA that is negative, and a Hospitality segment whose revenue fell 23%. It is geographically concentrated, weather and seasonality driven, and reliant on the related-party JG partner for management. It has some dependence on the parent (TSA, shared services) and had been funded entirely by the parent. A few positives exist (unique assets, a growing concert series, a profitable-looking ballpark), but these are far outweighed by the structural losses and reliance on external capital."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -12.4444,
+   "excess_vs_spy_pp": -18.389179,
+   "excess_vs_spin_off_etf_pp": -21.817318,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -15.5238,
+   "excess_vs_spy_pp": -25.488691,
+   "excess_vs_spin_off_etf_pp": -33.004441,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -28.7302,
+   "excess_vs_spy_pp": -44.74683,
+   "excess_vs_spin_off_etf_pp": -42.82466,
+   "excess_vs_sector_etf_pp": -56.200788,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -14.6667,
+   "excess_vs_spy_pp": -57.731187,
+   "excess_vs_spin_off_etf_pp": -96.982225,
+   "excess_vs_sector_etf_pp": -46.974384,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -42.77112,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "immature",
+    "excess_vs_spy_pp": null,
+    "beat_spy_and_positive": null
+   }
+  },
+  "sector_etf": "XLC",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 557,
+   "return_pct": -28.412701,
+   "window_closed": true,
+   "excess_vs_spy_pp": -71.694576,
+   "excess_vs_csd_pp": -96.364291,
+   "excess_vs_sector_pp": -60.342276,
+   "sector_etf": "XLC"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 1,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 2,
+  "n_severe": 1,
+  "triggered": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "F25 = yes",
+    "evidence_grade": "A-",
+    "values": {
+     "F25": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Going concern or material weakness",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The Company does not currently have, nor does it expect to generate from operations, adequate liquidity to fund its operations for the next twelve months.",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "as well as a transition services agreement, a tax matters agreement and an employee matters agreement",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "Allows SPINCO to Focus on Enhancing the Value of its Existing Portfolio and to Acquire Additional Assets with a Differentiated Investment Strategy. / Historically, our portfolio has required support in the form of contributions from TICKER to fund our operations and meet our obligations, with net transfers from TICKER of $47.7 million for the quarter ended [DATE FY0] and $125.3 million and $239.6 million for the years ended [DATE FY-1] and FY-2",
+      "section": "anonymised copy of the filing",
+      "rationale": "The spinco is a cash-burning, loss-making unit (net loss of $838.1M including a $672.5M impairment, repeated parent funding of $125-240M a year, going-concern doubt). The parent keeps its core MPC business and sheds this drag, contributing only $23.4M cash. The filing does give some operating rationale (different acquisition strategy, a separate equity currency for incentives, capital market access), but the dominant pattern is offloading a problem business. The parent does not push debt onto spinco to fund a payout, and a Pershing-backstopped $175M rights offering provides capital, which softens this somewhat. Net score is low."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 7990,
+     "parent": 6798.0
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Enhanced Strategic Focus. Separating the Seaport Entertainment business into a standalone entity creates two separate companies, each focused on its distinct business strategy.",
+      "section": "THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.112956
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 115678,
+      "unit": "USD thousands",
+      "period": "FY2023 (year ended Dec 31, 2023)",
+      "status": "ok",
+      "quote": "Total revenues | 115,678 | 119,046 | 82,620",
+      "section": "INCOME STATEMENT (annual)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 1,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 2,
+  "n_severe": 1,
+  "triggered": [
+   "S1",
+   "M4",
+   "M7",
+   "P1",
+   "P4",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "High accruals",
+    "why": [
+     "Accruals: not available (operating cash flow not disclosed)"
+    ]
+   }
+  ]
+ }
+}

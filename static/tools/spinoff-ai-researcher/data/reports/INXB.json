@@ -1,0 +1,1012 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "INXB",
+  "name": "Inhibrx Biosciences",
+  "registrant_name": "Inhibrx Biosciences, Inc.",
+  "parent": "Inhibrx",
+  "parent_ticker": "INBX",
+  "sector": "Biological Products, (No Diagnostic Substances)",
+  "sic": 2836,
+  "filing_date": "2024-05-15",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2024-06-03",
+  "name_source": "new Inhibrix, excluding 101",
+  "parent_source": "Inhibrix"
+ },
+ "sample_status": "out-of-sample, test year 2024",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2024,
+  "selection_model": "out-of-sample, test year 2024",
+  "day90_model": "out-of-sample, test year 2024",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_12_24",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "High leverage",
+   "High accruals"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (22% of it); Net debt to EBITDA: not available (EBITDA not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (EBITDA not disclosed)",
+   "High accruals: Accruals: not available (operating cash flow not disclosed; total assets not disclosed)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 1,
+  "quality_signals_checked": 4,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (22% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": -252483000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 24.3,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed; total assets not disclosed)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 16.3,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 3.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed; capital expenditure not disclosed)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed; total assets not disclosed)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.907778,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 3.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "size unknown (no first close or share count)",
+  "size_label": "size unknown (no first close or share count)",
+  "market_value_day0_musd": null,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.907778,
+  "parent_retained_stake_pct": 8.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 0,
+  "coverage": 0.684211,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 2,
+  "missing_inputs": [
+   "D9",
+   "D2",
+   "D5",
+   "F11",
+   "F19_cfo",
+   "F20_capex"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 3.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 3,
+      "unit": "count; present: classified board, supermajority vote (75%), no action by written consent; absent: poison pill, dual-class",
+      "period": "",
+      "status": "ok",
+      "quote": "Our board of directors is divided into three classes serving three-year terms",
+      "section": "Anti-takeover Effects of Delaware Law, Our Certificate and Our Bylaws"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Common stock, $0.0001 par value, 120,000,000 shares authorized",
+      "section": "CAPITALIZATION"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "the spin-off of RemainCo’s assets and liabilities primarily associated with INBRX-105, INBRX-106 and INBRX-109 was proposed by RemainCo as a condition to the Merger; / given Acquirer’s desire to acquire only the assets and liabilities primarily related to ORG_1’s INBRX-101, the Spin-Off, in combination with the Merger, is more tax advantageous to RemainCo’s stockholders",
+      "section": "anonymised copy of the filing",
+      "rationale": "The spin-off is a by-product of an acquirer wanting only INBRX-101. The stated motive is tax efficiency and deal structure, not an operating rationale for SpinCo's independence. SpinCo's pipeline is the unwanted leftover (the filing discloses that INBRX-105 is being terminated). SpinCo also owes RemainCo a tax receivable-style payment of 85% of the cash tax savings from the 336(e) election, and gives tax indemnities. Mitigating factors: the Acquirer funds an escrow of up to $200M cash for SpinCo, the Inhibrx name goes to SpinCo, and the board calls the assets valuable. These keep the score above the bottom anchor. There is no debt dump, and the filing does not point to litigation or environmental problems. The motive is mostly financial engineering and deal-driven."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mark P. Lappe | Chief Executive Officer",
+      "section": "EXECUTIVE COMPENSATION"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 16.3,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 16.3,
+      "unit": "%",
+      "period": "post-Distribution (based on April 29, 2024 ownership)",
+      "status": "ok",
+      "quote": "All current directors and executive officers as a group (7 persons) | 2,318,440 | 16.3 %",
+      "section": "PRINCIPAL STOCKHOLDERS"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 1634,
+   "unit": "USD thousands",
+   "period": "FY2023 (year ended 2023-12-31)",
+   "status": "ok",
+   "quote": "Total revenue | 1,634 | 1,315",
+   "section": "INCOME STATEMENT (annual) - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 1800,
+   "unit": "USD thousands",
+   "period": "FY2023 (year ended 2023-12-31)",
+   "status": "ok",
+   "quote": "Total revenue | 1,800 | 2,192",
+   "section": "INCOME STATEMENT (annual) - Consolidated Statements of Operations (Inhibrx, Inc.)",
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 0,
+   "unit": "USD thousands",
+   "period": "2024-03-31 (pro forma)",
+   "status": "ok",
+   "quote": "Total debt | 208,210 | —",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 252483,
+   "unit": "USD thousands",
+   "period": "2024-03-31 (pro forma)",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $252,483 | $252,483",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not applicable",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 13380864,
+   "unit": "shares",
+   "period": "pro forma as of 2024-03-31",
+   "status": "ok",
+   "quote": "13,380,864 shares issued and outstanding as of March 31, 2024 (pro forma SpinCo)",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 8,
+   "unit": "%",
+   "period": "at Distribution",
+   "status": "ok",
+   "quote": "RemainCo will retain 8% of the issued and outstanding shares of SpinCo common stock as of the time of the Distribution",
+   "section": "UNAUDITED PRO FORMA CONDENSED CONSOLIDATED FINANCIAL STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -154964,
+   "unit": "USD thousands",
+   "period": "FY2023 (year ended 2023-12-31)",
+   "status": "ok",
+   "quote": "Net loss | $(154,964 ) | $(115,325 )",
+   "section": "INCOME STATEMENT (annual) - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 24.3,
+   "unit": "%",
+   "period": "FY2022 to FY2023 (SpinCo combined; only two years shown, one growth interval: 1,315 to 1,634)",
+   "status": "ok",
+   "quote": "Total revenue | 1,634 | 1,315",
+   "section": "INCOME STATEMENT (annual) - Combined Statements of Operations",
+   "confidence": "medium"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mark P. Lappe | Chief Executive Officer",
+   "section": "EXECUTIVE COMPENSATION",
+   "confidence": "low"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 16.3,
+   "unit": "%",
+   "period": "post-Distribution (based on April 29, 2024 ownership)",
+   "status": "ok",
+   "quote": "All current directors and executive officers as a group (7 persons) | 2,318,440 | 16.3 %",
+   "section": "PRINCIPAL STOCKHOLDERS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 3,
+   "unit": "count; present: classified board, supermajority vote (75%), no action by written consent; absent: poison pill, dual-class",
+   "period": "",
+   "status": "ok",
+   "quote": "Our board of directors is divided into three classes serving three-year terms",
+   "section": "Anti-takeover Effects of Delaware Law, Our Certificate and Our Bylaws",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Common stock, $0.0001 par value, 120,000,000 shares authorized",
+   "section": "CAPITALIZATION",
+   "confidence": "low"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the spin-off of RemainCo’s assets and liabilities primarily associated with INBRX-105, INBRX-106 and INBRX-109 was proposed by RemainCo as a condition to the Merger",
+   "section": "Reasons for the Distribution",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we will provide certain transition services to RemainCo",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the spin-off of RemainCo’s assets and liabilities primarily associated with INBRX-105, INBRX-106 and INBRX-109 was proposed by RemainCo as a condition to the Merger",
+   "section": "Reasons for the Distribution",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The Company believes that its existing cash and cash equivalents will be sufficient to fund the Company’s operations for at least 12 months",
+   "section": "FINANCIAL_STATEMENTS - Liquidity",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "taxable",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the Spin-Off will be a taxable distribution to RemainCo stockholders",
+   "section": "Reasons for the Distribution",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The spin-off is a by-product of an acquirer wanting only INBRX-101. The stated motive is tax efficiency and deal structure, not an operating rationale for SpinCo's independence. SpinCo's pipeline is the unwanted leftover (the filing discloses that INBRX-105 is being terminated). SpinCo also owes RemainCo a tax receivable-style payment of 85% of the cash tax savings from the 336(e) election, and gives tax indemnities. Mitigating factors: the Acquirer funds an escrow of up to $200M cash for SpinCo, the Inhibrx name goes to SpinCo, and the board calls the assets valuable. These keep the score above the bottom anchor. There is no debt dump, and the filing does not point to litigation or environmental problems. The motive is mostly financial engineering and deal-driven."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The same insiders who ran the combined company will lead SpinCo, which is a positive. They carry over time-vested stock options, and some of those are well out of the money. The annual bonus is paid on qualitative corporate goals, and was paid at 100% of target. There are no spinco-specific founder grants, no ROIC or FCF metrics, no ownership guidelines, and change-in-control severance of 1.5x is standard to somewhat generous. This is an ordinary equity plan, with insider continuity and a few weak points."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "SpinCo is a pre-revenue, clinical-stage biotech with large and growing losses and a need for substantial additional capital. The filing discloses a partial clinical hold on INBRX-109, serious adverse events seen in two programs, and the termination of INBRX-105. This leaves two clinical assets, and they carry high execution risk. Some positives: INBRX-109 has early Ewing sarcoma data and orphan designations, the Acquirer's escrow funds cash, and the spin-off has few dependencies on RemainCo beyond a TSA and pharmacovigilance agreement. There is no cash flow and no demonstrated moat, and the structural economics are those of an early-stage biotech."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "immature",
+  "exit_type": null,
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -11.487236,
+   "excess_vs_spy_pp": -16.087469,
+   "excess_vs_spin_off_etf_pp": -15.638554,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -16.315205,
+   "excess_vs_spy_pp": -30.682393,
+   "excess_vs_spin_off_etf_pp": -41.747334,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -28.468368,
+   "excess_vs_spy_pp": -40.831006,
+   "excess_vs_spin_off_etf_pp": -42.707523,
+   "excess_vs_sector_etf_pp": -20.452333,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "window not yet closed",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 108.482932,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "immature",
+    "excess_vs_spy_pp": null,
+    "beat_spy_and_positive": null
+   }
+  },
+  "sector_etf": "XLV",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 0,
+  "coverage": 0.684211,
+  "n_positive": 2,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 3.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 3,
+      "unit": "count; present: classified board, supermajority vote (75%), no action by written consent; absent: poison pill, dual-class",
+      "period": "",
+      "status": "ok",
+      "quote": "Our board of directors is divided into three classes serving three-year terms",
+      "section": "Anti-takeover Effects of Delaware Law, Our Certificate and Our Bylaws"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Common stock, $0.0001 par value, 120,000,000 shares authorized",
+      "section": "CAPITALIZATION"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "the spin-off of RemainCo’s assets and liabilities primarily associated with INBRX-105, INBRX-106 and INBRX-109 was proposed by RemainCo as a condition to the Merger; / given Acquirer’s desire to acquire only the assets and liabilities primarily related to ORG_1’s INBRX-101, the Spin-Off, in combination with the Merger, is more tax advantageous to RemainCo’s stockholders",
+      "section": "anonymised copy of the filing",
+      "rationale": "The spin-off is a by-product of an acquirer wanting only INBRX-101. The stated motive is tax efficiency and deal structure, not an operating rationale for SpinCo's independence. SpinCo's pipeline is the unwanted leftover (the filing discloses that INBRX-105 is being terminated). SpinCo also owes RemainCo a tax receivable-style payment of 85% of the cash tax savings from the 336(e) election, and gives tax indemnities. Mitigating factors: the Acquirer funds an escrow of up to $200M cash for SpinCo, the Inhibrx name goes to SpinCo, and the board calls the assets valuable. These keep the score above the bottom anchor. There is no debt dump, and the filing does not point to litigation or environmental problems. The motive is mostly financial engineering and deal-driven."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mark P. Lappe | Chief Executive Officer",
+      "section": "EXECUTIVE COMPENSATION"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 16.3,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 16.3,
+      "unit": "%",
+      "period": "post-Distribution (based on April 29, 2024 ownership)",
+      "status": "ok",
+      "quote": "All current directors and executive officers as a group (7 persons) | 2,318,440 | 16.3 %",
+      "section": "PRINCIPAL STOCKHOLDERS"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 0,
+  "coverage": 0.684211,
+  "n_positive": 2,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M7",
+   "P2",
+   "P3"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (22% of it)",
+     "Net debt to EBITDA: not available (EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "High accruals",
+    "why": [
+     "Accruals: not available (operating cash flow not disclosed; total assets not disclosed)"
+    ]
+   }
+  ]
+ }
+}

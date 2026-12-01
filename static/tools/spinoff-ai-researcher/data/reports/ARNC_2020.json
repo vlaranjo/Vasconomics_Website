@@ -1,0 +1,1141 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "ARNC",
+  "name": "Arconic Corporation",
+  "registrant_name": "Arconic Corp",
+  "parent": "Howmet Aerospace (formerly Arconic Inc.)",
+  "parent_ticker": "HWM",
+  "sector": "Rolling Drawing & Extruding of  Nonferrous Metals",
+  "sic": 3350,
+  "filing_date": "2020-02-13",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2020-04-01",
+  "name_source": "Arconic Corporation (new)",
+  "legal_name": "Arconic Corporation (new)",
+  "parent_source": "Howmet Aerospace (old Arconic Inc.)"
+ },
+ "sample_status": "out-of-sample, test year 2020",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2020,
+  "selection_model": "out-of-sample, test year 2020",
+  "day90_model": "out-of-sample, test year 2020",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NONE_FOUND",
+  "label": "No red flags found (every check decided)",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [],
+  "pending_price": [],
+  "why_not_decided": [],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.524404,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 1.428044,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 774000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 5.7,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 1.428044,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.069447,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 186000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.069447,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.52438,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 751.5,
+  "ev_to_ebitda_day0": 2.81465,
+  "revenue_relative_to_parent": 0.52438,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 3,
+  "coverage": 0.842105,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 5,
+  "missing_inputs": [
+   "F25",
+   "F21",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "intellectual property license agreements, an agreement relating to the Davenport plant, metal supply agreements and real estate and office leases",
+      "section": "Related party :: CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "to enable the management of the two companies to pursue opportunities for long-term growth and profitability unique to each company’s business and to allow each business to more effectively implement its own distinct capital structure / PARENT will incur approximately $1.2 billion of indebtedness, as described under “Description of Material Indebtedness”; and",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is largely generic (focus, separate capital structures, equity currency, incentives), with some concreteness about cyclical differences and internal capital competition. However, the spinco takes on about $1.2B of debt and pays roughly $800M of cash to the parent, which is a cash extraction. Pension assets are transferred and the Grenfell Tower litigation exposure sits in the spinco. The parent also keeps closed-operation pension obligations, which is a mild positive. Overall the rationale is mixed, leaning generic with some dumping/payout elements."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "From October 2017 until the separation, Mr. Myers was Executive Vice President and Group President, Global Rolled Products",
+      "section": "MANAGEMENT :: MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "enable the management of the two companies to pursue opportunities for long-term growth and profitability unique to each company’s business",
+      "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 503000000.0,
+     "capex": 317000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 503,
+      "unit": "USD millions",
+      "period": "FY2018",
+      "status": "ok",
+      "quote": "Cash provided from operations | 503 | 182 | 618",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 317,
+      "unit": "USD millions",
+      "period": "FY2018",
+      "status": "ok",
+      "quote": "Capital expenditures | (317 ) | (241 ) | (350 )",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.069447
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 170,
+      "unit": "USD millions",
+      "period": "FY2018",
+      "status": "ok",
+      "quote": "Net income | $170 | $209 | $155",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 503,
+      "unit": "USD millions",
+      "period": "FY2018",
+      "status": "ok",
+      "quote": "Cash provided from operations | 503 | 182 | 618",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 4795,
+      "unit": "USD millions",
+      "period": "December 31, 2018",
+      "status": "ok",
+      "quote": "Total assets | $4,795 | $4,902",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P9",
+    "kind": "positive",
+    "label": "Aligned management incentives",
+    "rule": "J2 >= 4",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J2": 4.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: management incentives",
+      "value": 4,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "EXEC_22 will continue to hold his current role of Executive Vice President and Group President, Global Rolled Products and Transportation and Construction Solutions until the separation. / performance-based restricted share units granted to PARENT named executive officers will have performance-based vesting conditions measured over a three-year performance period based on PARENT’s revenue, EBITDA margin, and return on net assets",
+      "section": "anonymised copy of the filing",
+      "rationale": "The CEO is a divisional insider with 26+ years of service. LTI is equity-heavy (about $4.3M of grants against an $850K salary), with 60% of it performance-based on spinco revenue, EBITDA margin and RONA, plus a TSR modifier. These are spinco-specific metrics, which is a positive. There is no special founders' grant, and personal ownership is unclear. The CFO and legal chief appear to be new to the business. The change-in-control severance of about $6.1M is moderate and double-trigger with no gross-up. Overall this is better than standard but not exceptional."
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 7442,
+   "unit": "USD millions",
+   "period": "FY2018",
+   "status": "ok",
+   "quote": "Total Sales (C and D) | 7,442 | 6,824 | 6,661",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 542,
+   "unit": "USD millions; Adjusted EBITDA as reported (non-GAAP)",
+   "period": "FY2018",
+   "status": "ok",
+   "quote": "Adjusted EBITDA | $470 | $410 | $542 | $531",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA :: SELECTED HISTORICAL COMBINED FINANCIAL DATA OF ARCONIC CORPORATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 1174,
+   "unit": "USD millions",
+   "period": "Pro forma at September 30, 2019",
+   "status": "ok",
+   "quote": "Long-term debt, including amount due within one year | $250 | $1,174",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 400,
+   "unit": "USD millions",
+   "period": "Pro forma at September 30, 2019",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $47 | $400",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 800,
+   "unit": "USD millions",
+   "period": "at separation",
+   "status": "ok",
+   "quote": "Arconic Corporation will distribute approximately $800 million of cash to ParentCo.",
+   "section": "THE_SPINOFF :: THE SEPARATION AND DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 108604051,
+   "unit": "shares",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "Arconic Corporation expects to have outstanding an aggregate of approximately 108,604,051 shares of common stock",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "pro rata distribution to the ParentCo stockholders of 100% of the outstanding shares of common stock of Arconic Corporation",
+   "section": "THE_SPINOFF :: THE SEPARATION AND DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 170,
+   "unit": "USD millions",
+   "period": "FY2018",
+   "status": "ok",
+   "quote": "Net income | $170 | $209 | $155",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 503,
+   "unit": "USD millions",
+   "period": "FY2018",
+   "status": "ok",
+   "quote": "Cash provided from operations | 503 | 182 | 618",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 4795,
+   "unit": "USD millions",
+   "period": "December 31, 2018",
+   "status": "ok",
+   "quote": "Total assets | $4,795 | $4,902",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 317,
+   "unit": "USD millions",
+   "period": "FY2018",
+   "status": "ok",
+   "quote": "Capital expenditures | (317 ) | (241 ) | (350 )",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 5.7,
+   "unit": "%",
+   "period": "2016-2018 (CAGR: (7,442/6,661)^(1/2)-1)",
+   "status": "ok",
+   "quote": "Total Sales (C and D) | 7,442 | 6,824 | 6,661",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "From October 2017 until the separation, Mr. Myers was Executive Vice President and Group President, Global Rolled Products",
+   "section": "MANAGEMENT :: MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "immediately following distribution",
+   "status": "ok",
+   "quote": "None of these individuals, or the group as a whole, would be expected to beneficially own more than 1% of our common stock",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Holders of Arconic Corporation common stock will be entitled to one vote per share.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF ARCONIC CORPORATION CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "enable the management of the two companies to pursue opportunities for long-term growth and profitability unique to each company’s business",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "intellectual property license agreements, an agreement relating to the Davenport plant, metal supply agreements and real estate and office leases",
+   "section": "RELATED_PARTY :: CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "as reported in a Schedule 13D amendment dated January 13, 2020, Elliott Investment Management L.P. had shared power to vote and dispose",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the receipt by ParentCo and continuing validity of an opinion of its outside counsel, satisfactory to the ParentCo Board of Directors",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is largely generic (focus, separate capital structures, equity currency, incentives), with some concreteness about cyclical differences and internal capital competition. However, the spinco takes on about $1.2B of debt and pays roughly $800M of cash to the parent, which is a cash extraction. Pension assets are transferred and the Grenfell Tower litigation exposure sits in the spinco. The parent also keeps closed-operation pension obligations, which is a mild positive. Overall the rationale is mixed, leaning generic with some dumping/payout elements."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The CEO is a divisional insider with 26+ years of service. LTI is equity-heavy (about $4.3M of grants against an $850K salary), with 60% of it performance-based on spinco revenue, EBITDA margin and RONA, plus a TSR modifier. These are spinco-specific metrics, which is a positive. There is no special founders' grant, and personal ownership is unclear. The CFO and legal chief appear to be new to the business. The change-in-control severance of about $6.1M is moderate and double-trigger with no gross-up. Overall this is better than standard but not exceptional."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "This is a $7.4B revenue business with thin margins (COGS 88% of sales; operating income $374M including a $154M gain on a mill sale). Segment operating profit has declined for two years, and Extrusions fell to about $1M. It benefits from qualification-based switching costs, long-term contracts (57% of rolled revenue), IP (900+ patents), leading positions in auto sheet and aerospace plate, and metal pass-through. Risks include cyclicality, Boeing 737 MAX exposure, Russian and sanctions exposure, rising competition from China, and the Grenfell litigation. Sales to the parent are modest (about $206M), so dependence on it is low. Overall it is a mid-quality cyclical industrial."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 91.184971,
+   "excess_vs_spy_pp": 65.034251,
+   "excess_vs_spin_off_etf_pp": 49.988587,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 175.289017,
+   "excess_vs_spy_pp": 139.23782,
+   "excess_vs_spin_off_etf_pp": 111.895487,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 276.589595,
+   "excess_vs_spy_pp": 213.839242,
+   "excess_vs_spin_off_etf_pp": 137.612919,
+   "excess_vs_sector_etf_pp": 191.772109,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 270.231214,
+   "excess_vs_spy_pp": 186.749586,
+   "excess_vs_spin_off_etf_pp": 144.196594,
+   "excess_vs_sector_etf_pp": 165.278866,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 38.928317,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 8.396999,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLB",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.842105,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "intellectual property license agreements, an agreement relating to the Davenport plant, metal supply agreements and real estate and office leases",
+      "section": "Related party :: CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "to enable the management of the two companies to pursue opportunities for long-term growth and profitability unique to each company’s business and to allow each business to more effectively implement its own distinct capital structure / PARENT will incur approximately $1.2 billion of indebtedness, as described under “Description of Material Indebtedness”; and",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is largely generic (focus, separate capital structures, equity currency, incentives), with some concreteness about cyclical differences and internal capital competition. However, the spinco takes on about $1.2B of debt and pays roughly $800M of cash to the parent, which is a cash extraction. Pension assets are transferred and the Grenfell Tower litigation exposure sits in the spinco. The parent also keeps closed-operation pension obligations, which is a mild positive. Overall the rationale is mixed, leaning generic with some dumping/payout elements."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "From October 2017 until the separation, Mr. Myers was Executive Vice President and Group President, Global Rolled Products",
+      "section": "MANAGEMENT :: MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "enable the management of the two companies to pursue opportunities for long-term growth and profitability unique to each company’s business",
+      "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 503000000.0,
+     "capex": 317000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 503,
+      "unit": "USD millions",
+      "period": "FY2018",
+      "status": "ok",
+      "quote": "Cash provided from operations | 503 | 182 | 618",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 317,
+      "unit": "USD millions",
+      "period": "FY2018",
+      "status": "ok",
+      "quote": "Capital expenditures | (317 ) | (241 ) | (350 )",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.069447
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 170,
+      "unit": "USD millions",
+      "period": "FY2018",
+      "status": "ok",
+      "quote": "Net income | $170 | $209 | $155",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 503,
+      "unit": "USD millions",
+      "period": "FY2018",
+      "status": "ok",
+      "quote": "Cash provided from operations | 503 | 182 | 618",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 4795,
+      "unit": "USD millions",
+      "period": "December 31, 2018",
+      "status": "ok",
+      "quote": "Total assets | $4,795 | $4,902",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P9",
+    "kind": "positive",
+    "label": "Aligned management incentives",
+    "rule": "J2 >= 4",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J2": 4.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: management incentives",
+      "value": 4,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "EXEC_22 will continue to hold his current role of Executive Vice President and Group President, Global Rolled Products and Transportation and Construction Solutions until the separation. / performance-based restricted share units granted to PARENT named executive officers will have performance-based vesting conditions measured over a three-year performance period based on PARENT’s revenue, EBITDA margin, and return on net assets",
+      "section": "anonymised copy of the filing",
+      "rationale": "The CEO is a divisional insider with 26+ years of service. LTI is equity-heavy (about $4.3M of grants against an $850K salary), with 60% of it performance-based on spinco revenue, EBITDA margin and RONA, plus a TSR modifier. These are spinco-specific metrics, which is a positive. There is no special founders' grant, and personal ownership is unclear. The CFO and legal chief appear to be new to the business. The change-in-control severance of about $6.1M is moderate and double-trigger with no gross-up. Overall this is better than standard but not exceptional."
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.842105,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M7",
+   "P2",
+   "P4",
+   "P6",
+   "P7",
+   "P9"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": []
+ }
+}

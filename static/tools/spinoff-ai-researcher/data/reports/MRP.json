@@ -1,0 +1,1091 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "MRP",
+  "name": "Millrose Properties",
+  "registrant_name": "Millrose Properties, Inc.",
+  "parent": "Lennar",
+  "parent_ticker": "LEN",
+  "sector": "Real Estate",
+  "sic": 6500,
+  "filing_date": null,
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2025-02-07"
+ },
+ "sample_status": "out-of-sample, test year 2025",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2025,
+  "selection_model": "out-of-sample, test year 2025",
+  "day90_model": "out-of-sample, test year 2025",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_12_24",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Going concern / material weakness",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Going concern / material weakness: Going concern or material weakness: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (88% of it)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (88% of it)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.435412,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": -510930000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (revenue growth, 2 years not applicable)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.435412,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": 0.06779,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (capital expenditure not disclosed)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": 0.06779,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 4482.9,
+  "ev_to_ebitda_day0": -18.932694,
+  "revenue_relative_to_parent": 0.0,
+  "parent_retained_stake_pct": 20.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 0,
+  "coverage": 0.684211,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 3,
+  "n_positive": 3,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F23",
+   "F16",
+   "F11",
+   "F20_capex"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; dual-class",
+      "period": "",
+      "status": "ok",
+      "quote": "it will have a dual-class governance structure with Class A Common Stock and Class B Common Stock",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "it will have a dual-class governance structure with Class A Common Stock and Class B Common Stock",
+      "section": "CAPITALIZATION"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Our access to Lennar’s personnel is subject to the Master Program Agreement",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "PARENT expects this Spin-Off will allow PARENT to maximize the value it can receive from moving the Transferred Assets into off-balance-sheet vehicles that are option driven / Certain of the rights granted to PARENT in the Founder’s Rights Agreement, which are exclusive to PARENT and incorporated by reference into our Bylaws, may not align with the interests of SPINCO’s other stockholders",
+      "section": "anonymised copy of the filing",
+      "rationale": "The spin primarily serves the parent's land-light, off-balance-sheet goals. SPINCO is a captive financing vehicle that carries a roughly $4.7B promissory note and a 7.5% interest stream, with the parent holding a Capital Priority Right, Enforcement Rights, pause rights and Founder's Rights. The agreements were not negotiated at arm's length. The operating rationale is concrete for the parent but not for SPINCO's independence, and the filing shows no sign of a problem business being dumped. The structure is mainly financial engineering and balance-sheet management that favors the parent, with an unfavorable tax structure and no third-party valuation."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 6500,
+     "parent": 1520.0
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "better focus our financial and operational resources on those specific strategies, provide home builders more flexibility",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 0,
+      "unit": "USD thousands",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "Revenues | $— | $—",
+      "section": "Financial statements (Combined Statements of Operations)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": 36,
+      "unit": "USD billions",
+      "period": "12 months preceding August 31, 2024",
+      "status": "ok",
+      "quote": "produced 81,799 home closings and a revenue of $36 billion over the 12 months preceding August 31, 2024",
+      "section": "Selected paragraphs"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 0,
+   "unit": "USD thousands",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "Revenues | $— | $—",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 36,
+   "unit": "USD billions",
+   "period": "12 months preceding August 31, 2024",
+   "status": "ok",
+   "quote": "produced 81,799 home closings and a revenue of $36 billion over the 12 months preceding August 31, 2024",
+   "section": "KEYWORD-SELECTED PARAGRAPHS",
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": -209792,
+   "unit": "USD thousands; operating income (loss before income taxes) + D&A (no D&A reported)",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "Loss before income taxes | (209,792) | (193,110)",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "low"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 0,
+   "unit": "USD thousands",
+   "period": "As adjusted, September 30, 2024",
+   "status": "ok",
+   "quote": "Debt (3) | 43,387 | —",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 510930,
+   "unit": "USD thousands",
+   "period": "As adjusted, September 30, 2024",
+   "status": "ok",
+   "quote": "Cash (2) | $— | $510,930",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not applicable",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 167646137,
+   "unit": "shares",
+   "period": "at distribution (based on Lennar shares as of November 30, 2024)",
+   "status": "ok",
+   "quote": "we have assumed that we will have outstanding an aggregate of 167,646,137 shares of Common Stock",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 20,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "Lennar will temporarily retain approximately 20% of the outstanding shares of Millrose’s Common Stock, in the form of Class A Common Stock.",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -209792,
+   "unit": "USD thousands",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "Loss | $(209,792) | $(193,110)",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": -595504,
+   "unit": "USD thousands",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "Net cash used in operating activities | (595,504) | (418,139)",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 5689838,
+   "unit": "USD thousands",
+   "period": "December 31, 2023",
+   "status": "ok",
+   "quote": "Total assets | 5,689,838 | 5,308,957",
+   "section": "FINANCIAL_STATEMENTS (Combined Balance Sheets)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": null,
+   "unit": "",
+   "period": "FY2022-FY2023",
+   "status": "not applicable",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "KL personnel serving as all officers and employees of, and performing all business operations for, Millrose",
+   "section": "SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 0,
+   "unit": "%",
+   "period": "expected, immediately following the Distribution",
+   "status": "ok",
+   "quote": "Carlos A. Migoya | Class A Common Stock | — | *",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "low"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "count; dual-class",
+   "period": "",
+   "status": "ok",
+   "quote": "it will have a dual-class governance structure with Class A Common Stock and Class B Common Stock",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "it will have a dual-class governance structure with Class A Common Stock and Class B Common Stock",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "better focus our financial and operational resources on those specific strategies, provide home builders more flexibility",
+   "section": "THE_SPINOFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Our access to Lennar’s personnel is subject to the Master Program Agreement",
+   "section": "THE_SPINOFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "taxable",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The Spin-Off will not qualify as a tax-free spin-off or reorganization within the meaning of Section 355(a) and Section 368(a) of the Code.",
+   "section": "THE_SPINOFF",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The spin primarily serves the parent's land-light, off-balance-sheet goals. SPINCO is a captive financing vehicle that carries a roughly $4.7B promissory note and a 7.5% interest stream, with the parent holding a Capital Priority Right, Enforcement Rights, pause rights and Founder's Rights. The agreements were not negotiated at arm's length. The operating rationale is concrete for the parent but not for SPINCO's independence, and the filing shows no sign of a problem business being dumped. The structure is mainly financial engineering and balance-sheet management that favors the parent, with an unfavorable tax structure and no third-party valuation."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 1,
+   "scale": "1 to 5",
+   "rationale": "SPINCO is externally managed by Kennedy Lewis (KL), an outside asset manager. Its officers are KL employees paid by KL, with no SPINCO equity plan, no founders' grants and no ownership tied to SPINCO stock. The manager earns a management fee, which is a fee-driven structure that does not tie pay to per-share returns. The management agreement was negotiated between the parent and KL, and KL has no experience managing a public company. This fits the low end of the scale: outsiders, fee-based, no equity alignment."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 1,
+   "scale": "1 to 5",
+   "rationale": "SPINCO is a newly formed company with no operating history and a single customer, the parent. The parent has no obligation to exercise its options or give new business and holds the right to stop monthly payments. Predecessor financials show no revenues and losses from allocated costs. Positives include a contractual income stream from the promissory note, option deposits, development cost risk shifted to the builder, and short asset duration. However, the dependence on the parent is near total, there are no independent appraisals or Phase I reports, and the 1:1 debt cap needs parent approval. This is heavily parent-dependent with no standalone track record."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "immature",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -3.8876,
+   "excess_vs_spy_pp": 1.893717,
+   "excess_vs_spin_off_etf_pp": 8.267281,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 21.1756,
+   "excess_vs_spy_pp": 14.692507,
+   "excess_vs_spin_off_etf_pp": 23.28352,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 28.498,
+   "excess_vs_spy_pp": 11.93966,
+   "excess_vs_spin_off_etf_pp": -1.341766,
+   "excess_vs_sector_etf_pp": 22.909862,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "window not yet closed",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -14.844794,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "immature",
+    "excess_vs_spy_pp": null,
+    "beat_spy_and_positive": null
+   }
+  },
+  "sector_etf": "XLRE",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 426,
+   "return_pct": 4.279419,
+   "window_closed": true,
+   "excess_vs_spy_pp": -26.246152,
+   "excess_vs_csd_pp": -40.614227,
+   "excess_vs_sector_pp": -2.69139,
+   "sector_etf": "XLRE"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 0,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; dual-class",
+      "period": "",
+      "status": "ok",
+      "quote": "it will have a dual-class governance structure with Class A Common Stock and Class B Common Stock",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "it will have a dual-class governance structure with Class A Common Stock and Class B Common Stock",
+      "section": "CAPITALIZATION"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Our access to Lennar’s personnel is subject to the Master Program Agreement",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "PARENT expects this Spin-Off will allow PARENT to maximize the value it can receive from moving the Transferred Assets into off-balance-sheet vehicles that are option driven / Certain of the rights granted to PARENT in the Founder’s Rights Agreement, which are exclusive to PARENT and incorporated by reference into our Bylaws, may not align with the interests of SPINCO’s other stockholders",
+      "section": "anonymised copy of the filing",
+      "rationale": "The spin primarily serves the parent's land-light, off-balance-sheet goals. SPINCO is a captive financing vehicle that carries a roughly $4.7B promissory note and a 7.5% interest stream, with the parent holding a Capital Priority Right, Enforcement Rights, pause rights and Founder's Rights. The agreements were not negotiated at arm's length. The operating rationale is concrete for the parent but not for SPINCO's independence, and the filing shows no sign of a problem business being dumped. The structure is mainly financial engineering and balance-sheet management that favors the parent, with an unfavorable tax structure and no third-party valuation."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 6500,
+     "parent": 1520.0
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "better focus our financial and operational resources on those specific strategies, provide home builders more flexibility",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 0,
+      "unit": "USD thousands",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "Revenues | $— | $—",
+      "section": "Financial statements (Combined Statements of Operations)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": 36,
+      "unit": "USD billions",
+      "period": "12 months preceding August 31, 2024",
+      "status": "ok",
+      "quote": "produced 81,799 home closings and a revenue of $36 billion over the 12 months preceding August 31, 2024",
+      "section": "Selected paragraphs"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 0,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M4",
+   "M7",
+   "P1",
+   "P4",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Going concern / material weakness",
+    "why": [
+     "Going concern or material weakness: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (88% of it)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)"
+    ]
+   }
+  ]
+ }
+}

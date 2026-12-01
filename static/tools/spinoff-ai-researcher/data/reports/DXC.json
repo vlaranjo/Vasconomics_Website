@@ -1,0 +1,1074 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "DXC",
+  "name": "DXC Technology",
+  "registrant_name": "DXC Technology Co",
+  "parent": "Hewlett Packard Enterprise",
+  "parent_ticker": "HPE",
+  "sector": "Services-Computer Processing & Data Preparation",
+  "sic": 7374,
+  "filing_date": "2017-02-24",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2017-04-03",
+  "name_source": "DXC Technology (HPE Enterprise Services + CSC, Reverse Morris Trust)",
+  "legal_name": "DXC Technology (HPE Enterprise Services + CSC, Reverse Morris Trust)"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "High leverage",
+   "Regulatory or legal rationale",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: cash payment stated, but enterprise value cannot be computed (missing: pro forma cash); Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)",
+   "High leverage: Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)",
+   "Regulatory or legal rationale: Regulatory or legal reason: not available (stated reason for the spin not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "cash payment stated, but enterprise value cannot be computed (missing: pro forma cash)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -8.98,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.138294,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (stated reason for the spin not disclosed)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (insider ownership source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 2.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 574000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.138294,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.361351,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 2.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 9634.0,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.361351,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 1,
+  "coverage": 0.631579,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 3,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "D2",
+   "F17",
+   "F16",
+   "F12",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Capital lease obligations primarily consist of contractual arrangements with Parent’s wholly-owned subsidiary, HPE Financial Services.",
+      "section": "MDA :: Liquidity and Capital Resources"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 1,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "distribute to TICKER securities representing the Everett Debt and (iii) distribute to TICKER the Everett Payment. / Everett is experiencing commoditization in the IT infrastructure services business market that is placing pressure on traditional ITO pricing and cost structures.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The parent sheds a shrinking, loss-making IT outsourcing unit in a spin-merge. The spinco takes on about $3.0B of new debt, of which $2.3B is a cash payment to the parent and the rest is exchanged for parent debt. The spinco also assumes non-U.S. pension and IRG liabilities, and it faces non-competes and a Tax Matters Agreement. The filing gives no operating rationale for independence, only synergies. The profile fits a problem-business dump combined with a debt-funded payout."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 7374,
+     "parent": 3570.0
+    }
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 877000000.0,
+     "capex": 303000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 877,
+      "unit": "USD millions",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 877 | 762 | 807",
+      "section": "CASH FLOW"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 303,
+      "unit": "USD millions",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Investment in property, plant and equipment | (303) | (235) | (205)",
+      "section": "CASH FLOW"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.138294
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -673,
+      "unit": "USD millions",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Net loss | $(673) | $(1,885) | $(1,408)",
+      "section": "INCOME STATEMENT (first in filing)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 877,
+      "unit": "USD millions",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 877 | 762 | 807",
+      "section": "CASH FLOW"
+     },
+     {
+      "fact": "Total assets",
+      "value": 11208,
+      "unit": "USD millions",
+      "period": "as of 2016-10-31",
+      "status": "ok",
+      "quote": "Total assets | $11,208 | $12,450",
+      "section": "BALANCE SHEET"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 18112,
+   "unit": "USD millions",
+   "period": "FY ended 2016-10-31",
+   "status": "ok",
+   "quote": "Net revenue | $18,112 | $19,032 | $21,862",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 1302,
+   "unit": "USD millions; operating income + D&A",
+   "period": "FY ended 2016-10-31",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 3008,
+   "unit": "USD millions; new Everett debt to be issued (term loan plus notes), excludes existing historical debt of $394 million",
+   "period": "at distribution (anticipated)",
+   "status": "ok",
+   "quote": "Everett anticipates issuing approximately $3.008 billion of new debt to facilitate a debt exchange with HPE and fund a dividend distribution to HPE.",
+   "section": "MDA :: Liquidity and Capital Resources",
+   "confidence": "low"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 2300,
+   "unit": "USD millions",
+   "period": "at separation",
+   "status": "ok",
+   "quote": "“Everett Payment” means cash in an aggregate amount equal to $2.3 billion (or such greater amount that such amount may be increased to",
+   "section": "THE_SPINOFF :: QUESTIONS AND ANSWERS ABOUT THE TRANSACTIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 141781086,
+   "unit": "shares",
+   "period": "at Distribution, before the Merger (based on CSC shares outstanding as of 2017-02-23)",
+   "status": "ok",
+   "quote": "the total Everett Share Number would be 141,781,086.",
+   "section": "THE_SPINOFF :: QUESTIONS AND ANSWERS ABOUT THE TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "the distribution by HPE of 100% of the shares of Everett common stock to HPE stockholders on a pro rata basis",
+   "section": "THE_SPINOFF :: QUESTIONS AND ANSWERS ABOUT THE TRANSACTIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -673,
+   "unit": "USD millions",
+   "period": "FY ended 2016-10-31",
+   "status": "ok",
+   "quote": "Net loss | $(673) | $(1,885) | $(1,408)",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 877,
+   "unit": "USD millions",
+   "period": "FY ended 2016-10-31",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 877 | 762 | 807",
+   "section": "CASH FLOW",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 11208,
+   "unit": "USD millions",
+   "period": "as of 2016-10-31",
+   "status": "ok",
+   "quote": "Total assets | $11,208 | $12,450",
+   "section": "BALANCE SHEET",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 303,
+   "unit": "USD millions",
+   "period": "FY ended 2016-10-31",
+   "status": "ok",
+   "quote": "Investment in property, plant and equipment | (303) | (235) | (205)",
+   "section": "CASH FLOW",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -8.98,
+   "unit": "% CAGR",
+   "period": "FY2014-FY2016 (fiscal years ended October 31)",
+   "status": "ok",
+   "quote": "Net revenue | $18,112 | $19,032 | $21,862",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "J. Michael Lawrie, CSC’s Chief Executive Officer, will resign from his position with CSC and will become the Chairman, President and Chief Executive Officer of Everett",
+   "section": "THE_SPINOFF :: QUESTIONS AND ANSWERS ABOUT THE TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "as of 2017-01-17 (CSC directors and executive officers, whose CSC shares convert one-for-one into Everett shares)",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 2,
+   "unit": "count; supermajority vote (75% bylaw amendment, two-thirds director removal), restriction on action by written consent. These are CSC's provisions; Everett's will be substantially similar. No classified board, poison pill or dual-class is mentioned.",
+   "period": "",
+   "status": "ok",
+   "quote": "CSC’s Bylaws may only be amended by stockholders upon the affirmative vote of 75% of the outstanding capital stock entitled to vote.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF CAPITAL STOCK OF CSC",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "CSC’s Charter does not authorize any other classes of capital stock.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF CAPITAL STOCK OF CSC",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Capital lease obligations primarily consist of contractual arrangements with Parent’s wholly-owned subsidiary, HPE Financial Services.",
+   "section": "MDA :: Liquidity and Capital Resources",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "conditioned upon the receipt by HPE of the opinion of its tax counsel, Skadden, Arps, Slate, Meagher & Flom",
+   "section": "THE_SPINOFF :: QUESTIONS AND ANSWERS ABOUT THE TRANSACTIONS",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 1,
+   "scale": "1 to 5",
+   "rationale": "The parent sheds a shrinking, loss-making IT outsourcing unit in a spin-merge. The spinco takes on about $3.0B of new debt, of which $2.3B is a cash payment to the parent and the rest is exchanged for parent debt. The spinco also assumes non-U.S. pension and IRG liabilities, and it faces non-competes and a Tax Matters Agreement. The filing gives no operating rationale for independence, only synergies. The profile fits a problem-business dump combined with a debt-funded payout."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The CEO and CFO come from the merger partner CSC, not from the spun-off Everett business, so the leadership is outside the divisional business. The excerpt contains no founders' grants, equity plan details, ownership levels or spinco-specific return metrics. Leadership is therefore neither aligned divisional insiders nor clearly a cash-heavy, severance-laden outsider team. The evidence is thin, which points to a below-average score."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 1,
+   "scale": "1 to 5",
+   "rationale": "Revenue fell from $21.9B to $19.0B to $18.1B, and Everett reports operating losses and net losses in all three years. Restructuring charges are large, at 3.8-4.8% of revenue. Risk factors cite commoditization and a multi-year turnaround plan. The business depends on parent TSAs and services, and it assumes pension obligations. Operating cash flow of $877M is a positive, and gross margin is improving. Overall the picture is structural decline with parent dependence."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 12.0382,
+   "excess_vs_spy_pp": 8.612699,
+   "excess_vs_spin_off_etf_pp": 6.922464,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 26.1718,
+   "excess_vs_spy_pp": 17.894563,
+   "excess_vs_spin_off_etf_pp": 13.27213,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 50.5379,
+   "excess_vs_spy_pp": 36.403898,
+   "excess_vs_spin_off_etf_pp": 32.784146,
+   "excess_vs_sector_etf_pp": 25.977997,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 12.155,
+   "excess_vs_spy_pp": -14.62028,
+   "excess_vs_spin_off_etf_pp": -3.499292,
+   "excess_vs_sector_etf_pp": -33.876391,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 5.123674,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -75.178734,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLK",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2400,
+   "return_pct": -73.712082,
+   "window_closed": true,
+   "excess_vs_spy_pp": -352.489611,
+   "excess_vs_csd_pp": -269.876183,
+   "excess_vs_sector_pp": -738.661548,
+   "sector_etf": "XLK"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 1,
+  "coverage": 0.631579,
+  "n_positive": 3,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Capital lease obligations primarily consist of contractual arrangements with Parent’s wholly-owned subsidiary, HPE Financial Services.",
+      "section": "MDA :: Liquidity and Capital Resources"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 1,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "distribute to TICKER securities representing the Everett Debt and (iii) distribute to TICKER the Everett Payment. / Everett is experiencing commoditization in the IT infrastructure services business market that is placing pressure on traditional ITO pricing and cost structures.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The parent sheds a shrinking, loss-making IT outsourcing unit in a spin-merge. The spinco takes on about $3.0B of new debt, of which $2.3B is a cash payment to the parent and the rest is exchanged for parent debt. The spinco also assumes non-U.S. pension and IRG liabilities, and it faces non-competes and a Tax Matters Agreement. The filing gives no operating rationale for independence, only synergies. The profile fits a problem-business dump combined with a debt-funded payout."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 7374,
+     "parent": 3570.0
+    }
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 877000000.0,
+     "capex": 303000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 877,
+      "unit": "USD millions",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 877 | 762 | 807",
+      "section": "CASH FLOW"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 303,
+      "unit": "USD millions",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Investment in property, plant and equipment | (303) | (235) | (205)",
+      "section": "CASH FLOW"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.138294
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -673,
+      "unit": "USD millions",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Net loss | $(673) | $(1,885) | $(1,408)",
+      "section": "INCOME STATEMENT (first in filing)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 877,
+      "unit": "USD millions",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 877 | 762 | 807",
+      "section": "CASH FLOW"
+     },
+     {
+      "fact": "Total assets",
+      "value": 11208,
+      "unit": "USD millions",
+      "period": "as of 2016-10-31",
+      "status": "ok",
+      "quote": "Total assets | $11,208 | $12,450",
+      "section": "BALANCE SHEET"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 1,
+  "coverage": 0.631579,
+  "n_positive": 3,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M7",
+   "P1",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: cash payment stated, but enterprise value cannot be computed (missing: pro forma cash)",
+     "Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "Regulatory or legal rationale",
+    "why": [
+     "Regulatory or legal reason: not available (stated reason for the spin not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)"
+    ]
+   }
+  ]
+ }
+}

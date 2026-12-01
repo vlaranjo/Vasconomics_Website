@@ -1,0 +1,1261 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "REZI",
+  "name": "Resideo Technologies",
+  "registrant_name": "RESIDEO TECHNOLOGIES, INC.",
+  "parent": "Honeywell",
+  "parent_ticker": "HON",
+  "sector": "Wholesale-Hardware",
+  "sic": 5072,
+  "filing_date": "2018-10-02",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2018-10-29"
+ },
+ "sample_status": "out-of-sample, test year 2018",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2018,
+  "selection_model": "out-of-sample, test year 2018",
+  "day90_model": "out-of-sample, test year 2018",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "SEVERE",
+  "label": "High risk: red flags found",
+  "stage": "first trading day",
+  "severe_found": [
+   "Debt-dump pattern"
+  ],
+  "warning_found": [
+   "High leverage"
+  ],
+  "not_decided": [],
+  "pending_price": [],
+  "why_not_decided": [],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.28242,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.978355,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 1225,
+      "unit": "USD millions",
+      "period": "At Spin-Off",
+      "status": "ok",
+      "quote": "approximately $1,225 million in the form of senior secured term loans and senior unsecured notes, the net proceeds of which will be received by Honeywell",
+      "section": "INFORMATION STATEMENT SUMMARY"
+     },
+     {
+      "fact": "Shares after the spin",
+      "value": 123451420,
+      "unit": "shares",
+      "period": "Immediately following Spin-Off (estimate based on Sept 18, 2018 Honeywell shares)",
+      "status": "ok",
+      "quote": "Immediately following the Spin-Off, we estimate that 123,451,420 shares of our common stock will be issued and outstanding",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 1225,
+      "unit": "USD millions",
+      "period": "As adjusted, June 30, 2018",
+      "status": "ok",
+      "quote": "Total indebtedness (3) | — | 1,225",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 75,
+      "unit": "USD millions",
+      "period": "As adjusted, June 30, 2018",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $93 | (c,e,f) | $75",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 231,
+      "unit": "USD millions; operating income + D&A (operating income 164 = gross profit 1,316 - SG&A 871 - other expense 281; D&A = depreciation 57 + amortization 10)",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Depreciation | 57 | 57 | 54",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 1150000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 4.3,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.978355,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 1225,
+      "unit": "USD millions",
+      "period": "As adjusted, June 30, 2018",
+      "status": "ok",
+      "quote": "Total indebtedness (3) | — | 1,225",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 75,
+      "unit": "USD millions",
+      "period": "As adjusted, June 30, 2018",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $93 | (c,e,f) | $75",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 231,
+      "unit": "USD millions; operating income + D&A (operating income 164 = gross profit 1,316 - SG&A 871 - other expense 281; D&A = depreciation 57 + amortization 10)",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Depreciation | 57 | 57 | 54",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.096356,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.33,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 2.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -12000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.096356,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.111487,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 2.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 3187.5,
+  "ev_to_ebitda_day0": 18.777124,
+  "revenue_relative_to_parent": 0.111487,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 2,
+  "coverage": 0.894737,
+  "low_coverage": false,
+  "severe_flag": true,
+  "n_severe": 1,
+  "n_moderate": 2,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F10",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "D9 >= 0.20 AND D2 >= 4",
+    "evidence_grade": "A- / C",
+    "values": {
+     "D9": 0.28242,
+     "D2": 4.978355
+    },
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 1225,
+      "unit": "USD millions",
+      "period": "At Spin-Off",
+      "status": "ok",
+      "quote": "approximately $1,225 million in the form of senior secured term loans and senior unsecured notes, the net proceeds of which will be received by Honeywell",
+      "section": "INFORMATION STATEMENT SUMMARY"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 1225,
+      "unit": "USD millions",
+      "period": "As adjusted, June 30, 2018",
+      "status": "ok",
+      "quote": "Total indebtedness (3) | — | 1,225",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 75,
+      "unit": "USD millions",
+      "period": "As adjusted, June 30, 2018",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $93 | (c,e,f) | $75",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 231,
+      "unit": "USD millions; operating income + D&A (operating income 164 = gross profit 1,316 - SG&A 871 - other expense 281; D&A = depreciation 57 + amortization 10)",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Depreciation | 57 | 57 | 54",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "in certain cases will result in certain significant ongoing payments from SpinCo to Honeywell",
+      "section": "INFORMATION STATEMENT SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 1,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "we expect to incur substantial indebtedness in an aggregate principal amount of approximately $1,225 million in the form of senior secured term loans and senior unsecured notes, the net proceeds of which will be received by PARENT / we will agree to indemnify PARENT in amounts equal to 90% of payments which include amounts billed with respect to certain environmental claims, remediation",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale (focus, tailored capital allocation, incentives) is generic with some specifics on differing business models. The red flags are heavy: SpinCo takes about $1.2bn of new debt with proceeds going to PARENT, and assumes 90% of PARENT's environmental liabilities (cap $140M/yr, non-deductible), with expenses already rising. A 40-year brand license and ongoing payments to PARENT add burdensome ties. This is a clear pattern of pushing environmental liability and debt onto the spinco, offset slightly by PARENT paying most separation costs."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 5072,
+     "parent": 3724.0
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the separation of the Business from the remainder of Honeywell as a stand-alone, public company is the most attractive alternative for enhancing stockholder value",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.096356
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -394,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net income (loss) | $(394) | $177 | $147",
+      "section": "COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 37,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 37 | 151 | 128",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 4473,
+      "unit": "USD millions",
+      "period": "December 31, 2017",
+      "status": "ok",
+      "quote": "Total assets | $4,473 | $4,294",
+      "section": "COMBINED BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.111487
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 4519,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net sales | $4,519 | $4,455 | $4,154",
+      "section": "COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 4519,
+   "unit": "USD millions",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Net sales | $4,519 | $4,455 | $4,154",
+   "section": "COMBINED STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 231,
+   "unit": "USD millions; operating income + D&A (operating income 164 = gross profit 1,316 - SG&A 871 - other expense 281; D&A = depreciation 57 + amortization 10)",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Depreciation | 57 | 57 | 54",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 1225,
+   "unit": "USD millions",
+   "period": "As adjusted, June 30, 2018",
+   "status": "ok",
+   "quote": "Total indebtedness (3) | — | 1,225",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 75,
+   "unit": "USD millions",
+   "period": "As adjusted, June 30, 2018",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $93 | (c,e,f) | $75",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 1225,
+   "unit": "USD millions",
+   "period": "At Spin-Off",
+   "status": "ok",
+   "quote": "approximately $1,225 million in the form of senior secured term loans and senior unsecured notes, the net proceeds of which will be received by Honeywell",
+   "section": "INFORMATION STATEMENT SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 123451420,
+   "unit": "shares",
+   "period": "Immediately following Spin-Off (estimate based on Sept 18, 2018 Honeywell shares)",
+   "status": "ok",
+   "quote": "Immediately following the Spin-Off, we estimate that 123,451,420 shares of our common stock will be issued and outstanding",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Post Spin-Off",
+   "status": "ok",
+   "quote": "After the Spin-Off, Honeywell will not own any shares of our common stock.",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -394,
+   "unit": "USD millions",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Net income (loss) | $(394) | $177 | $147",
+   "section": "COMBINED STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 37,
+   "unit": "USD millions",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 37 | 151 | 128",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 4473,
+   "unit": "USD millions",
+   "period": "December 31, 2017",
+   "status": "ok",
+   "quote": "Total assets | $4,473 | $4,294",
+   "section": "COMBINED BALANCE SHEETS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 49,
+   "unit": "USD millions",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Expenditures for property, plant and equipment | (49) | (60) | (68)",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 4.3,
+   "unit": "% CAGR (net sales 4,519 in 2017 vs 4,154 in 2015)",
+   "period": "FY2015-FY2017",
+   "status": "ok",
+   "quote": "Net sales | $4,519 | $4,455 | $4,154",
+   "section": "COMBINED STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 0.33,
+   "unit": "% (table shows <1%; computed 410,162 / 123,451,420 shares)",
+   "period": "At Share Distribution",
+   "status": "ok",
+   "quote": "Directors and Executive Officers as a Group (12 persons) | 410,162 | *",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 2,
+   "unit": "classified board; no action by written consent",
+   "period": "",
+   "status": "ok",
+   "quote": "Our Amended and Restated Certificate of Incorporation will expressly exclude the right of our stockholders to act by written consent.",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The holders of our common stock will be entitled to one vote for each share held of record on all matters submitted to a vote of the stockholders.",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the separation of the Business from the remainder of Honeywell as a stand-alone, public company is the most attractive alternative for enhancing stockholder value",
+   "section": "THE SPIN-OFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "in certain cases will result in certain significant ongoing payments from SpinCo to Honeywell",
+   "section": "INFORMATION STATEMENT SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the Honeywell Board authorized a review of Honeywell’s business portfolio and capital allocation options, with the goal of enhancing stockholder value",
+   "section": "THE SPIN-OFF",
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "such combined financial statements present fairly, in all material respects, the financial position of the Company as of December 31, 2017 and 2016",
+   "section": "FINANCIAL_STATEMENTS (auditor report)",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Honeywell has not requested, and does not intend to request, a ruling from the IRS regarding the U.S. federal income tax consequences of the Spin-Off.",
+   "section": "THE SPIN-OFF",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 1,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale (focus, tailored capital allocation, incentives) is generic with some specifics on differing business models. The red flags are heavy: SpinCo takes about $1.2bn of new debt with proceeds going to PARENT, and assumes 90% of PARENT's environmental liabilities (cap $140M/yr, non-deductible), with expenses already rising. A 40-year brand license and ongoing payments to PARENT add burdensome ties. This is a clear pattern of pushing environmental liability and debt onto the spinco, offset slightly by PARENT paying most separation costs."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Founders grants in SpinCo RSUs and a high LTI target (375% of salary) tie the CEO and CFO to SpinCo stock. However, the CEO and CFO appear to be new hires, with several other executives coming from PARENT but not from the Business. Grants are time-vested RSUs with no disclosed SpinCo-specific return metrics such as ROIC or FCF per share. The plan is generic and the Compensation Committee does not exist yet. The CEO's severance is generous (24 to 36 months)."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Leading positions in thermostats, security products and distribution, plus brand and installed-base advantages, and recent growth (first-half revenue +9%) support quality. The weaknesses are that revenue is about half low-margin distribution, FY-1 Products sales and profit fell, environmental charges are large and rising, competition from large tech and telecom players is intense, and the business depends on PARENT via a 40-year brand license and transition services. Overall it looks mid-quality."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -15.0658,
+   "excess_vs_spy_pp": -17.96368,
+   "excess_vs_spin_off_etf_pp": -16.879431,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -12.1998,
+   "excess_vs_spy_pp": -23.68711,
+   "excess_vs_spin_off_etf_pp": -20.122664,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -64.1363,
+   "excess_vs_spy_pp": -81.692512,
+   "excess_vs_spin_off_etf_pp": -64.117153,
+   "excess_vs_sector_etf_pp": -83.470093,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -59.9535,
+   "excess_vs_spy_pp": -89.96386,
+   "excess_vs_spin_off_etf_pp": -52.651266,
+   "excess_vs_sector_etf_pp": -76.598911,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -61.834372,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 8.920513,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLI",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2003,
+   "return_pct": -4.997717,
+   "window_closed": true,
+   "excess_vs_spy_pp": -233.522273,
+   "excess_vs_csd_pp": -183.35939,
+   "excess_vs_sector_pp": -184.858844,
+   "sector_etf": "XLI"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 2,
+  "coverage": 0.894737,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 1,
+  "triggered": [
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "D9 >= 0.20 AND D2 >= 4",
+    "evidence_grade": "A- / C",
+    "values": {
+     "D9": 0.28242,
+     "D2": 4.978355
+    },
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 1225,
+      "unit": "USD millions",
+      "period": "At Spin-Off",
+      "status": "ok",
+      "quote": "approximately $1,225 million in the form of senior secured term loans and senior unsecured notes, the net proceeds of which will be received by Honeywell",
+      "section": "INFORMATION STATEMENT SUMMARY"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 1225,
+      "unit": "USD millions",
+      "period": "As adjusted, June 30, 2018",
+      "status": "ok",
+      "quote": "Total indebtedness (3) | — | 1,225",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 75,
+      "unit": "USD millions",
+      "period": "As adjusted, June 30, 2018",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $93 | (c,e,f) | $75",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 231,
+      "unit": "USD millions; operating income + D&A (operating income 164 = gross profit 1,316 - SG&A 871 - other expense 281; D&A = depreciation 57 + amortization 10)",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Depreciation | 57 | 57 | 54",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "in certain cases will result in certain significant ongoing payments from SpinCo to Honeywell",
+      "section": "INFORMATION STATEMENT SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 1,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "we expect to incur substantial indebtedness in an aggregate principal amount of approximately $1,225 million in the form of senior secured term loans and senior unsecured notes, the net proceeds of which will be received by PARENT / we will agree to indemnify PARENT in amounts equal to 90% of payments which include amounts billed with respect to certain environmental claims, remediation",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale (focus, tailored capital allocation, incentives) is generic with some specifics on differing business models. The red flags are heavy: SpinCo takes about $1.2bn of new debt with proceeds going to PARENT, and assumes 90% of PARENT's environmental liabilities (cap $140M/yr, non-deductible), with expenses already rising. A 40-year brand license and ongoing payments to PARENT add burdensome ties. This is a clear pattern of pushing environmental liability and debt onto the spinco, offset slightly by PARENT paying most separation costs."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 5072,
+     "parent": 3724.0
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the separation of the Business from the remainder of Honeywell as a stand-alone, public company is the most attractive alternative for enhancing stockholder value",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.096356
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -394,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net income (loss) | $(394) | $177 | $147",
+      "section": "COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 37,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 37 | 151 | 128",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 4473,
+      "unit": "USD millions",
+      "period": "December 31, 2017",
+      "status": "ok",
+      "quote": "Total assets | $4,473 | $4,294",
+      "section": "COMBINED BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.111487
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 4519,
+      "unit": "USD millions",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Net sales | $4,519 | $4,455 | $4,154",
+      "section": "COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 2,
+  "coverage": 0.894737,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 1,
+  "triggered": [
+   "S2",
+   "M4",
+   "M7",
+   "P1",
+   "P4",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": []
+ }
+}

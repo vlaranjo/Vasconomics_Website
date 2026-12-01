@@ -1,0 +1,1099 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "SNRE",
+  "name": "Sunrise Communications",
+  "registrant_name": "Sunrise Communications AG",
+  "parent": "Liberty Global",
+  "parent_ticker": "LBTYA",
+  "sector": "Cable & Other Pay Television Services",
+  "sic": 4841,
+  "filing_date": null,
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2024-11-08"
+ },
+ "sample_status": "out-of-sample, test year 2024",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2024,
+  "selection_model": "out-of-sample, test year 2024",
+  "day90_model": "out-of-sample, test year 2024",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "High leverage",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (16% of it); Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (16% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (16% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -0.008,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.120052,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (16% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (insider ownership not disclosed)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 2.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 733500000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.120052,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.405158,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 2.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 3039.1,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.405158,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 1,
+  "coverage": 0.684211,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 3,
+  "missing_inputs": [
+   "D9",
+   "D2",
+   "F16",
+   "F10",
+   "F12",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 2.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 2,
+      "unit": "dual-class; supermajority vote (for certain capital measures under articles of association)",
+      "period": "",
+      "status": "ok",
+      "quote": "each Sunrise Class B Share effectively has 10 times the voting power of a Sunrise Class A Common Share.",
+      "section": "Description of capital stock :: DESCRIPTION OF SUNRISE SHARES FOLLOWING THE SPIN-OFF"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "each Sunrise Class B Share effectively has 10 times the voting power of a Sunrise Class A Common Share.",
+      "section": "Description of capital stock :: DESCRIPTION OF SUNRISE SHARES FOLLOWING THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "substantially final drafts of the master separation agreement, the tax separation agreement and the technology master services agreement",
+      "section": "The spinoff :: THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "unlock value",
+       "strategic focus",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The Liberty Board believes that the public markets currently apply a meaningful trading discount to the Liberty Global Class A common shares",
+      "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SPIN-OFF AND THE SPECIAL MEETING"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 1201500000.0,
+     "capex": 468000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 1201.5,
+      "unit": "CHF millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "| Net cash provided by operating activities | 1,201.5 | 1,252.7 | 1,265.1 |",
+      "section": "Financial statements - CASH FLOW"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 468.0,
+      "unit": "CHF millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "| Capital expenditures | 13 and 14 | (468.0) | (417.4) | (353.8) |",
+      "section": "Financial statements - CASH FLOW"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.120052
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -312.2,
+      "unit": "CHF millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "| Net income (loss) | (312.2) | 84.0 | (68.6) |",
+      "section": "Financial statements - INCOME STATEMENT"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 1201.5,
+      "unit": "CHF millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "| Net cash provided by operating activities | 1,201.5 | 1,252.7 | 1,265.1 |",
+      "section": "Financial statements - CASH FLOW"
+     },
+     {
+      "fact": "Total assets",
+      "value": 12608.7,
+      "unit": "CHF millions",
+      "period": "December 31, 2023",
+      "status": "ok",
+      "quote": "| Total assets | 12,608.7 | 13,207.3 | 12,859.3 | 13,454.5 |",
+      "section": "Financial statements - BALANCE SHEET"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 3035.2,
+   "unit": "CHF millions",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "| Revenue | 6 | 3,035.2 | 3,035.2 | 3,035.7 |",
+   "section": "FINANCIAL_STATEMENTS - INCOME STATEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 1130.8,
+   "unit": "CHF millions; operating income before depreciation and amortization (operating income 10.7 + RoU depreciation 128.0 + D&A 992.1)",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "Operating income before depreciation and amortization | 581.8 | 560.0 | 1,130.8 | 1,088.8 | 1,176.2",
+   "section": "SUMMARY FINANCIAL TABLES :: SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 69832656,
+   "unit": "shares (Sunrise Class A Common Shares; plus 25,977,316 Class B Shares)",
+   "period": "immediately after the spin-off",
+   "status": "ok",
+   "quote": "divided into 69,832,656 Sunrise Class A Common Shares and 25,977,316 Sunrise Class B Shares",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF SUNRISE SHARES FOLLOWING THE SPIN-OFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "Sunrise will issue the Sunrise Shares in ADS form, in accordance with the following distribution ratios",
+   "section": "THE_SPINOFF :: THE SPIN-OFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Net income",
+   "value": -312.2,
+   "unit": "CHF millions",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "| Net income (loss) | (312.2) | 84.0 | (68.6) |",
+   "section": "FINANCIAL_STATEMENTS - INCOME STATEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 1201.5,
+   "unit": "CHF millions",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "| Net cash provided by operating activities | 1,201.5 | 1,252.7 | 1,265.1 |",
+   "section": "FINANCIAL_STATEMENTS - CASH FLOW",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 12608.7,
+   "unit": "CHF millions",
+   "period": "December 31, 2023",
+   "status": "ok",
+   "quote": "| Total assets | 12,608.7 | 13,207.3 | 12,859.3 | 13,454.5 |",
+   "section": "FINANCIAL_STATEMENTS - BALANCE SHEET",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 468.0,
+   "unit": "CHF millions",
+   "period": "FY2023",
+   "status": "ok",
+   "quote": "| Capital expenditures | 13 and 14 | (468.0) | (417.4) | (353.8) |",
+   "section": "FINANCIAL_STATEMENTS - CASH FLOW",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -0.008,
+   "unit": "% CAGR (derived from 3,035.2 in 2023 and 3,035.7 in 2021)",
+   "period": "FY2021-FY2023",
+   "status": "ok",
+   "quote": "| Revenue | 6 | 3,035.2 | 3,035.2 | 3,035.7 |",
+   "section": "FINANCIAL_STATEMENTS - INCOME STATEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 2,
+   "unit": "dual-class; supermajority vote (for certain capital measures under articles of association)",
+   "period": "",
+   "status": "ok",
+   "quote": "each Sunrise Class B Share effectively has 10 times the voting power of a Sunrise Class A Common Share.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF SUNRISE SHARES FOLLOWING THE SPIN-OFF",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "each Sunrise Class B Share effectively has 10 times the voting power of a Sunrise Class A Common Share.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF SUNRISE SHARES FOLLOWING THE SPIN-OFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "unlock value",
+    "strategic focus",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The Liberty Board believes that the public markets currently apply a meaningful trading discount to the Liberty Global Class A common shares",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SPIN-OFF AND THE SPECIAL MEETING",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "substantially final drafts of the master separation agreement, the tax separation agreement and the technology master services agreement",
+   "section": "THE_SPINOFF :: THE SPIN-OFF",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The consolidated financial statements have been prepared under the assumption of going concern.",
+   "section": "FINANCIAL_STATEMENTS - NOTES (2. BASIS OF PREPARATION)",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The lead rationale is a generic trading-discount and \"unlock value\" argument. It is backed by a few concrete operating points: SPINCO competes with other PARENT businesses for capital, gets its own acquisition currency, and can grant tailored equity awards. This is not a dump of a problem business, and there is no sign of a parent cash payout. Against that, SPINCO carries substantial debt and indemnities, with a transitional services dependence on PARENT, and a net-debt reduction is planned. The motive is a mix of generic and somewhat specific, so a middle score fits."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The excerpt gives little on pay design. The SPINCO chair will be the PARENT CEO, not a divisional insider. Existing PARENT awards are converted into SPINCO awards, and the filing says future awards will be tailored to SPINCO's own equity. No founders' grants, ROIC or FCF-per-share metrics, or ownership data for the SPINCO executives appear. The dual-class structure leaves control with two principal shareholders. This is an ordinary equity-plan picture with some governance concentration."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "SPINCO is a Swiss telecom with an integrated converged position as the number-two or three player. The risks it describes are a mature, saturated market with ARPU and price erosion, and substantial leverage. It also faces heavy capex needs (5G and spectrum renewal), CHF 6.0bn of goodwill, and a reliance on Huawei and on tower and network access agreements. There is little evidence of durable pricing power, and the pension fund is overfunded. Dependence on PARENT is limited to transitional services. Overall it looks like a stable but leveraged, capital-intensive mid-quality business."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "unverified_exit",
+  "exit_type": "delisted_other",
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 0.11489,
+   "excess_vs_spy_pp": -0.749381,
+   "excess_vs_spin_off_etf_pp": 0.750282,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 13.717831,
+   "excess_vs_spy_pp": 15.489839,
+   "excess_vs_spin_off_etf_pp": 20.568571,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 23.046875,
+   "excess_vs_spy_pp": 8.80558,
+   "excess_vs_spin_off_etf_pp": 8.363419,
+   "excess_vs_sector_etf_pp": 4.997384,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "stopped trading (exit not confirmed)",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "exited",
+    "excess_vs_spy_pp": 7.638217,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "unverified_exit",
+    "excess_vs_spy_pp": null,
+    "beat_spy_and_positive": null
+   }
+  },
+  "sector_etf": "XLC",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 1,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 2.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 2,
+      "unit": "dual-class; supermajority vote (for certain capital measures under articles of association)",
+      "period": "",
+      "status": "ok",
+      "quote": "each Sunrise Class B Share effectively has 10 times the voting power of a Sunrise Class A Common Share.",
+      "section": "Description of capital stock :: DESCRIPTION OF SUNRISE SHARES FOLLOWING THE SPIN-OFF"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "each Sunrise Class B Share effectively has 10 times the voting power of a Sunrise Class A Common Share.",
+      "section": "Description of capital stock :: DESCRIPTION OF SUNRISE SHARES FOLLOWING THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "substantially final drafts of the master separation agreement, the tax separation agreement and the technology master services agreement",
+      "section": "The spinoff :: THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "unlock value",
+       "strategic focus",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The Liberty Board believes that the public markets currently apply a meaningful trading discount to the Liberty Global Class A common shares",
+      "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SPIN-OFF AND THE SPECIAL MEETING"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 1201500000.0,
+     "capex": 468000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 1201.5,
+      "unit": "CHF millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "| Net cash provided by operating activities | 1,201.5 | 1,252.7 | 1,265.1 |",
+      "section": "Financial statements - CASH FLOW"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 468.0,
+      "unit": "CHF millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "| Capital expenditures | 13 and 14 | (468.0) | (417.4) | (353.8) |",
+      "section": "Financial statements - CASH FLOW"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.120052
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -312.2,
+      "unit": "CHF millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "| Net income (loss) | (312.2) | 84.0 | (68.6) |",
+      "section": "Financial statements - INCOME STATEMENT"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 1201.5,
+      "unit": "CHF millions",
+      "period": "FY2023",
+      "status": "ok",
+      "quote": "| Net cash provided by operating activities | 1,201.5 | 1,252.7 | 1,265.1 |",
+      "section": "Financial statements - CASH FLOW"
+     },
+     {
+      "fact": "Total assets",
+      "value": 12608.7,
+      "unit": "CHF millions",
+      "period": "December 31, 2023",
+      "status": "ok",
+      "quote": "| Total assets | 12,608.7 | 13,207.3 | 12,859.3 | 13,454.5 |",
+      "section": "Financial statements - BALANCE SHEET"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 1,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M4",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (16% of it)",
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (16% of it)"
+    ]
+   }
+  ]
+ }
+}

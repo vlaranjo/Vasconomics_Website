@@ -1,0 +1,1187 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "ASIX",
+  "name": "AdvanSix",
+  "registrant_name": "AdvanSix Inc.",
+  "parent": "Honeywell",
+  "parent_ticker": "HON",
+  "sector": "Plastic Materials, Synth Resins & Nonvulcan Elastomers",
+  "sic": 2821,
+  "filing_date": "2016-09-07",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2016-10-03"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NONE_FOUND",
+  "label": "No red flags found (every check decided)",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [],
+  "pending_price": [],
+  "why_not_decided": [],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 4,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (65% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.01839,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 270000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -13.25,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.01839,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.0449,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 2.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 4392000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.0449,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.034458,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 2.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 500.5,
+  "ev_to_ebitda_day0": 5.759924,
+  "revenue_relative_to_parent": 0.034458,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 4,
+  "coverage": 0.894737,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 6,
+  "missing_inputs": [
+   "D9",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The following summarizes the terms of the material agreements we expect to enter into with Honeywell.",
+      "section": "Related party"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "We intend to incur indebtedness in the aggregate principal amount of approximately $270 million in the form of term loans, the net proceeds of which will be distributed to PARENT substantially concurrent with the consummation of the Spin-Off. / We will assume all environmental, health and safety (“EHS”) liabilities and compliance obligations related to the past and future operation of our business as currently conducted",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is generic (focus, flexibility, incentives, stockholder base) with no concrete examples. PARENT extracts about $270M of new term-loan debt as a cash payout, and the spinco takes on all EHS liabilities for its sites plus a new defined benefit pension plan. The business is a cyclical commodity unit at historic-low margins, and there are ongoing consent decrees. PARENT does retain pre-spin pension liabilities and former-site EHS, and the debt is moderate relative to the business. Overall this leans toward dumping a lower-quality business with a cash extraction, though it is not egregious."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 2821,
+     "parent": 3724.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Erin N. Kane, the current vice president and general manager of Honeywell’s Resins and Chemicals business, is expected to serve as the Chief Executive Officer",
+      "section": "SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Following the Spin-Off, Honeywell and AdvanSix will each have a more focused business and be better positioned to invest more in growth opportunities",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 101536000.0,
+     "capex": 97144000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 101536,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 101,536 | 188,424 | 119,995",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 97144,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Expenditures for property, plant and equipment | (97,144) | (101,382) | (73,912)",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.0449
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 63776,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net income | $63,776 | $83,858 | $118,746",
+      "section": "Financial statements - COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 101536,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 101,536 | 188,424 | 119,995",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 840986,
+      "unit": "USD thousands",
+      "period": "December 31, 2015",
+      "status": "ok",
+      "quote": "Total assets | $840,986 | $823,048",
+      "section": "Financial statements - COMBINED BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.034458
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 1329409,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Sales | $1,329,409 | $1,790,372 | $1,766,586",
+      "section": "Financial statements - COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 1329409,
+   "unit": "USD thousands",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Sales | $1,329,409 | $1,790,372 | $1,766,586",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 133770,
+   "unit": "USD thousands; operating income (Sales 1,329,409 - COGS 1,179,651 - SG&A 52,398 = 97,360) + D&A 36,410",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Depreciation and amortization | 36,410 | 33,608 | 37,234",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 306894,
+   "unit": "USD thousands",
+   "period": "As adjusted, June 30, 2016",
+   "status": "ok",
+   "quote": "Total indebtedness | — | 306,894",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 36894,
+   "unit": "USD thousands",
+   "period": "As adjusted, June 30, 2016",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $— | (b) | $36,894",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 30500000,
+   "unit": "shares",
+   "period": "At distribution (estimate)",
+   "status": "ok",
+   "quote": "Immediately following the Spin-Off, we estimate that 30.5 million shares of our common stock will be issued and outstanding",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "Following the Spin-Off, we will be an independent, publicly traded company, and Honeywell will not retain any ownership interest in us.",
+   "section": "SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 63776,
+   "unit": "USD thousands",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net income | $63,776 | $83,858 | $118,746",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 101536,
+   "unit": "USD thousands",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 101,536 | 188,424 | 119,995",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 840986,
+   "unit": "USD thousands",
+   "period": "December 31, 2015",
+   "status": "ok",
+   "quote": "Total assets | $840,986 | $823,048",
+   "section": "FINANCIAL_STATEMENTS - COMBINED BALANCE SHEETS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 97144,
+   "unit": "USD thousands",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Expenditures for property, plant and equipment | (97,144) | (101,382) | (73,912)",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -13.25,
+   "unit": "% CAGR",
+   "period": "FY2013-FY2015 (1,766.6 to 1,329.4 USD millions)",
+   "status": "ok",
+   "quote": "we had sales of $1,329.4 million, $1,790.4 million and $1,766.6 million, respectively",
+   "section": "SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Erin N. Kane, the current vice president and general manager of Honeywell’s Resins and Chemicals business, is expected to serve as the Chief Executive Officer",
+   "section": "SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Anticipated at Distribution",
+   "status": "ok",
+   "quote": "All directors and executive officers as a Group (10 persons) | 2,909 | *",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 2,
+   "unit": "count; classified board, no action by written consent (no dual-class; poison pill and supermajority not seen in the excerpt)",
+   "period": "",
+   "status": "ok",
+   "quote": "No Stockholder Action by Written Consent. Our Amended and Restated Certificate of Incorporation will expressly exclude the right of our stockholders to act by written consent.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The holders of our common stock will be entitled to one vote for each share held of record on all matters submitted to a vote of the stockholders.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Following the Spin-Off, Honeywell and AdvanSix will each have a more focused business and be better positioned to invest more in growth opportunities",
+   "section": "THE_SPINOFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The following summarizes the terms of the material agreements we expect to enter into with Honeywell.",
+   "section": "RELATED_PARTY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Honeywell has regularly reviewed its businesses to confirm that Honeywell’s resources are being put to use in a manner that is in the best interests of Honeywell",
+   "section": "THE_SPINOFF",
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The revision is not material to the previously issued Combined Financial Statements, however the Company has corrected the previously issued Combined Financial Statements.",
+   "section": "FINANCIAL_STATEMENTS - Note 1",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Honeywell has not requested, and does not intend to request, a ruling from the IRS regarding the U.S. Federal income tax consequences of the Spin-Off.",
+   "section": "THE_SPINOFF",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is generic (focus, flexibility, incentives, stockholder base) with no concrete examples. PARENT extracts about $270M of new term-loan debt as a cash payout, and the spinco takes on all EHS liabilities for its sites plus a new defined benefit pension plan. The business is a cyclical commodity unit at historic-low margins, and there are ongoing consent decrees. PARENT does retain pre-spin pension liabilities and former-site EHS, and the debt is moderate relative to the business. Overall this leans toward dumping a lower-quality business with a cash extraction, though it is not egregious."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO is a divisional insider (the GM of the business) and gets a large founders grant of SPINCO RSUs plus long-term incentives targeted at 375% of salary, so equity is heavily weighted. That is a strong alignment signal. The CFO, GC and CHRO are all PARENT executives who have never worked in the business, and they also get founders grants. Severance is modest (nine months of salary) with no change-in-control enhancement. The plan is a generic stock plan with no SPINCO-specific return metrics such as ROIC or FCF per share. Current insider ownership is minimal."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The business has real cost advantages: the largest single-site caprolactam plant, backward integration, cheap US natural gas, and a diversified co-product slate. It is profitable, with net income of $64M on sales of $1.33B. But it is a commodity, cyclical business with sales down 26% in FY-1, and net income has fallen from $119M to $64M over two years. Chinese capacity is growing, and antidumping duties limit access to China and Mexico. Capex of about $97M is close to operating cash flow of about $102M, so free cash flow is thin. Customer concentration is high, with 40% of sales from the top ten customers. The business also relies on PARENT for TSAs, shared sites, R&D facilities and capital, and its plants are old. This is a mid-to-low quality cyclical business."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 34.0646,
+   "excess_vs_spy_pp": 29.065243,
+   "excess_vs_spin_off_etf_pp": 30.363522,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 58.0744,
+   "excess_vs_spy_pp": 47.823944,
+   "excess_vs_spin_off_etf_pp": 49.907955,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 151.2492,
+   "excess_vs_spy_pp": 131.693807,
+   "excess_vs_spin_off_etf_pp": 129.377871,
+   "excess_vs_sector_etf_pp": 127.92927,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 104.5704,
+   "excess_vs_spy_pp": 64.123324,
+   "excess_vs_spin_off_etf_pp": 73.430509,
+   "excess_vs_sector_etf_pp": 77.517194,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 23.151313,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 0.420976,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLB",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2525,
+   "return_pct": 8.405308,
+   "window_closed": true,
+   "excess_vs_spy_pp": -308.93264,
+   "excess_vs_csd_pp": -210.608388,
+   "excess_vs_sector_pp": -153.786312,
+   "sector_etf": "XLB"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 4,
+  "coverage": 0.894737,
+  "n_positive": 6,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The following summarizes the terms of the material agreements we expect to enter into with Honeywell.",
+      "section": "Related party"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "We intend to incur indebtedness in the aggregate principal amount of approximately $270 million in the form of term loans, the net proceeds of which will be distributed to PARENT substantially concurrent with the consummation of the Spin-Off. / We will assume all environmental, health and safety (“EHS”) liabilities and compliance obligations related to the past and future operation of our business as currently conducted",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is generic (focus, flexibility, incentives, stockholder base) with no concrete examples. PARENT extracts about $270M of new term-loan debt as a cash payout, and the spinco takes on all EHS liabilities for its sites plus a new defined benefit pension plan. The business is a cyclical commodity unit at historic-low margins, and there are ongoing consent decrees. PARENT does retain pre-spin pension liabilities and former-site EHS, and the debt is moderate relative to the business. Overall this leans toward dumping a lower-quality business with a cash extraction, though it is not egregious."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 2821,
+     "parent": 3724.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Erin N. Kane, the current vice president and general manager of Honeywell’s Resins and Chemicals business, is expected to serve as the Chief Executive Officer",
+      "section": "SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Following the Spin-Off, Honeywell and AdvanSix will each have a more focused business and be better positioned to invest more in growth opportunities",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 101536000.0,
+     "capex": 97144000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 101536,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 101,536 | 188,424 | 119,995",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 97144,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Expenditures for property, plant and equipment | (97,144) | (101,382) | (73,912)",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.0449
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 63776,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net income | $63,776 | $83,858 | $118,746",
+      "section": "Financial statements - COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 101536,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 101,536 | 188,424 | 119,995",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 840986,
+      "unit": "USD thousands",
+      "period": "December 31, 2015",
+      "status": "ok",
+      "quote": "Total assets | $840,986 | $823,048",
+      "section": "Financial statements - COMBINED BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.034458
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 1329409,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Sales | $1,329,409 | $1,790,372 | $1,766,586",
+      "section": "Financial statements - COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 4,
+  "coverage": 0.894737,
+  "n_positive": 6,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M7",
+   "P1",
+   "P2",
+   "P4",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": []
+ }
+}

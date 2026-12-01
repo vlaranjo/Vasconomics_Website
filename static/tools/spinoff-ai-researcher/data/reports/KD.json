@@ -1,0 +1,1058 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "KD",
+  "name": "Kyndryl",
+  "registrant_name": "Kyndryl Holdings, Inc.",
+  "parent": "IBM",
+  "parent_ticker": "IBM",
+  "sector": "Services-Computer Integrated Systems Design",
+  "sic": 7373,
+  "filing_date": "2021-10-12",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2021-11-04"
+ },
+ "sample_status": "out-of-sample, test year 2021",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2021,
+  "selection_model": "out-of-sample, test year 2021",
+  "day90_model": "out-of-sample, test year 2021",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Loss-making, indebted, shrinking",
+   "High leverage",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Loss-making, indebted, shrinking: EBITDA at or below zero: not available (EBITDA not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (EBITDA not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (66% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.126209,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 1224000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -5.77,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.23552,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (66% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 2.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -408000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.23552,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.262863,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 2.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 5907.0,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.262863,
+  "parent_retained_stake_pct": 19.9
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 1,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 3,
+  "missing_inputs": [
+   "F25",
+   "D2",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We intend to enter into a number of commercial agreements with IBM on arm’s length terms",
+      "section": "Selected paragraphs (parent with revenue / net sales / percent-of figures)"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "The Spin-Off will enable each company to create incentives for its management and employees that align more closely with business performance and the interests of their respective stockholders / TICKER’s plan to transfer less than all of our common stock to its stockholders in the Distribution is motivated by its desire to establish, in an efficient and non-taxable, cost-effective manner",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is largely generic (focus, agility, value creation, incentives), with some operating logic: freedom to partner with a broader ecosystem beyond the parent. Red flags point the other way. The spinco is a shrinking, loss-making legacy unit with revenue falling for several years. It is taking on about $2.9B of new debt, of which $0.9B goes to the parent. The parent keeps 19.9% to be swapped for its own debt, which is a financial-engineering motive. The parent keeps the growth assets (hybrid cloud, AI). Taken together this looks like offloading a declining business, with some mitigation from the investment-grade positioning and the ecosystem-freedom argument."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 7373,
+     "parent": 3570.0
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "enable acquisitions or a sale",
+       "own capital structure",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Greater Focus and Enhanced Operational Agility: The Spin-Off will permit both us and IBM and their management teams to more effectively focus",
+      "section": "The spinoff :: THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.23552
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -2011,
+      "unit": "USD millions",
+      "period": "FY2020",
+      "status": "ok",
+      "quote": "Net income/(loss) | $(2,011 ) | $(943 ) | $(980 )",
+      "section": "Financial statements - CASH FLOW"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 628,
+      "unit": "USD millions",
+      "period": "FY2020",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | $628 | $1,134 | $674",
+      "section": "Financial statements - CASH FLOW"
+     },
+     {
+      "fact": "Total assets",
+      "value": 11205,
+      "unit": "USD millions",
+      "period": "December 31, 2020",
+      "status": "ok",
+      "quote": "Total assets | $11,205 | $11,744",
+      "section": "Financial statements - BALANCE SHEET"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 19352,
+   "unit": "USD millions",
+   "period": "FY2020",
+   "status": "ok",
+   "quote": "Revenues (related party revenue of $645 in 2020, $613 in 2019 and $623 in 2018) | C | $19,352 | $20,279 | $21,796",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 3237,
+   "unit": "USD millions",
+   "period": "As of June 30, 2021 (pro forma)",
+   "status": "ok",
+   "quote": "Total indebtedness | $394 | $3,237",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 2013,
+   "unit": "USD millions",
+   "period": "As of June 30, 2021 (pro forma)",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $29 | $2,013",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 0.9,
+   "unit": "USD billions (approximate)",
+   "period": "At Spin-Off",
+   "status": "ok",
+   "quote": "Approximately $0.9 billion of the net proceeds will be transferred to IBM substantially concurrently with the consummation of the Spin-Off.",
+   "section": "THE_SPINOFF :: THE SPIN-OFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 223920187,
+   "unit": "shares",
+   "period": "Immediately following the Spin-Off (estimate)",
+   "status": "ok",
+   "quote": "Immediately following the Spin-Off, we estimate that 223,920,187 shares of our common stock will be issued and outstanding",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 19.9,
+   "unit": "%",
+   "period": "Following the Distribution",
+   "status": "ok",
+   "quote": "IBM will retain 19.9% of our outstanding shares of common stock following the Distribution.",
+   "section": "THE_SPINOFF :: THE SPIN-OFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -2011,
+   "unit": "USD millions",
+   "period": "FY2020",
+   "status": "ok",
+   "quote": "Net income/(loss) | $(2,011 ) | $(943 ) | $(980 )",
+   "section": "FINANCIAL_STATEMENTS - CASH FLOW",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 628,
+   "unit": "USD millions",
+   "period": "FY2020",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | $628 | $1,134 | $674",
+   "section": "FINANCIAL_STATEMENTS - CASH FLOW",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 11205,
+   "unit": "USD millions",
+   "period": "December 31, 2020",
+   "status": "ok",
+   "quote": "Total assets | $11,205 | $11,744",
+   "section": "FINANCIAL_STATEMENTS - BALANCE SHEET",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 1036,
+   "unit": "USD millions",
+   "period": "FY2020",
+   "status": "ok",
+   "quote": "Payments for property and equipment | $(1,036 ) | $(1,190 ) | $(1,563 )",
+   "section": "FINANCIAL_STATEMENTS - CASH FLOW",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -5.77,
+   "unit": "% CAGR (computed from 21,796 in 2018 and 19,352 in 2020, USD millions)",
+   "period": "FY2018-FY2020",
+   "status": "ok",
+   "quote": "Revenues (related party revenue of $645 in 2020, $613 in 2019 and $623 in 2018) | C | $19,352 | $20,279 | $21,796",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Senior Vice President of Global Markets from 2018 until 2020, responsible for IBM’s global sales, customer relationships and satisfaction",
+   "section": "MANAGEMENT :: MANAGEMENT",
+   "confidence": "low"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "At time of Distribution (anticipated)",
+   "status": "ok",
+   "quote": "Directors and Executive Officers as a group | 16,915 | *",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 2,
+   "unit": "count; present: classified board, no action by written consent (poison pill, supermajority and dual-class not seen in the provided text)",
+   "period": "",
+   "status": "ok",
+   "quote": "until the conclusion of the 2027 annual meeting, our Board will be divided into three classes",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The holders of our common stock will be entitled to one vote for each share held of record on all matters submitted to a vote of the stockholders.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value",
+    "enable acquisitions or a sale",
+    "own capital structure",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Greater Focus and Enhanced Operational Agility: The Spin-Off will permit both us and IBM and their management teams to more effectively focus",
+   "section": "THE_SPINOFF :: THE SPIN-OFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "We intend to enter into a number of commercial agreements with IBM on arm’s length terms",
+   "section": "KEYWORD-SELECTED PARAGRAPHS (parent with revenue / net sales / percent-of figures)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "IBM shall have received the written opinion of Paul, Weiss, Rifkind, Wharton & Garrison LLP, which shall remain in full force and effect",
+   "section": "THE_SPINOFF :: THE SPIN-OFF",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is largely generic (focus, agility, value creation, incentives), with some operating logic: freedom to partner with a broader ecosystem beyond the parent. Red flags point the other way. The spinco is a shrinking, loss-making legacy unit with revenue falling for several years. It is taking on about $2.9B of new debt, of which $0.9B goes to the parent. The parent keeps 19.9% to be swapped for its own debt, which is a financial-engineering motive. The parent keeps the growth assets (hybrid cloud, AI). Taken together this looks like offloading a declining business, with some mitigation from the investment-grade positioning and the ecosystem-freedom argument."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The NEOs are mostly outside hires or non-dedicated parent employees, not divisional insiders. Pay includes cash transaction bonuses (payable even if the spin is cancelled or the company is sold) and sign-on bonuses. PSU grants are sized to the parent's stock, with a top-up into spinco RSUs if the parent's price falls. Several awards continue to vest after termination without cause or if the CEO is not named Chairman, which is a severance-like feature. There are meaningful equity grants and stated alignment goals, plus director ownership guidelines. But there is no spinco-specific return metric, and the cash-heavy transaction bonuses and protective terms pull the score down."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The business is large and has long-standing customer relationships, with multi-year contracts and about 3,000 patents. But revenue fell 7.0% and then 4.6%, and the customer count is shrinking (5,100 to 4,400). Gross margin is thin at about 11%, with net losses every year. EMEA runs at roughly zero or negative gross margin, and operating cash flow is negative in H1 FY0 after restructuring. The business depends on the parent as a technology partner and for transition services. Competition is intense and puts pressure on margins. The picture is one of structural decline and weak profitability, partly offset by scale and sticky customers."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -38.514,
+   "excess_vs_spy_pp": -34.95149,
+   "excess_vs_spin_off_etf_pp": -31.770278,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -47.8772,
+   "excess_vs_spy_pp": -36.559706,
+   "excess_vs_spin_off_etf_pp": -36.849779,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -68.5747,
+   "excess_vs_spy_pp": -50.398807,
+   "excess_vs_spin_off_etf_pp": -50.23061,
+   "excess_vs_sector_etf_pp": -42.006941,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -41.1675,
+   "excess_vs_spy_pp": -37.65803,
+   "excess_vs_spin_off_etf_pp": -29.341386,
+   "excess_vs_sector_etf_pp": -48.2374,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 19.112008,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 54.670616,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLK",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 1243,
+   "return_pct": -47.346472,
+   "window_closed": true,
+   "excess_vs_spy_pp": -123.450529,
+   "excess_vs_csd_pp": -148.163351,
+   "excess_vs_sector_pp": -178.870013,
+   "sector_etf": "XLK"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 1,
+  "coverage": 0.789474,
+  "n_positive": 3,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We intend to enter into a number of commercial agreements with IBM on arm’s length terms",
+      "section": "Selected paragraphs (parent with revenue / net sales / percent-of figures)"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "The Spin-Off will enable each company to create incentives for its management and employees that align more closely with business performance and the interests of their respective stockholders / TICKER’s plan to transfer less than all of our common stock to its stockholders in the Distribution is motivated by its desire to establish, in an efficient and non-taxable, cost-effective manner",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is largely generic (focus, agility, value creation, incentives), with some operating logic: freedom to partner with a broader ecosystem beyond the parent. Red flags point the other way. The spinco is a shrinking, loss-making legacy unit with revenue falling for several years. It is taking on about $2.9B of new debt, of which $0.9B goes to the parent. The parent keeps 19.9% to be swapped for its own debt, which is a financial-engineering motive. The parent keeps the growth assets (hybrid cloud, AI). Taken together this looks like offloading a declining business, with some mitigation from the investment-grade positioning and the ecosystem-freedom argument."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 7373,
+     "parent": 3570.0
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "enable acquisitions or a sale",
+       "own capital structure",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Greater Focus and Enhanced Operational Agility: The Spin-Off will permit both us and IBM and their management teams to more effectively focus",
+      "section": "The spinoff :: THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.23552
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -2011,
+      "unit": "USD millions",
+      "period": "FY2020",
+      "status": "ok",
+      "quote": "Net income/(loss) | $(2,011 ) | $(943 ) | $(980 )",
+      "section": "Financial statements - CASH FLOW"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 628,
+      "unit": "USD millions",
+      "period": "FY2020",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | $628 | $1,134 | $674",
+      "section": "Financial statements - CASH FLOW"
+     },
+     {
+      "fact": "Total assets",
+      "value": 11205,
+      "unit": "USD millions",
+      "period": "December 31, 2020",
+      "status": "ok",
+      "quote": "Total assets | $11,205 | $11,744",
+      "section": "Financial statements - BALANCE SHEET"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 1,
+  "coverage": 0.789474,
+  "n_positive": 3,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M7",
+   "P1",
+   "P4",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "Loss-making, indebted, shrinking",
+    "why": [
+     "EBITDA at or below zero: not available (EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (66% of it)"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1155 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "GCI",
+  "name": "Gannett",
+  "registrant_name": "USA TODAY Co., Inc.",
+  "parent": "Tegna",
+  "parent_ticker": "TGNA",
+  "sector": "Newspapers: Publishing or  Publishing & Printing",
+  "sic": 2711,
+  "filing_date": "2013-11-08",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2015-06-29"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "ELEVATED",
+  "label": "Elevated risk: warning flags found",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [
+   "Regulatory or legal rationale"
+  ],
+  "not_decided": [],
+  "pending_price": [],
+  "why_not_decided": [],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (45% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -0.161925,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": -60462000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -4.39,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -0.161925,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.05674,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "regulatory or legal"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The separation will provide relief from FCC cross-ownership restrictions that currently prevent either Parent's publishing business or broadcasting business from entering certain markets.",
+      "section": "THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (capital expenditure not disclosed)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.05674,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.527927,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 2010.7,
+  "ev_to_ebitda_day0": 5.222876,
+  "revenue_relative_to_parent": 0.527927,
+  "parent_retained_stake_pct": 1.5
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 3,
+  "coverage": 0.842105,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 5,
+  "missing_inputs": [
+   "D9",
+   "F11",
+   "F20_capex"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "such as a transition services agreement, a tax matters agreement, and an employee matters agreement",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M5",
+    "kind": "moderate",
+    "label": "Regulatory or legal rationale",
+    "rule": "F17 includes regulatory_or_legal",
+    "evidence_grade": "A (announcement returns)",
+    "values": {
+     "F17_regulatory": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "regulatory or legal"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The separation will provide relief from FCC cross-ownership restrictions that currently prevent either Parent's publishing business or broadcasting business from entering certain markets.",
+      "section": "THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 2711,
+     "parent": 4833.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "He has served as President of Parent's U.S. Community Publishing Division, formerly the Newspaper Division,",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "regulatory or legal"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The separation will provide relief from FCC cross-ownership restrictions that currently prevent either Parent's publishing business or broadcasting business from entering certain markets.",
+      "section": "THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 0.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 0,
+      "unit": "count; none identified in available text (no classified board, single class; poison pill, supermajority and written-consent provisions not seen)",
+      "period": "",
+      "status": "ok",
+      "quote": "SpinCo will have a single class share capital structure with all stockholders entitled to vote for director nominees",
+      "section": "Description of capital stock"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "SpinCo will have a single class share capital structure with all stockholders entitled to vote for director nominees",
+      "section": "Description of capital stock"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.05674
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 210705,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net income | $210,705 | $274,461 | $277,230",
+      "section": "INCOME STATEMENT (annual)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 346,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash flow from operating activities | $78 | $67 | $346 | $255 | $328",
+      "section": "MDA :: Liquidity and Capital Resources"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2384460,
+      "unit": "USD thousands",
+      "period": "Dec. 28, 2014",
+      "status": "ok",
+      "quote": "Total assets | $2,384,460 | $2,494,736",
+      "section": "Financial statements"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 3171878,
+   "unit": "USD thousands",
+   "period": "FY2014 (ended Dec. 28, 2014)",
+   "status": "ok",
+   "quote": "Total | 3,171,878 | 3,324,939 | 3,470,007",
+   "section": "INCOME STATEMENT (annual)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 373394,
+   "unit": "USD thousands; operating income 262,331 + depreciation 97,178 + amortization 13,885 (income statement)",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Depreciation | 97,178 | 95,979 | 103,500 | Amortization of intangible assets | 13,885 | 14,119 | 14,289",
+   "section": "INCOME STATEMENT (annual)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 0,
+   "unit": "USD thousands",
+   "period": "Pro forma as of Mar. 29, 2015",
+   "status": "ok",
+   "quote": "Total debt | — | —",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 60462,
+   "unit": "USD thousands",
+   "period": "Pro forma as of Mar. 29, 2015",
+   "status": "ok",
+   "quote": "Cash and cash equivalents (1) | $73,540 | $60,462",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 114894442,
+   "unit": "shares",
+   "period": "Pro forma at distribution",
+   "status": "ok",
+   "quote": "114,894,442 shares issued and outstanding, pro forma",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 1.5,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "Parent will continue to hold a 1.5% stake in SpinCo for a period of time following the distribution",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 210705,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net income | $210,705 | $274,461 | $277,230",
+   "section": "INCOME STATEMENT (annual)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 346,
+   "unit": "USD millions",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net cash flow from operating activities | $78 | $67 | $346 | $255 | $328",
+   "section": "MDA :: Liquidity and Capital Resources",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 2384460,
+   "unit": "USD thousands",
+   "period": "Dec. 28, 2014",
+   "status": "ok",
+   "quote": "Total assets | $2,384,460 | $2,494,736",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -4.39,
+   "unit": "% CAGR",
+   "period": "FY2012 to FY2014 (3,470,007 to 3,171,878 USD thousands)",
+   "status": "ok",
+   "quote": "Total | 3,171,878 | 3,324,939 | 3,470,007",
+   "section": "INCOME STATEMENT (annual)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "He has served as President of Parent's U.S. Community Publishing Division, formerly the Newspaper Division,",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Expected immediately following distribution (as of May 31, 2015)",
+   "status": "ok",
+   "quote": "All directors and executive officers as a group (16 persons including those named above) | 369,267 | *",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 0,
+   "unit": "count; none identified in available text (no classified board, single class; poison pill, supermajority and written-consent provisions not seen)",
+   "period": "",
+   "status": "ok",
+   "quote": "SpinCo will have a single class share capital structure with all stockholders entitled to vote for director nominees",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "SpinCo will have a single class share capital structure with all stockholders entitled to vote for director nominees",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "regulatory or legal"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The separation will provide relief from FCC cross-ownership restrictions that currently prevent either Parent's publishing business or broadcasting business from entering certain markets.",
+   "section": "THE SEPARATION AND DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "such as a transition services agreement, a tax matters agreement, and an employee matters agreement",
+   "section": "CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Icahn jointly filed a Schedule 13D/A with the SEC on September 15, 2014",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "present fairly, in all material respects, the combined financial position of Gannett SpinCo, Inc.",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Parent shall have received a private letter ruling from the Internal Revenue Service",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The motive is mostly strategic: different business models, capital allocation, FCC cross-ownership relief, and acquisition flexibility. No debt is pushed onto SpinCo, and there is no cash extraction. Against that, the spinco is a declining print business and takes on a large underfunded pension (about $645M), so some of the separation looks like moving a legacy unit out. The filing is more specific than a generic unlock-value case (FCC relief, consolidation, a debt-free balance sheet), but the benefits are asserted without much evidence. Parent keeps a 1.5% stake and affiliation agreements remain. The two-year tax-matters restrictions also limit SpinCo's freedom."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO and other NEOs are insiders from the publishing business, and the CFO is a new outside hire. The disclosed pay is Parent's standard mix of salary, bonus, RSUs, TSR-based performance shares, options and SERP pensions. Executives hold well above their stock-ownership guidelines (the CEO at 7.9x), which is a plus. However, nothing in the visible text describes founders' grants tied to SpinCo, or spinco-specific metrics such as ROIC or FCF. The change-in-control terms include severance and an excise tax gross-up for the CEO, a negative. The SpinCo plan is still to be adopted. Overall this is a standard, moderately aligned arrangement."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "This is a structurally declining print newspaper business. Revenue fell 5% in FY-1 and 9% in the latest quarter, advertising fell 7% a year, and operating income fell 19%. Digital revenue is growing but is not offsetting print losses. Goodwill cushions have narrowed (fair-value headroom of only 30-60%, with EBITDA multiples of 5-6x), and the pension is underfunded. In its favour, the company has a strong national brand (USA TODAY), positive operating cash flow (1.6x net income), is virtually debt-free, and has a $500M revolver. Dependence on Parent is moderate (digital marketing services via G/O Digital, a TSA, market affiliations). Overall quality is low to below average."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -14.228571,
+   "excess_vs_spy_pp": -5.753251,
+   "excess_vs_spin_off_etf_pp": 2.856311,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 13.257143,
+   "excess_vs_spy_pp": 13.359368,
+   "excess_vs_spin_off_etf_pp": 28.901921,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -2.285714,
+   "excess_vs_spy_pp": -1.205001,
+   "excess_vs_spin_off_etf_pp": 14.97373,
+   "excess_vs_sector_etf_pp": -2.443322,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -20.571429,
+   "excess_vs_spy_pp": -39.104194,
+   "excess_vs_spin_off_etf_pp": -25.066295,
+   "excess_vs_sector_etf_pp": -38.814139,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -15.038379,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -30.930991,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLY",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.842105,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "such as a transition services agreement, a tax matters agreement, and an employee matters agreement",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M5",
+    "kind": "moderate",
+    "label": "Regulatory or legal rationale",
+    "rule": "F17 includes regulatory_or_legal",
+    "evidence_grade": "A (announcement returns)",
+    "values": {
+     "F17_regulatory": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "regulatory or legal"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The separation will provide relief from FCC cross-ownership restrictions that currently prevent either Parent's publishing business or broadcasting business from entering certain markets.",
+      "section": "THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 2711,
+     "parent": 4833.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "He has served as President of Parent's U.S. Community Publishing Division, formerly the Newspaper Division,",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "regulatory or legal"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The separation will provide relief from FCC cross-ownership restrictions that currently prevent either Parent's publishing business or broadcasting business from entering certain markets.",
+      "section": "THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 0.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 0,
+      "unit": "count; none identified in available text (no classified board, single class; poison pill, supermajority and written-consent provisions not seen)",
+      "period": "",
+      "status": "ok",
+      "quote": "SpinCo will have a single class share capital structure with all stockholders entitled to vote for director nominees",
+      "section": "Description of capital stock"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "SpinCo will have a single class share capital structure with all stockholders entitled to vote for director nominees",
+      "section": "Description of capital stock"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.05674
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 210705,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net income | $210,705 | $274,461 | $277,230",
+      "section": "INCOME STATEMENT (annual)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 346,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash flow from operating activities | $78 | $67 | $346 | $255 | $328",
+      "section": "MDA :: Liquidity and Capital Resources"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2384460,
+      "unit": "USD thousands",
+      "period": "Dec. 28, 2014",
+      "status": "ok",
+      "quote": "Total assets | $2,384,460 | $2,494,736",
+      "section": "Financial statements"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.842105,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M5",
+   "P1",
+   "P2",
+   "P4",
+   "P5",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-13",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": []
+ }
+}

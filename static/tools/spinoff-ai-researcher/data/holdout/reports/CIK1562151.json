@@ -1,0 +1,1291 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1562151",
+  "ticker": "CWGL",
+  "name": "Crimson Wine Group",
+  "legal_name": "Crimson Wine Group, Ltd",
+  "registrant_name": "Crimson Wine Group, Ltd",
+  "parent": "Leucadia National",
+  "parent_ticker": null,
+  "sector": null,
+  "sic": "2080",
+  "cik": "1562151",
+  "filing_date": "2013-01-28",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2013-02-21",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (65% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 6,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (65% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -3.715206,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": -21329000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 34.6,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -3.715206,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.050781,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (65% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 18.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 1591000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.050781,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.004275,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "size_label": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "market_value_day0_musd": null,
+  "ev_to_ebitda_day0": 33.625849,
+  "revenue_relative_to_parent": 0.004275,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 5,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 7,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The following is a summary of the terms of the material agreements that we expect to enter into with Leucadia",
+      "section": "The spinoff :: THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "Jefferies’ management deemed SPINCO as less strategically relevant than PARENT’s other subsidiaries, ascribing a value to SPINCO no greater than approximately its book carrying value. / the separation occur prior to consummation of the transactions, without reducing the book value of PARENT by more than $197 million and that it be effected without PARENT retaining any material liability with respect to SPINCO.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The spin-off is driven by an acquirer (Jefferies) that wants SPINCO gone and values it at roughly book, so this is a divestiture of a non-core unit to close a merger, not a strategic choice by the parent. The generic 'enhance ability to raise capital' rationale is thin. In its favor, PARENT forgives or contributes about $152M of intercompany debt and adds up to $20M cash, so SPINCO is not loaded with debt to fund a payout. A $60M revolver is still being negotiated. The tax matters agreement has an uncapped indemnity and a covenant limiting corporate transactions, and administrative services depend on PARENT. This is not a classic dumping of a litigation or liability problem, but the motive is a merger-driven disposal, with only modest operating rationale. The debt relief keeps it from the lowest scores."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "2080",
+     "parent": "6211"
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Martin has served as President and Chief Executive Officer of Crimson since August 2007.",
+      "section": "MANAGEMENT :: MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 18.5,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 18.5,
+      "unit": "%",
+      "period": "Expected, immediately after distribution",
+      "status": "ok",
+      "quote": "All directors and executive officers as a group (9 persons) | 4,531,138 | (h) | 18.5%",
+      "section": "Security ownership :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "no action by written consent (other than unanimous written consent)",
+      "period": "",
+      "status": "ok",
+      "quote": "Our certificate of incorporation and bylaws expressly eliminate the right of our stockholders to act by written consent other than by unanimous written consent.",
+      "section": "Description of capital stock :: DESCRIPTION OF CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Each holder of our Common Stock is entitled to one vote per share on all matters to be voted upon by the common stockholders",
+      "section": "Description of capital stock :: DESCRIPTION OF CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 4998000.0,
+     "capex": 3407000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 4998,
+      "unit": "USD thousands",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 4,998 | 2,017 | 1,087",
+      "section": "Financial statements (CASH FLOW)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 3407,
+      "unit": "USD thousands",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Acquisition of property and equipment | (3,407) | (2,498) | (2,149)",
+      "section": "Financial statements (CASH FLOW)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.050781
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -4310,
+      "unit": "USD thousands",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Net loss | $(4,310) | $(4,318) | $(7,260)",
+      "section": "Financial statements (INCOME STATEMENT)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 4998,
+      "unit": "USD thousands",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 4,998 | 2,017 | 1,087",
+      "section": "Financial statements (CASH FLOW)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 183298,
+      "unit": "USD thousands",
+      "period": "2011-12-31",
+      "status": "ok",
+      "quote": "Total | $183,298 | $95,164",
+      "section": "Financial statements (BALANCE SHEET)"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.004275
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 39306,
+      "unit": "USD thousands",
+      "period": "FY2011 (year ended 2011-12-31)",
+      "status": "ok",
+      "quote": "Net sales | $39,306 | $23,762 | $21,700",
+      "section": "Financial statements (INCOME STATEMENT)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 39306,
+   "unit": "USD thousands",
+   "period": "FY2011 (year ended 2011-12-31)",
+   "status": "ok",
+   "quote": "Net sales | $39,306 | $23,762 | $21,700",
+   "section": "FINANCIAL_STATEMENTS (INCOME STATEMENT)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 5741,
+   "unit": "USD thousands; operating income (-123) + D&A (4,977 depreciation + 887 amortization of intangibles); most depreciation is capitalized into inventory",
+   "period": "FY2011",
+   "status": "ok",
+   "quote": "Depreciation and amortization of property and equipment | 4,977 | 3,572 | 3,773",
+   "section": "FINANCIAL_STATEMENTS (CASH FLOW)",
+   "confidence": "low"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 0,
+   "unit": "USD thousands",
+   "period": "As adjusted, 2012-09-30",
+   "status": "ok",
+   "quote": "Due to Leucadia and its affiliates | $151,874 | $0",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 21329,
+   "unit": "USD thousands",
+   "period": "As adjusted, 2012-09-30",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $8,329 | $21,329",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not applicable",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 24500000,
+   "unit": "shares",
+   "period": "Immediately following the distribution",
+   "status": "ok",
+   "quote": "Immediately following the distribution, we expect to have approximately 24.5 million shares of Common Stock issued and outstanding.",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "At distribution",
+   "status": "ok",
+   "quote": "To effect the distribution, Leucadia will distribute to its shareholders all of its shares of our Common Stock.",
+   "section": "THE_SPINOFF :: THE DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -4310,
+   "unit": "USD thousands",
+   "period": "FY2011",
+   "status": "ok",
+   "quote": "Net loss | $(4,310) | $(4,318) | $(7,260)",
+   "section": "FINANCIAL_STATEMENTS (INCOME STATEMENT)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 4998,
+   "unit": "USD thousands",
+   "period": "FY2011",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 4,998 | 2,017 | 1,087",
+   "section": "FINANCIAL_STATEMENTS (CASH FLOW)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 183298,
+   "unit": "USD thousands",
+   "period": "2011-12-31",
+   "status": "ok",
+   "quote": "Total | $183,298 | $95,164",
+   "section": "FINANCIAL_STATEMENTS (BALANCE SHEET)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 3407,
+   "unit": "USD thousands",
+   "period": "FY2011",
+   "status": "ok",
+   "quote": "Acquisition of property and equipment | (3,407) | (2,498) | (2,149)",
+   "section": "FINANCIAL_STATEMENTS (CASH FLOW)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 34.6,
+   "unit": "%",
+   "period": "FY2009 to FY2011 CAGR (21,700 to 39,306 USD thousands); includes the May 2011 Seghesio acquisition",
+   "status": "ok",
+   "quote": "Net sales | $39,306 | $23,762 | $21,700",
+   "section": "FINANCIAL_STATEMENTS (INCOME STATEMENT)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Martin has served as President and Chief Executive Officer of Crimson since August 2007.",
+   "section": "MANAGEMENT :: MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 18.5,
+   "unit": "%",
+   "period": "Expected, immediately after distribution",
+   "status": "ok",
+   "quote": "All directors and executive officers as a group (9 persons) | 4,531,138 | (h) | 18.5%",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "no action by written consent (other than unanimous written consent)",
+   "period": "",
+   "status": "ok",
+   "quote": "Our certificate of incorporation and bylaws expressly eliminate the right of our stockholders to act by written consent other than by unanimous written consent.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Each holder of our Common Stock is entitled to one vote per share on all matters to be voted upon by the common stockholders",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "enable acquisitions or a sale",
+    "own capital structure",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the separation is a condition precedent to the completion of the transactions contemplated by the Agreement and Plan of Merger dated November 11, 2012",
+   "section": "THE_SPINOFF :: THE DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The following is a summary of the terms of the material agreements that we expect to enter into with Leucadia",
+   "section": "THE_SPINOFF :: THE DISTRIBUTION",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the receipt of an opinion from Weil, Gotshal & Manges LLP, to the effect that the distribution will qualify as a transaction",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE DISTRIBUTION",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The spin-off is driven by an acquirer (Jefferies) that wants SPINCO gone and values it at roughly book, so this is a divestiture of a non-core unit to close a merger, not a strategic choice by the parent. The generic 'enhance ability to raise capital' rationale is thin. In its favor, PARENT forgives or contributes about $152M of intercompany debt and adds up to $20M cash, so SPINCO is not loaded with debt to fund a payout. A $60M revolver is still being negotiated. The tax matters agreement has an uncapped indemnity and a covenant limiting corporate transactions, and administrative services depend on PARENT. This is not a classic dumping of a litigation or liability problem, but the motive is a merger-driven disposal, with only modest operating rationale. The debt relief keeps it from the lowest scores."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The management team is the existing winery team, so insiders are in charge. Pay is mostly salary and cash bonus (CEO $405,781 salary plus $300,000 bonus). No founders' grants have been disclosed. The new equity plan is generic, with up to 1M shares (about 4% of 24.5M outstanding), administered by the full board with no compensation committee. No spinco-specific return metrics such as ROIC or FCF per share are specified. Bonuses are tied to budget and earnings plus board discretion. Severance is a moderate 12 months of salary, and no outsized change-in-control terms are shown. The only signs of ownership alignment are the chairman and a director holding about 9% each. This is a standard, cash-leaning setup with no clear stock link."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "This is a small premium winery group with revenue of about $39M in FY-1. Operations were loss-making through FY-1, and a trend toward profit shows up only in the nine months of FY0 ($4.5M operating income, largely from the Seghesio acquisition). Excluding Seghesio, revenue fell 4% in the FY0 nine months. Inventory write-downs of $4.7M in FY-3 and $1.5M in FY-2 point to past mismanagement of luxury-tier demand. Strengths are an attractive DTC mix (43% of revenue, higher margin), owned vineyards and brands, and gross margin improvement. Weaknesses are intense competition with much larger rivals, an economic sensitivity that pushed demand to lower-priced tiers, thin operating cash flow ($5M in FY-1), about $106M spent on acquisitions, and goodwill impairment risk. Dependence on PARENT is limited to administrative services, though debt financing and equity contributions came entirely from PARENT historically. It is a mid-to-below-average business with improving momentum but no proven durable moat."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -1.714281,
+   "excess_vs_spy_pp": -12.515963,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 7.428567,
+   "excess_vs_spy_pp": -3.039791,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -6.400005,
+   "excess_vs_spy_pp": -31.1196,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 2.857143,
+   "excess_vs_spy_pp": -43.19082,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2013-02-21",
+   "anchor_basis": "day0",
+   "window_end": "2016-02-21",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 5,
+  "coverage": 0.789474,
+  "n_positive": 7,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The following is a summary of the terms of the material agreements that we expect to enter into with Leucadia",
+      "section": "The spinoff :: THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "Jefferies’ management deemed SPINCO as less strategically relevant than PARENT’s other subsidiaries, ascribing a value to SPINCO no greater than approximately its book carrying value. / the separation occur prior to consummation of the transactions, without reducing the book value of PARENT by more than $197 million and that it be effected without PARENT retaining any material liability with respect to SPINCO.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The spin-off is driven by an acquirer (Jefferies) that wants SPINCO gone and values it at roughly book, so this is a divestiture of a non-core unit to close a merger, not a strategic choice by the parent. The generic 'enhance ability to raise capital' rationale is thin. In its favor, PARENT forgives or contributes about $152M of intercompany debt and adds up to $20M cash, so SPINCO is not loaded with debt to fund a payout. A $60M revolver is still being negotiated. The tax matters agreement has an uncapped indemnity and a covenant limiting corporate transactions, and administrative services depend on PARENT. This is not a classic dumping of a litigation or liability problem, but the motive is a merger-driven disposal, with only modest operating rationale. The debt relief keeps it from the lowest scores."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "2080",
+     "parent": "6211"
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Martin has served as President and Chief Executive Officer of Crimson since August 2007.",
+      "section": "MANAGEMENT :: MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 18.5,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 18.5,
+      "unit": "%",
+      "period": "Expected, immediately after distribution",
+      "status": "ok",
+      "quote": "All directors and executive officers as a group (9 persons) | 4,531,138 | (h) | 18.5%",
+      "section": "Security ownership :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "no action by written consent (other than unanimous written consent)",
+      "period": "",
+      "status": "ok",
+      "quote": "Our certificate of incorporation and bylaws expressly eliminate the right of our stockholders to act by written consent other than by unanimous written consent.",
+      "section": "Description of capital stock :: DESCRIPTION OF CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Each holder of our Common Stock is entitled to one vote per share on all matters to be voted upon by the common stockholders",
+      "section": "Description of capital stock :: DESCRIPTION OF CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 4998000.0,
+     "capex": 3407000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 4998,
+      "unit": "USD thousands",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 4,998 | 2,017 | 1,087",
+      "section": "Financial statements (CASH FLOW)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 3407,
+      "unit": "USD thousands",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Acquisition of property and equipment | (3,407) | (2,498) | (2,149)",
+      "section": "Financial statements (CASH FLOW)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.050781
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -4310,
+      "unit": "USD thousands",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Net loss | $(4,310) | $(4,318) | $(7,260)",
+      "section": "Financial statements (INCOME STATEMENT)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 4998,
+      "unit": "USD thousands",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 4,998 | 2,017 | 1,087",
+      "section": "Financial statements (CASH FLOW)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 183298,
+      "unit": "USD thousands",
+      "period": "2011-12-31",
+      "status": "ok",
+      "quote": "Total | $183,298 | $95,164",
+      "section": "Financial statements (BALANCE SHEET)"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.004275
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 39306,
+      "unit": "USD thousands",
+      "period": "FY2011 (year ended 2011-12-31)",
+      "status": "ok",
+      "quote": "Net sales | $39,306 | $23,762 | $21,700",
+      "section": "Financial statements (INCOME STATEMENT)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 5,
+  "coverage": 0.789474,
+  "n_positive": 7,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M7",
+   "P1",
+   "P2",
+   "P3",
+   "P5",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1562151",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "unknown",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-18",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (65% of it)"
+    ]
+   }
+  ]
+ }
+}

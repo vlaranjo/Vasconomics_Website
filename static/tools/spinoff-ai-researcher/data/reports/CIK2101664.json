@@ -1,0 +1,955 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "prelisting",
+ "identity": {
+  "ticker": "CIK2101664",
+  "name": "Trinzic",
+  "registrant_name": null,
+  "parent": "KBR",
+  "parent_ticker": null,
+  "sector": null,
+  "sic": "1600",
+  "filing_date": "2026-11-24",
+  "filing_date_note": "date of the filing scored (staged ledger row)",
+  "first_trading_day": null,
+  "parent_source": "KBR, Inc.",
+  "name_source": "Trinzic, Inc.",
+  "legal_name": "Trinzic, Inc."
+ },
+ "sample_status": "live: recorded before listing",
+ "sample": {
+  "kind": "live",
+  "test_year": null,
+  "selection_model": "live (staged ledger, pre-listing row)",
+  "day90_model": "not scored",
+  "screen": "live: scored from the Form 10 before listing and recorded in the hash-chained staged ledger"
+ },
+ "section": "upcoming",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "before listing",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (32% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (32% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 3.114583,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 1495000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 4.4,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 3.114583,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.047156,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (32% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 396000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.047156,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.675058,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed when the filing was scored, from its quote-verified facts; no AI score is an input",
+  "record": "pre-listing row of the staged ledger"
+ },
+ "valuation": {
+  "size": "pending",
+  "size_label": "pending",
+  "market_value_day0_musd": null,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.675058,
+  "parent_retained_stake_pct": 19.9
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 2,
+  "coverage": 0.736842,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 3,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F21",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "including a transition services agreement, an employee matters agreement, a tax matters agreement, master services agreements, certain lease agreements",
+      "section": "Related party :: CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Ultimately, KBR determined that a spin-off transaction would have the best potential to unlock value for KBR and its stockholders at this time.",
+      "section": "The spinoff :: THE SEPARATION AND DISTRIBUTION - Reasons for the Separation"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 420000000.0,
+     "capex": 24000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 420,
+      "unit": "USD millions (continuing operations)",
+      "period": "FY2025 (year ended January 2, 2026)",
+      "status": "ok",
+      "quote": "Total cash flows provided by operating activities - continuing operations | $ 420 | $ 168 | $ 113",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 24,
+      "unit": "USD millions",
+      "period": "FY2025 (year ended January 2, 2026)",
+      "status": "ok",
+      "quote": "Purchases of property, plant, and equipment | $ (24) | $ (27) | $ (22)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.047156
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 226,
+      "unit": "USD millions (total net income incl. discontinued ops; $245M attributable to Trinzic)",
+      "period": "FY2025 (year ended January 2, 2026)",
+      "status": "ok",
+      "quote": "Net income | 226 | 228 | 81",
+      "section": "Financial statements - Combined Statements of Operations"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 420,
+      "unit": "USD millions (continuing operations)",
+      "period": "FY2025 (year ended January 2, 2026)",
+      "status": "ok",
+      "quote": "Total cash flows provided by operating activities - continuing operations | $ 420 | $ 168 | $ 113",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 4114,
+      "unit": "USD millions",
+      "period": "As of January 2, 2026",
+      "status": "ok",
+      "quote": "Total assets | $ 4,114 | $4,307",
+      "section": "Financial statements - Combined Balance Sheets"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 5256,
+   "unit": "USD millions",
+   "period": "FY2025 (year ended January 2, 2026)",
+   "status": "ok",
+   "quote": "Revenue | $ 5,256 | $ 5,218 | $ 4,822",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 480,
+   "unit": "USD millions; operating income + D&A",
+   "period": "FY2025 (year ended January 2, 2026)",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 1695,
+   "unit": "USD millions; short-term 5 + long-term 1,690 (net of $25M financing fees; $1,720M gross principal)",
+   "period": "Pro forma as of October 2, 2026",
+   "status": "ok",
+   "quote": "Total short-term debt | $ 8 | $ 5 | Total long-term debt (2) | $ 107 | $1,690",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 200,
+   "unit": "USD millions",
+   "period": "Pro forma as of October 2, 2026",
+   "status": "ok",
+   "quote": "In connection with the separation, Trinzic expects to have $200 million in cash and cash equivalents",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 78719717,
+   "unit": "shares",
+   "period": "Immediately following the distribution (assumed 1-for-2 ratio, KBR retains 19.9%)",
+   "status": "ok",
+   "quote": "Trinzic expects that approximately 78,719,717 shares of its common stock will be issued and outstanding",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 19.9,
+   "unit": "% (up to)",
+   "period": "After the distribution",
+   "status": "ok",
+   "quote": "After the distribution, KBR will retain up to 19.9% of the issued and outstanding shares of Trinzic common stock.",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 226,
+   "unit": "USD millions (total net income incl. discontinued ops; $245M attributable to Trinzic)",
+   "period": "FY2025 (year ended January 2, 2026)",
+   "status": "ok",
+   "quote": "Net income | 226 | 228 | 81",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 420,
+   "unit": "USD millions (continuing operations)",
+   "period": "FY2025 (year ended January 2, 2026)",
+   "status": "ok",
+   "quote": "Total cash flows provided by operating activities - continuing operations | $ 420 | $ 168 | $ 113",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 4114,
+   "unit": "USD millions",
+   "period": "As of January 2, 2026",
+   "status": "ok",
+   "quote": "Total assets | $ 4,114 | $4,307",
+   "section": "FINANCIAL_STATEMENTS - Combined Balance Sheets",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 24,
+   "unit": "USD millions",
+   "period": "FY2025 (year ended January 2, 2026)",
+   "status": "ok",
+   "quote": "Purchases of property, plant, and equipment | $ (24) | $ (27) | $ (22)",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 4.4,
+   "unit": "% CAGR",
+   "period": "FY2023 to FY2025 (5,256 / 4,822)",
+   "status": "ok",
+   "quote": "Revenue | $ 5,256 | $ 5,218 | $ 4,822",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Since September 2026, he has been employed by KBR and served as President and Chief Executive Officer-Designate of Trinzic.",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Expected, after the distribution (130,660 of ~78.7M shares)",
+   "status": "ok",
+   "quote": "All Directors and Executive Officers as a Group (11 persons) | 130,660 | * ... * Represents less than 1%.",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Each holder of Trinzic common stock will be entitled to one vote for each share held of record on all matters",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Ultimately, KBR determined that a spin-off transaction would have the best potential to unlock value for KBR and its stockholders at this time.",
+   "section": "THE_SPINOFF :: THE SEPARATION AND DISTRIBUTION - Reasons for the Separation",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "including a transition services agreement, an employee matters agreement, a tax matters agreement, master services agreements, certain lease agreements",
+   "section": "RELATED_PARTY :: CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "KBR will have received a private letter ruling from the U.S. Internal Revenue Service (the “IRS”)",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [],
+ "outcomes": null,
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.736842,
+  "n_positive": 3,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "including a transition services agreement, an employee matters agreement, a tax matters agreement, master services agreements, certain lease agreements",
+      "section": "Related party :: CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Ultimately, KBR determined that a spin-off transaction would have the best potential to unlock value for KBR and its stockholders at this time.",
+      "section": "The spinoff :: THE SEPARATION AND DISTRIBUTION - Reasons for the Separation"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 420000000.0,
+     "capex": 24000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 420,
+      "unit": "USD millions (continuing operations)",
+      "period": "FY2025 (year ended January 2, 2026)",
+      "status": "ok",
+      "quote": "Total cash flows provided by operating activities - continuing operations | $ 420 | $ 168 | $ 113",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 24,
+      "unit": "USD millions",
+      "period": "FY2025 (year ended January 2, 2026)",
+      "status": "ok",
+      "quote": "Purchases of property, plant, and equipment | $ (24) | $ (27) | $ (22)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.047156
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 226,
+      "unit": "USD millions (total net income incl. discontinued ops; $245M attributable to Trinzic)",
+      "period": "FY2025 (year ended January 2, 2026)",
+      "status": "ok",
+      "quote": "Net income | 226 | 228 | 81",
+      "section": "Financial statements - Combined Statements of Operations"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 420,
+      "unit": "USD millions (continuing operations)",
+      "period": "FY2025 (year ended January 2, 2026)",
+      "status": "ok",
+      "quote": "Total cash flows provided by operating activities - continuing operations | $ 420 | $ 168 | $ 113",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 4114,
+      "unit": "USD millions",
+      "period": "As of January 2, 2026",
+      "status": "ok",
+      "quote": "Total assets | $ 4,114 | $4,307",
+      "section": "Financial statements - Combined Balance Sheets"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.2.1"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.736842,
+  "n_positive": 3,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.2.1"
+ },
+ "recorded": {
+  "text": "Upcoming · scored before listing and recorded on 30 Nov 2026 (Form 10/A filed 24 Nov 2026). Returns will be measured from the first trading day.",
+  "scored_utc": "2026-11-30T22:13:48+00:00",
+  "filing_date": "2026-11-24",
+  "form": "10-12B/A",
+  "accession": "0001140361-26-045514",
+  "row_hash": "53c27e7dd5868dfbb4e23ac41768ea1b68197b999e5f955bd5afb52dc7920020",
+  "status": "NOT_FULLY_CHECKED",
+  "size": "pending",
+  "record": "data/ledger/ledger_stages.csv (pre-listing row)"
+ },
+ "outcomes_note": "Not yet known. The name has not started trading; returns will be measured from the first trading day.",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-30",
+  "model": "Claude Sonnet 5.5",
+  "memory": null,
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (32% of it)"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1242 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "LNSR",
+  "name": "LENSAR",
+  "registrant_name": "LENSAR, Inc.",
+  "parent": "PDL Biopharma",
+  "parent_ticker": "PDLI",
+  "sector": "Surgical & Medical Instruments & Apparatus",
+  "sic": 3841,
+  "filing_date": "2020-09-14",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2020-10-02",
+  "name_source": "LENSAR device",
+  "legal_name": "LENSAR device"
+ },
+ "sample_status": "out-of-sample, test year 2020",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2020,
+  "selection_model": "out-of-sample, test year 2020",
+  "day90_model": "out-of-sample, test year 2020",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "SEVERE",
+  "label": "High risk: red flags found",
+  "stage": "first trading day",
+  "severe_found": [
+   "Going concern / material weakness"
+  ],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "High leverage",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (43% of it); Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (43% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": true,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": [
+     {
+      "fact": "Going concern or material weakness",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the Company does not currently have, nor does it expect to generate from operations, adequate liquidity to fund its operations for the next twelve months",
+      "section": "NOTES TO FINANCIAL STATEMENTS - Note 1"
+     }
+    ]
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (43% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 25.2,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.05988,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (43% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 15.01,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 3.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -12978000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.05988,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.557518,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 3.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "below $300m at the first close",
+  "size_label": "below $300m at the first close",
+  "market_value_day0_musd": 95.5,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.557518,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 5,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": true,
+  "n_severe": 1,
+  "n_moderate": 1,
+  "n_positive": 6,
+  "missing_inputs": [
+   "D9",
+   "D2",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "F25 = yes",
+    "evidence_grade": "A-",
+    "values": {
+     "F25": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Going concern or material weakness",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the Company does not currently have, nor does it expect to generate from operations, adequate liquidity to fund its operations for the next twelve months",
+      "section": "NOTES TO FINANCIAL STATEMENTS - Note 1"
+     }
+    ]
+   },
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 3.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 3,
+      "unit": "classified board; supermajority vote (66 2/3% to amend, supermajority to remove directors); no action by written consent. No poison pill or dual-class mentioned",
+      "period": "",
+      "status": "ok",
+      "quote": "establish a classified board of directors, with three classes of directors;",
+      "section": "DESCRIPTION OF LENSAR CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We currently have one class of authorized common stock.",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 3841,
+     "parent": 2836.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Nicholas Curtis has served as our chief executive officer and as a member of our board of directors since February 2012.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 15.01,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 15.01,
+      "unit": "%",
+      "period": "post-distribution (anticipated)",
+      "status": "ok",
+      "quote": "All executive officers and directors as a group (7 persons) (12) | 1,592,758 | 15.01%",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Strategic Focus. We and PDL are distinct, complex enterprises with different opportunities, challenges, strategies and means of doing business.",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.05988
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -14657,
+      "unit": "USD thousands",
+      "period": "FY2019",
+      "status": "ok",
+      "quote": "Net loss | $(14,657) | $(12,593)",
+      "section": "INCOME STATEMENT"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -12589,
+      "unit": "USD thousands",
+      "period": "FY2019",
+      "status": "ok",
+      "quote": "Net cash used in operating activities | (12,589) | (1,885)",
+      "section": "CASH FLOW"
+     },
+     {
+      "fact": "Total assets",
+      "value": 34536,
+      "unit": "USD thousands",
+      "period": "As of December 31, 2019",
+      "status": "ok",
+      "quote": "Total assets | $34,536 | $28,885",
+      "section": "BALANCE SHEET"
+     }
+    ]
+   },
+   {
+    "id": "P9",
+    "kind": "positive",
+    "label": "Aligned management incentives",
+    "rule": "J2 >= 4",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J2": 4.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: management incentives",
+      "value": 4,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "The number of restricted shares granted to each named executive officer is intended to result in the recipient owning a percentage of our common stock at the time of the Spin-Off equal to his or her “target percentage.” / The “target percentages” for EXEC_3, EXEC_5 and Mr. Staab are 5.75%, 1.98% and 0.90%, respectively.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The founders' grants are large and tied to SPINCO stock: the CEO targets 5.75% ownership, and the aggregate target for all grantees is 18.23%. Insiders also hold phantom stock that settled in SPINCO shares, and directors receive restricted stock. The CEO and the other executives appear to be longtime business insiders. Offsetting this, the grants are time-vested restricted stock, not tied to ROIC or FCF metrics. Annual bonuses use revenue and opex targets, which were paid at 100%. Accelerated vesting on a change in control and severance of 12-18 months' pay for the CEO are moderate, not egregious. Overall this is above a standard plan, but it lacks performance-linked return metrics."
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 30528,
+   "unit": "USD thousands",
+   "period": "FY2019",
+   "status": "ok",
+   "quote": "Total revenue | 30,528 | 24,388",
+   "section": "INCOME STATEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": -8848,
+   "unit": "USD thousands; reported EBITDA (net loss + interest expense, taxes, depreciation, amortization, less interest income)",
+   "period": "FY2019",
+   "status": "ok",
+   "quote": "EBITDA | $(8,848) | $(4,726) | $(5,503) | $(3,358)",
+   "section": "SUMMARY HISTORICAL FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 10609803,
+   "unit": "shares",
+   "period": "immediately following the separation",
+   "status": "ok",
+   "quote": "Assuming 10,609,803 LENSAR shares outstanding immediately following the separation",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "After the Spin-Off, PDL will not own, directly or beneficially, any shares of our capital stock.",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -14657,
+   "unit": "USD thousands",
+   "period": "FY2019",
+   "status": "ok",
+   "quote": "Net loss | $(14,657) | $(12,593)",
+   "section": "INCOME STATEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": -12589,
+   "unit": "USD thousands",
+   "period": "FY2019",
+   "status": "ok",
+   "quote": "Net cash used in operating activities | (12,589) | (1,885)",
+   "section": "CASH FLOW",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 34536,
+   "unit": "USD thousands",
+   "period": "As of December 31, 2019",
+   "status": "ok",
+   "quote": "Total assets | $34,536 | $28,885",
+   "section": "BALANCE SHEET",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 389,
+   "unit": "USD thousands; purchase of property and equipment (excludes 1,700 acquisition of intangibles)",
+   "period": "FY2019",
+   "status": "ok",
+   "quote": "Purchase of property and equipment | (389) | (1,156)",
+   "section": "CASH FLOW",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 25.2,
+   "unit": "%",
+   "period": "FY2018-FY2019 (only two fiscal years shown; 30,528/24,388 - 1)",
+   "status": "ok",
+   "quote": "Our revenue increased from $24.4 million for the year ended December 31, 2018 to $30.5 million for the year ended December 31, 2019",
+   "section": "INFORMATION STATEMENT SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Nicholas Curtis has served as our chief executive officer and as a member of our board of directors since February 2012.",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 15.01,
+   "unit": "%",
+   "period": "post-distribution (anticipated)",
+   "status": "ok",
+   "quote": "All executive officers and directors as a group (7 persons) (12) | 1,592,758 | 15.01%",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 3,
+   "unit": "classified board; supermajority vote (66 2/3% to amend, supermajority to remove directors); no action by written consent. No poison pill or dual-class mentioned",
+   "period": "",
+   "status": "ok",
+   "quote": "establish a classified board of directors, with three classes of directors;",
+   "section": "DESCRIPTION OF LENSAR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "We currently have one class of authorized common stock.",
+   "section": "THE SPIN-OFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Strategic Focus. We and PDL are distinct, complex enterprises with different opportunities, challenges, strategies and means of doing business.",
+   "section": "THE SPIN-OFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "We estimate that we will pay PDL up to an aggregate of approximately $94,000 over the term of the Transition Services Agreement",
+   "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the Company does not currently have, nor does it expect to generate from operations, adequate liquidity to fund its operations for the next twelve months",
+   "section": "NOTES TO FINANCIAL STATEMENTS - Note 1",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The spin-off appears to be one step in PDL's monetization or wind-down of its assets, and the rationale is fairly generic (strategic focus, incentive tools, capital access, acquisition currency). Some points are specific, such as equity compensation and a stock currency for ophthalmology deals. Positives: PDL converted the roughly $32.6M loan and the Series A preferred into SPINCO equity, so no debt is pushed onto the spinco and PDL takes no cash payout. PDL fully exits, and the TSA is small, at about $94,000. Negatives: SPINCO is loss-making and cash-hungry, and the filing gives no clear operating conflicts that independence resolves. This sits between generic (3) and clear (4), and the clean capital structure and full exit lift it slightly."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The founders' grants are large and tied to SPINCO stock: the CEO targets 5.75% ownership, and the aggregate target for all grantees is 18.23%. Insiders also hold phantom stock that settled in SPINCO shares, and directors receive restricted stock. The CEO and the other executives appear to be longtime business insiders. Offsetting this, the grants are time-vested restricted stock, not tied to ROIC or FCF metrics. Annual bonuses use revenue and opex targets, which were paid at 100%. Accelerated vesting on a change in control and severance of 12-18 months' pay for the CEO are moderate, not egregious. Overall this is above a standard plan, but it lacks performance-linked return metrics."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "This is a small, loss-making medtech business with a net loss of $14.7M on $30.5M of revenue and an accumulated deficit of $46.4M. It is cash-burning ahead of the ALLY product launch, and revenue fell 22% in the latest half-year because of COVID. There is customer concentration in distributors (26% and 11%), single-source suppliers, and large, better-funded competitors. Strengths include 25% growth in FY-1, higher procedures per installed system than the industry average, consumables and a recurring procedure-license stream, about 98 patents, and a 13% share. Dependence on PDL is limited, with a small TSA and the PDL debt converted to equity. The business has potential, but it is unprofitable, so quality is below average."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -22.4444,
+   "excess_vs_spy_pp": -33.384356,
+   "excess_vs_spin_off_etf_pp": -46.051522,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -20.0,
+   "excess_vs_spy_pp": -42.569784,
+   "excess_vs_spin_off_etf_pp": -65.078248,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -15.5556,
+   "excess_vs_spy_pp": -45.76111,
+   "excess_vs_spin_off_etf_pp": -60.383122,
+   "excess_vs_sector_etf_pp": -37.75599,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -42.1111,
+   "excess_vs_spy_pp": -58.662241,
+   "excess_vs_spin_off_etf_pp": -59.469819,
+   "excess_vs_sector_etf_pp": -67.244417,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -44.90536,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -72.136264,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLV",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 1518,
+   "return_pct": -35.444445,
+   "window_closed": true,
+   "excess_vs_spy_pp": -185.213832,
+   "excess_vs_csd_pp": -230.447872,
+   "excess_vs_sector_pp": -125.538252,
+   "sector_etf": "XLV"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 5,
+  "coverage": 0.789474,
+  "n_positive": 6,
+  "n_moderate": 1,
+  "n_severe": 1,
+  "triggered": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "F25 = yes",
+    "evidence_grade": "A-",
+    "values": {
+     "F25": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Going concern or material weakness",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the Company does not currently have, nor does it expect to generate from operations, adequate liquidity to fund its operations for the next twelve months",
+      "section": "NOTES TO FINANCIAL STATEMENTS - Note 1"
+     }
+    ]
+   },
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 3.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 3,
+      "unit": "classified board; supermajority vote (66 2/3% to amend, supermajority to remove directors); no action by written consent. No poison pill or dual-class mentioned",
+      "period": "",
+      "status": "ok",
+      "quote": "establish a classified board of directors, with three classes of directors;",
+      "section": "DESCRIPTION OF LENSAR CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We currently have one class of authorized common stock.",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 3841,
+     "parent": 2836.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Nicholas Curtis has served as our chief executive officer and as a member of our board of directors since February 2012.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 15.01,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 15.01,
+      "unit": "%",
+      "period": "post-distribution (anticipated)",
+      "status": "ok",
+      "quote": "All executive officers and directors as a group (7 persons) (12) | 1,592,758 | 15.01%",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Strategic Focus. We and PDL are distinct, complex enterprises with different opportunities, challenges, strategies and means of doing business.",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.05988
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -14657,
+      "unit": "USD thousands",
+      "period": "FY2019",
+      "status": "ok",
+      "quote": "Net loss | $(14,657) | $(12,593)",
+      "section": "INCOME STATEMENT"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -12589,
+      "unit": "USD thousands",
+      "period": "FY2019",
+      "status": "ok",
+      "quote": "Net cash used in operating activities | (12,589) | (1,885)",
+      "section": "CASH FLOW"
+     },
+     {
+      "fact": "Total assets",
+      "value": 34536,
+      "unit": "USD thousands",
+      "period": "As of December 31, 2019",
+      "status": "ok",
+      "quote": "Total assets | $34,536 | $28,885",
+      "section": "BALANCE SHEET"
+     }
+    ]
+   },
+   {
+    "id": "P9",
+    "kind": "positive",
+    "label": "Aligned management incentives",
+    "rule": "J2 >= 4",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J2": 4.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: management incentives",
+      "value": 4,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "The number of restricted shares granted to each named executive officer is intended to result in the recipient owning a percentage of our common stock at the time of the Spin-Off equal to his or her “target percentage.” / The “target percentages” for EXEC_3, EXEC_5 and Mr. Staab are 5.75%, 1.98% and 0.90%, respectively.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The founders' grants are large and tied to SPINCO stock: the CEO targets 5.75% ownership, and the aggregate target for all grantees is 18.23%. Insiders also hold phantom stock that settled in SPINCO shares, and directors receive restricted stock. The CEO and the other executives appear to be longtime business insiders. Offsetting this, the grants are time-vested restricted stock, not tied to ROIC or FCF metrics. Annual bonuses use revenue and opex targets, which were paid at 100%. Accelerated vesting on a change in control and severance of 12-18 months' pay for the CEO are moderate, not egregious. Overall this is above a standard plan, but it lacks performance-linked return metrics."
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 5,
+  "coverage": 0.789474,
+  "n_positive": 6,
+  "n_moderate": 1,
+  "n_severe": 1,
+  "triggered": [
+   "S1",
+   "M3",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P7",
+   "P9"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (43% of it)",
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (43% of it)"
+    ]
+   }
+  ]
+ }
+}

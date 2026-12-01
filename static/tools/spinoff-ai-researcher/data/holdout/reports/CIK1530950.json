@@ -1,0 +1,1340 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1530950",
+  "ticker": "POST",
+  "name": "Post Holdings",
+  "legal_name": "Post Holdings, Inc.",
+  "registrant_name": "Post Holdings, Inc.",
+  "parent": "Ralcorp Holdings",
+  "parent_ticker": null,
+  "sector": null,
+  "sic": "2040",
+  "cik": "1530950",
+  "filing_date": "2012-01-25",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2012-01-27",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "SEVERE",
+  "label": "High risk: red flags found",
+  "stage": "first trading day",
+  "severe_found": [
+   "Loss-making, indebted, shrinking"
+  ],
+  "warning_found": [],
+  "not_decided": [],
+  "pending_price": [],
+  "why_not_decided": [],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.081604,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -3.739571,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 923300000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -4.97,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": [
+     {
+      "fact": "EBITDA",
+      "value": -246.9,
+      "unit": "USD millions; operating income + D&A (operating loss includes $503.5M impairment)",
+      "period": "FY ended 2011-09-30",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 950.0,
+      "unit": "USD millions",
+      "period": "As adjusted, as of 2011-09-30",
+      "status": "ok",
+      "quote": "Total debt | 784.5 | 950.0",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 26.7,
+      "unit": "USD millions",
+      "period": "As adjusted, as of 2011-09-30",
+      "status": "ok",
+      "quote": "Cash and cash equivalents(b) | $1.7 | $26.7",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Revenue growth, 2 years",
+      "value": -4.97,
+      "unit": "% CAGR",
+      "period": "FY2009 to FY2011 (1,072.1 to 968.2)",
+      "status": "ok",
+      "quote": "Net Sales | $968.2 | $996.7 | $1,072.1",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -3.739571,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.181286,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 1.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 4.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 128900000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.181286,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.204219,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 4.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "size_label": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "market_value_day0_musd": 918.5,
+  "ev_to_ebitda_day0": -6.204092,
+  "revenue_relative_to_parent": 0.204219,
+  "parent_retained_stake_pct": 20.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 1,
+  "coverage": 0.894737,
+  "low_coverage": false,
+  "severe_flag": true,
+  "n_severe": 1,
+  "n_moderate": 3,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA <= 0 AND net debt > 0 AND F23 < 0",
+    "evidence_grade": "A- / B",
+    "values": {
+     "ebitda_nonpositive": 1.0,
+     "net_debt": 923300000.0,
+     "F23": -4.97
+    },
+    "evidence": [
+     {
+      "fact": "EBITDA",
+      "value": -246.9,
+      "unit": "USD millions; operating income + D&A (operating loss includes $503.5M impairment)",
+      "period": "FY ended 2011-09-30",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 950.0,
+      "unit": "USD millions",
+      "period": "As adjusted, as of 2011-09-30",
+      "status": "ok",
+      "quote": "Total debt | 784.5 | 950.0",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 26.7,
+      "unit": "USD millions",
+      "period": "As adjusted, as of 2011-09-30",
+      "status": "ok",
+      "quote": "Cash and cash equivalents(b) | $1.7 | $26.7",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Revenue growth, 2 years",
+      "value": -4.97,
+      "unit": "% CAGR",
+      "period": "FY2009 to FY2011 (1,072.1 to 968.2)",
+      "status": "ok",
+      "quote": "Net Sales | $968.2 | $996.7 | $1,072.1",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 4.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 4,
+      "unit": "count: classified board, poison pill (Shareholder Protection Rights Agreement), supermajority vote, no action by written consent (unanimous only); no dual-class",
+      "period": "",
+      "status": "ok",
+      "quote": "divided into three classes of directors serving staggered three-year terms",
+      "section": "Anti-Takeover  Provisions in Our Articles of Incorporation and Bylaws"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The holders of our common stock will be entitled to one vote for each share held of record",
+      "section": "DESCRIPTION  OF CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "These agreements also will include arrangements with respect to transition services, a number of ongoing commercial relationships",
+      "section": "QUESTIONS  AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "in a transaction that produces no direct economic consideration for PARENT, other than cash proceeds of the financing transactions and the retained shares / will no longer need to compete internally for capital",
+      "section": "anonymised copy of the filing",
+      "rationale": "The filing gives a generic rationale (investor choice, tailored capital structure, focus, equity currency, internal capital competition) with few concrete examples. The economics point the other way. Post is a mature, declining cereal unit that took a $503.5M goodwill and intangible impairment. It is being given $950M of new debt, replacing $784.5M of intercompany debt, and the stated consideration to PARENT is cash proceeds from the financing plus retained shares. The parent also keeps up to 20%, and the filing notes the parent rejected a takeover bid, which hints at value extraction. The motive therefore looks mostly like a financial payout plus offloading a weakening legacy unit, with only a thin operating rationale."
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 1.5,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 1.5,
+      "unit": "%",
+      "period": "expected following distribution",
+      "status": "ok",
+      "quote": "All Executive Officers and Directors as a Group (12 persons) | 501,852 | — | — | 1.5%",
+      "section": "SECURITY  OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the potential to unlock value for Ralcorp’s shareholders by separating Post",
+      "section": "Reasons  for the Separation"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 143800000.0,
+     "capex": 14900000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 143.8,
+      "unit": "USD millions",
+      "period": "FY ended 2011-09-30",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 143.8 | 135.6 | 221.1",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 14.9,
+      "unit": "USD millions",
+      "period": "FY ended 2011-09-30",
+      "status": "ok",
+      "quote": "Additions to property and intangible assets | (14.9) | (24.3) | (36.7)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.181286
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -361.3,
+      "unit": "USD millions",
+      "period": "FY ended 2011-09-30",
+      "status": "ok",
+      "quote": "Net (Loss) Earnings | $(361.3) | $92.0 | $101.1",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 143.8,
+      "unit": "USD millions",
+      "period": "FY ended 2011-09-30",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 143.8 | 135.6 | 221.1",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2786.2,
+      "unit": "USD millions",
+      "period": "as of 2011-09-30",
+      "status": "ok",
+      "quote": "Total Assets | $2,786.2 | $3,348.0",
+      "section": "Financial statements"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 968.2,
+   "unit": "USD millions",
+   "period": "FY ended 2011-09-30",
+   "status": "ok",
+   "quote": "Net Sales | $968.2 | $996.7 | $1,072.1",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": -246.9,
+   "unit": "USD millions; operating income + D&A (operating loss includes $503.5M impairment)",
+   "period": "FY ended 2011-09-30",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 950.0,
+   "unit": "USD millions",
+   "period": "As adjusted, as of 2011-09-30",
+   "status": "ok",
+   "quote": "Total debt | 784.5 | 950.0",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 26.7,
+   "unit": "USD millions",
+   "period": "As adjusted, as of 2011-09-30",
+   "status": "ok",
+   "quote": "Cash and cash equivalents(b) | $1.7 | $26.7",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 125,
+   "unit": "USD millions",
+   "period": "at separation",
+   "status": "ok",
+   "quote": "We expect that approximately $125 million of the proceeds from the term loan facilities will be transferred to Ralcorp in connection with the separation",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 34.5,
+   "unit": "shares (millions)",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "we expect there to be approximately 34.5 million shares of Post common stock issued and outstanding",
+   "section": "DESCRIPTION  OF CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 20,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "After the distribution, Ralcorp will own up to 20% of our common stock.",
+   "section": "SECURITY  OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -361.3,
+   "unit": "USD millions",
+   "period": "FY ended 2011-09-30",
+   "status": "ok",
+   "quote": "Net (Loss) Earnings | $(361.3) | $92.0 | $101.1",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 143.8,
+   "unit": "USD millions",
+   "period": "FY ended 2011-09-30",
+   "status": "ok",
+   "quote": "Net Cash Provided by Operating Activities | 143.8 | 135.6 | 221.1",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 2786.2,
+   "unit": "USD millions",
+   "period": "as of 2011-09-30",
+   "status": "ok",
+   "quote": "Total Assets | $2,786.2 | $3,348.0",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 14.9,
+   "unit": "USD millions",
+   "period": "FY ended 2011-09-30",
+   "status": "ok",
+   "quote": "Additions to property and intangible assets | (14.9) | (24.3) | (36.7)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -4.97,
+   "unit": "% CAGR",
+   "period": "FY2009 to FY2011 (1,072.1 to 968.2)",
+   "status": "ok",
+   "quote": "Net Sales | $968.2 | $996.7 | $1,072.1",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "William P. Stiritz will serve as our chairman of the board of directors and our chief executive officer.",
+   "section": "Directors and Executive Officers",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 1.5,
+   "unit": "%",
+   "period": "expected following distribution",
+   "status": "ok",
+   "quote": "All Executive Officers and Directors as a Group (12 persons) | 501,852 | — | — | 1.5%",
+   "section": "SECURITY  OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 4,
+   "unit": "count: classified board, poison pill (Shareholder Protection Rights Agreement), supermajority vote, no action by written consent (unanimous only); no dual-class",
+   "period": "",
+   "status": "ok",
+   "quote": "divided into three classes of directors serving staggered three-year terms",
+   "section": "Anti-Takeover  Provisions in Our Articles of Incorporation and Bylaws",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The holders of our common stock will be entitled to one vote for each share held of record",
+   "section": "DESCRIPTION  OF CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the potential to unlock value for Ralcorp’s shareholders by separating Post",
+   "section": "Reasons  for the Separation",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "These agreements also will include arrangements with respect to transition services, a number of ongoing commercial relationships",
+   "section": "QUESTIONS  AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the acquisition proposals made by ConAgra Foods, Inc., including its proposal to acquire Ralcorp for $94 per share in cash",
+   "section": "Reasons  for the Separation",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "as the IRS has ruled and Ralcorp expects counsel to opine",
+   "section": "Material  U.S. Federal Income Tax Consequences of the  Distribution",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The filing gives a generic rationale (investor choice, tailored capital structure, focus, equity currency, internal capital competition) with few concrete examples. The economics point the other way. Post is a mature, declining cereal unit that took a $503.5M goodwill and intangible impairment. It is being given $950M of new debt, replacing $784.5M of intercompany debt, and the stated consideration to PARENT is cash proceeds from the financing plus retained shares. The parent also keeps up to 20%, and the filing notes the parent rejected a takeover bid, which hints at value extraction. The motive therefore looks mostly like a financial payout plus offloading a weakening legacy unit, with only a thin operating rationale."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The compensation is a standard, still-unfinalized replica of the parent's program. It has a conventional LTIP (6.5M shares, options, RSUs, performance shares) and stock ownership guidelines. The annual bonus is discretionary with no formulas and uses EPS-type metrics, not spinco-specific return metrics like ROIC or FCF. Change-in-control agreements carry 12 to 36 months of severance, and there are tax-grossed-up perquisites. There is no disclosure of founders' grants or insider ownership levels, and the executive team's background is not described in the excerpt. This is ordinary and mildly unfavorable, with nothing that strongly ties pay to spinco performance."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "Post is a scaled number-three player (11.2% share) with gross margin of about 47% and positive operating cash flow of $143.8M. But net sales fell from $1,072M to $997M to $968M, and the company took a $503.5M impairment that produced a net loss. It operates in a mature category facing declining-demand risk and will carry high leverage ($950M debt against roughly $1.0B of sales). It also depends on parent arrangements for transition services, receivables securitization and commercial relationships. This points to a shrinking, heavily levered business with real cash generation, not a durable-advantage compounder."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 11.31725,
+   "excess_vs_spy_pp": 4.349249,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 12.987007,
+   "excess_vs_spy_pp": 6.774428,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 39.109446,
+   "excess_vs_spy_pp": 22.740401,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 99.332071,
+   "excess_vs_spy_pp": 57.544976,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2012-01-27",
+   "anchor_basis": "day0",
+   "window_end": "2015-01-27",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 1,
+  "coverage": 0.894737,
+  "n_positive": 4,
+  "n_moderate": 3,
+  "n_severe": 1,
+  "triggered": [
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA <= 0 AND net debt > 0 AND F23 < 0",
+    "evidence_grade": "A- / B",
+    "values": {
+     "ebitda_nonpositive": 1.0,
+     "net_debt": 923300000.0,
+     "F23": -4.97
+    },
+    "evidence": [
+     {
+      "fact": "EBITDA",
+      "value": -246.9,
+      "unit": "USD millions; operating income + D&A (operating loss includes $503.5M impairment)",
+      "period": "FY ended 2011-09-30",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 950.0,
+      "unit": "USD millions",
+      "period": "As adjusted, as of 2011-09-30",
+      "status": "ok",
+      "quote": "Total debt | 784.5 | 950.0",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 26.7,
+      "unit": "USD millions",
+      "period": "As adjusted, as of 2011-09-30",
+      "status": "ok",
+      "quote": "Cash and cash equivalents(b) | $1.7 | $26.7",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Revenue growth, 2 years",
+      "value": -4.97,
+      "unit": "% CAGR",
+      "period": "FY2009 to FY2011 (1,072.1 to 968.2)",
+      "status": "ok",
+      "quote": "Net Sales | $968.2 | $996.7 | $1,072.1",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 4.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 4,
+      "unit": "count: classified board, poison pill (Shareholder Protection Rights Agreement), supermajority vote, no action by written consent (unanimous only); no dual-class",
+      "period": "",
+      "status": "ok",
+      "quote": "divided into three classes of directors serving staggered three-year terms",
+      "section": "Anti-Takeover  Provisions in Our Articles of Incorporation and Bylaws"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The holders of our common stock will be entitled to one vote for each share held of record",
+      "section": "DESCRIPTION  OF CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "These agreements also will include arrangements with respect to transition services, a number of ongoing commercial relationships",
+      "section": "QUESTIONS  AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "in a transaction that produces no direct economic consideration for PARENT, other than cash proceeds of the financing transactions and the retained shares / will no longer need to compete internally for capital",
+      "section": "anonymised copy of the filing",
+      "rationale": "The filing gives a generic rationale (investor choice, tailored capital structure, focus, equity currency, internal capital competition) with few concrete examples. The economics point the other way. Post is a mature, declining cereal unit that took a $503.5M goodwill and intangible impairment. It is being given $950M of new debt, replacing $784.5M of intercompany debt, and the stated consideration to PARENT is cash proceeds from the financing plus retained shares. The parent also keeps up to 20%, and the filing notes the parent rejected a takeover bid, which hints at value extraction. The motive therefore looks mostly like a financial payout plus offloading a weakening legacy unit, with only a thin operating rationale."
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 1.5,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 1.5,
+      "unit": "%",
+      "period": "expected following distribution",
+      "status": "ok",
+      "quote": "All Executive Officers and Directors as a Group (12 persons) | 501,852 | — | — | 1.5%",
+      "section": "SECURITY  OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the potential to unlock value for Ralcorp’s shareholders by separating Post",
+      "section": "Reasons  for the Separation"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 143800000.0,
+     "capex": 14900000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 143.8,
+      "unit": "USD millions",
+      "period": "FY ended 2011-09-30",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 143.8 | 135.6 | 221.1",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 14.9,
+      "unit": "USD millions",
+      "period": "FY ended 2011-09-30",
+      "status": "ok",
+      "quote": "Additions to property and intangible assets | (14.9) | (24.3) | (36.7)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.181286
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -361.3,
+      "unit": "USD millions",
+      "period": "FY ended 2011-09-30",
+      "status": "ok",
+      "quote": "Net (Loss) Earnings | $(361.3) | $92.0 | $101.1",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 143.8,
+      "unit": "USD millions",
+      "period": "FY ended 2011-09-30",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 143.8 | 135.6 | 221.1",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2786.2,
+      "unit": "USD millions",
+      "period": "as of 2011-09-30",
+      "status": "ok",
+      "quote": "Total Assets | $2,786.2 | $3,348.0",
+      "section": "Financial statements"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 1,
+  "coverage": 0.894737,
+  "n_positive": 4,
+  "n_moderate": 3,
+  "n_severe": 1,
+  "triggered": [
+   "S3",
+   "M3",
+   "M4",
+   "M7",
+   "P3",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1530950",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "in",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-18",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": []
+ }
+}

@@ -1,0 +1,1261 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "PRSP",
+  "name": "Perspecta",
+  "registrant_name": "Perspecta Inc.",
+  "parent": "DXC Technology",
+  "parent_ticker": "DXC",
+  "sector": "Services-Computer Processing & Data Preparation",
+  "sic": 7374,
+  "filing_date": "2018-04-30",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2018-05-31",
+  "name_source": "U.S. Public Sector Unit with Vencore and Keypoint to be called Perspecta"
+ },
+ "sample_status": "out-of-sample, test year 2018",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2018,
+  "selection_model": "out-of-sample, test year 2018",
+  "day90_model": "out-of-sample, test year 2018",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [
+   "High leverage"
+  ],
+  "not_decided": [
+   "Going concern / material weakness",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Going concern / material weakness: Going concern or material weakness: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (92% of it)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (7% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 4,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (92% of it)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.156503,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 5.973856,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 2742000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -3.85,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 5.973856,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 2837,
+      "unit": "USD millions; pro forma combined with Vencore, incl. capitalized leases",
+      "period": "pro forma as of 2017-12-31",
+      "status": "ok",
+      "quote": "Total long-term debt | 301 | 1,079 | 1,380 | 973 | 484 | 2,837",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 95,
+      "unit": "USD millions; pro forma combined",
+      "period": "pro forma as of 2017-12-31",
+      "status": "ok",
+      "quote": "Cash | $— | $16 | $16 | $95 | $(16) | $95",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 459,
+      "unit": "USD millions; Adjusted EBITDA (non-GAAP, as reported; plain EBITDA not reported)",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Adjusted EBITDA (a)(b) | $510 | $265 | $459 | $183 | $359 | $344",
+      "section": "SELECTED HISTORICAL FINANCIAL DATA :: SUMMARY HISTORICAL COMBINED FINANCIAL DATA OF USPS"
+     }
+    ]
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.336305,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (7% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 14.25,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 481000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.336305,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.111256,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 3545.4,
+  "ev_to_ebitda_day0": 13.698039,
+  "revenue_relative_to_parent": 0.111256,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 5,
+  "missing_inputs": [
+   "F25",
+   "F21",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M1",
+    "kind": "moderate",
+    "label": "High leverage",
+    "rule": "D2 >= 4 (only if S2 not triggered)",
+    "evidence_grade": "A-",
+    "values": {
+     "D2": 5.973856
+    },
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 2837,
+      "unit": "USD millions; pro forma combined with Vencore, incl. capitalized leases",
+      "period": "pro forma as of 2017-12-31",
+      "status": "ok",
+      "quote": "Total long-term debt | 301 | 1,079 | 1,380 | 973 | 484 | 2,837",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 95,
+      "unit": "USD millions; pro forma combined",
+      "period": "pro forma as of 2017-12-31",
+      "status": "ok",
+      "quote": "Cash | $— | $16 | $16 | $95 | $(16) | $95",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 459,
+      "unit": "USD millions; Adjusted EBITDA (non-GAAP, as reported; plain EBITDA not reported)",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Adjusted EBITDA (a)(b) | $510 | $265 | $459 | $183 | $359 | $344",
+      "section": "SELECTED HISTORICAL FINANCIAL DATA :: SUMMARY HISTORICAL COMBINED FINANCIAL DATA OF USPS"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "SPINCO will pay a cash distribution and/or distribute debt securities of SPINCO to TICKER, in an aggregate amount of $984 million / SPINCO currently expects to make such payment through a cash distribution financed through borrowings under a new senior secured term loan facility.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The parent has a real strategic rationale: a pure-play government focus, focused investment, and management incentives. But the spinco is loaded with about $984M of new senior secured term-loan debt to fund a payment to the parent, plus up to $300M of retained capital leases and $66M of EDS Notes. That is a clear debt push-down for a parent payout. The business also has a revenue decline history (-13% in FY-3) and a revenue-recognition boost. The filing's reasons are mostly generic, though they include some specifics such as focused investments and synergies. The heavy leveraged payout pulls the score down."
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 14.25,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 14.25,
+      "unit": "%",
+      "period": "anticipated at Distribution",
+      "status": "ok",
+      "quote": "All executive officers and directors of the Company, as a group | 23,591,175 | 10 | 14.25 | % 10",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS, DIRECTORS AND EXECUTIVE OFFICERS OF PERSPECTA"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Strategic Focus and Flexibility . Following the Spin-Off, DXC and Perspecta will each have a more focused business",
+      "section": "THE TRANSACTIONS :: Reasons for the Spin-Off and Mergers"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 495000000.0,
+     "capex": 14000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 495,
+      "unit": "USD millions",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 52 | 495 | 100 | 487",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 14,
+      "unit": "USD millions; purchases of property and equipment",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Purchases of property and equipment | (2) | (14) | (8) | (6)",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.336305
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 80,
+      "unit": "USD millions",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Net income (loss) | $36 | $80 | $(29) | $138",
+      "section": "Financial statements (Combined Statements of Operations)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 495,
+      "unit": "USD millions",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 52 | 495 | 100 | 487",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1234,
+      "unit": "USD millions",
+      "period": "as of 2016-10-31",
+      "status": "ok",
+      "quote": "Total Assets | $1,073 | $1,234 | $1,512",
+      "section": "Financial statements (Combined Balance Sheets)"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.111256
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 2732,
+      "unit": "USD millions",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Revenues | $1,073 | $2,732 | $2,585 | $2,955",
+      "section": "Financial statements (Combined Statements of Operations)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 2732,
+   "unit": "USD millions",
+   "period": "FY ended 2016-10-31",
+   "status": "ok",
+   "quote": "Revenues | $1,073 | $2,732 | $2,585 | $2,955",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 459,
+   "unit": "USD millions; Adjusted EBITDA (non-GAAP, as reported; plain EBITDA not reported)",
+   "period": "FY ended 2016-10-31",
+   "status": "ok",
+   "quote": "Adjusted EBITDA (a)(b) | $510 | $265 | $459 | $183 | $359 | $344",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA :: SUMMARY HISTORICAL COMBINED FINANCIAL DATA OF USPS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 2837,
+   "unit": "USD millions; pro forma combined with Vencore, incl. capitalized leases",
+   "period": "pro forma as of 2017-12-31",
+   "status": "ok",
+   "quote": "Total long-term debt | 301 | 1,079 | 1,380 | 973 | 484 | 2,837",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 95,
+   "unit": "USD millions; pro forma combined",
+   "period": "pro forma as of 2017-12-31",
+   "status": "ok",
+   "quote": "Cash | $— | $16 | $16 | $95 | $(16) | $95",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 984,
+   "unit": "USD millions",
+   "period": "at separation",
+   "status": "ok",
+   "quote": "Perspecta will pay to DXC a cash distribution and/or will distribute debt securities of Perspecta to DXC, in an aggregate amount of $984 million",
+   "section": "THE TRANSACTIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 142.5,
+   "unit": "shares (millions)",
+   "period": "immediately following the Spin-Off",
+   "status": "ok",
+   "quote": "Immediately following the Spin-Off, we estimate that approximately 142.5 million shares of our common stock will be issued and outstanding",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "after distribution",
+   "status": "ok",
+   "quote": "Following the Spin-Off, DXC will not own any equity interest in us",
+   "section": "THE TRANSACTIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 80,
+   "unit": "USD millions",
+   "period": "FY ended 2016-10-31",
+   "status": "ok",
+   "quote": "Net income (loss) | $36 | $80 | $(29) | $138",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 495,
+   "unit": "USD millions",
+   "period": "FY ended 2016-10-31",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 52 | 495 | 100 | 487",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Cash Flows)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Total assets",
+   "value": 1234,
+   "unit": "USD millions",
+   "period": "as of 2016-10-31",
+   "status": "ok",
+   "quote": "Total Assets | $1,073 | $1,234 | $1,512",
+   "section": "FINANCIAL_STATEMENTS (Combined Balance Sheets)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 14,
+   "unit": "USD millions; purchases of property and equipment",
+   "period": "FY ended 2016-10-31",
+   "status": "ok",
+   "quote": "Purchases of property and equipment | (2) | (14) | (8) | (6)",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Cash Flows)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -3.85,
+   "unit": "% CAGR",
+   "period": "FY2014 (Oct 31, 2014) to FY2016 (Oct 31, 2016); (2732/2955)^(1/2)-1",
+   "status": "ok",
+   "quote": "Revenues | $1,073 | $2,732 | $2,585 | $2,955",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Curtis is currently the Chief Executive Officer and President of Vencore Holding Corp., a position he has held since July 2013.",
+   "section": "MANAGEMENT OF PERSPECTA FOLLOWING THE TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 14.25,
+   "unit": "%",
+   "period": "anticipated at Distribution",
+   "status": "ok",
+   "quote": "All executive officers and directors of the Company, as a group | 23,591,175 | 10 | 14.25 | % 10",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS, DIRECTORS AND EXECUTIVE OFFICERS OF PERSPECTA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Holders of our common stock are entitled to one vote per share on all matters to be voted upon by our stockholders.",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Strategic Focus and Flexibility . Following the Spin-Off, DXC and Perspecta will each have a more focused business",
+   "section": "THE TRANSACTIONS :: Reasons for the Spin-Off and Mergers",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we do not expect to depend on DXC to conduct our business following the Distribution apart from certain limited transitional support services",
+   "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The parent has a real strategic rationale: a pure-play government focus, focused investment, and management incentives. But the spinco is loaded with about $984M of new senior secured term-loan debt to fund a payment to the parent, plus up to $300M of retained capital leases and $66M of EDS Notes. That is a clear debt push-down for a parent payout. The business also has a revenue decline history (-13% in FY-3) and a revenue-recognition boost. The filing's reasons are mostly generic, though they include some specifics such as focused investments and synergies. The heavy leveraged payout pulls the score down."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO is an outsider to the TICKER/USPS business, though he currently leads the merging counterparty business. The CFO and GC are internal TICKER employees. The CEO's target LTI is 350% of salary, with a $1.6M launch RSU grant, which is a reasonable equity-heavy package. But the plan is a standard TICKER-style program with no spinco-specific return metrics (ROIC/FCF), and the plan details are still undetermined. The Chairman also remains CEO of the parent. Overall this is a standard plan with some equity weight and some alignment risk from the outsider and dual-role chairman."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The business has sticky government relationships (90% re-compete win rate, 94% prime work, 50-year customers), and a modest market growth outlook of 1.5-2.0%. But the numbers are weak: revenue fell 13% in FY-3 with price compression on renewals, there was a loss that year, and the FY-2 increase came mostly from a one-time $133M deferred-revenue recognition. Nine-month revenue is flat, and the profit rise is helped by a tax benefit and lower depreciation after fair-value step-down. Pro forma combined net income is only $66M on $4.1B revenue. Competition is intense, with lowest-cost awards and a reliance on the IP license from the parent. Dependence on the parent is limited, but the combined business has thin margins and high leverage. This is a mid-to-below-average business."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -7.676849,
+   "excess_vs_spy_pp": -15.257866,
+   "excess_vs_spin_off_etf_pp": -11.116835,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -18.207395,
+   "excess_vs_spy_pp": -19.550861,
+   "excess_vs_spin_off_etf_pp": -7.369591,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -14.348875,
+   "excess_vs_spy_pp": -15.688656,
+   "excess_vs_spin_off_etf_pp": -0.86635,
+   "excess_vs_sector_etf_pp": -15.393218,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -5.064309,
+   "excess_vs_spy_pp": -18.772135,
+   "excess_vs_spin_off_etf_pp": 24.397501,
+   "excess_vs_sector_etf_pp": -46.494922,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -2.013877,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -43.045188,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLK",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M1",
+    "kind": "moderate",
+    "label": "High leverage",
+    "rule": "D2 >= 4 (only if S2 not triggered)",
+    "evidence_grade": "A-",
+    "values": {
+     "D2": 5.973856
+    },
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 2837,
+      "unit": "USD millions; pro forma combined with Vencore, incl. capitalized leases",
+      "period": "pro forma as of 2017-12-31",
+      "status": "ok",
+      "quote": "Total long-term debt | 301 | 1,079 | 1,380 | 973 | 484 | 2,837",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 95,
+      "unit": "USD millions; pro forma combined",
+      "period": "pro forma as of 2017-12-31",
+      "status": "ok",
+      "quote": "Cash | $— | $16 | $16 | $95 | $(16) | $95",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 459,
+      "unit": "USD millions; Adjusted EBITDA (non-GAAP, as reported; plain EBITDA not reported)",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Adjusted EBITDA (a)(b) | $510 | $265 | $459 | $183 | $359 | $344",
+      "section": "SELECTED HISTORICAL FINANCIAL DATA :: SUMMARY HISTORICAL COMBINED FINANCIAL DATA OF USPS"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "SPINCO will pay a cash distribution and/or distribute debt securities of SPINCO to TICKER, in an aggregate amount of $984 million / SPINCO currently expects to make such payment through a cash distribution financed through borrowings under a new senior secured term loan facility.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The parent has a real strategic rationale: a pure-play government focus, focused investment, and management incentives. But the spinco is loaded with about $984M of new senior secured term-loan debt to fund a payment to the parent, plus up to $300M of retained capital leases and $66M of EDS Notes. That is a clear debt push-down for a parent payout. The business also has a revenue decline history (-13% in FY-3) and a revenue-recognition boost. The filing's reasons are mostly generic, though they include some specifics such as focused investments and synergies. The heavy leveraged payout pulls the score down."
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 14.25,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 14.25,
+      "unit": "%",
+      "period": "anticipated at Distribution",
+      "status": "ok",
+      "quote": "All executive officers and directors of the Company, as a group | 23,591,175 | 10 | 14.25 | % 10",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS, DIRECTORS AND EXECUTIVE OFFICERS OF PERSPECTA"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Strategic Focus and Flexibility . Following the Spin-Off, DXC and Perspecta will each have a more focused business",
+      "section": "THE TRANSACTIONS :: Reasons for the Spin-Off and Mergers"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 495000000.0,
+     "capex": 14000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 495,
+      "unit": "USD millions",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 52 | 495 | 100 | 487",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 14,
+      "unit": "USD millions; purchases of property and equipment",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Purchases of property and equipment | (2) | (14) | (8) | (6)",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.336305
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 80,
+      "unit": "USD millions",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Net income (loss) | $36 | $80 | $(29) | $138",
+      "section": "Financial statements (Combined Statements of Operations)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 495,
+      "unit": "USD millions",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 52 | 495 | 100 | 487",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1234,
+      "unit": "USD millions",
+      "period": "as of 2016-10-31",
+      "status": "ok",
+      "quote": "Total Assets | $1,073 | $1,234 | $1,512",
+      "section": "Financial statements (Combined Balance Sheets)"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.111256
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 2732,
+      "unit": "USD millions",
+      "period": "FY ended 2016-10-31",
+      "status": "ok",
+      "quote": "Revenues | $1,073 | $2,732 | $2,585 | $2,955",
+      "section": "Financial statements (Combined Statements of Operations)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M1",
+   "M7",
+   "P3",
+   "P4",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Going concern / material weakness",
+    "why": [
+     "Going concern or material weakness: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (92% of it)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (7% of it)"
+    ]
+   }
+  ]
+ }
+}

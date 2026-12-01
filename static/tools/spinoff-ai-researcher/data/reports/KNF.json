@@ -1,0 +1,1105 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "KNF",
+  "name": "Knife River",
+  "registrant_name": "Knife River Corp",
+  "parent": "MDU Resources",
+  "parent_ticker": "MDU",
+  "sector": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)",
+  "sic": 1400,
+  "filing_date": "2023-05-08",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2023-06-06",
+  "name_source": "Knife River construction materials",
+  "legal_name": "Knife River construction materials"
+ },
+ "sample_status": "out-of-sample, test year 2023",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2023,
+  "selection_model": "out-of-sample, test year 2023",
+  "day90_model": "out-of-sample, test year 2023",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (22% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.249358,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.108737,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 658122000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 7.9,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.108737,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.039761,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (22% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 29282000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.039761,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.363461,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 2086.7,
+  "ev_to_ebitda_day0": 8.794973,
+  "revenue_relative_to_parent": 0.363461,
+  "parent_retained_stake_pct": 10.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "FOCUS",
+  "tier_label": "Focus",
+  "net_score": 4,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 5,
+  "missing_inputs": [
+   "F25",
+   "F21",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "some of these functions will continue to be provided by MDU Resources under a transition services agreement",
+      "section": "Financial statements - Note 2 Basis of Presentation"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 1400,
+     "parent": 4924.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "he was president of Knife River’s Northwest segment, a position he held from 2012 to 2022.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The separation will allow investors to separately value Knife River Holding Company and MDU Resources based on their distinct investment identities.",
+      "section": "The spinoff :: THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 207444000.0,
+     "capex": 178162000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 207444,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 207,444 | 181,240 | 232,404",
+      "section": "Financial statements - Consolidated Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 178162,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Capital expenditures | (178,162) | (174,229) | (135,870)",
+      "section": "Financial statements - Consolidated Statements of Cash Flows"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.039761
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 116220,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net income | $ 116,220 | $ 129,755 | $ 147,325",
+      "section": "Financial statements - Consolidated Statements of Income"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 207444,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 207,444 | 181,240 | 232,404",
+      "section": "Financial statements - Consolidated Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2294319,
+      "unit": "USD thousands",
+      "period": "2022-12-31",
+      "status": "ok",
+      "quote": "Total assets | $ 2,294,319 | $2,181,824",
+      "section": "Financial statements - Consolidated Balance Sheets"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 2534729,
+   "unit": "USD thousands",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Total revenue | 2,534,729 | 2,228,930 | 2,178,002",
+   "section": "FINANCIAL_STATEMENTS - Consolidated Statements of Income",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 312093,
+   "unit": "USD thousands; operating income + D&A",
+   "period": "FY2022",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 879416,
+   "unit": "USD thousands",
+   "period": "Pro forma as of 2022-12-31",
+   "status": "ok",
+   "quote": "Total debt | $ 685,087 | $ 879,416",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 221294,
+   "unit": "USD thousands",
+   "period": "Pro forma as of 2022-12-31",
+   "status": "ok",
+   "quote": "Cash and cash equivalents (1) | $ 10,090 | $ 221,294",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 684449,
+   "unit": "USD thousands; repayment of related-party notes to Centennial (238,000 + 446,449) from new debt proceeds",
+   "period": "At separation (balances as of 2022-12-31)",
+   "status": "ok",
+   "quote": "to repay its outstanding indebtedness with Centennial of $238 million that is reflected as Related-party notes payable – current portion and $446,449 thousand",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 56566215,
+   "unit": "shares",
+   "period": "Immediately following the distribution",
+   "status": "ok",
+   "quote": "Knife River Holding Company expects to have outstanding an aggregate of approximately 56,566,215 shares of common stock",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 10.0,
+   "unit": "%",
+   "period": "Following the distribution",
+   "status": "ok",
+   "quote": "MDU Resources will continue to own approximately 10.0 percent of the shares of Knife River Holding Company common stock following the distribution.",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 116220,
+   "unit": "USD thousands",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Net income | $ 116,220 | $ 129,755 | $ 147,325",
+   "section": "FINANCIAL_STATEMENTS - Consolidated Statements of Income",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 207444,
+   "unit": "USD thousands",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 207,444 | 181,240 | 232,404",
+   "section": "FINANCIAL_STATEMENTS - Consolidated Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 2294319,
+   "unit": "USD thousands",
+   "period": "2022-12-31",
+   "status": "ok",
+   "quote": "Total assets | $ 2,294,319 | $2,181,824",
+   "section": "FINANCIAL_STATEMENTS - Consolidated Balance Sheets",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 178162,
+   "unit": "USD thousands",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Capital expenditures | (178,162) | (174,229) | (135,870)",
+   "section": "FINANCIAL_STATEMENTS - Consolidated Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 7.9,
+   "unit": "% CAGR (derived: (2,534,729 / 2,178,002)^(1/2) - 1)",
+   "period": "FY2020-FY2022",
+   "status": "ok",
+   "quote": "Total revenue | 2,534,729 | 2,228,930 | 2,178,002",
+   "section": "FINANCIAL_STATEMENTS - Consolidated Statements of Income",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "he was president of Knife River’s Northwest segment, a position he held from 2012 to 2022.",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Immediately following the distribution",
+   "status": "ok",
+   "quote": "All directors and executive officers as a group | 282,030 | *",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Upon completion of the separation, Knife River Holding Company will have a single class share capital structure",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF KNIFE RIVER HOLDING COMPANY’S CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The separation will allow investors to separately value Knife River Holding Company and MDU Resources based on their distinct investment identities.",
+   "section": "THE_SPINOFF :: THE SEPARATION AND DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "some of these functions will continue to be provided by MDU Resources under a transition services agreement",
+   "section": "FINANCIAL_STATEMENTS - Note 2 Basis of Presentation",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "MDU Resources shall have received the private letter ruling from the Internal Revenue Service (the “IRS”)",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The rationale is mostly the standard focus, capital allocation and separate-valuation story, with some specifics (different customers, regulation and sales channels, and a rejected combined spin to get a pure play). The business is healthy, not a dumping ground. But SPINCO takes on up to $1.05B of new debt, with proceeds repaying debt owed to the parent so the parent can pay down its own third-party debt. The parent also keeps about 10% to exchange for debt or sell. That is partly a cash extraction and keeps a continuing parent tie, so this is not a clean spin."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO is an insider who came up through the Northwest segment, and the team averages 26 years in the industry. FY0 pay was tied to parent EPS and segment EBITDA, and the CEO held no parent equity. Post-separation offer letters give a sizable LTI (CEO about $2.7M target) but give no detail on SPINCO-specific return metrics such as ROIC or FCF per share. Existing parent awards convert into SPINCO RSUs. Severance and change-in-control terms are modest. This is a standard equity plan with insider leadership."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "SPINCO has real assets: 1.1 billion tons of reserves, vertical integration, a record $935M backlog, and about 77% public-sector contracting exposure. Revenue is $2.5B and EBITDA about $307M. Against that, total gross margin fell from 17.0% to 15.6% to 14.2% and net income fell about 10% and 12% in successive years. About half of revenue is low-margin contracting, with price a key competitive factor. The industry is fragmented, cyclical and seasonal, and SPINCO is exposed to inflation. SPINCO also faces MEPP (multi-employer pension plan) exposure, a leveraged capital structure and some loss of parent scale. This is a decent, stable but margin-pressured mid-quality business with moderate parent dependence (TSA)."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 31.6888,
+   "excess_vs_spy_pp": 27.051849,
+   "excess_vs_spin_off_etf_pp": 30.242621,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 62.7812,
+   "excess_vs_spy_pp": 55.332515,
+   "excess_vs_spin_off_etf_pp": 56.300213,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 83.8167,
+   "excess_vs_spy_pp": 57.096044,
+   "excess_vs_spin_off_etf_pp": 58.839738,
+   "excess_vs_sector_etf_pp": 66.672727,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 141.7457,
+   "excess_vs_spy_pp": 96.989459,
+   "excess_vs_spin_off_etf_pp": 94.845237,
+   "excess_vs_sector_etf_pp": 124.678703,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 37.322825,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -34.2001,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLB",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 846,
+   "return_pct": 38.736788,
+   "window_closed": true,
+   "excess_vs_spy_pp": -48.918887,
+   "excess_vs_csd_pp": -88.648204,
+   "excess_vs_sector_pp": 0.051543,
+   "sector_etf": "XLB"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "FOCUS",
+  "net_score": 4,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "some of these functions will continue to be provided by MDU Resources under a transition services agreement",
+      "section": "Financial statements - Note 2 Basis of Presentation"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 1400,
+     "parent": 4924.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "he was president of Knife River’s Northwest segment, a position he held from 2012 to 2022.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The separation will allow investors to separately value Knife River Holding Company and MDU Resources based on their distinct investment identities.",
+      "section": "The spinoff :: THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 207444000.0,
+     "capex": 178162000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 207444,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 207,444 | 181,240 | 232,404",
+      "section": "Financial statements - Consolidated Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 178162,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Capital expenditures | (178,162) | (174,229) | (135,870)",
+      "section": "Financial statements - Consolidated Statements of Cash Flows"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.039761
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 116220,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net income | $ 116,220 | $ 129,755 | $ 147,325",
+      "section": "Financial statements - Consolidated Statements of Income"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 207444,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 207,444 | 181,240 | 232,404",
+      "section": "Financial statements - Consolidated Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2294319,
+      "unit": "USD thousands",
+      "period": "2022-12-31",
+      "status": "ok",
+      "quote": "Total assets | $ 2,294,319 | $2,181,824",
+      "section": "Financial statements - Consolidated Balance Sheets"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "FOCUS",
+  "net_score": 4,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P1",
+   "P2",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (22% of it)"
+    ]
+   }
+  ]
+ }
+}

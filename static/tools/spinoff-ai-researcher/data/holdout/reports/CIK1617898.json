@@ -1,0 +1,1101 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1617898",
+  "ticker": "KLXI",
+  "name": "KLX",
+  "legal_name": "KLX Inc.",
+  "registrant_name": "KLX Inc.",
+  "parent": "B/E Aerospace",
+  "parent_ticker": null,
+  "sector": null,
+  "sic": "3720",
+  "cik": "1617898",
+  "filing_date": "2014-11-26",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2014-12-03",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (51% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.233602,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.755539,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 733800000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 16.8,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.755539,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.011488,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (51% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 3.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 156200000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.011488,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.369029,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 3.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "size_label": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "market_value_day0_musd": 2481.3,
+  "ev_to_ebitda_day0": 12.056273,
+  "revenue_relative_to_parent": 0.369029,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "FOCUS",
+  "tier_label": "Focus",
+  "net_score": 3,
+  "coverage": 0.842105,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 3.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 3,
+      "unit": "count: classified board; supermajority vote (66 2/3%); no stockholder action by written consent unless Board-approved",
+      "period": "",
+      "status": "ok",
+      "quote": "provide for a classified board of directors consisting of three classes of directors",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Each holder of our common stock is entitled to one vote per share on all matters on which shareholders are generally entitled to vote.",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Khoury served as Chief Executive Officer of B/E Aerospace from December 31, 2005 through December 31, 2013.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Following the spin-off, B/E Aerospace and KLX each will have a simplified, more focused business",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 185600000.0,
+     "capex": 29400000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 185.6,
+      "unit": "USD millions",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Net cash flows provided by operating activities | 185.6 | 66.1 | 138.3 |",
+      "section": "table parser: FOR THE YEARS ENDED DECEMBER 31, 2013, 2012 AND 2011 / (In millions)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 29.4,
+      "unit": "USD millions",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Capital expenditures | (29.4) | (16.6) | (7.7) |",
+      "section": "table parser: FOR THE YEARS ENDED DECEMBER 31, 2013, 2012 AND 2011 / (In millions)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.011488
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 150.4,
+      "unit": "USD millions",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "Net earnings | $150.4 | $136.9 | $116.5 | $95.5 | $95.2 | 120.7 | 116.7",
+      "section": "SELECTED HISTORICAL COMBINED FINANCIAL DATA"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 185.6,
+      "unit": "USD millions",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Net cash flows provided by operating activities | 185.6 | 66.1 | 138.3 |",
+      "section": "table parser: FOR THE YEARS ENDED DECEMBER 31, 2013, 2012 AND 2011 / (In millions)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 3064.0,
+      "unit": "USD millions",
+      "period": "2013-12-31",
+      "status": "ok",
+      "quote": "Total assets | 3,064.0 | 2,845.9 | 2,017.5 | 1,976.2 | 1,716.8 | 3,824.2 | 3,033.8",
+      "section": "SELECTED HISTORICAL COMBINED FINANCIAL DATA"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 1291.6,
+   "unit": "USD millions",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "Revenues | $1,291.6 | $1,180.7 | $947.3 | $778.4 | $798.5 | $1,255.0 | $967.2",
+   "section": "SELECTED HISTORICAL COMBINED FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 3.5,
+   "unit": "USD billions",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "with annual revenues in 2013 of $3.5 billion",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 266.3,
+   "unit": "USD millions; operating income + D&A",
+   "period": "FY2013",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 1200.0,
+   "unit": "USD millions",
+   "period": "pro forma as of 2014-09-30",
+   "status": "ok",
+   "quote": "Total indebtedness | — | 1,200.0",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 466.2,
+   "unit": "USD millions",
+   "period": "pro forma as of 2014-09-30",
+   "status": "ok",
+   "quote": "Cash and cash equivalents(1) | $37.2 | $466.2",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 750,
+   "unit": "USD millions (up to)",
+   "period": "at separation",
+   "status": "ok",
+   "quote": "of which we will distribute up to $750 million to B/E Aerospace",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 52652752,
+   "unit": "shares",
+   "period": "immediately after the spin-off (estimate)",
+   "status": "ok",
+   "quote": "we estimate that 52,652,752 shares of our common stock will be issued and outstanding",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "After the spin-off, B/E Aerospace will not own any of our common stock.",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 150.4,
+   "unit": "USD millions",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "Net earnings | $150.4 | $136.9 | $116.5 | $95.5 | $95.2 | 120.7 | 116.7",
+   "section": "SELECTED HISTORICAL COMBINED FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 185.6,
+   "unit": "USD millions",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "| Net cash flows provided by operating activities | 185.6 | 66.1 | 138.3 |",
+   "section": "table_parser: FOR THE YEARS ENDED DECEMBER 31, 2013, 2012 AND 2011 / (In millions)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Total assets",
+   "value": 3064.0,
+   "unit": "USD millions",
+   "period": "2013-12-31",
+   "status": "ok",
+   "quote": "Total assets | 3,064.0 | 2,845.9 | 2,017.5 | 1,976.2 | 1,716.8 | 3,824.2 | 3,033.8",
+   "section": "SELECTED HISTORICAL COMBINED FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 29.4,
+   "unit": "USD millions",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "| Capital expenditures | (29.4) | (16.6) | (7.7) |",
+   "section": "table_parser: FOR THE YEARS ENDED DECEMBER 31, 2013, 2012 AND 2011 / (In millions)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 16.8,
+   "unit": "%",
+   "period": "FY2011-FY2013 (947.3 to 1,291.6 USD millions)",
+   "status": "ok",
+   "quote": "Revenues | $1,291.6 | $1,180.7 | $947.3",
+   "section": "SELECTED HISTORICAL COMBINED FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Khoury served as Chief Executive Officer of B/E Aerospace from December 31, 2005 through December 31, 2013.",
+   "section": "MANAGEMENT",
+   "confidence": "low"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "post-spin-off, directors and NEOs as a group",
+   "status": "ok",
+   "quote": "All Directors and Named Executive Officers as a group (12 Persons) | 193,672 | **",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 3,
+   "unit": "count: classified board; supermajority vote (66 2/3%); no stockholder action by written consent unless Board-approved",
+   "period": "",
+   "status": "ok",
+   "quote": "provide for a classified board of directors consisting of three classes of directors",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Each holder of our common stock is entitled to one vote per share on all matters on which shareholders are generally entitled to vote.",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Following the spin-off, B/E Aerospace and KLX each will have a simplified, more focused business",
+   "section": "THE SPIN-OFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "We do not expect those agreements to have a material effect on our financial statements.",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "B/E Aerospace has not requested a private letter ruling from the IRS in respect of the distribution",
+   "section": "THE SPIN-OFF",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The rationale is a fairly generic focus/capital-allocation/flexibility story, with a few partly specific points (no competing for investment capital, using own stock for acquisitions). There is no sign of dumping a problem business: KLX is a growing, profitable unit. The spinco does face an uncapped tax indemnity, restrictions on strategic transactions, and a 24-month TSA. Debt is only mentioned as 'to capitalize KLX' and to refinance parent debt, with no amount given. Overall it is a standard rationale with some mild constraints."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The NEO compensation shown is entirely B/E PARENT's: a standard MIP and restricted stock plan tied to parent-level metrics. The CEO and COO are the parent's executives, so they are insiders with long tenure. Pay is large relative to the business, with sizeable cash bonuses and severance or change-in-control multiples (the CEO's total is about $31M, including equity acceleration). Nothing yet ties pay to spinco-specific returns, and the post-spin plan is undefined. The CFO is a new hire from outside the business. This is mostly a standard plan with a generous severance feature."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "ASG is a market-leading distributor with good margins (about 18%), long-term agreements (a UTC LTA of about $950M), and growth tied to fleet expansion. ESG is a cyclical, fragmented oilfield rental and services business, largely acquired in the last year and still integrating. Customer concentration is moderate, and the segment is exposed to commodity cycles. Capex is rising to about $135M against operating cash flow of $124M for nine months, so FCF is thin. ASG's FY0 operating earnings fell 5.4% on start-up costs for new contracts. Standalone costs are about $20 higher, and a 24-month TSA is needed. Overall it is a decent business with real diversification but a cyclical, acquisition-driven ESG segment."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -12.818878,
+   "excess_vs_spy_pp": -13.18215,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -9.927721,
+   "excess_vs_spy_pp": -11.841824,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -29.591837,
+   "excess_vs_spy_pp": -30.492607,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -12.670068,
+   "excess_vs_spy_pp": -22.796856,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2014-12-03",
+   "anchor_basis": "day0",
+   "window_end": "2017-12-03",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "FOCUS",
+  "net_score": 3,
+  "coverage": 0.842105,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 3.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 3,
+      "unit": "count: classified board; supermajority vote (66 2/3%); no stockholder action by written consent unless Board-approved",
+      "period": "",
+      "status": "ok",
+      "quote": "provide for a classified board of directors consisting of three classes of directors",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Each holder of our common stock is entitled to one vote per share on all matters on which shareholders are generally entitled to vote.",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Khoury served as Chief Executive Officer of B/E Aerospace from December 31, 2005 through December 31, 2013.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Following the spin-off, B/E Aerospace and KLX each will have a simplified, more focused business",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 185600000.0,
+     "capex": 29400000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 185.6,
+      "unit": "USD millions",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Net cash flows provided by operating activities | 185.6 | 66.1 | 138.3 |",
+      "section": "table parser: FOR THE YEARS ENDED DECEMBER 31, 2013, 2012 AND 2011 / (In millions)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 29.4,
+      "unit": "USD millions",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Capital expenditures | (29.4) | (16.6) | (7.7) |",
+      "section": "table parser: FOR THE YEARS ENDED DECEMBER 31, 2013, 2012 AND 2011 / (In millions)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.011488
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 150.4,
+      "unit": "USD millions",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "Net earnings | $150.4 | $136.9 | $116.5 | $95.5 | $95.2 | 120.7 | 116.7",
+      "section": "SELECTED HISTORICAL COMBINED FINANCIAL DATA"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 185.6,
+      "unit": "USD millions",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Net cash flows provided by operating activities | 185.6 | 66.1 | 138.3 |",
+      "section": "table parser: FOR THE YEARS ENDED DECEMBER 31, 2013, 2012 AND 2011 / (In millions)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 3064.0,
+      "unit": "USD millions",
+      "period": "2013-12-31",
+      "status": "ok",
+      "quote": "Total assets | 3,064.0 | 2,845.9 | 2,017.5 | 1,976.2 | 1,716.8 | 3,824.2 | 3,033.8",
+      "section": "SELECTED HISTORICAL COMBINED FINANCIAL DATA"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "FOCUS",
+  "net_score": 3,
+  "coverage": 0.842105,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "P2",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1617898",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "in",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-18",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (51% of it)"
+    ]
+   }
+  ]
+ }
+}

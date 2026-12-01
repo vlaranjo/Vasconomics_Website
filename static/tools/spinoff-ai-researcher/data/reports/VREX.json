@@ -1,0 +1,1271 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "VREX",
+  "name": "Varex Imaging",
+  "registrant_name": "Varex Imaging Corp",
+  "parent": "Varian Medical Systems",
+  "parent_ticker": "VAR",
+  "sector": "Electronic Components, NEC",
+  "sic": 3679,
+  "filing_date": "2017-01-12",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2017-01-30"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (33% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 5,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.168008,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 1.374598,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 171000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -4.87,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 1.374598,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.008355,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (33% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 45300000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.008355,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.192709,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 1019.4,
+  "ev_to_ebitda_day0": 9.569314,
+  "revenue_relative_to_parent": 0.192709,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 5,
+  "coverage": 0.842105,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 7,
+  "missing_inputs": [
+   "F25",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "including a transition services agreement, a tax matters agreement, an employee matters agreement, an intellectual property matters agreement, a trademark license agreement and one or more supply/distribution agreements",
+      "section": "RELATIONSHIPS WITH VARIAN FOLLOWING SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "create two sharper, stronger, more focused companies by enabling the management of each company to concentrate efforts on the unique needs of each business / SPINCO will enter into financing arrangements to borrow a principal amount of at least $200.0 million and make a cash transfer to PARENT of $200.0 million prior to the distribution.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is largely generic (focus, capital allocation, capital markets access, incentive alignment) with only modest specifics, such as PARENT's management focusing on radiotherapy. Against that, PARENT extracts a $200M cash payout funded by new SPINCO debt and sweeps all cash above $5M. SPINCO also stays dependent on PARENT through supply agreements, a TSA and a tax matters agreement that restricts its strategic options. The business shows no dumped liabilities, but revenue is declining and the timing is tied to 'initial stabilization'. Overall this is a generic rationale plus a debt-funded parent payout."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 3679,
+     "parent": 3845.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "He currently serves as Senior Vice President and President of Varian’s Imaging Components business.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "create two sharper, stronger, more focused companies by enabling the management of each company to concentrate efforts on the unique needs of each business",
+      "section": "QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "classified board (other defenses not visible in the truncated excerpt; Section 203 DGCL not counted)",
+      "period": "",
+      "status": "ok",
+      "quote": "Varex’s amended and restated certificate of incorporation and bylaws will provide that its board of directors will be divided into three classes.",
+      "section": "DESCRIPTION OF VAREX’S CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "each holder of Varex common stock will be entitled to one vote for each share on all matters to be voted upon by the common stockholders",
+      "section": "DESCRIPTION OF VAREX’S CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 74200000.0,
+     "capex": 28900000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 74.2,
+      "unit": "USD millions",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 74.2 | 85.2 | 118.6",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 28.9,
+      "unit": "USD millions",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Purchases of property, plant and equipment | (28.9) | (34.3) | (23.2)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.008355
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 69.0,
+      "unit": "USD millions (net earnings; 68.5 attributable to Varex)",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net earnings | $69.0 | $80.8 | $110.1",
+      "section": "Financial statements - Combined Statements of Comprehensive Earnings"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 74.2,
+      "unit": "USD millions",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 74.2 | 85.2 | 118.6",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 622.4,
+      "unit": "USD millions",
+      "period": "As of September 30, 2016",
+      "status": "ok",
+      "quote": "Total assets | $622.4 | $583.6",
+      "section": "Financial statements - Combined Balance Sheets"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.192709
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 620.1,
+      "unit": "USD millions",
+      "period": "FY2016 (ended Sept 30, 2016)",
+      "status": "ok",
+      "quote": "Revenues | $620.1 | $632.3 | $685.2",
+      "section": "Financial statements - Combined Statements of Earnings"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 620.1,
+   "unit": "USD millions",
+   "period": "FY2016 (ended Sept 30, 2016)",
+   "status": "ok",
+   "quote": "Revenues | $620.1 | $632.3 | $685.2",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Earnings",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 124.4,
+   "unit": "USD millions; operating earnings 109.1 + depreciation 9.8 + amortization of intangibles 5.5",
+   "period": "FY2016",
+   "status": "ok",
+   "quote": "Depreciation | 9.8 | 9.6 | 8.7 | Amortization of intangible assets | 5.5 | 2.7 | 1.4",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 203.0,
+   "unit": "USD millions",
+   "period": "Pro forma as of September 30, 2016",
+   "status": "ok",
+   "quote": "Total debt (2) | — | 203.0",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 32.0,
+   "unit": "USD millions",
+   "period": "Pro forma as of September 30, 2016",
+   "status": "ok",
+   "quote": "Cash and cash equivalents (1) | $36.5 | $32.0",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 200.0,
+   "unit": "USD millions",
+   "period": "At separation",
+   "status": "ok",
+   "quote": "Proceeds from this anticipated borrowing were used to fund a cash transfer to Varian of $200.0 million and to pay financing costs.",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 37382569,
+   "unit": "shares",
+   "period": "At distribution (based on Varian shares at Dec 30, 2016)",
+   "status": "ok",
+   "quote": "Varex expects to have outstanding an aggregate of approximately 37,382,569 shares of common stock",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "Immediately following the distribution, Varian will no longer have an ownership interest in Varex.",
+   "section": "FINANCIAL_STATEMENTS - Note 1",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 69.0,
+   "unit": "USD millions (net earnings; 68.5 attributable to Varex)",
+   "period": "FY2016",
+   "status": "ok",
+   "quote": "Net earnings | $69.0 | $80.8 | $110.1",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Comprehensive Earnings",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 74.2,
+   "unit": "USD millions",
+   "period": "FY2016",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 74.2 | 85.2 | 118.6",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 622.4,
+   "unit": "USD millions",
+   "period": "As of September 30, 2016",
+   "status": "ok",
+   "quote": "Total assets | $622.4 | $583.6",
+   "section": "FINANCIAL_STATEMENTS - Combined Balance Sheets",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 28.9,
+   "unit": "USD millions",
+   "period": "FY2016",
+   "status": "ok",
+   "quote": "Purchases of property, plant and equipment | (28.9) | (34.3) | (23.2)",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -4.87,
+   "unit": "%",
+   "period": "FY2014 to FY2016 CAGR: (620.1/685.2)^(1/2)-1",
+   "status": "ok",
+   "quote": "Revenues | $620.1 | $632.3 | $685.2",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Earnings",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "He currently serves as Senior Vice President and President of Varian’s Imaging Components business.",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Immediately following distribution, as of Dec 30, 2016",
+   "status": "ok",
+   "quote": "All directors and executive officers as a group (11) | 263,057 | *",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "classified board (other defenses not visible in the truncated excerpt; Section 203 DGCL not counted)",
+   "period": "",
+   "status": "ok",
+   "quote": "Varex’s amended and restated certificate of incorporation and bylaws will provide that its board of directors will be divided into three classes.",
+   "section": "DESCRIPTION OF VAREX’S CAPITAL STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "each holder of Varex common stock will be entitled to one vote for each share on all matters to be voted upon by the common stockholders",
+   "section": "DESCRIPTION OF VAREX’S CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "create two sharper, stronger, more focused companies by enabling the management of each company to concentrate efforts on the unique needs of each business",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "including a transition services agreement, a tax matters agreement, an employee matters agreement, an intellectual property matters agreement, a trademark license agreement and one or more supply/distribution agreements",
+   "section": "RELATIONSHIPS WITH VARIAN FOLLOWING SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Varian will have received an opinion of counsel, satisfactory to the Varian board of directors, regarding the qualification of the distribution",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is largely generic (focus, capital allocation, capital markets access, incentive alignment) with only modest specifics, such as PARENT's management focusing on radiotherapy. Against that, PARENT extracts a $200M cash payout funded by new SPINCO debt and sweeps all cash above $5M. SPINCO also stays dependent on PARENT through supply agreements, a TSA and a tax matters agreement that restricts its strategic options. The business shows no dumped liabilities, but revenue is declining and the timing is tied to 'initial stabilization'. Overall this is a generic rationale plus a debt-funded parent payout."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The NEOs are divisional insiders, which is positive. Their pay is a standard mix of salary, RSUs, PSUs, options and MIP bonus, all historically tied to PARENT metrics (EPS, TSR, PARENT revenue). Existing awards convert into SPINCO equity, and PSUs are replaced with SPINCO options. There is no disclosed founders' grant and no SPINCO-specific return metric such as ROIC or FCF. The change-in-control agreements include double-trigger lump-sum severance and full vesting, which is fairly standard. Overall it is a standard equity plan with nothing SPINCO-specific yet."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "This is a long-established, profitable component supplier with a global footprint and gross margins around 40%. It has long OEM relationships and net earnings of $68.5M on $620M of revenue. Revenue has fallen two years in a row (-8%, then -2%) from strong-USD pricing pressure, customer in-sourcing and weak security tenders. Customer concentration is high, and customers are also competitors with in-house production. PARENT remains both a customer and a sole-source supplier, and dpiX is a key supplier in which SPINCO holds only 40%. Operating expenses are rising as a share of revenue. Overall it is a mid-quality, somewhat pressured business with moderate parent dependence."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 24.8625,
+   "excess_vs_spy_pp": 19.51493,
+   "excess_vs_spin_off_etf_pp": 19.229018,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 13.128,
+   "excess_vs_spy_pp": 3.678562,
+   "excess_vs_spin_off_etf_pp": 1.250177,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 57.6458,
+   "excess_vs_spy_pp": 31.415194,
+   "excess_vs_spin_off_etf_pp": 31.274537,
+   "excess_vs_sector_etf_pp": 20.59561,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 4.4738,
+   "excess_vs_spy_pp": -18.753954,
+   "excess_vs_spin_off_etf_pp": -6.669673,
+   "excess_vs_sector_etf_pp": -31.163693,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -7.591724,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -38.086074,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLK",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2444,
+   "return_pct": -32.526589,
+   "window_closed": true,
+   "excess_vs_spy_pp": -325.958736,
+   "excess_vs_csd_pp": -236.396346,
+   "excess_vs_sector_pp": -745.126064,
+   "sector_etf": "XLK"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 5,
+  "coverage": 0.842105,
+  "n_positive": 7,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "including a transition services agreement, a tax matters agreement, an employee matters agreement, an intellectual property matters agreement, a trademark license agreement and one or more supply/distribution agreements",
+      "section": "RELATIONSHIPS WITH VARIAN FOLLOWING SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "create two sharper, stronger, more focused companies by enabling the management of each company to concentrate efforts on the unique needs of each business / SPINCO will enter into financing arrangements to borrow a principal amount of at least $200.0 million and make a cash transfer to PARENT of $200.0 million prior to the distribution.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is largely generic (focus, capital allocation, capital markets access, incentive alignment) with only modest specifics, such as PARENT's management focusing on radiotherapy. Against that, PARENT extracts a $200M cash payout funded by new SPINCO debt and sweeps all cash above $5M. SPINCO also stays dependent on PARENT through supply agreements, a TSA and a tax matters agreement that restricts its strategic options. The business shows no dumped liabilities, but revenue is declining and the timing is tied to 'initial stabilization'. Overall this is a generic rationale plus a debt-funded parent payout."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 3679,
+     "parent": 3845.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "He currently serves as Senior Vice President and President of Varian’s Imaging Components business.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "create two sharper, stronger, more focused companies by enabling the management of each company to concentrate efforts on the unique needs of each business",
+      "section": "QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "classified board (other defenses not visible in the truncated excerpt; Section 203 DGCL not counted)",
+      "period": "",
+      "status": "ok",
+      "quote": "Varex’s amended and restated certificate of incorporation and bylaws will provide that its board of directors will be divided into three classes.",
+      "section": "DESCRIPTION OF VAREX’S CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "each holder of Varex common stock will be entitled to one vote for each share on all matters to be voted upon by the common stockholders",
+      "section": "DESCRIPTION OF VAREX’S CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 74200000.0,
+     "capex": 28900000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 74.2,
+      "unit": "USD millions",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 74.2 | 85.2 | 118.6",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 28.9,
+      "unit": "USD millions",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Purchases of property, plant and equipment | (28.9) | (34.3) | (23.2)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.008355
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 69.0,
+      "unit": "USD millions (net earnings; 68.5 attributable to Varex)",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net earnings | $69.0 | $80.8 | $110.1",
+      "section": "Financial statements - Combined Statements of Comprehensive Earnings"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 74.2,
+      "unit": "USD millions",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 74.2 | 85.2 | 118.6",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 622.4,
+      "unit": "USD millions",
+      "period": "As of September 30, 2016",
+      "status": "ok",
+      "quote": "Total assets | $622.4 | $583.6",
+      "section": "Financial statements - Combined Balance Sheets"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.192709
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 620.1,
+      "unit": "USD millions",
+      "period": "FY2016 (ended Sept 30, 2016)",
+      "status": "ok",
+      "quote": "Revenues | $620.1 | $632.3 | $685.2",
+      "section": "Financial statements - Combined Statements of Earnings"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 5,
+  "coverage": 0.842105,
+  "n_positive": 7,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M7",
+   "P1",
+   "P2",
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (33% of it)"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1256 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "NATL",
+  "name": "NCR Atleos",
+  "registrant_name": "NCR Atleos Corp",
+  "parent": "NCR",
+  "parent_ticker": "NCR",
+  "sector": "Calculating & Accounting Machines (No Electronic Computers)",
+  "sic": 3578,
+  "filing_date": "2023-08-03",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2023-10-16",
+  "name_source": "NCR Atleos ATM",
+  "legal_name": "NCR Atleos ATM"
+ },
+ "sample_status": "out-of-sample, test year 2023",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2023,
+  "selection_model": "out-of-sample, test year 2023",
+  "day90_model": "out-of-sample, test year 2023",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [
+   "High leverage"
+  ],
+  "not_decided": [
+   "Debt-dump pattern",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (31% of it)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (31% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (31% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.907197,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 2591000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 17.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.907197,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 2891,
+      "unit": "USD millions",
+      "period": "Pro forma as of March 31, 2023",
+      "status": "ok",
+      "quote": "Total indebtedness | 800 | 2,891",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 300,
+      "unit": "USD millions",
+      "period": "Pro forma as of March 31, 2023",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $282 | $300",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 528,
+      "unit": "USD millions; operating income + D&A (269 + 127 depreciation + 132 amortization)",
+      "period": "FY2022",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.028933,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (31% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 216000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.028933,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.528193,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 1474.7,
+  "ev_to_ebitda_day0": 7.700268,
+  "revenue_relative_to_parent": 0.528193,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 1,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 3,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M1",
+    "kind": "moderate",
+    "label": "High leverage",
+    "rule": "D2 >= 4 (only if S2 not triggered)",
+    "evidence_grade": "A-",
+    "values": {
+     "D2": 4.907197
+    },
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 2891,
+      "unit": "USD millions",
+      "period": "Pro forma as of March 31, 2023",
+      "status": "ok",
+      "quote": "Total indebtedness | 800 | 2,891",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 300,
+      "unit": "USD millions",
+      "period": "Pro forma as of March 31, 2023",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $282 | $300",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 528,
+      "unit": "USD millions; operating income + D&A (269 + 127 depreciation + 132 amortization)",
+      "period": "FY2022",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we expect that the relationship between NCR and NCR Atleos will be governed by, among others, a separation and distribution agreement, a transition services agreement",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED TRANSACTIONS - Material Agreements with NCR"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "Without the competition for capital inherent in TICKER’s pre-spin-off business portfolio structure, / TICKER SPINCO is also expected to enter into certain debt financing arrangements and incur certain indebtedness prior to and in connection with the spin-off.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is mostly generic: management focus, flexibility, capital allocation, equity currency and incentive alignment. Concrete examples are limited. Negative signals: the spinco must raise debt and the proceeds go to the parent, which is a cash extraction. The spinco also keeps the mature ATM and hardware businesses while the parent keeps the SaaS growth businesses. The filing does mention tailored capital allocation, but it does not show the spinco as clearly advantaged."
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Increased Management Focus on Core Business and Distinct Opportunities",
+      "section": "THE SEPARATION AND DISTRIBUTION - Reasons for the Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; supermajority vote (Maryland business combination statute); other items not shown in provided text",
+      "period": "",
+      "status": "ok",
+      "quote": "These super-majority vote requirements do not apply if the corporation’s common stockholders receive a minimum price",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "will be entitled to one vote for each share on all matters voted on by the holders of the NCR Atleos common stock",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 274000000.0,
+     "capex": 58000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 274,
+      "unit": "USD millions",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | $274 | $449 | $410",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 58,
+      "unit": "USD millions; expenditures for property, plant and equipment only (excludes $39 capitalized software)",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Expenditures for property, plant and equipment | $(58) | $(80) | $(8)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.028933
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 107,
+      "unit": "USD millions",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net income | 107 | 187 | 192",
+      "section": "Financial statements - Combined Statements of Operations"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 274,
+      "unit": "USD millions",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | $274 | $449 | $410",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 5772,
+      "unit": "USD millions",
+      "period": "As of December 31, 2022",
+      "status": "ok",
+      "quote": "Total assets | $5,772 | $5,579",
+      "section": "Financial statements - Combined Balance Sheets"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 4131,
+   "unit": "USD millions",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Total revenue | 4,131 | 3,549 | 2,991",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 7821,
+   "unit": "USD millions (NCR 'AIP Revenue' metric, not GAAP revenue)",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "The AIP Revenue achieved by NCR for 2022 was $7.821 billion",
+   "section": "EXECUTIVE_COMPENSATION - Compensation Discussion and Analysis",
+   "confidence": "low"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 528,
+   "unit": "USD millions; operating income + D&A (269 + 127 depreciation + 132 amortization)",
+   "period": "FY2022",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 2891,
+   "unit": "USD millions",
+   "period": "Pro forma as of March 31, 2023",
+   "status": "ok",
+   "quote": "Total indebtedness | 800 | 2,891",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 300,
+   "unit": "USD millions",
+   "period": "Pro forma as of March 31, 2023",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $282 | $300",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 70426992,
+   "unit": "shares",
+   "period": "Immediately following the spin-off",
+   "status": "ok",
+   "quote": "NCR Atleos expects that approximately 70,426,992 shares of its common stock",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Immediately after the distribution",
+   "status": "ok",
+   "quote": "Immediately after the distribution, NCR will own no shares of our common stock.",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 107,
+   "unit": "USD millions",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Net income | 107 | 187 | 192",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 274,
+   "unit": "USD millions",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | $274 | $449 | $410",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 5772,
+   "unit": "USD millions",
+   "period": "As of December 31, 2022",
+   "status": "ok",
+   "quote": "Total assets | $5,772 | $5,579",
+   "section": "FINANCIAL_STATEMENTS - Combined Balance Sheets",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 58,
+   "unit": "USD millions; expenditures for property, plant and equipment only (excludes $39 capitalized software)",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Expenditures for property, plant and equipment | $(58) | $(80) | $(8)",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 17.5,
+   "unit": "%",
+   "period": "FY2020 to FY2022 CAGR (4,131 / 2,991)",
+   "status": "ok",
+   "quote": "Total revenue | 4,131 | 3,549 | 2,991",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "We expect Mr. Oliver will continue to serve as Senior Executive Vice President and Chief Financial Officer of NCR until the completion of the spin-off",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Expected immediately after the distribution",
+   "status": "ok",
+   "quote": "Directors and executive officers as a group | 321,493 | *",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "count; supermajority vote (Maryland business combination statute); other items not shown in provided text",
+   "period": "",
+   "status": "ok",
+   "quote": "These super-majority vote requirements do not apply if the corporation’s common stockholders receive a minimum price",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "will be entitled to one vote for each share on all matters voted on by the holders of the NCR Atleos common stock",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Increased Management Focus on Core Business and Distinct Opportunities",
+   "section": "THE SEPARATION AND DISTRIBUTION - Reasons for the Spin-Off",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we expect that the relationship between NCR and NCR Atleos will be governed by, among others, a separation and distribution agreement, a transition services agreement",
+   "section": "CERTAIN RELATIONSHIPS AND RELATED TRANSACTIONS - Material Agreements with NCR",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "NCR will have received an opinion of each of Skadden, tax counsel to NCR, and EY, tax advisor to NCR",
+   "section": "THE SEPARATION AND DISTRIBUTION - Conditions to the Distribution",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is mostly generic: management focus, flexibility, capital allocation, equity currency and incentive alignment. Concrete examples are limited. Negative signals: the spinco must raise debt and the proceeds go to the parent, which is a cash extraction. The spinco also keeps the mature ATM and hardware businesses while the parent keeps the SaaS growth businesses. The filing does mention tailored capital allocation, but it does not show the spinco as clearly advantaged."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The compensation shown is parent-level compensation for the existing named executives. It uses standard RSUs, performance RSUs, rTSR RSUs and premium-priced options, plus AIP metrics on EBITDA and revenue. Some of it relates to the transaction (PB Transaction and PB Share Value RSUs). Nothing indicates spinco-specific founders' grants or ROIC/FCF-per-share targets. Severance and change-in-control terms are ordinary (about 2x salary and bonus). The executives are largely from the parent business, and several are recent hires. Overall this is standard equity compensation with no special spinco alignment."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The business has scale (about 800k units, the Allpoint network of 55k ATMs, about $4.1B in revenue) and recurring revenue is rising. Adjusted EBITDA margin is about 16.6%, with gross margin of about 22%. GAAP net income fell from $191M to $108M, and growth was largely acquisition-driven. Competition and commoditization risks are explicit, and so are vault-cash interest costs and the risk of declining cash usage. The business also leans on parent systems and a TSA, and it will take on new debt. This is a mid-quality business with some network advantages and no clear high returns on capital."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 2.8176,
+   "excess_vs_spy_pp": -5.935014,
+   "excess_vs_spin_off_etf_pp": -6.769381,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -1.2416,
+   "excess_vs_spy_pp": -16.859659,
+   "excess_vs_spin_off_etf_pp": -22.050375,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 36.6762,
+   "excess_vs_spy_pp": 1.327568,
+   "excess_vs_spin_off_etf_pp": -12.303386,
+   "excess_vs_sector_etf_pp": 0.938129,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 81.0411,
+   "excess_vs_spy_pp": 23.108474,
+   "excess_vs_spin_off_etf_pp": 9.371555,
+   "excess_vs_sector_etf_pp": 9.425824,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 15.501752,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 88.131099,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLK",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 755,
+   "return_pct": 122.349571,
+   "window_closed": true,
+   "excess_vs_spy_pp": 39.467934,
+   "excess_vs_csd_pp": -4.387715,
+   "excess_vs_sector_pp": 0.360093,
+   "sector_etf": "XLK"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 1,
+  "coverage": 0.789474,
+  "n_positive": 4,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M1",
+    "kind": "moderate",
+    "label": "High leverage",
+    "rule": "D2 >= 4 (only if S2 not triggered)",
+    "evidence_grade": "A-",
+    "values": {
+     "D2": 4.907197
+    },
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 2891,
+      "unit": "USD millions",
+      "period": "Pro forma as of March 31, 2023",
+      "status": "ok",
+      "quote": "Total indebtedness | 800 | 2,891",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 300,
+      "unit": "USD millions",
+      "period": "Pro forma as of March 31, 2023",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $282 | $300",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 528,
+      "unit": "USD millions; operating income + D&A (269 + 127 depreciation + 132 amortization)",
+      "period": "FY2022",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we expect that the relationship between NCR and NCR Atleos will be governed by, among others, a separation and distribution agreement, a transition services agreement",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED TRANSACTIONS - Material Agreements with NCR"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "Without the competition for capital inherent in TICKER’s pre-spin-off business portfolio structure, / TICKER SPINCO is also expected to enter into certain debt financing arrangements and incur certain indebtedness prior to and in connection with the spin-off.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is mostly generic: management focus, flexibility, capital allocation, equity currency and incentive alignment. Concrete examples are limited. Negative signals: the spinco must raise debt and the proceeds go to the parent, which is a cash extraction. The spinco also keeps the mature ATM and hardware businesses while the parent keeps the SaaS growth businesses. The filing does mention tailored capital allocation, but it does not show the spinco as clearly advantaged."
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Increased Management Focus on Core Business and Distinct Opportunities",
+      "section": "THE SEPARATION AND DISTRIBUTION - Reasons for the Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; supermajority vote (Maryland business combination statute); other items not shown in provided text",
+      "period": "",
+      "status": "ok",
+      "quote": "These super-majority vote requirements do not apply if the corporation’s common stockholders receive a minimum price",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "will be entitled to one vote for each share on all matters voted on by the holders of the NCR Atleos common stock",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 274000000.0,
+     "capex": 58000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 274,
+      "unit": "USD millions",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | $274 | $449 | $410",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 58,
+      "unit": "USD millions; expenditures for property, plant and equipment only (excludes $39 capitalized software)",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Expenditures for property, plant and equipment | $(58) | $(80) | $(8)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.028933
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 107,
+      "unit": "USD millions",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net income | 107 | 187 | 192",
+      "section": "Financial statements - Combined Statements of Operations"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 274,
+      "unit": "USD millions",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | $274 | $449 | $410",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 5772,
+      "unit": "USD millions",
+      "period": "As of December 31, 2022",
+      "status": "ok",
+      "quote": "Total assets | $5,772 | $5,579",
+      "section": "Financial statements - Combined Balance Sheets"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 1,
+  "coverage": 0.789474,
+  "n_positive": 4,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   "M1",
+   "M4",
+   "M7",
+   "P4",
+   "P5",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (31% of it)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (31% of it)"
+    ]
+   }
+  ]
+ }
+}

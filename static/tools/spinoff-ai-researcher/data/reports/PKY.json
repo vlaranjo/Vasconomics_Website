@@ -1,0 +1,1161 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "PKY",
+  "name": "Parkway, Inc.",
+  "registrant_name": "Parkway, Inc.",
+  "parent": "Cousins Properties",
+  "parent_ticker": "CUZ/PKY",
+  "sector": "Real Estate Investment Trusts",
+  "sic": 6798,
+  "filing_date": "2016-09-20",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2016-10-06",
+  "name_source": "New Parkway",
+  "parent_source": "Merger of Cousins Properties"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [
+   "High leverage"
+  ],
+  "not_decided": [
+   "Debt-dump pattern",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (6% of it)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (6% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 1,
+  "quality_signals_checked": 4,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (6% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 10.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 606796000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 83.4,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 10.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 804132,
+      "unit": "USD thousands",
+      "period": "Pro forma as of June 30, 2016",
+      "status": "ok",
+      "quote": "Total debt | 179,302 | 278,352 | 346,478 | 804,132",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 197336,
+      "unit": "USD thousands",
+      "period": "Pro forma as of June 30, 2016",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $1,171 | $7,973 | $188,192 | $197,336",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 57511,
+      "unit": "USD thousands; EBITDA as reported (Parkway Houston)",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "EBITDA | 27,390 | 25,923 | 57,511 | 57,033 | 116",
+      "section": "SELECTED HISTORICAL FINANCIAL DATA :: SUMMARY HISTORICAL COMBINED FINANCIAL DATA—PARKWAY HOUSTON"
+     }
+    ]
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.033088,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (6% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (insider ownership not disclosed)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (dual class or controlled not disclosed)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -33565000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.033088,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.33922,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (dual class or controlled not disclosed)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 1156.9,
+  "ev_to_ebitda_day0": 30.66741,
+  "revenue_relative_to_parent": 0.33922,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 0,
+  "coverage": 0.631579,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 3,
+  "n_positive": 3,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F21",
+   "F22",
+   "F16",
+   "F12",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M1",
+    "kind": "moderate",
+    "label": "High leverage",
+    "rule": "D2 >= 4 (only if S2 not triggered)",
+    "evidence_grade": "A-",
+    "values": {
+     "D2": 10.0
+    },
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 804132,
+      "unit": "USD thousands",
+      "period": "Pro forma as of June 30, 2016",
+      "status": "ok",
+      "quote": "Total debt | 179,302 | 278,352 | 346,478 | 804,132",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 197336,
+      "unit": "USD thousands",
+      "period": "Pro forma as of June 30, 2016",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $1,171 | $7,973 | $188,192 | $197,336",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 57511,
+      "unit": "USD thousands; EBITDA as reported (Parkway Houston)",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "EBITDA | 27,390 | 25,923 | 57,511 | 57,033 | 116",
+      "section": "SELECTED HISTORICAL FINANCIAL DATA :: SUMMARY HISTORICAL COMBINED FINANCIAL DATA—PARKWAY HOUSTON"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we and Cousins intend to enter into agreements pursuant to which certain services and rights will be provided for following the Distribution",
+      "section": "Related party :: CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "Create two separate, focused companies executing distinct business strategies. / SPINCO LP will distribute pro rata portions of $200 million of the $350 million draw",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is mostly generic focus: PARENT keeps Sun Belt markets and SPINCO gets Houston. There is little concrete evidence of how independence helps SPINCO. The Houston business is oil-exposed and has recent net losses. PARENT also takes $200 million of a $350 million new borrowing made at SPINCO's operating partnership level. SPINCO keeps $150 million, and it keeps about $454 million of existing property debt. The distribution is also taxable. This looks like a partial offloading of a weaker, energy-cyclical market with a cash extraction, though SPINCO does retain real liquidity."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Heistand has and will serve as the president and chief executive officer of Parkway from December 2011 until its merger with Cousins.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Create two separate, focused companies executing distinct business strategies.",
+      "section": "The spinoff :: Reasons for the Separation, the UPREIT Reorganization and the Distribution"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.033088
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -15789,
+      "unit": "USD thousands (net loss; Parkway Houston)",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net loss | (15,789) | (22,903) | (12,369)",
+      "section": "Financial statements (Combined Statements of Operations, Parkway Houston)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 12856,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Cash provided by operating activities | 12,856 | 3,192 | 3,599",
+      "section": "Financial statements (Combined Statements of Cash Flows, Parkway Houston)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 865731,
+      "unit": "USD thousands",
+      "period": "As of December 31, 2015",
+      "status": "ok",
+      "quote": "Total assets | $865,731 | $866,496",
+      "section": "Financial statements (Combined Balance Sheets, Parkway Houston)"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 129461,
+   "unit": "USD thousands",
+   "period": "FY2015 (Parkway Houston, accounting predecessor; Cousins Houston FY2015 revenue was 177,890)",
+   "status": "ok",
+   "quote": "Total revenues | 129,461 | 163,697 | 38,491",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations, Parkway Houston)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 57511,
+   "unit": "USD thousands; EBITDA as reported (Parkway Houston)",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "EBITDA | 27,390 | 25,923 | 57,511 | 57,033 | 116",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA :: SUMMARY HISTORICAL COMBINED FINANCIAL DATA—PARKWAY HOUSTON",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 804132,
+   "unit": "USD thousands",
+   "period": "Pro forma as of June 30, 2016",
+   "status": "ok",
+   "quote": "Total debt | 179,302 | 278,352 | 346,478 | 804,132",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 197336,
+   "unit": "USD thousands",
+   "period": "Pro forma as of June 30, 2016",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $1,171 | $7,973 | $188,192 | $197,336",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 49209589,
+   "unit": "shares (common stock)",
+   "period": "Immediately following the Distribution",
+   "status": "ok",
+   "quote": "Based on approximately 49,209,589 shares of common stock expected to be outstanding immediately following the Distribution.",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "all of the outstanding shares of New Parkway common stock and New Parkway limited voting stock will be distributed pro rata",
+   "section": "THE_SPINOFF :: THE SEPARATION, THE UPREIT REORGANIZATION AND THE DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Net income",
+   "value": -15789,
+   "unit": "USD thousands (net loss; Parkway Houston)",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net loss | (15,789) | (22,903) | (12,369)",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations, Parkway Houston)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 12856,
+   "unit": "USD thousands",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Cash provided by operating activities | 12,856 | 3,192 | 3,599",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Cash Flows, Parkway Houston)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Total assets",
+   "value": 865731,
+   "unit": "USD thousands",
+   "period": "As of December 31, 2015",
+   "status": "ok",
+   "quote": "Total assets | $865,731 | $866,496",
+   "section": "FINANCIAL_STATEMENTS (Combined Balance Sheets, Parkway Houston)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 46421,
+   "unit": "USD thousands (improvements to real estate)",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Improvements to real estate | (46,421) | (4,360) | (623)",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Cash Flows, Parkway Houston)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 83.4,
+   "unit": "% CAGR (Parkway Houston; (129,461/38,491)^(1/2)-1)",
+   "period": "FY2013-FY2015",
+   "status": "ok",
+   "quote": "Total revenues | 129,461 | 163,697 | 38,491",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations, Parkway Houston)",
+   "confidence": "low"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Heistand has and will serve as the president and chief executive officer of Parkway from December 2011 until its merger with Cousins.",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Create two separate, focused companies executing distinct business strategies.",
+   "section": "THE_SPINOFF :: Reasons for the Separation, the UPREIT Reorganization and the Distribution",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we and Cousins intend to enter into agreements pursuant to which certain services and rights will be provided for following the Distribution",
+   "section": "RELATED_PARTY :: CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "taxable",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The Distribution is expected to be treated as a taxable distribution to Cousins common stockholders for U.S. federal income tax purposes.",
+   "section": "THE_SPINOFF :: THE SEPARATION, THE UPREIT REORGANIZATION AND THE DISTRIBUTION",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is mostly generic focus: PARENT keeps Sun Belt markets and SPINCO gets Houston. There is little concrete evidence of how independence helps SPINCO. The Houston business is oil-exposed and has recent net losses. PARENT also takes $200 million of a $350 million new borrowing made at SPINCO's operating partnership level. SPINCO keeps $150 million, and it keeps about $454 million of existing property debt. The distribution is also taxable. This looks like a partial offloading of a weaker, energy-cyclical market with a cash extraction, though SPINCO does retain real liquidity."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO and COO are the existing insiders who have run the Houston-focused business since FY-5. Pay includes RSUs, options and LTIP units tied to total return, which gives some alignment. But the CEO's FY-1 pay was mostly cash: a $750k salary plus about $1.6M in bonus and non-equity incentives, against about $0.95M in stock. Annual incentives use modified EBITDA and are discretionary. The CEO has a 2.9x change-in-control severance and time-based awards that accelerate fully on a change in control. There are no spinco-specific founders' grants and no ROIC or FCF per share metrics. The TPG-designated compensation committee members must approve future pay. This is a standard, slightly cash- and severance-heavy package."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The assets are Class A office buildings with a dominant share in Greenway, a weighted average lease term of about six years, and roughly 47% of tenants investment-grade. The portfolio is also largely independent of PARENT. However, it is a single-market, five-asset portfolio with about 47% energy-sector revenue. Occupancy is 86.5% and falling at several properties, such as CityWestPlace at 77.5%. Combined net losses were $12-23M per year, and operating cash flow was thin in the predecessor statements. The business also depends on a Houston oil-price recovery. Overall it is below-average quality with concentration and cyclical risk, though not structurally dependent on the parent."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "exited",
+  "exit_type": "acquired",
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -8.124202,
+   "excess_vs_spy_pp": -13.421268,
+   "excess_vs_spin_off_etf_pp": -12.473056,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -14.844747,
+   "excess_vs_spy_pp": -23.844653,
+   "excess_vs_spin_off_etf_pp": -22.880667,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -19.055721,
+   "excess_vs_spy_pp": -36.939675,
+   "excess_vs_spin_off_etf_pp": -40.77635,
+   "excess_vs_sector_etf_pp": -23.168834,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "stopped trading (measured to its last price)",
+   "return_pct": -19.013186,
+   "excess_vs_spy_pp": -37.198377,
+   "excess_vs_spin_off_etf_pp": -41.064705,
+   "excess_vs_sector_etf_pp": -24.090306,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "exited",
+    "excess_vs_spy_pp": -18.659978,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "exited",
+    "excess_vs_spy_pp": -18.659978,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLRE",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 0,
+  "coverage": 0.631579,
+  "n_positive": 3,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M1",
+    "kind": "moderate",
+    "label": "High leverage",
+    "rule": "D2 >= 4 (only if S2 not triggered)",
+    "evidence_grade": "A-",
+    "values": {
+     "D2": 10.0
+    },
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 804132,
+      "unit": "USD thousands",
+      "period": "Pro forma as of June 30, 2016",
+      "status": "ok",
+      "quote": "Total debt | 179,302 | 278,352 | 346,478 | 804,132",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 197336,
+      "unit": "USD thousands",
+      "period": "Pro forma as of June 30, 2016",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $1,171 | $7,973 | $188,192 | $197,336",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 57511,
+      "unit": "USD thousands; EBITDA as reported (Parkway Houston)",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "EBITDA | 27,390 | 25,923 | 57,511 | 57,033 | 116",
+      "section": "SELECTED HISTORICAL FINANCIAL DATA :: SUMMARY HISTORICAL COMBINED FINANCIAL DATA—PARKWAY HOUSTON"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we and Cousins intend to enter into agreements pursuant to which certain services and rights will be provided for following the Distribution",
+      "section": "Related party :: CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "Create two separate, focused companies executing distinct business strategies. / SPINCO LP will distribute pro rata portions of $200 million of the $350 million draw",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is mostly generic focus: PARENT keeps Sun Belt markets and SPINCO gets Houston. There is little concrete evidence of how independence helps SPINCO. The Houston business is oil-exposed and has recent net losses. PARENT also takes $200 million of a $350 million new borrowing made at SPINCO's operating partnership level. SPINCO keeps $150 million, and it keeps about $454 million of existing property debt. The distribution is also taxable. This looks like a partial offloading of a weaker, energy-cyclical market with a cash extraction, though SPINCO does retain real liquidity."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Heistand has and will serve as the president and chief executive officer of Parkway from December 2011 until its merger with Cousins.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Create two separate, focused companies executing distinct business strategies.",
+      "section": "The spinoff :: Reasons for the Separation, the UPREIT Reorganization and the Distribution"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.033088
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -15789,
+      "unit": "USD thousands (net loss; Parkway Houston)",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net loss | (15,789) | (22,903) | (12,369)",
+      "section": "Financial statements (Combined Statements of Operations, Parkway Houston)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 12856,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Cash provided by operating activities | 12,856 | 3,192 | 3,599",
+      "section": "Financial statements (Combined Statements of Cash Flows, Parkway Houston)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 865731,
+      "unit": "USD thousands",
+      "period": "As of December 31, 2015",
+      "status": "ok",
+      "quote": "Total assets | $865,731 | $866,496",
+      "section": "Financial statements (Combined Balance Sheets, Parkway Houston)"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 0,
+  "coverage": 0.631579,
+  "n_positive": 3,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   "M1",
+   "M4",
+   "M7",
+   "P2",
+   "P4",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (6% of it)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (6% of it)"
+    ]
+   }
+  ]
+ }
+}

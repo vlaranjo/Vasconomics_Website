@@ -1,0 +1,1203 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "CNXC",
+  "name": "Concentrix",
+  "registrant_name": "Concentrix Corp",
+  "parent": "Synnex",
+  "parent_ticker": "SNX",
+  "sector": "Services-Business Services, NEC",
+  "sic": 7389,
+  "filing_date": "2020-11-04",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2020-12-01",
+  "name_source": "Concentrix customer experience",
+  "legal_name": "Concentrix customer experience"
+ },
+ "sample_status": "out-of-sample, test year 2020",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2020,
+  "selection_model": "out-of-sample, test year 2020",
+  "day90_model": "out-of-sample, test year 2020",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "High leverage",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (49% of it); Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (49% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 5,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (49% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 53.8,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.071463,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (49% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (insider ownership not disclosed)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 338614000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.071463,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.190792,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 5407.5,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.190792,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 7,
+  "coverage": 0.631579,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 0,
+  "n_positive": 7,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "D2",
+   "F24",
+   "F16",
+   "F12",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 7389,
+     "parent": 5045.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Chris Caldwell has served as Executive Vice President and President of Concentrix since February 2014.",
+      "section": "MANAGEMENT - Executive Officers"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The spin-off will allow investors to separately value SYNNEX and Concentrix based on their unique investment profiles",
+      "section": "THE SPIN-OFF - Reasons for the Spin-off"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "supermajority vote (other items not visible in the excerpt provided)",
+      "period": "",
+      "status": "ok",
+      "quote": "Concentrix’ certificate of incorporation requires the approval of the holders of at least 66 2/3% of Concentrix’ combined voting power",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The holders of shares of Concentrix common stock are entitled to one vote per share on any matter to be voted upon",
+      "section": "DESCRIPTION OF CAPITAL STOCK - Concentrix Common Stock"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 449736000.0,
+     "capex": 111122000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 449736,
+      "unit": "USD thousands",
+      "period": "FY ended 2019-11-30",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 449,736 | 212,323 | 168,365",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 111122,
+      "unit": "USD thousands",
+      "period": "FY ended 2019-11-30",
+      "status": "ok",
+      "quote": "Purchases of property and equipment | (111,122) | (92,518) | (78,702)",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.071463
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 117164,
+      "unit": "USD thousands",
+      "period": "FY ended 2019-11-30",
+      "status": "ok",
+      "quote": "Net income | $117,164 | $48,271 | $72,250",
+      "section": "Financial statements - COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 449736,
+      "unit": "USD thousands",
+      "period": "FY ended 2019-11-30",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 449,736 | 212,323 | 168,365",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 4653755,
+      "unit": "USD thousands",
+      "period": "as of 2019-11-30",
+      "status": "ok",
+      "quote": "Total assets | $4,653,755 | $4,766,993",
+      "section": "Financial statements - COMBINED BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.190792
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 4707912,
+      "unit": "USD thousands",
+      "period": "FY ended 2019-11-30",
+      "status": "ok",
+      "quote": "Total revenue | 4,707,912 | 2,463,151 | 1,990,180",
+      "section": "Financial statements - COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 4707912,
+   "unit": "USD thousands",
+   "period": "FY ended 2019-11-30",
+   "status": "ok",
+   "quote": "Total revenue | 4,707,912 | 2,463,151 | 1,990,180",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 600112,
+   "unit": "USD thousands; operating income 294,332 + depreciation 139,174 + amortization 166,606 (EBITDA not reported)",
+   "period": "FY ended 2019-11-30",
+   "status": "ok",
+   "quote": "Depreciation | 139,174 | 80,274 | 65,616 | Amortization | 166,606 | 74,324 | 64,252",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 51500000,
+   "unit": "shares",
+   "period": "immediately after the spin-off",
+   "status": "ok",
+   "quote": "approximately 51.5 million shares of our common stock issued and outstanding",
+   "section": "THE SPIN-OFF - Results of the Spin-off",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "SYNNEX will effect the spin-off by delivering all of the outstanding shares of our common stock to [●], as spin-off agent",
+   "section": "THE SPIN-OFF - Manner of Effecting the Spin-off",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Net income",
+   "value": 117164,
+   "unit": "USD thousands",
+   "period": "FY ended 2019-11-30",
+   "status": "ok",
+   "quote": "Net income | $117,164 | $48,271 | $72,250",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 449736,
+   "unit": "USD thousands",
+   "period": "FY ended 2019-11-30",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 449,736 | 212,323 | 168,365",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 4653755,
+   "unit": "USD thousands",
+   "period": "as of 2019-11-30",
+   "status": "ok",
+   "quote": "Total assets | $4,653,755 | $4,766,993",
+   "section": "FINANCIAL_STATEMENTS - COMBINED BALANCE SHEETS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 111122,
+   "unit": "USD thousands",
+   "period": "FY ended 2019-11-30",
+   "status": "ok",
+   "quote": "Purchases of property and equipment | (111,122) | (92,518) | (78,702)",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 53.8,
+   "unit": "%",
+   "period": "FY2017-FY2019 (CAGR: (4,707,912/1,990,180)^(1/2)-1)",
+   "status": "ok",
+   "quote": "Total revenue | 4,707,912 | 2,463,151 | 1,990,180",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Chris Caldwell has served as Executive Vice President and President of Concentrix since February 2014.",
+   "section": "MANAGEMENT - Executive Officers",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "supermajority vote (other items not visible in the excerpt provided)",
+   "period": "",
+   "status": "ok",
+   "quote": "Concentrix’ certificate of incorporation requires the approval of the holders of at least 66 2/3% of Concentrix’ combined voting power",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The holders of shares of Concentrix common stock are entitled to one vote per share on any matter to be voted upon",
+   "section": "DESCRIPTION OF CAPITAL STOCK - Concentrix Common Stock",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "enable acquisitions or a sale",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The spin-off will allow investors to separately value SYNNEX and Concentrix based on their unique investment profiles",
+   "section": "THE SPIN-OFF - Reasons for the Spin-off",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "SYNNEX has received an opinion from Ernst & Young LLP regarding the qualification of the distribution",
+   "section": "THE SPIN-OFF - Spin-off Conditions",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The rationale is a fairly standard list of focus, capital allocation, capital markets access and incentive benefits. It gives some specifics: PARENT would focus on margin expansion and working capital in distribution, while SPINCO would focus on client relationships, technology and adjacent markets. It does not describe concrete conflicts removed. There is no sign of a litigation or pension dump or a parent cash extraction, though SPINCO has been funded by PARENT borrowings and its interest cost will change. It is a financed, low-margin, acquisition-built business, but the filing does not say heavy debt is pushed onto it to pay PARENT. Ongoing commercial ties to PARENT are small (about $20 million of revenue). This is a mostly generic rationale with some specifics and no obvious red flag."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO was an executive of PARENT, and the CFO came through the Convergys acquisition, so both are insiders and the CFO has a legacy-acquisition background. The current plan is PARENT's: salary, an MIP bonus, options, RSUs and performance RSUs. The CEO's annual bonus is tied to SPINCO EBITDA, which is spin-specific. Performance RSUs are tied to PARENT's EPS and ROIC. The equity is PARENT stock, with no founders' grant in SPINCO shares and no disclosed personal ownership of SPINCO. The CFO has legacy severance of about $1.9M payable on a voluntary exit, which is a mild negative. The program is mostly standard and will be reviewed later by a compensation committee that does not yet exist."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "This is a large, global outsourced customer-experience provider with long client tenure (15 years) and diversified clients: the largest is about 10% of revenue and the top five about 27%. Operating margin is thin at about 6%, and half-year revenue is down 3.4% with gross margin falling from 37.0% to 35.0%. Headline growth came from the Convergys acquisition, and the filing does not give organic growth. Unit pricing is flat and client contracts are cancellable on 30 to 90 days' notice. Labor-intensive delivery is concentrated in the Philippines and India, automation could shrink the market, and goodwill and intangibles are large (about $2.7 billion). Operations are largely independent of PARENT, which is about 0.4% of revenue, but financing is currently from PARENT. This is a mid-quality business with average-to-thin margins, and the debt capital structure after the spin is unclear."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 17.0286,
+   "excess_vs_spy_pp": 13.672022,
+   "excess_vs_spin_off_etf_pp": 2.455314,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 40.8095,
+   "excess_vs_spy_pp": 25.533676,
+   "excess_vs_spin_off_etf_pp": 14.110533,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 57.1084,
+   "excess_vs_spy_pp": 32.293887,
+   "excess_vs_spin_off_etf_pp": 43.967278,
+   "excess_vs_sector_etf_pp": 42.395979,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 16.9311,
+   "excess_vs_spy_pp": 2.355388,
+   "excess_vs_spin_off_etf_pp": 8.509308,
+   "excess_vs_sector_etf_pp": -2.452269,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -8.252996,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -29.819751,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLI",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 1477,
+   "return_pct": -69.014594,
+   "window_closed": true,
+   "excess_vs_spy_pp": -196.82463,
+   "excess_vs_csd_pp": -216.161558,
+   "excess_vs_sector_pp": -176.561318,
+   "sector_etf": "XLI"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 7,
+  "coverage": 0.631579,
+  "n_positive": 7,
+  "n_moderate": 0,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 7389,
+     "parent": 5045.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Chris Caldwell has served as Executive Vice President and President of Concentrix since February 2014.",
+      "section": "MANAGEMENT - Executive Officers"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The spin-off will allow investors to separately value SYNNEX and Concentrix based on their unique investment profiles",
+      "section": "THE SPIN-OFF - Reasons for the Spin-off"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "supermajority vote (other items not visible in the excerpt provided)",
+      "period": "",
+      "status": "ok",
+      "quote": "Concentrix’ certificate of incorporation requires the approval of the holders of at least 66 2/3% of Concentrix’ combined voting power",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The holders of shares of Concentrix common stock are entitled to one vote per share on any matter to be voted upon",
+      "section": "DESCRIPTION OF CAPITAL STOCK - Concentrix Common Stock"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 449736000.0,
+     "capex": 111122000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 449736,
+      "unit": "USD thousands",
+      "period": "FY ended 2019-11-30",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 449,736 | 212,323 | 168,365",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 111122,
+      "unit": "USD thousands",
+      "period": "FY ended 2019-11-30",
+      "status": "ok",
+      "quote": "Purchases of property and equipment | (111,122) | (92,518) | (78,702)",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.071463
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 117164,
+      "unit": "USD thousands",
+      "period": "FY ended 2019-11-30",
+      "status": "ok",
+      "quote": "Net income | $117,164 | $48,271 | $72,250",
+      "section": "Financial statements - COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 449736,
+      "unit": "USD thousands",
+      "period": "FY ended 2019-11-30",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 449,736 | 212,323 | 168,365",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 4653755,
+      "unit": "USD thousands",
+      "period": "as of 2019-11-30",
+      "status": "ok",
+      "quote": "Total assets | $4,653,755 | $4,766,993",
+      "section": "Financial statements - COMBINED BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.190792
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 4707912,
+      "unit": "USD thousands",
+      "period": "FY ended 2019-11-30",
+      "status": "ok",
+      "quote": "Total revenue | 4,707,912 | 2,463,151 | 1,990,180",
+      "section": "Financial statements - COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 7,
+  "coverage": 0.631579,
+  "n_positive": 7,
+  "n_moderate": 0,
+  "n_severe": 0,
+  "triggered": [
+   "P1",
+   "P2",
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (49% of it)",
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (49% of it)"
+    ]
+   }
+  ]
+ }
+}
