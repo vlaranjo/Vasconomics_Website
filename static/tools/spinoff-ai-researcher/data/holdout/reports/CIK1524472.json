@@ -1,0 +1,1199 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1524472",
+  "ticker": "XYL",
+  "name": "Xylem",
+  "legal_name": "Xylem Inc.",
+  "registrant_name": "Xylem Inc.",
+  "parent": "ITT",
+  "parent_ticker": "ITT",
+  "sector": null,
+  "sic": "3561",
+  "cik": "1524472",
+  "filing_date": "2011-10-05",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2011-10-13",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "High leverage"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: cash payment stated, but enterprise value cannot be computed (missing: pro forma cash); Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)",
+   "High leverage: Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "cash payment stated, but enterprise value cannot be computed (missing: pro forma cash)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -1.36,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.017671,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 301000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.017671,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.291223,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "size_label": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "market_value_day0_musd": 4475.8,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.291223,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "FOCUS",
+  "tier_label": "Focus",
+  "net_score": 5,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 6,
+  "missing_inputs": [
+   "D9",
+   "D2",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "some of these functions will continue to be provided by ITT under transition services agreements, which are planned to extend",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Ms. McClain currently serves as President of the ITT Fluid and Motion Control business.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "• Greater Strategic Focus of Financial Resources",
+      "section": "SUMMARY FINANCIAL TABLES :: SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; classified board",
+      "period": "",
+      "status": "ok",
+      "quote": "• a classified Board of Directors;",
+      "section": "Description of capital stock"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Our common stock has one vote per share.",
+      "section": "Description of capital stock"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 395000000.0,
+     "capex": 94000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 395,
+      "unit": "USD millions",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Net Cash — Operating activities | 395 | 370 | 408",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 94,
+      "unit": "USD millions",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Capital expenditures | (94) | (62) | (67)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.017671
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 329,
+      "unit": "USD millions",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Net income | $329 | $263 | $224",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 395,
+      "unit": "USD millions",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Net Cash — Operating activities | 395 | 370 | 408",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 3735,
+      "unit": "USD millions",
+      "period": "December 31, 2010",
+      "status": "ok",
+      "quote": "Total assets | $3,735 | $2,535",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P9",
+    "kind": "positive",
+    "label": "Aligned management incentives",
+    "rule": "J2 >= 4",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J2": 4.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: management incentives",
+      "value": 4,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "(formerly Senior Vice President and President, Fluid and Motion Control of TICKER) / Gretchen W. McClain | $5,100,000 | $—",
+      "section": "anonymised copy of the filing",
+      "rationale": "The CEO and other officers are divisional insiders, and the CEO ran a business unit that is now part of the spinco. Large founders' grants are planned (CEO $5.1M, others $0.75M to $1.1M) along with transaction success awards. Existing incentive metrics include free cash flow, ROIC and EPS, though they are tied to the parent's results and the FY+1 spinco plan is not detailed. Personal ownership levels are unclear and the CEO has meaningful cash components. Strong insider alignment, but short of a spinco-specific return plan, so a 4."
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 3202,
+   "unit": "USD millions",
+   "period": "FY2010",
+   "status": "ok",
+   "quote": "Net sales | $3,202 | $2,849 | $3,291",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 480,
+   "unit": "USD millions; operating income + D&A",
+   "period": "FY2010",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 894,
+   "unit": "USD millions",
+   "period": "Pro forma at June 30, 2011 (excludes $310 million YSI acquisition debt)",
+   "status": "ok",
+   "quote": "Long-term debt (including capital lease obligations) | 4 | 894",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 817,
+   "unit": "USD millions",
+   "period": "At separation (funded from September 20, 2011 senior notes)",
+   "status": "ok",
+   "quote": "the net proceeds of which have funded a net cash transfer of approximately $817 million (the “Contribution”) to ITT",
+   "section": "SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 184,
+   "unit": "shares millions",
+   "period": "Immediately following the spin-off",
+   "status": "ok",
+   "quote": "we estimate that approximately 184 million shares of our common stock will be issued and outstanding",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "After the distribution",
+   "status": "ok",
+   "quote": "After the spin-off, ITT will not own any shares of our common stock.",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 329,
+   "unit": "USD millions",
+   "period": "FY2010",
+   "status": "ok",
+   "quote": "Net income | $329 | $263 | $224",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 395,
+   "unit": "USD millions",
+   "period": "FY2010",
+   "status": "ok",
+   "quote": "Net Cash — Operating activities | 395 | 370 | 408",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 3735,
+   "unit": "USD millions",
+   "period": "December 31, 2010",
+   "status": "ok",
+   "quote": "Total assets | $3,735 | $2,535",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 94,
+   "unit": "USD millions",
+   "period": "FY2010",
+   "status": "ok",
+   "quote": "Capital expenditures | (94) | (62) | (67)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -1.36,
+   "unit": "%",
+   "period": "FY2008-FY2010 (3,291 to 3,202)",
+   "status": "ok",
+   "quote": "Net sales | $3,202 | $2,849 | $3,291",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Ms. McClain currently serves as President of the ITT Fluid and Motion Control business.",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "As of August 31, 2011 (anticipated)",
+   "status": "ok",
+   "quote": "Directors and Executive Officers as a Group (15 persons) | 1,428,206 | (12) | *",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "count; classified board",
+   "period": "",
+   "status": "ok",
+   "quote": "• a classified Board of Directors;",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Our common stock has one vote per share.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "• Greater Strategic Focus of Financial Resources",
+   "section": "SUMMARY FINANCIAL TABLES :: SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "some of these functions will continue to be provided by ITT under transition services agreements, which are planned to extend",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "In our opinion, such combined financial statements present fairly, in all material respects, the financial position of the Company",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the receipt of a private letter ruling from the Internal Revenue Service (IRS)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is a generic list of benefits (focus, customer focus, capital access, incentive tools, acquisition currency) with little concrete evidence. Against that, the spinco raised $1.2B of debt and sent about $817M to the parent, a cash extraction. The parent also keeps the asbestos liabilities, and the business is not a declining legacy unit. The mix is neutral to slightly mixed, so a 3."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The CEO and other officers are divisional insiders, and the CEO ran a business unit that is now part of the spinco. Large founders' grants are planned (CEO $5.1M, others $0.75M to $1.1M) along with transaction success awards. Existing incentive metrics include free cash flow, ROIC and EPS, though they are tied to the parent's results and the FY+1 spinco plan is not detailed. Personal ownership levels are unclear and the CEO has meaningful cash components. Strong insider alignment, but short of a spinco-specific return plan, so a 4."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The business has leading brands and market positions, an installed base driving aftermarket revenue, a diversified customer base, positive free cash flow (about $301M against $329M of net income), and a 12.1% operating margin that expanded 240 bps. Dependence on the parent is limited to TSAs of 3 to 24 months. Offsetting this, organic growth was modest (3.4% in FY-1), public utility and construction markets are under pressure, goodwill and intangibles are 64% of assets, and the margin is only mid-range. This is a good, durable business without proven high returns on capital, so a 4."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 6.141283,
+   "excess_vs_spy_pp": -1.449059,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 11.83554,
+   "excess_vs_spy_pp": -3.112272,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 3.140236,
+   "excess_vs_spy_pp": -17.969832,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 18.994353,
+   "excess_vs_spy_pp": -30.039126,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2011-10-13",
+   "anchor_basis": "day0",
+   "window_end": "2014-10-13",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "FOCUS",
+  "net_score": 5,
+  "coverage": 0.789474,
+  "n_positive": 6,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "some of these functions will continue to be provided by ITT under transition services agreements, which are planned to extend",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Ms. McClain currently serves as President of the ITT Fluid and Motion Control business.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "• Greater Strategic Focus of Financial Resources",
+      "section": "SUMMARY FINANCIAL TABLES :: SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; classified board",
+      "period": "",
+      "status": "ok",
+      "quote": "• a classified Board of Directors;",
+      "section": "Description of capital stock"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Our common stock has one vote per share.",
+      "section": "Description of capital stock"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 395000000.0,
+     "capex": 94000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 395,
+      "unit": "USD millions",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Net Cash — Operating activities | 395 | 370 | 408",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 94,
+      "unit": "USD millions",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Capital expenditures | (94) | (62) | (67)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.017671
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 329,
+      "unit": "USD millions",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Net income | $329 | $263 | $224",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 395,
+      "unit": "USD millions",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Net Cash — Operating activities | 395 | 370 | 408",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 3735,
+      "unit": "USD millions",
+      "period": "December 31, 2010",
+      "status": "ok",
+      "quote": "Total assets | $3,735 | $2,535",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P9",
+    "kind": "positive",
+    "label": "Aligned management incentives",
+    "rule": "J2 >= 4",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J2": 4.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: management incentives",
+      "value": 4,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "(formerly Senior Vice President and President, Fluid and Motion Control of TICKER) / Gretchen W. McClain | $5,100,000 | $—",
+      "section": "anonymised copy of the filing",
+      "rationale": "The CEO and other officers are divisional insiders, and the CEO ran a business unit that is now part of the spinco. Large founders' grants are planned (CEO $5.1M, others $0.75M to $1.1M) along with transaction success awards. Existing incentive metrics include free cash flow, ROIC and EPS, though they are tied to the parent's results and the FY+1 spinco plan is not detailed. Personal ownership levels are unclear and the CEO has meaningful cash components. Strong insider alignment, but short of a spinco-specific return plan, so a 4."
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "FOCUS",
+  "net_score": 5,
+  "coverage": 0.789474,
+  "n_positive": 6,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P2",
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P9"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1524472",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "in",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-18",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: cash payment stated, but enterprise value cannot be computed (missing: pro forma cash)",
+     "Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   }
+  ]
+ }
+}

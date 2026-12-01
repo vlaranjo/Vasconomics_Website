@@ -1,0 +1,1242 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1583107",
+  "ticker": "TBPH",
+  "name": "Theravance Biopharma",
+  "legal_name": "Theravance Biopharma, Inc.",
+  "registrant_name": "Theravance Biopharma, Inc.",
+  "parent": "Theravance",
+  "parent_ticker": null,
+  "sector": null,
+  "sic": "2834",
+  "cik": "1583107",
+  "filing_date": "2014-05-07",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2014-05-16",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NONE_FOUND",
+  "label": "No red flags found (every check decided)",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [],
+  "pending_price": [],
+  "why_not_decided": [],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 4,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (29% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.603641,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": -400000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -87.7,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.603641,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -1.403066,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 1.8,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -123693000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -1.403066,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.047499,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "size_label": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "market_value_day0_musd": 740.7,
+  "ev_to_ebitda_day0": -2.223562,
+  "revenue_relative_to_parent": 0.047499,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 4,
+  "coverage": 0.842105,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 6,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we will enter into a Separation and Distribution Agreement, a Transition Services Agreement, an Employee Matters Agreement and a Tax Matters Agreement",
+      "section": "Summary of the Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "SPINCO_OR_PARENT will have minimal staffing to support its operations / At the closing of the spin-off, SPINCO_OR_PARENT will make a one-time contribution to us of approximately $400 million in cash and cash equivalents.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated reasons are mostly generic: market recognition, focus, capital flexibility and employee incentives. A parent-side motive is also explicit. The parent keeps the near-term GSK royalty streams and aims to distribute them to stockholders. The loss-making discovery business is spun out. The spinco takes substantially all liabilities except the parent's convertible debt, and it gets only an 85% non-voting interest in TRC, which the parent controls. The parent does fund about $400 million in cash, and no debt is pushed onto the spinco. That keeps this from a 1. The spinco still starts with GSK-imposed restrictions and a taxable spin-off, and there is little evidence of a competitive operating rationale for the spinco itself."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "After the spin-off, Rick E Winningham will serve as our Chairman and Chief Executive Officer and will also serve in the same positions for Theravance.",
+      "section": "Summary of the Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 1.8,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 1.8,
+      "unit": "%",
+      "period": "Expected at spin-off",
+      "status": "ok",
+      "quote": "All directors and executive officers as a group (11 persons) | 567,340 | 1.8%",
+      "section": "Security Ownership of Certain Beneficial Owners and Management"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "potential acquirers who may be interested in either one of the businesses may not necessarily be interested in the other.",
+      "section": "The Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; poison pill (Rights Agreement)",
+      "period": "",
+      "status": "ok",
+      "quote": "Rights Agreement (see \"Description of Share Capital—Rights Agreement\")",
+      "section": "The Spin-Off"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "shall have one vote per ordinary share",
+      "section": "Description of Share Capital"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -1.403066
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -156284,
+      "unit": "USD thousands",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "Net loss | $(109,335) | $(9,575) | $(156,284)",
+      "section": "Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -120959,
+      "unit": "USD thousands",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "Net cash used in operating activities | (83,428) | (119,107) | (120,959)",
+      "section": "Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 25177,
+      "unit": "USD thousands",
+      "period": "December 31, 2013",
+      "status": "ok",
+      "quote": "TOTAL ASSETS | $20,962 | $25,177",
+      "section": "Combined Balance Sheets"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.047499
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 226,
+      "unit": "USD thousands",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "Revenue | $14,854 | $130,145 | $226",
+      "section": "Summary Historical Combined Financial Information"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 226,
+   "unit": "USD thousands",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "Revenue | $14,854 | $130,145 | $226",
+   "section": "Summary Historical Combined Financial Information",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": -153631,
+   "unit": "USD thousands; operating income + D&A (operating loss -156,284 = revenue 226 less total operating expenses 156,510; plus D&A 2,653)",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "Depreciation and amortization | 3,844 | 3,251 | 2,653",
+   "section": "Combined Statements of Cash Flows",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 0,
+   "unit": "USD thousands",
+   "period": "Pro forma at distribution",
+   "status": "ok",
+   "quote": "Theravance will assign to us substantially all liabilities and obligations other than those related to the Royalty Business and its existing convertible debt.",
+   "section": "The Spin-Off",
+   "confidence": "low"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 400000,
+   "unit": "USD thousands",
+   "period": "Pro forma at December 31, 2013",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $— | $400,000 | (1)",
+   "section": "Capitalization",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not applicable",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 32300000,
+   "unit": "shares",
+   "period": "At distribution (approximate; capitalization table uses 31.9 million at Dec 31, 2013)",
+   "status": "ok",
+   "quote": "Securities to be distributed | Approximately 32.3 million of our ordinary shares.",
+   "section": "Summary of the Spin-Off",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Immediately after the spin-off",
+   "status": "ok",
+   "quote": "will immediately thereafter own none of our ordinary shares",
+   "section": "Security Ownership of Certain Beneficial Owners and Management",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -156284,
+   "unit": "USD thousands",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "Net loss | $(109,335) | $(9,575) | $(156,284)",
+   "section": "Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": -120959,
+   "unit": "USD thousands",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "Net cash used in operating activities | (83,428) | (119,107) | (120,959)",
+   "section": "Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 25177,
+   "unit": "USD thousands",
+   "period": "December 31, 2013",
+   "status": "ok",
+   "quote": "TOTAL ASSETS | $20,962 | $25,177",
+   "section": "Combined Balance Sheets",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 2734,
+   "unit": "USD thousands",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "Purchases of property and equipment | (3,627) | (2,590) | (2,734)",
+   "section": "Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -87.7,
+   "unit": "%",
+   "period": "FY2011-FY2013 CAGR (14,854 to 226, USD thousands)",
+   "status": "ok",
+   "quote": "Revenue | $14,854 | $130,145 | $226",
+   "section": "Summary Historical Combined Financial Information",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "After the spin-off, Rick E Winningham will serve as our Chairman and Chief Executive Officer and will also serve in the same positions for Theravance.",
+   "section": "Summary of the Spin-Off",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 1.8,
+   "unit": "%",
+   "period": "Expected at spin-off",
+   "status": "ok",
+   "quote": "All directors and executive officers as a group (11 persons) | 567,340 | 1.8%",
+   "section": "Security Ownership of Certain Beneficial Owners and Management",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "count; poison pill (Rights Agreement)",
+   "period": "",
+   "status": "ok",
+   "quote": "Rights Agreement (see \"Description of Share Capital—Rights Agreement\")",
+   "section": "The Spin-Off",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "shall have one vote per ordinary share",
+   "section": "Description of Share Capital",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "potential acquirers who may be interested in either one of the businesses may not necessarily be interested in the other.",
+   "section": "The Spin-Off",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we will enter into a Separation and Distribution Agreement, a Transition Services Agreement, an Employee Matters Agreement and a Tax Matters Agreement",
+   "section": "Summary of the Spin-Off",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Prior to announcing the spin-off in April 2013, the Theravance board of directors worked with its financial and legal advisors to explore potential strategic alternatives",
+   "section": "The Spin-Off",
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "taxable",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the IRS has indicated its intention to treat the distribution of Theravance Biopharma ordinary shares as a taxable transaction",
+   "section": "Summary of the Spin-Off",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated reasons are mostly generic: market recognition, focus, capital flexibility and employee incentives. A parent-side motive is also explicit. The parent keeps the near-term GSK royalty streams and aims to distribute them to stockholders. The loss-making discovery business is spun out. The spinco takes substantially all liabilities except the parent's convertible debt, and it gets only an 85% non-voting interest in TRC, which the parent controls. The parent does fund about $400 million in cash, and no debt is pushed onto the spinco. That keeps this from a 1. The spinco still starts with GSK-imposed restrictions and a taxable spin-off, and there is little evidence of a competitive operating rationale for the spinco itself."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Management comes from inside the business, and a new spinco equity plan is adopted with a 5.43 million share reserve. But the CEO is part-time and works for both companies, which creates acknowledged conflicts. Employees keep vesting in parent equity rather than spinco equity, so pay is not tied to spinco performance. Pay is a standard salary, bonus and equity mix. Severance terms are generous: 24 months plus two times target bonus for the CEO, change-in-control multiples, and a legacy tax gross-up. No spinco-specific return metrics are disclosed."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The spinco is a pre-profit biotech with net losses of $109.3M, $9.6M and $156.3M over three years. Revenue is negligible, apart from a one-off deferred revenue recognition after a partner terminated. Its one approved product is being relaunched after supply problems, and it depends on single-source suppliers. Several pipeline programs have mixed or negative results. The main value is an 85% economic interest in GSK-partnered programs, but it is non-voting, controlled by the parent, and restricted by GSK covenants. The roughly $400M cash cushion funds two to three years, and there is real R&D pedigree. Still, there is no demonstrated moat, no free cash flow, and heavy dependence on the parent and GSK."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 19.512195,
+   "excess_vs_spy_pp": 14.934792,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -23.301394,
+   "excess_vs_spy_pp": -32.914478,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -37.5,
+   "excess_vs_spy_pp": -53.040954,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -22.299652,
+   "excess_vs_spy_pp": -35.737826,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2014-05-16",
+   "anchor_basis": "day0",
+   "window_end": "2017-05-16",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 4,
+  "coverage": 0.842105,
+  "n_positive": 6,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we will enter into a Separation and Distribution Agreement, a Transition Services Agreement, an Employee Matters Agreement and a Tax Matters Agreement",
+      "section": "Summary of the Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "SPINCO_OR_PARENT will have minimal staffing to support its operations / At the closing of the spin-off, SPINCO_OR_PARENT will make a one-time contribution to us of approximately $400 million in cash and cash equivalents.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated reasons are mostly generic: market recognition, focus, capital flexibility and employee incentives. A parent-side motive is also explicit. The parent keeps the near-term GSK royalty streams and aims to distribute them to stockholders. The loss-making discovery business is spun out. The spinco takes substantially all liabilities except the parent's convertible debt, and it gets only an 85% non-voting interest in TRC, which the parent controls. The parent does fund about $400 million in cash, and no debt is pushed onto the spinco. That keeps this from a 1. The spinco still starts with GSK-imposed restrictions and a taxable spin-off, and there is little evidence of a competitive operating rationale for the spinco itself."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "After the spin-off, Rick E Winningham will serve as our Chairman and Chief Executive Officer and will also serve in the same positions for Theravance.",
+      "section": "Summary of the Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 1.8,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 1.8,
+      "unit": "%",
+      "period": "Expected at spin-off",
+      "status": "ok",
+      "quote": "All directors and executive officers as a group (11 persons) | 567,340 | 1.8%",
+      "section": "Security Ownership of Certain Beneficial Owners and Management"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "potential acquirers who may be interested in either one of the businesses may not necessarily be interested in the other.",
+      "section": "The Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; poison pill (Rights Agreement)",
+      "period": "",
+      "status": "ok",
+      "quote": "Rights Agreement (see \"Description of Share Capital—Rights Agreement\")",
+      "section": "The Spin-Off"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "shall have one vote per ordinary share",
+      "section": "Description of Share Capital"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -1.403066
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -156284,
+      "unit": "USD thousands",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "Net loss | $(109,335) | $(9,575) | $(156,284)",
+      "section": "Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -120959,
+      "unit": "USD thousands",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "Net cash used in operating activities | (83,428) | (119,107) | (120,959)",
+      "section": "Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 25177,
+      "unit": "USD thousands",
+      "period": "December 31, 2013",
+      "status": "ok",
+      "quote": "TOTAL ASSETS | $20,962 | $25,177",
+      "section": "Combined Balance Sheets"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.047499
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 226,
+      "unit": "USD thousands",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "Revenue | $14,854 | $130,145 | $226",
+      "section": "Summary Historical Combined Financial Information"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 4,
+  "coverage": 0.842105,
+  "n_positive": 6,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M7",
+   "P2",
+   "P3",
+   "P4",
+   "P5",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1583107",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "in",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-18",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": []
+ }
+}

@@ -1,0 +1,1218 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "SMHI",
+  "name": "Seacor Marine",
+  "registrant_name": "SEACOR Marine Holdings Inc.",
+  "parent": "Seacor Holdings",
+  "parent_ticker": "CKH",
+  "sector": "Deep Sea Foreign Transportation of  Freight",
+  "sic": 4412,
+  "filing_date": "2017-05-04",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2017-06-02"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "SEVERE",
+  "label": "High risk: red flags found",
+  "stage": "first trading day",
+  "severe_found": [
+   "Loss-making, indebted, shrinking"
+  ],
+  "warning_found": [],
+  "not_decided": [
+   "Going concern / material weakness",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Going concern / material weakness: Going concern or material weakness: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (88% of it)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (26% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": true,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (88% of it)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (26% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -1.0349,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 120896000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -36.2,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": [
+     {
+      "fact": "EBITDA",
+      "value": -116819,
+      "unit": "USD thousands; operating income + D&A",
+      "period": "FY2016",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 238205,
+      "unit": "USD thousands",
+      "period": "As of 2016-12-31 (capitalization table; not shown as pro forma adjusted)",
+      "status": "ok",
+      "quote": "Total indebtedness | 238,205",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 117309,
+      "unit": "USD thousands; cash and cash equivalents only",
+      "period": "As of 2016-12-31 (balance sheet, not pro forma adjusted)",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $117,309 | $150,242",
+      "section": "Financial statements - Balance Sheet"
+     },
+     {
+      "fact": "Revenue growth, 2 years",
+      "value": -36.2,
+      "unit": "%",
+      "period": "FY2014-FY2016 CAGR",
+      "status": "ok",
+      "quote": "Operating Revenues | $215,636 | $368,868 | $529,944",
+      "section": "SELECTED HISTORICAL CONSOLIDATED AND COMBINED FINANCIAL AND OTHER DATA"
+     }
+    ]
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -1.0349,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.102416,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (26% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 7.73,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -130070000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.102416,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.259494,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 364.4,
+  "ev_to_ebitda_day0": -4.154624,
+  "revenue_relative_to_parent": 0.259494,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 3,
+  "coverage": 0.736842,
+  "low_coverage": false,
+  "severe_flag": true,
+  "n_severe": 1,
+  "n_moderate": 1,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F21",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA <= 0 AND net debt > 0 AND F23 < 0",
+    "evidence_grade": "A- / B",
+    "values": {
+     "ebitda_nonpositive": 1.0,
+     "net_debt": 120896000.0,
+     "F23": -36.2
+    },
+    "evidence": [
+     {
+      "fact": "EBITDA",
+      "value": -116819,
+      "unit": "USD thousands; operating income + D&A",
+      "period": "FY2016",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 238205,
+      "unit": "USD thousands",
+      "period": "As of 2016-12-31 (capitalization table; not shown as pro forma adjusted)",
+      "status": "ok",
+      "quote": "Total indebtedness | 238,205",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 117309,
+      "unit": "USD thousands; cash and cash equivalents only",
+      "period": "As of 2016-12-31 (balance sheet, not pro forma adjusted)",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $117,309 | $150,242",
+      "section": "Financial statements - Balance Sheet"
+     },
+     {
+      "fact": "Revenue growth, 2 years",
+      "value": -36.2,
+      "unit": "%",
+      "period": "FY2014-FY2016 CAGR",
+      "status": "ok",
+      "quote": "Operating Revenues | $215,636 | $368,868 | $529,944",
+      "section": "SELECTED HISTORICAL CONSOLIDATED AND COMBINED FINANCIAL AND OTHER DATA"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Except for matters covered by the Distribution Agreement, the Transition Services Agreements, the Tax Matters Agreement, the Employee Matters Agreement",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "John Gellert has served as our President and Chief Executive Officer since our formation.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 7.73,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 7.73,
+      "unit": "%",
+      "period": "as of 2017-04-24, anticipated",
+      "status": "ok",
+      "quote": "All current directors and executive officers as a group (11 individuals) (5) | 1,365,546 | 7.73%",
+      "section": "SECURITY OWNERSHIP BY CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the market value of SEACOR Holdings common stock does not accurately reflect the aggregate inherent value of its shipping, inland river and energy services businesses",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.102416
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -133150,
+      "unit": "USD thousands",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net Income (Loss) | (133,150) | (26,846) | 48,990",
+      "section": "Financial statements - Income Statement"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -29186,
+      "unit": "USD thousands",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net cash provided by (used in) operating activities | (29,186) | 20,203 | 68,909",
+      "section": "Financial statements - Cash Flow"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1015119,
+      "unit": "USD thousands",
+      "period": "2016-12-31",
+      "status": "ok",
+      "quote": "Total assets | 1,015,119 | 1,208,150",
+      "section": "SELECTED HISTORICAL CONSOLIDATED AND COMBINED FINANCIAL AND OTHER DATA"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 215636,
+   "unit": "USD thousands",
+   "period": "FY2016",
+   "status": "ok",
+   "quote": "Operating Revenues | $215,636 | $368,868 | $529,944",
+   "section": "SELECTED HISTORICAL CONSOLIDATED AND COMBINED FINANCIAL AND OTHER DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": -116819,
+   "unit": "USD thousands; operating income + D&A",
+   "period": "FY2016",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 238205,
+   "unit": "USD thousands",
+   "period": "As of 2016-12-31 (capitalization table; not shown as pro forma adjusted)",
+   "status": "ok",
+   "quote": "Total indebtedness | 238,205",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 117309,
+   "unit": "USD thousands; cash and cash equivalents only",
+   "period": "As of 2016-12-31 (balance sheet, not pro forma adjusted)",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $117,309 | $150,242",
+   "section": "FINANCIAL_STATEMENTS - Balance Sheet",
+   "confidence": "low"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 17700000,
+   "unit": "shares",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "Immediately following the spin-off, we estimate that 17.7 million shares of SEACOR Marine common stock will be issued and outstanding.",
+   "section": "SECURITY OWNERSHIP BY CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "After the spin-off, SEACOR Holdings will not own any shares of our capital stock.",
+   "section": "SECURITY OWNERSHIP BY CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -133150,
+   "unit": "USD thousands",
+   "period": "FY2016",
+   "status": "ok",
+   "quote": "Net Income (Loss) | (133,150) | (26,846) | 48,990",
+   "section": "FINANCIAL_STATEMENTS - Income Statement",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": -29186,
+   "unit": "USD thousands",
+   "period": "FY2016",
+   "status": "ok",
+   "quote": "Net cash provided by (used in) operating activities | (29,186) | 20,203 | 68,909",
+   "section": "FINANCIAL_STATEMENTS - Cash Flow",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 1015119,
+   "unit": "USD thousands",
+   "period": "2016-12-31",
+   "status": "ok",
+   "quote": "Total assets | 1,015,119 | 1,208,150",
+   "section": "SELECTED HISTORICAL CONSOLIDATED AND COMBINED FINANCIAL AND OTHER DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 100884,
+   "unit": "USD thousands",
+   "period": "FY2016",
+   "status": "ok",
+   "quote": "Capital expenditures (included in investing activities) | (100,884) | (87,765) | (83,513)",
+   "section": "SELECTED HISTORICAL CONSOLIDATED AND COMBINED FINANCIAL AND OTHER DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -36.2,
+   "unit": "%",
+   "period": "FY2014-FY2016 CAGR",
+   "status": "ok",
+   "quote": "Operating Revenues | $215,636 | $368,868 | $529,944",
+   "section": "SELECTED HISTORICAL CONSOLIDATED AND COMBINED FINANCIAL AND OTHER DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "John Gellert has served as our President and Chief Executive Officer since our formation.",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 7.73,
+   "unit": "%",
+   "period": "as of 2017-04-24, anticipated",
+   "status": "ok",
+   "quote": "All current directors and executive officers as a group (11 individuals) (5) | 1,365,546 | 7.73%",
+   "section": "SECURITY OWNERSHIP BY CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The common stock votes together as a single class.",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "enable acquisitions or a sale",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the market value of SEACOR Holdings common stock does not accurately reflect the aggregate inherent value of its shipping, inland river and energy services businesses",
+   "section": "THE SPIN-OFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Except for matters covered by the Distribution Agreement, the Transition Services Agreements, the Tax Matters Agreement, the Employee Matters Agreement",
+   "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The rationale is fairly specific: capital allocation freedom, equity as acquisition currency, and incentives tied to the spinco. The parent takes no cash or debt payout, and the filing says it gives up a valuable business for no direct economic consideration, so there is no sign of dumping debt or liabilities. Offsetting this, the business is in a deep cyclical trough. SPINCO also keeps ties to the parent: transition services, a tax matters agreement, and guarantee fees. The parent keeps sole discretion to terminate the spin. The motive is clearly operating and strategic, but not at the top of the scale."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Management is long-tenured, with 20+ years of industry experience, and the NEOs hold meaningful unvested restricted stock and options in the parent. Those holdings will be converted to spinco-linked awards. Stated intent is to tie equity to spinco performance. But there are no concrete founders' grants, no spinco-specific return metrics such as ROIC or FCF per share, and bonuses stay discretionary. Change-in-control acceleration exists but is standard. Pay levels are moderate. This is roughly a standard equity plan with a modest alignment benefit from insiders running the division."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The business is in a severe cyclical downturn. Revenue fell about 59% in two years, there is a $132M net loss including $119.7M of impairments, utilization is down to 54%, and the operating loss excluding impairments is 27% of revenue. Competition is intense, competition is based mainly on price, and there is oversupply. Positives: a strong balance sheet, a young and diverse fleet, geographic diversity, and wind farm and standby vessels with steadier demand. Dependence on the parent is limited to transition services. It is a commodity-like, cyclical business at the trough with no durable pricing power, which is poor but not structural decline."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -37.7853,
+   "excess_vs_spy_pp": -39.63928,
+   "excess_vs_spin_off_etf_pp": -41.375454,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -40.5051,
+   "excess_vs_spy_pp": -50.110654,
+   "excess_vs_spin_off_etf_pp": -48.7982,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 13.4046,
+   "excess_vs_spy_pp": -1.33021,
+   "excess_vs_spin_off_etf_pp": -2.197562,
+   "excess_vs_sector_etf_pp": 1.147767,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -32.7343,
+   "excess_vs_spy_pp": -53.124301,
+   "excess_vs_spin_off_etf_pp": -35.617841,
+   "excess_vs_sector_etf_pp": -47.098332,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 32.247043,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -24.228059,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLI",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2358,
+   "return_pct": -58.669256,
+   "window_closed": true,
+   "excess_vs_spy_pp": -323.733426,
+   "excess_vs_csd_pp": -240.65627,
+   "excess_vs_sector_pp": -245.250046,
+   "sector_etf": "XLI"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 3,
+  "coverage": 0.736842,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 1,
+  "triggered": [
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA <= 0 AND net debt > 0 AND F23 < 0",
+    "evidence_grade": "A- / B",
+    "values": {
+     "ebitda_nonpositive": 1.0,
+     "net_debt": 120896000.0,
+     "F23": -36.2
+    },
+    "evidence": [
+     {
+      "fact": "EBITDA",
+      "value": -116819,
+      "unit": "USD thousands; operating income + D&A",
+      "period": "FY2016",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 238205,
+      "unit": "USD thousands",
+      "period": "As of 2016-12-31 (capitalization table; not shown as pro forma adjusted)",
+      "status": "ok",
+      "quote": "Total indebtedness | 238,205",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 117309,
+      "unit": "USD thousands; cash and cash equivalents only",
+      "period": "As of 2016-12-31 (balance sheet, not pro forma adjusted)",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $117,309 | $150,242",
+      "section": "Financial statements - Balance Sheet"
+     },
+     {
+      "fact": "Revenue growth, 2 years",
+      "value": -36.2,
+      "unit": "%",
+      "period": "FY2014-FY2016 CAGR",
+      "status": "ok",
+      "quote": "Operating Revenues | $215,636 | $368,868 | $529,944",
+      "section": "SELECTED HISTORICAL CONSOLIDATED AND COMBINED FINANCIAL AND OTHER DATA"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Except for matters covered by the Distribution Agreement, the Transition Services Agreements, the Tax Matters Agreement, the Employee Matters Agreement",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "John Gellert has served as our President and Chief Executive Officer since our formation.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 7.73,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 7.73,
+      "unit": "%",
+      "period": "as of 2017-04-24, anticipated",
+      "status": "ok",
+      "quote": "All current directors and executive officers as a group (11 individuals) (5) | 1,365,546 | 7.73%",
+      "section": "SECURITY OWNERSHIP BY CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the market value of SEACOR Holdings common stock does not accurately reflect the aggregate inherent value of its shipping, inland river and energy services businesses",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.102416
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -133150,
+      "unit": "USD thousands",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net Income (Loss) | (133,150) | (26,846) | 48,990",
+      "section": "Financial statements - Income Statement"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -29186,
+      "unit": "USD thousands",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net cash provided by (used in) operating activities | (29,186) | 20,203 | 68,909",
+      "section": "Financial statements - Cash Flow"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1015119,
+      "unit": "USD thousands",
+      "period": "2016-12-31",
+      "status": "ok",
+      "quote": "Total assets | 1,015,119 | 1,208,150",
+      "section": "SELECTED HISTORICAL CONSOLIDATED AND COMBINED FINANCIAL AND OTHER DATA"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 3,
+  "coverage": 0.736842,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 1,
+  "triggered": [
+   "S3",
+   "M4",
+   "P2",
+   "P3",
+   "P4",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Going concern / material weakness",
+    "why": [
+     "Going concern or material weakness: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (88% of it)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (26% of it)"
+    ]
+   }
+  ]
+ }
+}

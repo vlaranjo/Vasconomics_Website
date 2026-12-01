@@ -1,0 +1,1209 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "WAT",
+  "name": "Waters Corporation",
+  "registrant_name": "WATERS CORP /DE/",
+  "parent": "BD",
+  "parent_ticker": "BDX",
+  "sector": "Laboratory Analytical Instruments",
+  "sic": 3826,
+  "filing_date": null,
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2026-02-09",
+  "name_source": "BD's Biosciences & Diagnostic Solutions unit with Waters"
+ },
+ "sample_status": "outcome pending (not in the training or test sets)",
+ "sample": {
+  "kind": "unlabelled",
+  "test_year": null,
+  "selection_model": "outcome pending (not in the training or test sets)",
+  "day90_model": "not scored",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "recent",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "High leverage",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: cash payment stated, but enterprise value cannot be computed (missing: shares after the spin, pro forma cash); Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)",
+   "High leverage: Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 4,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "cash payment stated, but enterprise value cannot be computed (missing: shares after the spin, pro forma cash)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -1.45,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.02704,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (insider ownership not disclosed)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 412000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.02704,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.150916,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "size unknown (no first close or share count)",
+  "size_label": "size unknown (no first close or share count)",
+  "market_value_day0_musd": null,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.150916,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 3,
+  "coverage": 0.684211,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 5,
+  "missing_inputs": [
+   "D9",
+   "D2",
+   "F16",
+   "F10",
+   "F12",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "continue to be provided to the BDS Business by BD under transition services agreements",
+      "section": "Notes to Combined Financial Statements :: Note 1 — Background and Basis of Presentation"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "would enhance strategic focus and growth-oriented investments and capital allocation for both BD and the BDS Business / Pursuant to the Separation, SpinCo will make a cash distribution to BD equal to $4.0 billion, subject to adjustment",
+      "section": "anonymised copy of the filing",
+      "rationale": "BD gives a portfolio-focus and capital-allocation rationale, but it is generic and has few concrete examples of how independence helps the business. The structure is a Reverse Morris Trust in which SpinCo borrows up to $4.0B and pays it to BD before the merger. That is a debt-funded cash extraction by the parent, which is financial-engineering in character. The business is also flat to slightly declining, which is consistent with BD shedding a lower-growth unit. There is no sign of litigation or environmental dumping, so this is not a 1. The debt-funded payout and generic rationale put it at 2."
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "would enhance strategic focus and growth-oriented investments and capital allocation for both BD and the BDS Business",
+      "section": "The spinoff :: Background of the Merger"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; no action by written consent (Waters charter, combined company; section truncated)",
+      "period": "",
+      "status": "ok",
+      "quote": "may not be effected by written consent in lieu of a meeting.",
+      "section": "Description of capital stock :: No Stockholder Action by Written Consent"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of Waters Common Stock are entitled to one vote for each share held on all matters submitted to a vote of shareholders",
+      "section": "Description of capital stock :: Voting Rights"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 462000000.0,
+     "capex": 50000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 462,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 462 | 641 | 371",
+      "section": "Financial statements :: CASH FLOW"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 50,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "Capital expenditures | (50) | (64) | (73)",
+      "section": "Financial statements :: CASH FLOW"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.02704
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 353,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "Net Income | $353 | $321 | $415",
+      "section": "Financial statements :: INCOME STATEMENT"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 462,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 462 | 641 | 371",
+      "section": "Financial statements :: CASH FLOW"
+     },
+     {
+      "fact": "Total assets",
+      "value": 4031,
+      "unit": "USD millions",
+      "period": "2025-09-30",
+      "status": "ok",
+      "quote": "Total Assets | $4,031 | $3,976",
+      "section": "Financial statements :: BALANCE SHEET"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.150916
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 3296,
+      "unit": "USD millions",
+      "period": "FY2025 (year ended 2025-09-30)",
+      "status": "ok",
+      "quote": "Total net sales | 3,296 | 3,343 | 3,394",
+      "section": "Financial statements :: INCOME STATEMENT"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 3296,
+   "unit": "USD millions",
+   "period": "FY2025 (year ended 2025-09-30)",
+   "status": "ok",
+   "quote": "Total net sales | 3,296 | 3,343 | 3,394",
+   "section": "FINANCIAL_STATEMENTS :: INCOME STATEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 609,
+   "unit": "USD millions; operating income + D&A",
+   "period": "FY2025",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 4000,
+   "unit": "USD millions (up to; expected SpinCo financing)",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "SpinCo expects to incur indebtedness under the SpinCo Financing and/or the Permanent SpinCo Financing in an aggregate principal amount of up to $4.0 billion.",
+   "section": "THE_SPINOFF :: Transaction Sequence",
+   "confidence": "low"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 4000,
+   "unit": "USD millions (subject to adjustment)",
+   "period": "at separation",
+   "status": "ok",
+   "quote": "Pursuant to the Separation, SpinCo will make a cash distribution to BD equal to $4.0 billion, subject to adjustment.",
+   "section": "THE_SPINOFF :: Transaction Sequence",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "after distribution",
+   "status": "ok",
+   "quote": "BD will distribute to its shareholders all of the SpinCo Common Stock held by BD",
+   "section": "THE_SPINOFF :: The Separation and the Distribution",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Net income",
+   "value": 353,
+   "unit": "USD millions",
+   "period": "FY2025",
+   "status": "ok",
+   "quote": "Net Income | $353 | $321 | $415",
+   "section": "FINANCIAL_STATEMENTS :: INCOME STATEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 462,
+   "unit": "USD millions",
+   "period": "FY2025",
+   "status": "ok",
+   "quote": "Net Cash Provided by Operating Activities | 462 | 641 | 371",
+   "section": "FINANCIAL_STATEMENTS :: CASH FLOW",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 4031,
+   "unit": "USD millions",
+   "period": "2025-09-30",
+   "status": "ok",
+   "quote": "Total Assets | $4,031 | $3,976",
+   "section": "FINANCIAL_STATEMENTS :: BALANCE SHEET",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 50,
+   "unit": "USD millions",
+   "period": "FY2025",
+   "status": "ok",
+   "quote": "Capital expenditures | (50) | (64) | (73)",
+   "section": "FINANCIAL_STATEMENTS :: CASH FLOW",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -1.45,
+   "unit": "%",
+   "period": "FY2023-FY2025 CAGR (3,394 to 3,296)",
+   "status": "ok",
+   "quote": "Total net sales | 3,296 | 3,343 | 3,394",
+   "section": "FINANCIAL_STATEMENTS :: INCOME STATEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "count; no action by written consent (Waters charter, combined company; section truncated)",
+   "period": "",
+   "status": "ok",
+   "quote": "may not be effected by written consent in lieu of a meeting.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: No Stockholder Action by Written Consent",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Holders of Waters Common Stock are entitled to one vote for each share held on all matters submitted to a vote of shareholders",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: Voting Rights",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "would enhance strategic focus and growth-oriented investments and capital allocation for both BD and the BDS Business",
+   "section": "THE_SPINOFF :: Background of the Merger",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "continue to be provided to the BDS Business by BD under transition services agreements",
+   "section": "Notes to Combined Financial Statements :: Note 1 — Background and Basis of Presentation",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The combined financial statements were prepared on a going concern basis and include assets and liabilities specifically attributable to the BDS Business.",
+   "section": "Notes to Combined Financial Statements :: Note 1 — Background and Basis of Presentation",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the receipt of a private letter ruling from the Internal Revenue Service (“IRS”) regarding certain matters",
+   "section": "Notes to Combined Financial Statements :: Note 1 — Background and Basis of Presentation",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "BD gives a portfolio-focus and capital-allocation rationale, but it is generic and has few concrete examples of how independence helps the business. The structure is a Reverse Morris Trust in which SpinCo borrows up to $4.0B and pays it to BD before the merger. That is a debt-funded cash extraction by the parent, which is financial-engineering in character. The business is also flat to slightly declining, which is consistent with BD shedding a lower-growth unit. There is no sign of litigation or environmental dumping, so this is not a 1. The debt-funded payout and generic rationale put it at 2."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The excerpt has no detail on founders' grants, equity ownership, severance or performance metrics. The combined company will be led by the acquirer's existing CEO and management team, not BDS divisional insiders. Pay is only referenced as standard, pre-approved executive compensation. With no evidence of either strong alignment or cash-heavy, outsider-led pay, a neutral score is appropriate."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The business is sizable, with about 49.5% gross margin, 35% operating margin in one segment and 21% in the other. Revenue is shrinking slightly: -1.4% overall and -3.6% in the flow-cytometry segment, which is exposed to research funding, China restrictions and tariffs. The microbiology unit had a supply disruption. The business depends on BD for transition services and contract manufacturing, and its stand-alone costs are uncertain. That makes it an average, stable-to-soft business with moderate parent dependence."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "immature",
+  "label_status_24m": "immature",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 6.0736,
+   "excess_vs_spy_pp": -0.752388,
+   "excess_vs_spin_off_etf_pp": -13.502698,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 26.4704,
+   "excess_vs_spy_pp": 14.840609,
+   "excess_vs_spin_off_etf_pp": 8.309363,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "window not yet closed",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "window not yet closed",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "immature",
+    "excess_vs_spy_pp": null,
+    "beat_spy_and_positive": null
+   },
+   "24m": {
+    "status": "immature",
+    "excess_vs_spy_pp": null,
+    "beat_spy_and_positive": null
+   }
+  },
+  "sector_etf": "XLV",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 175,
+   "return_pct": 34.951535,
+   "window_closed": false,
+   "excess_vs_spy_pp": 23.263834,
+   "excess_vs_csd_pp": 23.945912,
+   "excess_vs_sector_pp": 18.491961,
+   "sector_etf": "XLV"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.684211,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "continue to be provided to the BDS Business by BD under transition services agreements",
+      "section": "Notes to Combined Financial Statements :: Note 1 — Background and Basis of Presentation"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "would enhance strategic focus and growth-oriented investments and capital allocation for both BD and the BDS Business / Pursuant to the Separation, SpinCo will make a cash distribution to BD equal to $4.0 billion, subject to adjustment",
+      "section": "anonymised copy of the filing",
+      "rationale": "BD gives a portfolio-focus and capital-allocation rationale, but it is generic and has few concrete examples of how independence helps the business. The structure is a Reverse Morris Trust in which SpinCo borrows up to $4.0B and pays it to BD before the merger. That is a debt-funded cash extraction by the parent, which is financial-engineering in character. The business is also flat to slightly declining, which is consistent with BD shedding a lower-growth unit. There is no sign of litigation or environmental dumping, so this is not a 1. The debt-funded payout and generic rationale put it at 2."
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "would enhance strategic focus and growth-oriented investments and capital allocation for both BD and the BDS Business",
+      "section": "The spinoff :: Background of the Merger"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; no action by written consent (Waters charter, combined company; section truncated)",
+      "period": "",
+      "status": "ok",
+      "quote": "may not be effected by written consent in lieu of a meeting.",
+      "section": "Description of capital stock :: No Stockholder Action by Written Consent"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of Waters Common Stock are entitled to one vote for each share held on all matters submitted to a vote of shareholders",
+      "section": "Description of capital stock :: Voting Rights"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 462000000.0,
+     "capex": 50000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 462,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 462 | 641 | 371",
+      "section": "Financial statements :: CASH FLOW"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 50,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "Capital expenditures | (50) | (64) | (73)",
+      "section": "Financial statements :: CASH FLOW"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.02704
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 353,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "Net Income | $353 | $321 | $415",
+      "section": "Financial statements :: INCOME STATEMENT"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 462,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 462 | 641 | 371",
+      "section": "Financial statements :: CASH FLOW"
+     },
+     {
+      "fact": "Total assets",
+      "value": 4031,
+      "unit": "USD millions",
+      "period": "2025-09-30",
+      "status": "ok",
+      "quote": "Total Assets | $4,031 | $3,976",
+      "section": "Financial statements :: BALANCE SHEET"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.150916
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 3296,
+      "unit": "USD millions",
+      "period": "FY2025 (year ended 2025-09-30)",
+      "status": "ok",
+      "quote": "Total net sales | 3,296 | 3,343 | 3,394",
+      "section": "Financial statements :: INCOME STATEMENT"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.684211,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M7",
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: cash payment stated, but enterprise value cannot be computed (missing: shares after the spin, pro forma cash)",
+     "Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (10% of it)"
+    ]
+   }
+  ]
+ }
+}

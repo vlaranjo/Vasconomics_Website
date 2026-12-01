@@ -1,0 +1,1209 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "HZN",
+  "name": "Horizon Global",
+  "registrant_name": "Horizon Global Corp",
+  "parent": "TriMas",
+  "parent_ticker": "TRS",
+  "sector": "Motor Vehicle Parts & Accessories",
+  "sic": 3714,
+  "filing_date": null,
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2015-06-30"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [
+   "High leverage"
+  ],
+  "not_decided": [
+   "Debt-dump pattern",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (37% of it)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (37% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (37% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.500807,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 195290000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 4.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.500807,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 200440,
+      "unit": "USD thousands",
+      "period": "As adjusted, March 31, 2015",
+      "status": "ok",
+      "quote": "Total debt | 440 | 200,440",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 5150,
+      "unit": "USD thousands",
+      "period": "As adjusted, March 31, 2015",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $5,150 | $5,150",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 43390,
+      "unit": "USD thousands; operating income + D&A",
+      "period": "FY2014",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.036821,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (37% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences source sentence not found in the filing)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 16570000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.036821,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.408,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences source sentence not found in the filing)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "below $300m at the first close",
+  "size_label": "below $300m at the first close",
+  "market_value_day0_musd": 272.4,
+  "ev_to_ebitda_day0": 10.778866,
+  "revenue_relative_to_parent": 0.408,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 3,
+  "coverage": 0.736842,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 5,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F21",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M1",
+    "kind": "moderate",
+    "label": "High leverage",
+    "rule": "D2 >= 4 (only if S2 not triggered)",
+    "evidence_grade": "A-",
+    "values": {
+     "D2": 4.500807
+    },
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 200440,
+      "unit": "USD thousands",
+      "period": "As adjusted, March 31, 2015",
+      "status": "ok",
+      "quote": "Total debt | 440 | 200,440",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 5150,
+      "unit": "USD thousands",
+      "period": "As adjusted, March 31, 2015",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $5,150 | $5,150",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 43390,
+      "unit": "USD thousands; operating income + D&A",
+      "period": "FY2014",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "a tax sharing agreement, an employee matters agreement, a transition services agreement and other agreements governing other ongoing commercial relationships.",
+      "section": "PROSPECTUS SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 3714,
+     "parent": 3460.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Zeffiro has served as group president of Cequent since January 2015.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Strategic Focus . Providing both companies greater flexibility to focus on their distinct growth and margin improvement strategies",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 28010000.0,
+     "capex": 11440000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 28010,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 28,010 | 13,950",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 11440,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Capital expenditures | (11,440) | (15,260)",
+      "section": "Financial statements (Cash Flow)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.036821
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 15350,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net income | $15,350 | $9,780",
+      "section": "Financial statements (Combined Statement of Income)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 28010,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 28,010 | 13,950",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 343830,
+      "unit": "USD thousands",
+      "period": "December 31, 2014",
+      "status": "ok",
+      "quote": "Total assets | $343,830 | $364,320",
+      "section": "Financial statements (Balance Sheet)"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 611780,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net sales | $611,780 | $588,270",
+   "section": "FINANCIAL_STATEMENTS (Combined Statement of Income)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 40.8,
+   "unit": "% of parent",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "our revenue as a percentage of TriMas’ revenue was 38.8%, 40.8% and 42.4%, respectively",
+   "section": "THE SPIN-OFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 43390,
+   "unit": "USD thousands; operating income + D&A",
+   "period": "FY2014",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 200440,
+   "unit": "USD thousands",
+   "period": "As adjusted, March 31, 2015",
+   "status": "ok",
+   "quote": "Total debt | 440 | 200,440",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 5150,
+   "unit": "USD thousands",
+   "period": "As adjusted, March 31, 2015",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $5,150 | $5,150",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 18100000,
+   "unit": "shares",
+   "period": "immediately after distribution",
+   "status": "ok",
+   "quote": "we will have an aggregate of approximately 18.1 million shares of our common stock outstanding",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "After the distribution, TriMas will no longer retain any of our common stock.",
+   "section": "PROSPECTUS SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 15350,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net income | $15,350 | $9,780",
+   "section": "FINANCIAL_STATEMENTS (Combined Statement of Income)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 28010,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 28,010 | 13,950",
+   "section": "FINANCIAL_STATEMENTS (Cash Flow)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 343830,
+   "unit": "USD thousands",
+   "period": "December 31, 2014",
+   "status": "ok",
+   "quote": "Total assets | $343,830 | $364,320",
+   "section": "FINANCIAL_STATEMENTS (Balance Sheet)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 11440,
+   "unit": "USD thousands",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Capital expenditures | (11,440) | (15,260)",
+   "section": "FINANCIAL_STATEMENTS (Cash Flow)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 4.0,
+   "unit": "%",
+   "period": "FY2013-FY2014 (only two years shown; 588,270 to 611,780)",
+   "status": "ok",
+   "quote": "Net sales | $611,780 | $588,270",
+   "section": "FINANCIAL_STATEMENTS (Combined Statement of Income)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Zeffiro has served as group president of Cequent since January 2015.",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "expected at distribution",
+   "status": "ok",
+   "quote": "All executive officers and directors as a group (7 persons) | 42,717 | —%",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "low"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 2,
+   "unit": "count; classified board, no action by written consent",
+   "period": "",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The holders of our common stock are entitled to one vote per share on all matters to be voted on by the stockholders.",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Strategic Focus . Providing both companies greater flexibility to focus on their distinct growth and margin improvement strategies",
+   "section": "THE SPIN-OFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "a tax sharing agreement, an employee matters agreement, a transition services agreement and other agreements governing other ongoing commercial relationships.",
+   "section": "PROSPECTUS SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "receipt of an opinion from TriMas’ tax advisor regarding the tax-free treatment of the spin-off",
+   "section": "FINANCIAL_STATEMENTS (Note 1. Basis of Presentation)",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale (focus, capital access, incentive alignment, M&A flexibility) is largely generic with few concrete examples of how independence helps. The business is a lower-margin, discretionary-demand unit (operating margin 4.0%, 1.0% prior year) that just absorbed over $50M of restructuring, which hints at a parent shedding a weaker segment. There is no evidence of a debt-funded payout to the parent and no big legacy liability dump, but the spinco takes substantially all Cequent liabilities and a tax indemnity that limits its strategic freedom. Overall this sits at a generic rationale with mild negatives."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Leadership is internal: the CEO and CFO are PARENT/Cequent insiders, and the segment presidents have long tenure at Cequent. Pay is a standard mix of salary, STI, RSAs and PSUs, with the CEO's FY0 total around $1.7M and meaningful equity. Existing awards convert into SPINCO equity, and a 2M-share equity plan is planned. However, there are no special founders' grants. Future metrics are not yet decided and will resemble PARENT's. Change-in-control acceleration is double-trigger. Nothing is specific to SPINCO returns such as ROIC or FCF per share. This is an ordinary plan with insider leadership."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Sales are about $612M with a gross margin of 24.2% but thin operating margins (4.0% in FY0, 1.0% in FY-1, 2.6% in the latest quarter). Revenue is flat to slightly down in the latest quarter, partly from currency. The company has recognized brands and a broad portfolio, with no customer above 10% and a diversified channel mix. Competition is fragmented, with low-cost foreign entrants and private label. Demand is cyclical and discretionary, and growth relies on acquisitions that carry lower margins. Dependence on PARENT is moderate: TSA, insurance and healthcare. Net income is $15M. There is no evidence of high returns on capital or pricing power. It is an average-to-below-average, stable business."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -41.92691,
+   "excess_vs_spy_pp": -33.313837,
+   "excess_vs_spin_off_etf_pp": -23.33088,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -30.166113,
+   "excess_vs_spy_pp": -30.919082,
+   "excess_vs_spin_off_etf_pp": -15.101801,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -25.249169,
+   "excess_vs_spy_pp": -25.642659,
+   "excess_vs_spin_off_etf_pp": -9.814249,
+   "excess_vs_sector_etf_pp": -26.569769,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -6.777409,
+   "excess_vs_spy_pp": -24.022975,
+   "excess_vs_spin_off_etf_pp": -10.04752,
+   "excess_vs_sector_etf_pp": -23.356906,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 125.598667,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 30.947545,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLY",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.736842,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M1",
+    "kind": "moderate",
+    "label": "High leverage",
+    "rule": "D2 >= 4 (only if S2 not triggered)",
+    "evidence_grade": "A-",
+    "values": {
+     "D2": 4.500807
+    },
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 200440,
+      "unit": "USD thousands",
+      "period": "As adjusted, March 31, 2015",
+      "status": "ok",
+      "quote": "Total debt | 440 | 200,440",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 5150,
+      "unit": "USD thousands",
+      "period": "As adjusted, March 31, 2015",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $5,150 | $5,150",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 43390,
+      "unit": "USD thousands; operating income + D&A",
+      "period": "FY2014",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "a tax sharing agreement, an employee matters agreement, a transition services agreement and other agreements governing other ongoing commercial relationships.",
+      "section": "PROSPECTUS SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 3714,
+     "parent": 3460.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Zeffiro has served as group president of Cequent since January 2015.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Strategic Focus . Providing both companies greater flexibility to focus on their distinct growth and margin improvement strategies",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 28010000.0,
+     "capex": 11440000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 28010,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 28,010 | 13,950",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 11440,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Capital expenditures | (11,440) | (15,260)",
+      "section": "Financial statements (Cash Flow)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.036821
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 15350,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net income | $15,350 | $9,780",
+      "section": "Financial statements (Combined Statement of Income)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 28010,
+      "unit": "USD thousands",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 28,010 | 13,950",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 343830,
+      "unit": "USD thousands",
+      "period": "December 31, 2014",
+      "status": "ok",
+      "quote": "Total assets | $343,830 | $364,320",
+      "section": "Financial statements (Balance Sheet)"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.736842,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M1",
+   "M4",
+   "P1",
+   "P2",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-13",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (37% of it)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (37% of it)"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1135 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "FTV",
+  "name": "Fortive",
+  "registrant_name": "Fortive Corp",
+  "parent": "Danaher",
+  "parent_ticker": "DHR",
+  "sector": "Industrial Instruments For Measurement, Display, and Control",
+  "sic": 3823,
+  "filing_date": null,
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2016-07-05"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.063459,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 2985000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 1.8,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.063459,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.020137,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 12.2,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 888900000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.020137,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.307036,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 16767.0,
+  "ev_to_ebitda_day0": 13.654086,
+  "revenue_relative_to_parent": 0.307036,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "FOCUS",
+  "tier_label": "Focus",
+  "net_score": 4,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 5,
+  "missing_inputs": [
+   "D9",
+   "F21",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "including a transition services agreement, an employee matters agreement, a tax matters agreement, an intellectual property matters agreement and a DBS license agreement",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Lico has served in leadership positions in a variety of different functions and businesses since joining Danaher in 1996",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 12.2,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 12.2,
+      "unit": "%",
+      "period": "expected, based on Danaher holdings as of March 14, 2016",
+      "status": "ok",
+      "quote": "All directors and executive officers as a group (17 persons) | 42,085,381 | (10) | 12.2%",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Enhanced strategic and management focus —The separation will allow Fortive and Danaher to more effectively pursue their distinct operating priorities and strategies",
+      "section": "THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 1009000000.0,
+     "capex": 120100000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 1009.0,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 1,009.0 | 946.7 | 1,030.2",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 120.1,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Payments for additions to property, plant and equipment | (120.1) | (102.6) | (81.1)",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.020137
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 863.8,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net earnings | $863.8 | $883.4 | $830.9",
+      "section": "COMBINED STATEMENTS OF EARNINGS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 1009.0,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 1,009.0 | 946.7 | 1,030.2",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 7210.6,
+      "unit": "USD millions",
+      "period": "December 31, 2015",
+      "status": "ok",
+      "quote": "Total assets | $7,210.6 | $7,355.6",
+      "section": "COMBINED BALANCE SHEETS"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 6178.8,
+   "unit": "USD millions",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Sales | $6,178.8 | $6,337.2 | $5,961.9",
+   "section": "COMBINED STATEMENTS OF EARNINGS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 20124,
+   "unit": "USD millions",
+   "period": "latest year in peer comparison table (likely FY2015)",
+   "status": "ok",
+   "quote": "DHR | $20,124 | $57,932 | $2,588 | $36,072 | 71,000",
+   "section": "COMPENSATION DISCUSSION AND ANALYSIS",
+   "confidence": "low"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 1446.6,
+   "unit": "USD millions; operating profit 1,269.7 + depreciation 88.1 + amortization 88.8",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Depreciation | 88.1 | 87.8 | 78.2 | Amortization | 88.8 | 90.2 | 81.5",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 3235.0,
+   "unit": "USD millions",
+   "period": "Pro forma as of April 1, 2016",
+   "status": "ok",
+   "quote": "Total long-term debt | $— | $3,235.0",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 250.0,
+   "unit": "USD millions",
+   "period": "Pro forma as of April 1, 2016",
+   "status": "ok",
+   "quote": "the Company expects to have $250.0 million in cash and cash equivalents as reflected on the Company’s unaudited pro forma combined balance sheet",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 345000000,
+   "unit": "shares",
+   "period": "immediately following the distribution",
+   "status": "ok",
+   "quote": "Immediately following the distribution, Fortive expects that approximately 345 million shares of its common stock will be issued and outstanding",
+   "section": "DESCRIPTION OF FORTIVE’S CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "pro rata distribution of 100% of the outstanding shares of Fortive Corporation’s common stock",
+   "section": "NOTE 1. BUSINESS AND BASIS OF PRESENTATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 863.8,
+   "unit": "USD millions",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net earnings | $863.8 | $883.4 | $830.9",
+   "section": "COMBINED STATEMENTS OF EARNINGS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 1009.0,
+   "unit": "USD millions",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 1,009.0 | 946.7 | 1,030.2",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 7210.6,
+   "unit": "USD millions",
+   "period": "December 31, 2015",
+   "status": "ok",
+   "quote": "Total assets | $7,210.6 | $7,355.6",
+   "section": "COMBINED BALANCE SHEETS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 120.1,
+   "unit": "USD millions",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Payments for additions to property, plant and equipment | (120.1) | (102.6) | (81.1)",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 1.8,
+   "unit": "%",
+   "period": "2013-2015 (sales 5,961.9 to 6,178.8)",
+   "status": "ok",
+   "quote": "Sales | $6,178.8 | $6,337.2 | $5,961.9",
+   "section": "COMBINED STATEMENTS OF EARNINGS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Lico has served in leadership positions in a variety of different functions and businesses since joining Danaher in 1996",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 12.2,
+   "unit": "%",
+   "period": "expected, based on Danaher holdings as of March 14, 2016",
+   "status": "ok",
+   "quote": "All directors and executive officers as a group (17 persons) | 42,085,381 | (10) | 12.2%",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Each holder of Fortive common stock will be entitled to one vote for each share on all matters to be voted upon by the common shareholders",
+   "section": "DESCRIPTION OF FORTIVE’S CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Enhanced strategic and management focus —The separation will allow Fortive and Danaher to more effectively pursue their distinct operating priorities and strategies",
+   "section": "THE SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "including a transition services agreement, an employee matters agreement, a tax matters agreement, an intellectual property matters agreement and a DBS license agreement",
+   "section": "CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the financial statements referred to above present fairly, in all material respects, the combined financial position of Danaher NewCo",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Danaher has received the Ruling but, as a condition to the distribution, the Ruling must remain in effect as of the distribution date",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The rationale is mostly the standard focus, capital allocation and identity language. It is partly specific: the businesses differ in markets, manufacturing and R&D, and the separation follows a large pending acquisition by the parent. The filing shows no sign of a problem business being dumped. SPINCO is high-margin and profitable. The parent keeps the shared DBS license and a tax matters agreement. SPINCO takes on environmental and product liabilities for its own business, and the financing is a closing condition. Net debt and any payout to the parent are not visible in the provided text. The result is a moderately credible but generic motive."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Executives are long-tenured insiders from the parent's divisions, which is positive. Current pay is a standard parent plan of options, RSUs and PSUs, with performance metrics (adjusted EPS, free cash flow ratio, ROIC) set at the parent level. Existing equity will be converted to SPINCO awards, which gives some tie to SPINCO stock. The filing cites alignment as a goal but shows no founders' grants or SPINCO-specific metrics. It reads as a standard plan with ordinary grants."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "This is a large, diversified industrial business with sales of about $6.2B, operating margins around 20% and gross margins around 48%. It has leading brands, no customer above 10%, an R&D spend of about 6% of sales and a substantial free cash flow claim. Operating margins have risen from 19.2% to 20.5% over three years. Weaknesses are the recent organic softness (sales from existing businesses down 1.5% in the latest quarter, Sensing Technologies down at a high-single-digit rate), exposure to cyclicality and the strong dollar, an acquisition-dependent growth model, and $4.7B of goodwill and intangibles. Dependence on the parent is limited to transition services and the DBS license. Margins and cash generation are better than average, though the described moats are mostly assertions of brand and share rather than documented evidence."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 5.8835,
+   "excess_vs_spy_pp": 1.824209,
+   "excess_vs_spin_off_etf_pp": -3.082352,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 10.8464,
+   "excess_vs_spy_pp": 1.584814,
+   "excess_vs_spin_off_etf_pp": -2.152364,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 31.5343,
+   "excess_vs_spy_pp": 12.679976,
+   "excess_vs_spin_off_etf_pp": 7.872344,
+   "excess_vs_sector_etf_pp": 5.500668,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 60.1307,
+   "excess_vs_spy_pp": 23.922429,
+   "excess_vs_spin_off_etf_pp": 17.36319,
+   "excess_vs_sector_etf_pp": 25.870055,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 14.766244,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 8.521686,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLI",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2588,
+   "return_pct": 98.75269,
+   "window_closed": true,
+   "excess_vs_spy_pp": -235.526179,
+   "excess_vs_csd_pp": -148.863302,
+   "excess_vs_sector_pp": -158.014161,
+   "sector_etf": "XLI"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "FOCUS",
+  "net_score": 4,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "including a transition services agreement, an employee matters agreement, a tax matters agreement, an intellectual property matters agreement and a DBS license agreement",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Lico has served in leadership positions in a variety of different functions and businesses since joining Danaher in 1996",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 12.2,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 12.2,
+      "unit": "%",
+      "period": "expected, based on Danaher holdings as of March 14, 2016",
+      "status": "ok",
+      "quote": "All directors and executive officers as a group (17 persons) | 42,085,381 | (10) | 12.2%",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Enhanced strategic and management focus —The separation will allow Fortive and Danaher to more effectively pursue their distinct operating priorities and strategies",
+      "section": "THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 1009000000.0,
+     "capex": 120100000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 1009.0,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 1,009.0 | 946.7 | 1,030.2",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 120.1,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Payments for additions to property, plant and equipment | (120.1) | (102.6) | (81.1)",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.020137
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 863.8,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net earnings | $863.8 | $883.4 | $830.9",
+      "section": "COMBINED STATEMENTS OF EARNINGS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 1009.0,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 1,009.0 | 946.7 | 1,030.2",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 7210.6,
+      "unit": "USD millions",
+      "period": "December 31, 2015",
+      "status": "ok",
+      "quote": "Total assets | $7,210.6 | $7,355.6",
+      "section": "COMBINED BALANCE SHEETS"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "FOCUS",
+  "net_score": 4,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P2",
+   "P3",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)"
+    ]
+   }
+  ]
+ }
+}

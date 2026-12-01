@@ -1,0 +1,1349 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "LW",
+  "name": "Lamb Weston",
+  "registrant_name": "Lamb Weston Holdings, Inc.",
+  "parent": "ConAgra",
+  "parent_ticker": "CAG",
+  "sector": "Canned, Frozen & Preservd Fruit, Veg & Food Specialties",
+  "sic": 2030,
+  "filing_date": "2016-10-17",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2016-11-10"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "SEVERE",
+  "label": "High risk: red flags found",
+  "stage": "first trading day",
+  "severe_found": [
+   "Debt-dump pattern"
+  ],
+  "warning_found": [
+   "High leverage"
+  ],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (30% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.225183,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.534801,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 1540,
+      "unit": "USD millions (principal amount of senior notes issued to ConAgra; any additional cash payment not visible in excerpt)",
+      "period": "At spinoff",
+      "status": "ok",
+      "quote": "We expect that $1.54 billion aggregate principal amount of our senior notes will be issued to ConAgra in connection with the spinoff",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Shares after the spin",
+      "value": 146.0,
+      "unit": "shares (millions)",
+      "period": "Immediately after distribution date",
+      "status": "ok",
+      "quote": "we expect that approximately 146.0 million shares of our common stock will be issued and outstanding",
+      "section": "THE SPINOFF"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 2483.1,
+      "unit": "USD millions",
+      "period": "As of August 28, 2016, as adjusted",
+      "status": "ok",
+      "quote": "Total debt | $142.1 | $2,483.1",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 72.4,
+      "unit": "USD millions",
+      "period": "As of August 28, 2016, as adjusted",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $72.4 | $72.4",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 531.6,
+      "unit": "USD millions; reported EBITDA (company-defined, includes equity-method/JV adjustments; Adjusted EBITDA is 593.4)",
+      "period": "FY2016 (ended May 29, 2016)",
+      "status": "ok",
+      "quote": "EBITDA(1) | $162.2 | $123.5 | $531.6 | $511.2 | $463.1",
+      "section": "SELECTED HISTORICAL CONDENSED COMBINED FINANCIAL DATA"
+     }
+    ]
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 2410700000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 3.12,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.534801,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 2483.1,
+      "unit": "USD millions",
+      "period": "As of August 28, 2016, as adjusted",
+      "status": "ok",
+      "quote": "Total debt | $142.1 | $2,483.1",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 72.4,
+      "unit": "USD millions",
+      "period": "As of August 28, 2016, as adjusted",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $72.4 | $72.4",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 531.6,
+      "unit": "USD millions; reported EBITDA (company-defined, includes equity-method/JV adjustments; Adjusted EBITDA is 593.4)",
+      "period": "FY2016 (ended May 29, 2016)",
+      "status": "ok",
+      "quote": "EBITDA(1) | $162.2 | $123.5 | $531.6 | $511.2 | $463.1",
+      "section": "SELECTED HISTORICAL CONDENSED COMBINED FINANCIAL DATA"
+     }
+    ]
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.040634,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (30% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 230000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.040634,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.257,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 4428.2,
+  "ev_to_ebitda_day0": 12.86471,
+  "revenue_relative_to_parent": 0.257,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 3,
+  "coverage": 0.894737,
+  "low_coverage": false,
+  "severe_flag": true,
+  "n_severe": 1,
+  "n_moderate": 2,
+  "n_positive": 5,
+  "missing_inputs": [
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "D9 >= 0.20 AND D2 >= 4",
+    "evidence_grade": "A- / C",
+    "values": {
+     "D9": 0.225183,
+     "D2": 4.534801
+    },
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 1540,
+      "unit": "USD millions (principal amount of senior notes issued to ConAgra; any additional cash payment not visible in excerpt)",
+      "period": "At spinoff",
+      "status": "ok",
+      "quote": "We expect that $1.54 billion aggregate principal amount of our senior notes will be issued to ConAgra in connection with the spinoff",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 2483.1,
+      "unit": "USD millions",
+      "period": "As of August 28, 2016, as adjusted",
+      "status": "ok",
+      "quote": "Total debt | $142.1 | $2,483.1",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 72.4,
+      "unit": "USD millions",
+      "period": "As of August 28, 2016, as adjusted",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $72.4 | $72.4",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 531.6,
+      "unit": "USD millions; reported EBITDA (company-defined, includes equity-method/JV adjustments; Adjusted EBITDA is 593.4)",
+      "period": "FY2016 (ended May 29, 2016)",
+      "status": "ok",
+      "quote": "EBITDA(1) | $162.2 | $123.5 | $531.6 | $511.2 | $463.1",
+      "section": "SELECTED HISTORICAL CONDENSED COMBINED FINANCIAL DATA"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we have summarized the terms of material agreements that we intend to enter into with ConAgra in connection with the spinoff",
+      "section": "RELATIONSHIP WITH CONAGRA AFTER THE SPINOFF"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "will enable each company to sharpen its strategic focus and provide flexibility to capitalize on the unique growth opportunities in its respective market. / a tailored capital structure and financial policy appropriate for our unique business profile",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is largely generic (focus, flexibility, tailored capital structure, separate valuation) with little concrete evidence of how independence helps. The business is healthy and growing, not a dumping ground. But the spinco takes on about $2.38B of new debt, of which $1.54B in senior notes goes to PARENT plus an $823.5M cash payment. That is a sizeable parent extraction funded by spinco leverage, and the filing says leverage will significantly increase. Together with the tax-matters restrictions and agreements set solely by PARENT, this pulls the score below a plain generic rationale."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "he leads the company’s Lamb Weston and Foodservice businesses, and led its Spicetec Flavors & Seasonings and J.M. Swank operations",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "enable each company to sharpen its strategic focus and provide flexibility to capitalize on the unique growth opportunities in its respective market",
+      "section": "THE SPINOFF"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; present: no action by written consent (other defenses not visible in the truncated excerpt)",
+      "period": "",
+      "status": "ok",
+      "quote": "may not be effected by a consent in writing by the stockholders",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The holders of our common stock are entitled to one vote for each share held.",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 382300000.0,
+     "capex": 152300000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 382.3,
+      "unit": "USD millions",
+      "period": "FY2016 (ended May 29, 2016)",
+      "status": "ok",
+      "quote": "Net cash flows from operating activities | 382.3 | 353.7 | 386.4",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 152.3,
+      "unit": "USD millions",
+      "period": "FY2016 (ended May 29, 2016)",
+      "status": "ok",
+      "quote": "Additions to property, plant and equipment | (152.3) | (114.7) | (194.6)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.040634
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 294.6,
+      "unit": "USD millions (net income; attributable to Lamb Weston is 285.3)",
+      "period": "FY2016 (ended May 29, 2016)",
+      "status": "ok",
+      "quote": "Net income | 294.6 | 277.6 | 270.3",
+      "section": "INCOME STATEMENT"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 382.3,
+      "unit": "USD millions",
+      "period": "FY2016 (ended May 29, 2016)",
+      "status": "ok",
+      "quote": "Net cash flows from operating activities | 382.3 | 353.7 | 386.4",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2158.3,
+      "unit": "USD millions",
+      "period": "As of May 29, 2016",
+      "status": "ok",
+      "quote": "Total assets | $2,213.7 | $2,007.2 | $2,158.3 | $2,055.9 | $1,930.0",
+      "section": "SELECTED HISTORICAL CONDENSED COMBINED FINANCIAL DATA"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 2993.8,
+   "unit": "USD millions",
+   "period": "FY2016 (ended May 29, 2016)",
+   "status": "ok",
+   "quote": "Net sales | $2,993.8 | $2,925.0 | $2,815.2",
+   "section": "INCOME STATEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 25.7,
+   "unit": "% of parent",
+   "period": "FY2016 (ended May 29, 2016)",
+   "status": "ok",
+   "quote": "Lamb Weston’s net sales as a percent of ConAgra’s total net sales was 25.7%, 24.5% and 23.8%, respectively",
+   "section": "THE SPINOFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 531.6,
+   "unit": "USD millions; reported EBITDA (company-defined, includes equity-method/JV adjustments; Adjusted EBITDA is 593.4)",
+   "period": "FY2016 (ended May 29, 2016)",
+   "status": "ok",
+   "quote": "EBITDA(1) | $162.2 | $123.5 | $531.6 | $511.2 | $463.1",
+   "section": "SELECTED HISTORICAL CONDENSED COMBINED FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 2483.1,
+   "unit": "USD millions",
+   "period": "As of August 28, 2016, as adjusted",
+   "status": "ok",
+   "quote": "Total debt | $142.1 | $2,483.1",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 72.4,
+   "unit": "USD millions",
+   "period": "As of August 28, 2016, as adjusted",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $72.4 | $72.4",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 1540,
+   "unit": "USD millions (principal amount of senior notes issued to ConAgra; any additional cash payment not visible in excerpt)",
+   "period": "At spinoff",
+   "status": "ok",
+   "quote": "We expect that $1.54 billion aggregate principal amount of our senior notes will be issued to ConAgra in connection with the spinoff",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 146.0,
+   "unit": "shares (millions)",
+   "period": "Immediately after distribution date",
+   "status": "ok",
+   "quote": "we expect that approximately 146.0 million shares of our common stock will be issued and outstanding",
+   "section": "THE SPINOFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "At distribution",
+   "status": "ok",
+   "quote": "ConAgra is distributing its entire equity interest in us to its stockholders",
+   "section": "RELATIONSHIP WITH CONAGRA AFTER THE SPINOFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 294.6,
+   "unit": "USD millions (net income; attributable to Lamb Weston is 285.3)",
+   "period": "FY2016 (ended May 29, 2016)",
+   "status": "ok",
+   "quote": "Net income | 294.6 | 277.6 | 270.3",
+   "section": "INCOME STATEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 382.3,
+   "unit": "USD millions",
+   "period": "FY2016 (ended May 29, 2016)",
+   "status": "ok",
+   "quote": "Net cash flows from operating activities | 382.3 | 353.7 | 386.4",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 2158.3,
+   "unit": "USD millions",
+   "period": "As of May 29, 2016",
+   "status": "ok",
+   "quote": "Total assets | $2,213.7 | $2,007.2 | $2,158.3 | $2,055.9 | $1,930.0",
+   "section": "SELECTED HISTORICAL CONDENSED COMBINED FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 152.3,
+   "unit": "USD millions",
+   "period": "FY2016 (ended May 29, 2016)",
+   "status": "ok",
+   "quote": "Additions to property, plant and equipment | (152.3) | (114.7) | (194.6)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 3.12,
+   "unit": "%",
+   "period": "FY2014 to FY2016 CAGR: (2993.8/2815.2)^(1/2)-1",
+   "status": "ok",
+   "quote": "Net sales | $2,993.8 | $2,925.0 | $2,815.2",
+   "section": "INCOME STATEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "he leads the company’s Lamb Weston and Foodservice businesses, and led its Spicetec Flavors & Seasonings and J.M. Swank operations",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Expected at distribution date",
+   "status": "ok",
+   "quote": "All executive officers & directors as a group (seven persons) | 137,480 | 88,365 | *",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "count; present: no action by written consent (other defenses not visible in the truncated excerpt)",
+   "period": "",
+   "status": "ok",
+   "quote": "may not be effected by a consent in writing by the stockholders",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The holders of our common stock are entitled to one vote for each share held.",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "enable each company to sharpen its strategic focus and provide flexibility to capitalize on the unique growth opportunities in its respective market",
+   "section": "THE SPINOFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we have summarized the terms of material agreements that we intend to enter into with ConAgra in connection with the spinoff",
+   "section": "RELATIONSHIP WITH CONAGRA AFTER THE SPINOFF",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "In our opinion, the combined financial statements referred to above present fairly, in all material respects, the financial position of Lamb Weston",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "not stated",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The transaction is expected to be structured as a spinoff of the Lamb Weston business, tax free to ConAgra Foods and its stockholders",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is largely generic (focus, flexibility, tailored capital structure, separate valuation) with little concrete evidence of how independence helps. The business is healthy and growing, not a dumping ground. But the spinco takes on about $2.38B of new debt, of which $1.54B in senior notes goes to PARENT plus an $823.5M cash payment. That is a sizeable parent extraction funded by spinco leverage, and the filing says leverage will significantly increase. Together with the tax-matters restrictions and agreements set solely by PARENT, this pulls the score below a plain generic rationale."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The executives are divisional insiders (CEO with about 17 years of credited service) who hold meaningful equity, and existing awards convert into SPINCO equity. However, the compensation shown is PARENT's program, tied to PARENT EPS, EBIT and EBITDA return on capital. There are no founders' grants and no SPINCO-specific return metrics, and the future plan is described only generically. Pay is a standard equity plan with some alignment through ownership, and ownership figures are in PARENT stock."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The business has a leading market position, steady growth (sales $2.82B to $2.99B, Adjusted EBITDA $502M to $593M), positive operating cash flow of $382M, and its own plants, grower relationships and international footprint. Offsets include customer concentration (largest customer 11%, top 10 at 44%), exposure to commodity and crop risk, price/mix concessions, strong competitors with greater resources, and large new leverage. Transition services and a brand license from PARENT are modest dependencies. Overall this is a good, above-average but not clearly moat-protected business."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 30.6732,
+   "excess_vs_spy_pp": 22.73387,
+   "excess_vs_spin_off_etf_pp": 22.131031,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 42.9052,
+   "excess_vs_spy_pp": 30.989322,
+   "excess_vs_spin_off_etf_pp": 31.981148,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 74.344,
+   "excess_vs_spy_pp": 52.957095,
+   "excess_vs_spin_off_etf_pp": 54.249738,
+   "excess_vs_sector_etf_pp": 64.156005,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 178.7789,
+   "excess_vs_spy_pp": 148.241112,
+   "excess_vs_spin_off_etf_pp": 161.959451,
+   "excess_vs_sector_etf_pp": 160.81439,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 15.281745,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 49.510488,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLP",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2497,
+   "return_pct": 108.208933,
+   "window_closed": true,
+   "excess_vs_spy_pp": -206.935668,
+   "excess_vs_csd_pp": -111.702081,
+   "excess_vs_sector_pp": -18.738439,
+   "sector_etf": "XLP"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 3,
+  "coverage": 0.894737,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 1,
+  "triggered": [
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "D9 >= 0.20 AND D2 >= 4",
+    "evidence_grade": "A- / C",
+    "values": {
+     "D9": 0.225183,
+     "D2": 4.534801
+    },
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 1540,
+      "unit": "USD millions (principal amount of senior notes issued to ConAgra; any additional cash payment not visible in excerpt)",
+      "period": "At spinoff",
+      "status": "ok",
+      "quote": "We expect that $1.54 billion aggregate principal amount of our senior notes will be issued to ConAgra in connection with the spinoff",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 2483.1,
+      "unit": "USD millions",
+      "period": "As of August 28, 2016, as adjusted",
+      "status": "ok",
+      "quote": "Total debt | $142.1 | $2,483.1",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 72.4,
+      "unit": "USD millions",
+      "period": "As of August 28, 2016, as adjusted",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $72.4 | $72.4",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 531.6,
+      "unit": "USD millions; reported EBITDA (company-defined, includes equity-method/JV adjustments; Adjusted EBITDA is 593.4)",
+      "period": "FY2016 (ended May 29, 2016)",
+      "status": "ok",
+      "quote": "EBITDA(1) | $162.2 | $123.5 | $531.6 | $511.2 | $463.1",
+      "section": "SELECTED HISTORICAL CONDENSED COMBINED FINANCIAL DATA"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we have summarized the terms of material agreements that we intend to enter into with ConAgra in connection with the spinoff",
+      "section": "RELATIONSHIP WITH CONAGRA AFTER THE SPINOFF"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "will enable each company to sharpen its strategic focus and provide flexibility to capitalize on the unique growth opportunities in its respective market. / a tailored capital structure and financial policy appropriate for our unique business profile",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is largely generic (focus, flexibility, tailored capital structure, separate valuation) with little concrete evidence of how independence helps. The business is healthy and growing, not a dumping ground. But the spinco takes on about $2.38B of new debt, of which $1.54B in senior notes goes to PARENT plus an $823.5M cash payment. That is a sizeable parent extraction funded by spinco leverage, and the filing says leverage will significantly increase. Together with the tax-matters restrictions and agreements set solely by PARENT, this pulls the score below a plain generic rationale."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "he leads the company’s Lamb Weston and Foodservice businesses, and led its Spicetec Flavors & Seasonings and J.M. Swank operations",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "enable each company to sharpen its strategic focus and provide flexibility to capitalize on the unique growth opportunities in its respective market",
+      "section": "THE SPINOFF"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; present: no action by written consent (other defenses not visible in the truncated excerpt)",
+      "period": "",
+      "status": "ok",
+      "quote": "may not be effected by a consent in writing by the stockholders",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The holders of our common stock are entitled to one vote for each share held.",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 382300000.0,
+     "capex": 152300000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 382.3,
+      "unit": "USD millions",
+      "period": "FY2016 (ended May 29, 2016)",
+      "status": "ok",
+      "quote": "Net cash flows from operating activities | 382.3 | 353.7 | 386.4",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 152.3,
+      "unit": "USD millions",
+      "period": "FY2016 (ended May 29, 2016)",
+      "status": "ok",
+      "quote": "Additions to property, plant and equipment | (152.3) | (114.7) | (194.6)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.040634
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 294.6,
+      "unit": "USD millions (net income; attributable to Lamb Weston is 285.3)",
+      "period": "FY2016 (ended May 29, 2016)",
+      "status": "ok",
+      "quote": "Net income | 294.6 | 277.6 | 270.3",
+      "section": "INCOME STATEMENT"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 382.3,
+      "unit": "USD millions",
+      "period": "FY2016 (ended May 29, 2016)",
+      "status": "ok",
+      "quote": "Net cash flows from operating activities | 382.3 | 353.7 | 386.4",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2158.3,
+      "unit": "USD millions",
+      "period": "As of May 29, 2016",
+      "status": "ok",
+      "quote": "Total assets | $2,213.7 | $2,007.2 | $2,158.3 | $2,055.9 | $1,930.0",
+      "section": "SELECTED HISTORICAL CONDENSED COMBINED FINANCIAL DATA"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 3,
+  "coverage": 0.894737,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 1,
+  "triggered": [
+   "S2",
+   "M4",
+   "M7",
+   "P2",
+   "P4",
+   "P5",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (30% of it)"
+    ]
+   }
+  ]
+ }
+}

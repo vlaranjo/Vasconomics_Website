@@ -1,0 +1,1163 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1583813",
+  "ticker": null,
+  "name": "QEP Field Services",
+  "legal_name": "QEP Field Services Co",
+  "registrant_name": "QEP Field Services Co",
+  "parent": "QEP Resources",
+  "parent_ticker": null,
+  "sector": null,
+  "sic": "4922",
+  "cik": "1583813",
+  "filing_date": "2014-06-26",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": null,
+  "first_trading_day_note": "No confirmed first trading day: the three-year failure window starts on the information statement's filing date."
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Going concern / material weakness",
+   "Debt-dump pattern",
+   "High leverage",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Going concern / material weakness: Going concern or material weakness: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (82% of it)",
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (90% of it); Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)",
+   "High leverage: Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (90% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 4,
+  "quality_signals_checked": 4,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (82% of it)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (90% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -6.94,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.000808,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (90% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (insider ownership not disclosed)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences source sentence not found in the filing)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 36200000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.000808,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.139207,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences source sentence not found in the filing)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "size_label": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "market_value_day0_musd": null,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.139207,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 4,
+  "coverage": 0.578947,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 5,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "D2",
+   "F21",
+   "F16",
+   "F10",
+   "F12",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We currently depend on QEP for a number of administrative functions.",
+      "section": "The Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "4922",
+     "parent": "1311"
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "focused management attention; (2) direct access to the debt and equity capital markets; (3) enhancing Entrada’s market recognition with investors; (4) improving Entrada’s ability",
+      "section": "Reasons for the Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 118200000.0,
+     "capex": 82000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 118.2,
+      "unit": "USD millions",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 118.2 | 232.1 | 269.7",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 82.0,
+      "unit": "USD millions",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "Property, plant and equipment | (82.0) | (166.3) | (127.6)",
+      "section": "Financial statements (Combined Statements of Cash Flows, investing activities)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.000808
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 117.0,
+      "unit": "USD millions (combined net income incl. noncontrolling interest; $105.0 attributable to QEPFS)",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "NET INCOME | 117.0 | 136.8 | 150.5",
+      "section": "Financial statements (Combined Statements of Operations)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 118.2,
+      "unit": "USD millions",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 118.2 | 232.1 | 269.7",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1485.1,
+      "unit": "USD millions",
+      "period": "December 31, 2013",
+      "status": "ok",
+      "quote": "Total assets | $1,485.1 | $1,424.5",
+      "section": "Financial statements (Combined Balance Sheets)"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.139207
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 403.7,
+      "unit": "USD millions",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "Total Revenue | 403.7 | 438.0 | 466.2",
+      "section": "Financial statements (QEP Field Services Company Combined Statements of Operations)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": 2900,
+      "unit": "USD millions (QEP consolidated revenue 'in excess of' $2.9 billion)",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "QEP had consolidated revenue for the year ended December 31, 2013, and three months ended March 31, 2014, in excess of $2.9 billion",
+      "section": "SUMMARY"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 403.7,
+   "unit": "USD millions",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "Total Revenue | 403.7 | 438.0 | 466.2",
+   "section": "FINANCIAL_STATEMENTS (QEP Field Services Company Combined Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 2900,
+   "unit": "USD millions (QEP consolidated revenue 'in excess of' $2.9 billion)",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "QEP had consolidated revenue for the year ended December 31, 2013, and three months ended March 31, 2014, in excess of $2.9 billion",
+   "section": "SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 235.8,
+   "unit": "USD millions; operating income + D&A",
+   "period": "FY2013",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "QEP will not retain any ownership interest in us.",
+   "section": "SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 117.0,
+   "unit": "USD millions (combined net income incl. noncontrolling interest; $105.0 attributable to QEPFS)",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "NET INCOME | 117.0 | 136.8 | 150.5",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 118.2,
+   "unit": "USD millions",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 118.2 | 232.1 | 269.7",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 1485.1,
+   "unit": "USD millions",
+   "period": "December 31, 2013",
+   "status": "ok",
+   "quote": "Total assets | $1,485.1 | $1,424.5",
+   "section": "FINANCIAL_STATEMENTS (Combined Balance Sheets)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 82.0,
+   "unit": "USD millions",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "Property, plant and equipment | (82.0) | (166.3) | (127.6)",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Cash Flows, investing activities)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -6.94,
+   "unit": "% CAGR",
+   "period": "FY2011-FY2013 (403.7 / 466.2)",
+   "status": "ok",
+   "quote": "Total Revenue | 403.7 | 438.0 | 466.2",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 3,
+   "unit": "classified board; no action by written consent; supermajority vote (80%)",
+   "period": "",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "After the spin-off, QEP will not own any of our common stock.",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "focused management attention; (2) direct access to the debt and equity capital markets; (3) enhancing Entrada’s market recognition with investors; (4) improving Entrada’s ability",
+   "section": "Reasons for the Spin-Off",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "We currently depend on QEP for a number of administrative functions.",
+   "section": "The Spin-Off",
+   "confidence": "high"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "QEP expects to receive an opinion from its tax counsel, Latham & Watkins LLP, substantially to the effect that",
+   "section": "U.S. Federal Income Tax Consequences of the Spin-Off",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The filing gives a real operating rationale: the midstream unit no longer competes with E&P for capital, it can use its own equity for acquisitions, and it can win third-party volumes that producers withheld because of the E&P affiliation. QEP keeps no stake. Nothing points to a litigation, pension or declining-business dump, and no debt push-down to fund a parent payout is described. Against that, the sale of 40% of Green River Processing to the Partnership and the retention of the Haynesville system by QEP are unexplained. The tax-sharing indemnity is standard. Parent forgoing a payout is not shown, so this sits at 4 rather than 5."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO and CFO named in the compensation table will not move to the spinco, and the future executive team is still being selected. Only the head of the midstream unit is a divisional insider among the NEOs. Equity treatment, founders' grants and the future plan are not yet disclosed, so there is no evidence of spinco-specific performance metrics or large insider ownership. There is also no evidence of cash-heavy or generous severance terms. With little information either way, a middling score is appropriate."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The business has strengths: fee-based gathering with life-of-reserves contracts, acreage dedications, and minimum volume commitments with about 6 to 8 years of weighted remaining life. Against these, QEP accounts for 31 to 40% of revenue and about 50% of gathering and processing revenue, and this concentration has grown. The business has keep-whole commodity exposure, natural production declines, a limited number of customers and basins, and a transition services dependence on QEP. No returns, margins or FCF are shown in the excerpt. The result is a stable but parent-dependent, mid-quality profile."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "missing",
+  "label_status_24m": "missing",
+  "exit_type": null,
+  "price_basis": "none",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2014-06-26",
+   "anchor_basis": "statement_filed",
+   "window_end": "2017-06-26",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 4,
+  "coverage": 0.578947,
+  "n_positive": 5,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We currently depend on QEP for a number of administrative functions.",
+      "section": "The Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "4922",
+     "parent": "1311"
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "focused management attention; (2) direct access to the debt and equity capital markets; (3) enhancing Entrada’s market recognition with investors; (4) improving Entrada’s ability",
+      "section": "Reasons for the Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 118200000.0,
+     "capex": 82000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 118.2,
+      "unit": "USD millions",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 118.2 | 232.1 | 269.7",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 82.0,
+      "unit": "USD millions",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "Property, plant and equipment | (82.0) | (166.3) | (127.6)",
+      "section": "Financial statements (Combined Statements of Cash Flows, investing activities)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.000808
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 117.0,
+      "unit": "USD millions (combined net income incl. noncontrolling interest; $105.0 attributable to QEPFS)",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "NET INCOME | 117.0 | 136.8 | 150.5",
+      "section": "Financial statements (Combined Statements of Operations)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 118.2,
+      "unit": "USD millions",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 118.2 | 232.1 | 269.7",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1485.1,
+      "unit": "USD millions",
+      "period": "December 31, 2013",
+      "status": "ok",
+      "quote": "Total assets | $1,485.1 | $1,424.5",
+      "section": "Financial statements (Combined Balance Sheets)"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.139207
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 403.7,
+      "unit": "USD millions",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "Total Revenue | 403.7 | 438.0 | 466.2",
+      "section": "Financial statements (QEP Field Services Company Combined Statements of Operations)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": 2900,
+      "unit": "USD millions (QEP consolidated revenue 'in excess of' $2.9 billion)",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "QEP had consolidated revenue for the year ended December 31, 2013, and three months ended March 31, 2014, in excess of $2.9 billion",
+      "section": "SUMMARY"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 4,
+  "coverage": 0.578947,
+  "n_positive": 5,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P1",
+   "P4",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1583813",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "unknown",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-18",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model does not remember this spinoff",
+  "undecided": [
+   {
+    "label": "Going concern / material weakness",
+    "why": [
+     "Going concern or material weakness: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (82% of it)"
+    ]
+   },
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (90% of it)",
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (90% of it)"
+    ]
+   }
+  ]
+ }
+}

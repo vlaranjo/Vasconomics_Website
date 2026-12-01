@@ -1,0 +1,1041 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1589094",
+  "ticker": "NAME",
+  "name": "Rightside Group",
+  "legal_name": "Rightside Group, Ltd.",
+  "registrant_name": "RIGHTSIDE GROUP, LTD.",
+  "parent": "Demand Media",
+  "parent_ticker": null,
+  "sector": null,
+  "sic": "7389",
+  "cik": "1589094",
+  "filing_date": "2014-07-14",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2014-07-23",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "High leverage",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (36% of it); Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (36% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 1,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (36% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 7.43,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.058158,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (36% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -449000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.058158,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.47,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "below $300m at the first close: outside the universe the portfolios hold; shown for completeness",
+  "size_label": "below $300m at the first close: outside the universe the portfolios hold; shown for completeness",
+  "market_value_day0_musd": 234.6,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.47,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 2,
+  "coverage": 0.684211,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 3,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "D2",
+   "F21",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The following is a summary of the terms of the material agreements we expect to enter into with Demand Media.",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Currently, Mr. Naidu serves as Executive Vice President, Domain Services of Demand Media's registrar business, which includes eNom and Name.com",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "a higher aggregate value for our and Demand Media common stock on a combined basis",
+      "section": "THE SPIN-OFF (Reasons for the Spin-Off)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.058158
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -10703,
+      "unit": "USD thousands",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Net income (loss) | $(10,703) | $(989) | $3,818 |",
+      "section": "Financial statements (Combined Statements of Operations)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 7996,
+      "unit": "USD thousands",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Net cash provided by operating activities | 7,996 | 21,132 | 32,214 |",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 321521,
+      "unit": "USD thousands",
+      "period": "December 31, 2013",
+      "status": "ok",
+      "quote": "| Total assets | $321,521 | $278,099 |",
+      "section": "Financial statements (Combined Balance Sheets)"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 185192,
+   "unit": "USD thousands",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "| Revenue | $185,192 | $172,968 | $160,475 |",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 47,
+   "unit": "% of parent",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "and 47%, 45% and 49% of Demand Media's total revenue for the years ended December 31, 2013, 2012 and 2011, respectively.",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE COMPANY AND THE SPIN-OFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 2735,
+   "unit": "USD thousands; derived as loss before income taxes (-11,647) + D&A (14,382), no operating income or EBITDA subtotal reported",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "| Depreciation and amortization (3) | 4,226 | 3,617 | 14,382 | 13,494 | 15,250 |",
+   "section": "SELECTED HISTORICAL COMBINED FINANCIAL DATA",
+   "confidence": "low"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 18370492,
+   "unit": "shares",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "We expect approximately 18,370,492 shares of our common stock will be distributed in the spin-off",
+   "section": "THE SPIN-OFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "After the spin-off, Demand Media will not own any shares of our capital stock.",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -10703,
+   "unit": "USD thousands",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "| Net income (loss) | $(10,703) | $(989) | $3,818 |",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 7996,
+   "unit": "USD thousands",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "| Net cash provided by operating activities | 7,996 | 21,132 | 32,214 |",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 321521,
+   "unit": "USD thousands",
+   "period": "December 31, 2013",
+   "status": "ok",
+   "quote": "| Total assets | $321,521 | $278,099 |",
+   "section": "FINANCIAL_STATEMENTS (Combined Balance Sheets)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 8445,
+   "unit": "USD thousands; purchases of property and equipment only (purchases of intangible assets of 2,921 excluded)",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "| Purchases of property and equipment | (8,445) | (7,917) | (5,041) |",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Cash Flows)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 7.43,
+   "unit": "%",
+   "period": "FY2011-FY2013 CAGR, from revenue 160,475 (2011) to 185,192 (2013)",
+   "status": "ok",
+   "quote": "| Revenue | $185,192 | $172,968 | $160,475 |",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Currently, Mr. Naidu serves as Executive Vice President, Domain Services of Demand Media's registrar business, which includes eNom and Name.com",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "| All current executive officers and directors (including nominees) as a group (9 persons) | 56,219 | * |",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "We have only one class of common stock issued and outstanding, and no preferred stock is outstanding.",
+   "section": "FINANCIAL_STATEMENTS (Note 1)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "a higher aggregate value for our and Demand Media common stock on a combined basis",
+   "section": "THE SPIN-OFF (Reasons for the Spin-Off)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The following is a summary of the terms of the material agreements we expect to enter into with Demand Media.",
+   "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Demand Media received the private letter ruling from the IRS on January 31, 2014.",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE COMPANY AND THE SPIN-OFF",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is operating and strategic: a pure-play focus, equity incentives tied to the spinco, stock usable as acquisition currency, and a capital structure tailored to the business. Parts of it are boilerplate, such as the claim that markets undervalue the combination. The filing shows no sign of a dumped problem business, and no debt is pushed onto SPINCO to fund a parent payout. The parent receives no consideration and loses the business. Ongoing ties are modest: a TSA of 18 months or less at roughly $4-5M a year, plus a tax matters agreement. This falls short of a 5, because the independence benefits are partly generic and the TSA and tax agreement constrain SPINCO."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The executives are divisional insiders. The CEO has been with the business for years and holds legacy PARENT options and RSUs. Post-spin pay is a standard mix of salary ($360k for the CEO), a 65% target cash bonus and RSUs. The CEO's grant is about 119k shares, and it vests quarterly over four years. Severance is modest, at six months. No SPINCO-specific return metrics such as ROIC or FCF per share are named, and there are no large founders' grants or stated ownership requirements. Pay is ordinary and only partly tied to SPINCO stock, so the score is 3."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "Positives are the scale of the registrar business (the world's largest wholesale registrar), recurring prepaid revenue, and steady domain growth of about 10%. Against that, the business is loss-making with thin Adjusted EBITDA of about 4% of revenue, and the latest quarter shows an Adjusted EBITDA loss. Growth is coming from lower-margin large resellers, and margins are expected to compress further. Namecheap alone is 14-16% of revenue. Aftermarket and advertising revenue is flat to declining, renewal rates are around 70-75%, and competition is intense with few barriers to entry. The new gTLD registry business is unproven and capital-consuming. There is no evidence of durable pricing power or high returns on capital. The filing also points to TSA dependence on PARENT."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": "stopped trading before the horizon",
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -23.783359,
+   "excess_vs_spy_pp": -21.939397,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -45.839874,
+   "excess_vs_spy_pp": -50.655767,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -46.153846,
+   "excess_vs_spy_pp": -54.04408,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -6.279435,
+   "excess_vs_spy_pp": -20.211626,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2014-07-23",
+   "anchor_basis": "day0",
+   "window_end": "2017-07-23",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The following is a summary of the terms of the material agreements we expect to enter into with Demand Media.",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Currently, Mr. Naidu serves as Executive Vice President, Domain Services of Demand Media's registrar business, which includes eNom and Name.com",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "a higher aggregate value for our and Demand Media common stock on a combined basis",
+      "section": "THE SPIN-OFF (Reasons for the Spin-Off)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.058158
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -10703,
+      "unit": "USD thousands",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Net income (loss) | $(10,703) | $(989) | $3,818 |",
+      "section": "Financial statements (Combined Statements of Operations)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 7996,
+      "unit": "USD thousands",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Net cash provided by operating activities | 7,996 | 21,132 | 32,214 |",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 321521,
+      "unit": "USD thousands",
+      "period": "December 31, 2013",
+      "status": "ok",
+      "quote": "| Total assets | $321,521 | $278,099 |",
+      "section": "Financial statements (Combined Balance Sheets)"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P2",
+   "P4",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1589094",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "below",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-18",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (36% of it)",
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (36% of it)"
+    ]
+   }
+  ]
+ }
+}

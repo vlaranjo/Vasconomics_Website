@@ -1,0 +1,1254 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "NVST",
+  "name": "Envista Holdings",
+  "registrant_name": "Envista Holdings Corp",
+  "parent": "Danaher",
+  "parent_ticker": "DHR",
+  "sector": "Dental Equipment & Supplies",
+  "sic": 3843,
+  "filing_date": null,
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2019-09-18",
+  "name_source": "Envista Holdings dental",
+  "legal_name": "Envista Holdings dental"
+ },
+ "sample_status": "out-of-sample, test year 2019",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2019,
+  "selection_model": "out-of-sample, test year 2019",
+  "day90_model": "out-of-sample, test year 2019",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Regulatory or legal rationale",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Regulatory or legal rationale: Regulatory or legal reason: not available (stated reason for the spin not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (28% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (cash paid to the parent source sentence not found in the filing)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 3.081699,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 1320200000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 1.06,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 3.081699,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.028999,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (stated reason for the spin not disclosed)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (28% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 327900000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.028999,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.14299,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 4322.1,
+  "ev_to_ebitda_day0": 13.17058,
+  "revenue_relative_to_parent": 0.14299,
+  "parent_retained_stake_pct": 82.7
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 2,
+  "coverage": 0.736842,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 3,
+  "n_positive": 5,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F21",
+   "F17",
+   "F16"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": null,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we will be a “controlled company” within the meaning of the rules of the NYSE",
+      "section": "THE OFFERING"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We and Danaher will enter into a transition services agreement that will be effective upon the separation and this offering",
+      "section": "THE SEPARATION AND DISTRIBUTION TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "We intend to pay to PARENT, as partial consideration for the SPINCO business PARENT is contributing to us in connection with the separation, all of the net proceeds we will receive from the sale of our common stock in this offering / approximately $1.3 billion of proceeds from term debt financing that we will enter into prior to the closing of this offering",
+      "section": "anonymised copy of the filing",
+      "rationale": "This is an IPO followed by a possible distribution. The spinco pays the parent essentially all IPO proceeds (~$572M) plus about $1.3B of new term debt, so roughly $1.9B is extracted. The parent keeps about 83% control. It has no obligation to distribute the rest, and the parent decides the spinco's closing cash. The filing offers little operating rationale for the separation beyond generic 'maximize shareholder value'. The business is not a dumping ground, but the filing shows a cash extraction with continuing parent control and several ongoing agreements (TSA, DBS license). The spinco also assumes its own environmental, product and IP liabilities. This is mostly financial engineering with a weak strategic case."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "with responsibility for Danaher’s Dental business since July 2015",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 0.5,
+     "F11": 0.136
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": "<1",
+      "unit": "%",
+      "period": "After the offering",
+      "status": "ok",
+      "quote": "All Directors and Executive Officers as a Group (16 persons) | — | — | — | * | — | *",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": 0.136,
+      "unit": "% of shares outstanding post-offering (210,477 / 154,636,000)",
+      "period": "Grants in connection with the offering",
+      "status": "ok",
+      "quote": "we expect to grant equity awards relating to up to 210,477 shares of our common stock",
+      "section": "THE OFFERING"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 400100000.0,
+     "capex": 72200000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 400.1,
+      "unit": "USD millions",
+      "period": "FY2018",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 400.1 | 359.1 | 417.0",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 72.2,
+      "unit": "USD millions",
+      "period": "FY2018",
+      "status": "ok",
+      "quote": "Payments for additions to property, plant and equipment | (72.2) | (48.9) | (49.1)",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.028999
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 230.7,
+      "unit": "USD millions",
+      "period": "FY2018",
+      "status": "ok",
+      "quote": "Net earnings | $230.7 | $301.1 | $272.0",
+      "section": "COMBINED STATEMENTS OF EARNINGS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 400.1,
+      "unit": "USD millions",
+      "period": "FY2018",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 400.1 | 359.1 | 417.0",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 5841.6,
+      "unit": "USD millions",
+      "period": "As of December 31, 2018",
+      "status": "ok",
+      "quote": "Total assets | $5,841.6 | $5,992.8",
+      "section": "COMBINED BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.14299
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 2844.5,
+      "unit": "USD millions",
+      "period": "FY2018",
+      "status": "ok",
+      "quote": "Sales | $2,844.5 | $2,810.9 | $2,785.4",
+      "section": "COMBINED STATEMENTS OF EARNINGS"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 2844.5,
+   "unit": "USD millions",
+   "period": "FY2018",
+   "status": "ok",
+   "quote": "Sales | $2,844.5 | $2,810.9 | $2,785.4",
+   "section": "COMBINED STATEMENTS OF EARNINGS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 428.4,
+   "unit": "USD millions; operating income + D&A (298.4 + 39.4 + 90.6)",
+   "period": "FY2018",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 1404.6,
+   "unit": "USD millions",
+   "period": "Pro forma as of June 28, 2019",
+   "status": "ok",
+   "quote": "Total debt | — | 1,404.6",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 84.4,
+   "unit": "USD millions",
+   "period": "Pro forma as of June 28, 2019",
+   "status": "ok",
+   "quote": "Cash and equivalents (1) | $— | $84.4",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 1872.2,
+   "unit": "USD millions; $572.2M IPO net proceeds + approx. $1.3B term debt proceeds",
+   "period": "At separation / IPO",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 154636000,
+   "unit": "shares",
+   "period": "Immediately after the offering",
+   "status": "ok",
+   "quote": "Common stock to be outstanding after this offering | 154,636,000 shares",
+   "section": "THE OFFERING",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 82.7,
+   "unit": "%",
+   "period": "Immediately after the IPO (80.6% if the underwriters' option is exercised in full)",
+   "status": "ok",
+   "quote": "Danaher will own 82.7% of our outstanding shares of common stock",
+   "section": "risk_factors",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 230.7,
+   "unit": "USD millions",
+   "period": "FY2018",
+   "status": "ok",
+   "quote": "Net earnings | $230.7 | $301.1 | $272.0",
+   "section": "COMBINED STATEMENTS OF EARNINGS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 400.1,
+   "unit": "USD millions",
+   "period": "FY2018",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 400.1 | 359.1 | 417.0",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 5841.6,
+   "unit": "USD millions",
+   "period": "As of December 31, 2018",
+   "status": "ok",
+   "quote": "Total assets | $5,841.6 | $5,992.8",
+   "section": "COMBINED BALANCE SHEETS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 72.2,
+   "unit": "USD millions",
+   "period": "FY2018",
+   "status": "ok",
+   "quote": "Payments for additions to property, plant and equipment | (72.2) | (48.9) | (49.1)",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 1.06,
+   "unit": "% CAGR",
+   "period": "FY2016-FY2018",
+   "status": "ok",
+   "quote": "Sales | $2,844.5 | $2,810.9 | $2,785.4",
+   "section": "COMBINED STATEMENTS OF EARNINGS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "with responsibility for Danaher’s Dental business since July 2015",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "After the offering",
+   "status": "ok",
+   "quote": "All Directors and Executive Officers as a Group (16 persons) | — | — | — | * | — | *",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": 0.136,
+   "unit": "% of shares outstanding post-offering (210,477 / 154,636,000)",
+   "period": "Grants in connection with the offering",
+   "status": "ok",
+   "quote": "we expect to grant equity awards relating to up to 210,477 shares of our common stock",
+   "section": "THE OFFERING",
+   "confidence": "low"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we will be a “controlled company” within the meaning of the rules of the NYSE",
+   "section": "THE OFFERING",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "We and Danaher will enter into a transition services agreement that will be effective upon the separation and this offering",
+   "section": "THE SEPARATION AND DISTRIBUTION TRANSACTIONS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "favorable ruling from the Internal Revenue Service (“IRS”) and other regulatory approvals",
+   "section": "NOTE 1. BUSINESS AND BASIS OF PRESENTATION",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "This is an IPO followed by a possible distribution. The spinco pays the parent essentially all IPO proceeds (~$572M) plus about $1.3B of new term debt, so roughly $1.9B is extracted. The parent keeps about 83% control. It has no obligation to distribute the rest, and the parent decides the spinco's closing cash. The filing offers little operating rationale for the separation beyond generic 'maximize shareholder value'. The business is not a dumping ground, but the filing shows a cash extraction with continuing parent control and several ongoing agreements (TSA, DBS license). The spinco also assumes its own environmental, product and IP liabilities. This is mostly financial engineering with a weak strategic case."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Insiders lead: the executive team has over 50 years of collective service with the parent. However, the compensation tables shown are the parent's. Pay is tied to the parent's stock, TSR against the S&P 500 and the parent's metrics, not spinco performance. The planned spinco founders' grant is small (about 210K shares, roughly $4.7M at the IPO price), with a 20.7M-share reserve for the plan. Equity is a large part of pay, with five-year vesting, stock ownership requirements and a clawback, but nothing is spinco-specific yet. This is a standard plan with insider management and modest alignment."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The business has strong brands, a ~56% gross margin, high R&D spending, a ~20% implant share and exposure to growth in China. The negatives are flat growth (core 0.5% in FY0, 1.0% in the six months to FY+1). Operating margin fell from 14.5% to 13.8% to 10.5%, then to 8.8% in the half-year. Pricing is negative and equipment and traditional consumables are weak. Henry Schein accounts for ~14% of sales. Standalone costs add $20-30M a year. Dependence on the parent is moderate (TSA, DBS license). The business is of mid quality, with margins falling and intense competition."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 3.3989,
+   "excess_vs_spy_pp": -3.225425,
+   "excess_vs_spin_off_etf_pp": -2.922453,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -56.8515,
+   "excess_vs_spy_pp": -37.492032,
+   "excess_vs_spin_off_etf_pp": -10.963563,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -8.2648,
+   "excess_vs_spy_pp": -22.029067,
+   "excess_vs_spin_off_etf_pp": -4.4569,
+   "excess_vs_sector_etf_pp": -26.647895,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 52.1646,
+   "excess_vs_spy_pp": -0.07086,
+   "excess_vs_spin_off_etf_pp": 13.960937,
+   "excess_vs_sector_etf_pp": 0.887529,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -4.544184,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -1.40774,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLV",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 1781,
+   "return_pct": -17.817536,
+   "window_closed": true,
+   "excess_vs_spy_pp": -201.404281,
+   "excess_vs_csd_pp": -197.174318,
+   "excess_vs_sector_pp": -140.459604,
+   "sector_etf": "XLV"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 2,
+  "coverage": 0.736842,
+  "n_positive": 5,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": null,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we will be a “controlled company” within the meaning of the rules of the NYSE",
+      "section": "THE OFFERING"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We and Danaher will enter into a transition services agreement that will be effective upon the separation and this offering",
+      "section": "THE SEPARATION AND DISTRIBUTION TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "We intend to pay to PARENT, as partial consideration for the SPINCO business PARENT is contributing to us in connection with the separation, all of the net proceeds we will receive from the sale of our common stock in this offering / approximately $1.3 billion of proceeds from term debt financing that we will enter into prior to the closing of this offering",
+      "section": "anonymised copy of the filing",
+      "rationale": "This is an IPO followed by a possible distribution. The spinco pays the parent essentially all IPO proceeds (~$572M) plus about $1.3B of new term debt, so roughly $1.9B is extracted. The parent keeps about 83% control. It has no obligation to distribute the rest, and the parent decides the spinco's closing cash. The filing offers little operating rationale for the separation beyond generic 'maximize shareholder value'. The business is not a dumping ground, but the filing shows a cash extraction with continuing parent control and several ongoing agreements (TSA, DBS license). The spinco also assumes its own environmental, product and IP liabilities. This is mostly financial engineering with a weak strategic case."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "with responsibility for Danaher’s Dental business since July 2015",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 0.5,
+     "F11": 0.136
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": "<1",
+      "unit": "%",
+      "period": "After the offering",
+      "status": "ok",
+      "quote": "All Directors and Executive Officers as a Group (16 persons) | — | — | — | * | — | *",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": 0.136,
+      "unit": "% of shares outstanding post-offering (210,477 / 154,636,000)",
+      "period": "Grants in connection with the offering",
+      "status": "ok",
+      "quote": "we expect to grant equity awards relating to up to 210,477 shares of our common stock",
+      "section": "THE OFFERING"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 400100000.0,
+     "capex": 72200000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 400.1,
+      "unit": "USD millions",
+      "period": "FY2018",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 400.1 | 359.1 | 417.0",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 72.2,
+      "unit": "USD millions",
+      "period": "FY2018",
+      "status": "ok",
+      "quote": "Payments for additions to property, plant and equipment | (72.2) | (48.9) | (49.1)",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.028999
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 230.7,
+      "unit": "USD millions",
+      "period": "FY2018",
+      "status": "ok",
+      "quote": "Net earnings | $230.7 | $301.1 | $272.0",
+      "section": "COMBINED STATEMENTS OF EARNINGS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 400.1,
+      "unit": "USD millions",
+      "period": "FY2018",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 400.1 | 359.1 | 417.0",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 5841.6,
+      "unit": "USD millions",
+      "period": "As of December 31, 2018",
+      "status": "ok",
+      "quote": "Total assets | $5,841.6 | $5,992.8",
+      "section": "COMBINED BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.14299
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 2844.5,
+      "unit": "USD millions",
+      "period": "FY2018",
+      "status": "ok",
+      "quote": "Sales | $2,844.5 | $2,810.9 | $2,785.4",
+      "section": "COMBINED STATEMENTS OF EARNINGS"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 2,
+  "coverage": 0.736842,
+  "n_positive": 5,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M4",
+   "M7",
+   "P2",
+   "P3",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "Regulatory or legal rationale",
+    "why": [
+     "Regulatory or legal reason: not available (stated reason for the spin not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (28% of it)"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,987 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "DOW",
+  "name": "Dow Inc.",
+  "registrant_name": "DOW INC.",
+  "parent": "DowDuPont",
+  "parent_ticker": "DWDP",
+  "sector": "Plastic Materials, Synth Resins & Nonvulcan Elastomers",
+  "sic": 2821,
+  "filing_date": "2019-03-08",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2019-04-01",
+  "name_source": "Dow",
+  "legal_name": "Dow"
+ },
+ "sample_status": "out-of-sample, test year 2019",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2019,
+  "selection_model": "out-of-sample, test year 2019",
+  "day90_model": "out-of-sample, test year 2019",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Going concern / material weakness",
+   "Debt-dump pattern",
+   "High leverage",
+   "High accruals",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Going concern / material weakness: Going concern or material weakness: nothing stated, but the part of the filing that would contain it was not in the text read",
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it); Net debt to EBITDA: not available (EBITDA not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (EBITDA not disclosed)",
+   "High accruals: Accruals: not available (operating cash flow not disclosed; total assets not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 1,
+  "quality_signals_checked": 4,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was not in the text read"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 14845000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 11.88,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed; total assets not disclosed)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.14,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed; capital expenditure not disclosed)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed; total assets not disclosed)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.578062,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 40125.0,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.578062,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 3,
+  "coverage": 0.526316,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 0,
+  "n_positive": 3,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "D2",
+   "D5",
+   "F24",
+   "F16",
+   "F11",
+   "F19_cfo",
+   "F20_capex"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Chief Operating Officer for the Materials Science Division of DowDuPont since September 2017.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "enable acquisitions or a sale"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "is the best available opportunity to unlock the value of DowDuPont’s businesses.",
+      "section": "THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; present: no action by written consent (other provisions not visible in provided text)",
+      "period": "",
+      "status": "ok",
+      "quote": "must be effected at a duly called annual or special meeting of the stockholders and may not be effected by any consent in writing by such stockholders.",
+      "section": "DESCRIPTION OF DOW’S CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of Dow common stock will be entitled to one vote for each voting share held of record by such stockholder.",
+      "section": "DESCRIPTION OF DOW’S CAPITAL STOCK"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 49.7,
+   "unit": "USD billions (pro forma net sales)",
+   "period": "FY2018",
+   "status": "ok",
+   "quote": "delivered pro forma net sales of $49.7 billion, pro forma net income of $3.0 billion and pro forma Operating EBIT of $6.2 billion",
+   "section": "INFORMATION STATEMENT SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 19593,
+   "unit": "USD millions",
+   "period": "Dec 31, 2018 (pro forma)",
+   "status": "ok",
+   "quote": "Total debt | $19,594 | $19,593",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 4748,
+   "unit": "USD millions",
+   "period": "Dec 31, 2018 (pro forma)",
+   "status": "ok",
+   "quote": "Cash and cash equivalents: | $2,669 | $4,748",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 750000000,
+   "unit": "shares",
+   "period": "immediately following the distribution",
+   "status": "ok",
+   "quote": "approximately 750 million shares of Dow NewCo common stock will be issued and outstanding",
+   "section": "DESCRIPTION OF DOW’S CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "approved the distribution of all of the issued and outstanding shares of Dow common stock to DowDuPont stockholders",
+   "section": "THE DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 3.0,
+   "unit": "USD billions (pro forma net income)",
+   "period": "FY2018",
+   "status": "ok",
+   "quote": "pro forma net income of $3.0 billion",
+   "section": "INFORMATION STATEMENT SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Total assets",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 11.88,
+   "unit": "% CAGR (Historical Dow net sales, not carve-out spinco)",
+   "period": "2016-2018",
+   "status": "ok",
+   "quote": "Net sales | $60,278 | $55,508 | $48,158 | $48,778 | $58,167",
+   "section": "SELECTED CONSOLIDATED FINANCIAL DATA OF HISTORICAL DOW",
+   "confidence": "low"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Chief Operating Officer for the Materials Science Division of DowDuPont since September 2017.",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 0.14,
+   "unit": "%",
+   "period": "expected, post-distribution (based on Feb 28, 2019 holdings)",
+   "status": "ok",
+   "quote": "All directors and executive officers as a group (16 persons) | 921,245.4 | 2,203,246.0 | 3,124,491.4 | 1,041,497 | 0.14%",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "count; present: no action by written consent (other provisions not visible in provided text)",
+   "period": "",
+   "status": "ok",
+   "quote": "must be effected at a duly called annual or special meeting of the stockholders and may not be effected by any consent in writing by such stockholders.",
+   "section": "DESCRIPTION OF DOW’S CAPITAL STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Holders of Dow common stock will be entitled to one vote for each voting share held of record by such stockholder.",
+   "section": "DESCRIPTION OF DOW’S CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value",
+    "own capital structure",
+    "enable acquisitions or a sale"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "is the best available opportunity to unlock the value of DowDuPont’s businesses.",
+   "section": "THE DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "not stated",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The distribution is intended to be generally tax-free to DowDuPont stockholders for U.S. federal income tax purposes",
+   "section": "THE DISTRIBUTION",
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The rationale is a fairly standard one: unlock value, focused capital allocation, better equity incentives, direct capital market access. Some of it is specific, such as internal competition for capital and equity tied to each company's performance, but there are few concrete examples. Negatives: Dow keeps all of Historical Dow's roughly $19.8B debt, assumes uncapped indemnities, and takes on asbestos (Union Carbide) and Dow Silicones liabilities. Those liabilities came with the Historical Dow business, though, rather than being dumped on it from outside. Dow is also bound by IP cross-licenses and tax-matters restrictions. This is not a clear dumping case, but it is more than a purely generic motive."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The Dow NEOs are existing Historical Dow insiders. Pay is a standard median-benchmarked program of salary, annual incentive and LTI (options, PSUs). Ownership guidelines are meaningful (6x salary for the CEO), and there are anti-hedging and anti-pledging policies, a clawback, and no change-in-control agreements, all good governance. There are no special founders' grants and no spinco-specific return metrics such as ROIC or FCF per share. The FY0 incentives were tied to PARENT-level targets, including speed-to-spin. This is a standard equity plan with slightly better-than-average governance and insider leadership."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Dow is a large, scaled, globally diversified commodity and intermediate chemicals producer. It holds leading positions (largest ethylene and ethylene oxide producer) and has a low-cost U.S. Gulf Coast feedstock advantage. Pro forma net income was $3.0B on $49.7B of sales. Against that, the business is cyclical and exposed to feedstock and supply/demand swings. Cost of sales is about 79% of sales, there were large FY-1 impairments, and leverage is high at about $19.8B of debt. Dependence on the parent is moderate: IP cross-licenses, transition services and a need to rebuild IT systems. Overall this is a stable mid-quality business with scale advantages, not one with durable pricing power."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -4.876,
+   "excess_vs_spy_pp": -8.818196,
+   "excess_vs_spin_off_etf_pp": -2.591739,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -8.1234,
+   "excess_vs_spy_pp": -12.937663,
+   "excess_vs_spin_off_etf_pp": 1.208915,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -41.9551,
+   "excess_vs_spy_pp": -33.97363,
+   "excess_vs_spin_off_etf_pp": 1.857438,
+   "excess_vs_sector_etf_pp": -23.783867,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 34.3133,
+   "excess_vs_spy_pp": -9.448281,
+   "excess_vs_spin_off_etf_pp": 8.959009,
+   "excess_vs_sector_etf_pp": -11.65158,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -19.143673,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -8.036015,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLB",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 1899,
+   "return_pct": -13.459919,
+   "window_closed": true,
+   "excess_vs_spy_pp": -213.649775,
+   "excess_vs_csd_pp": -171.436777,
+   "excess_vs_sector_pp": -124.892596,
+   "sector_etf": "XLB"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.526316,
+  "n_positive": 3,
+  "n_moderate": 0,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Chief Operating Officer for the Materials Science Division of DowDuPont since September 2017.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "enable acquisitions or a sale"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "is the best available opportunity to unlock the value of DowDuPont’s businesses.",
+      "section": "THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; present: no action by written consent (other provisions not visible in provided text)",
+      "period": "",
+      "status": "ok",
+      "quote": "must be effected at a duly called annual or special meeting of the stockholders and may not be effected by any consent in writing by such stockholders.",
+      "section": "DESCRIPTION OF DOW’S CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of Dow common stock will be entitled to one vote for each voting share held of record by such stockholder.",
+      "section": "DESCRIPTION OF DOW’S CAPITAL STOCK"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.526316,
+  "n_positive": 3,
+  "n_moderate": 0,
+  "n_severe": 0,
+  "triggered": [
+   "P2",
+   "P4",
+   "P5"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "Going concern / material weakness",
+    "why": [
+     "Going concern or material weakness: nothing stated, but the part of the filing that would contain it was not in the text read"
+    ]
+   },
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)",
+     "Net debt to EBITDA: not available (EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "High accruals",
+    "why": [
+     "Accruals: not available (operating cash flow not disclosed; total assets not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)"
+    ]
+   }
+  ]
+ }
+}

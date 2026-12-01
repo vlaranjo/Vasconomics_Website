@@ -1,0 +1,1096 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "CSWI",
+  "name": "CSW Industrials",
+  "registrant_name": "CSW INDUSTRIALS, INC.",
+  "parent": "Capital Southwest",
+  "parent_ticker": "CSWC",
+  "sector": "Adhesives & Sealants",
+  "sic": 2891,
+  "filing_date": "2015-09-09",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2015-10-01"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "ELEVATED",
+  "label": "Elevated risk: warning flags found",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [
+   "Regulatory or legal rationale"
+  ],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was not in the text read"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 3,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was not in the text read"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 0.909329,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 49603000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 14.7,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 0.909329,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.020114,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "regulatory or legal",
+       "own capital structure",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the growth and expansion of the CSWI Businesses has created significant concerns about the continued qualification of Capital Southwest as a regulated investment company",
+      "section": "QUESTIONS AND ANSWERS ABOUT CSWI AND THE SHARE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was not in the text read"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (could not be computed from the verified facts)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences source sentence not found in the filing)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 26796000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.020114,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences source sentence not found in the filing)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 480.5,
+  "ev_to_ebitda_day0": 9.717557,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 3,
+  "coverage": 0.631579,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F21",
+   "F16",
+   "D3",
+   "F11",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M5",
+    "kind": "moderate",
+    "label": "Regulatory or legal rationale",
+    "rule": "F17 includes regulatory_or_legal",
+    "evidence_grade": "A (announcement returns)",
+    "values": {
+     "F17_regulatory": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "regulatory or legal",
+       "own capital structure",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the growth and expansion of the CSWI Businesses has created significant concerns about the continued qualification of Capital Southwest as a regulated investment company",
+      "section": "QUESTIONS AND ANSWERS ABOUT CSWI AND THE SHARE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Joseph B. Armes, our Chairman and Chief Executive Officer and Capital Southwest’s current Chairman and Chief Executive Officer",
+      "section": "QUESTIONS AND ANSWERS ABOUT CSWI AND THE SHARE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "regulatory or legal",
+       "own capital structure",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the growth and expansion of the CSWI Businesses has created significant concerns about the continued qualification of Capital Southwest as a regulated investment company",
+      "section": "QUESTIONS AND ANSWERS ABOUT CSWI AND THE SHARE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 35468000.0,
+     "capex": 8672000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 35468,
+      "unit": "USD thousands",
+      "period": "FY ended 2015-03-31",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 35,468 | 21,629 | 27,806",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 8672,
+      "unit": "USD thousands",
+      "period": "FY ended 2015-03-31",
+      "status": "ok",
+      "quote": "Purchases of property, plant and equipment | (8,672) | (15,042) | (15,504)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.020114
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 29705,
+      "unit": "USD thousands",
+      "period": "FY ended 2015-03-31",
+      "status": "ok",
+      "quote": "Net income | $29,705 | $24,732 | $21,698",
+      "section": "Financial statements - Combined Statements of Operations"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 35468,
+      "unit": "USD thousands",
+      "period": "FY ended 2015-03-31",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 35,468 | 21,629 | 27,806",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 286521,
+      "unit": "USD thousands",
+      "period": "2015-03-31",
+      "status": "ok",
+      "quote": "Total assets | $286,521 | $277,820",
+      "section": "Financial statements - Combined Balance Sheets"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 261834,
+   "unit": "USD thousands",
+   "period": "FY ended 2015-03-31",
+   "status": "ok",
+   "quote": "Net revenues | $261,834 | $231,713 | $199,094",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 54549,
+   "unit": "USD thousands; operating income + D&A",
+   "period": "FY ended 2015-03-31",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 95189,
+   "unit": "USD thousands",
+   "period": "Pro forma as of 2015-06-30",
+   "status": "ok",
+   "quote": "Total debt and capital lease obligations | 95,189 | 95,189",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 45586,
+   "unit": "USD thousands",
+   "period": "Pro forma as of 2015-06-30",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $31,885 | $45,586",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not applicable",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 15.6,
+   "unit": "shares (millions)",
+   "period": "at distribution (expected)",
+   "status": "ok",
+   "quote": "we expect that approximately 15.6 million shares of our common stock will be issued and outstanding",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "After the Share Distribution, Capital Southwest will not own any shares of our common stock.",
+   "section": "SECURITY OWNERSHIP BY CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 29705,
+   "unit": "USD thousands",
+   "period": "FY ended 2015-03-31",
+   "status": "ok",
+   "quote": "Net income | $29,705 | $24,732 | $21,698",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 35468,
+   "unit": "USD thousands",
+   "period": "FY ended 2015-03-31",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 35,468 | 21,629 | 27,806",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 286521,
+   "unit": "USD thousands",
+   "period": "2015-03-31",
+   "status": "ok",
+   "quote": "Total assets | $286,521 | $277,820",
+   "section": "FINANCIAL_STATEMENTS - Combined Balance Sheets",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 8672,
+   "unit": "USD thousands",
+   "period": "FY ended 2015-03-31",
+   "status": "ok",
+   "quote": "Purchases of property, plant and equipment | (8,672) | (15,042) | (15,504)",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 14.7,
+   "unit": "%",
+   "period": "FY2013 to FY2015 (March 31 year-ends)",
+   "status": "ok",
+   "quote": "Net revenues | $261,834 | $231,713 | $199,094",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Joseph B. Armes, our Chairman and Chief Executive Officer and Capital Southwest’s current Chairman and Chief Executive Officer",
+   "section": "QUESTIONS AND ANSWERS ABOUT CSWI AND THE SHARE DISTRIBUTION",
+   "confidence": "low"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "anticipated post-distribution",
+   "status": "ok",
+   "quote": "All directors and executive officers as a group (7 persons) | 120,503 | (2)(3) | *",
+   "section": "SECURITY OWNERSHIP BY CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 3,
+   "unit": "classified board; supermajority vote; no action by written consent",
+   "period": "",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Each holder of our common stock is entitled to one vote per share on all matters",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "regulatory or legal",
+    "own capital structure",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the growth and expansion of the CSWI Businesses has created significant concerns about the continued qualification of Capital Southwest as a regulated investment company",
+   "section": "QUESTIONS AND ANSWERS ABOUT CSWI AND THE SHARE DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the Share Distribution is not expected to involve extensive disentanglements.",
+   "section": "QUESTIONS AND ANSWERS ABOUT CSWI AND THE SHARE DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "receipt of a favorable opinion with respect to the tax-free nature of the Share Distribution for federal income tax purposes",
+   "section": "QUESTIONS AND ANSWERS ABOUT CSWI AND THE SHARE DISTRIBUTION",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The rationale is specific and operational. The BDC/RIC structure blocks capital reallocation across the businesses and prevents integration or synergies. The spinco is not a dumping ground, since it gets $13.0M in cash and no parent debt payout is described. Negatives: the Distribution Agreement has uncapped, perpetual indemnities and an Employee Matters Agreement that may pass on PARENT defined benefit obligations. The Tax Matters Agreement restricts corporate actions. The cash contribution is sized partly to fund executive compensation. The parent does not forgo a payout and keeps no burdensome agreements, which rules out a 5."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The management team consists of PARENT insiders who run the businesses, which is positive. The founders' grants are large and tied to equity value accretion. But they are measured on combined PARENT plus TICKER value, not TICKER-specific performance. Annual bonuses are at target with only qualitative goals and no thresholds or maximums. The plan is stated to be similar to PARENT's, and no TICKER-specific return metrics such as ROIC or FCF per share are specified. Some cash payments come from PARENT. The CFO and CEO also hold PARENT stock and options. Overall this is an ordinary equity plan with a transaction-completion bonus, slightly above standard because of the large awards and insider leadership."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "This is a profitable niche industrial and specialty chemicals business with branded products, a diversified customer base, low dependence on PARENT, positive earnings (about $44M operating income on $262M revenue), and organic growth. Negatives: one segment is exposed to a cyclical oil, gas and mining slowdown. Q1 operating income was flat despite a 29% revenue jump. The Strathmore acquisition has lower margins and was funded with debt. The businesses are unintegrated, competition is fragmented, and growth relies heavily on acquisitions. The profile is above average but not a clear moat."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 22.305195,
+   "excess_vs_spy_pp": 16.194754,
+   "excess_vs_spin_off_etf_pp": 21.200518,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 1.266234,
+   "excess_vs_spy_pp": -6.082954,
+   "excess_vs_spin_off_etf_pp": 0.003742,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 5.162338,
+   "excess_vs_spy_pp": -7.417685,
+   "excess_vs_spin_off_etf_pp": -7.62041,
+   "excess_vs_sector_etf_pp": -13.118567,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 46.103896,
+   "excess_vs_spy_pp": 14.776149,
+   "excess_vs_spin_off_etf_pp": 11.43793,
+   "excess_vs_sector_etf_pp": 3.869564,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -13.407515,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 0.273483,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLB",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.631579,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M5",
+    "kind": "moderate",
+    "label": "Regulatory or legal rationale",
+    "rule": "F17 includes regulatory_or_legal",
+    "evidence_grade": "A (announcement returns)",
+    "values": {
+     "F17_regulatory": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "regulatory or legal",
+       "own capital structure",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the growth and expansion of the CSWI Businesses has created significant concerns about the continued qualification of Capital Southwest as a regulated investment company",
+      "section": "QUESTIONS AND ANSWERS ABOUT CSWI AND THE SHARE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Joseph B. Armes, our Chairman and Chief Executive Officer and Capital Southwest’s current Chairman and Chief Executive Officer",
+      "section": "QUESTIONS AND ANSWERS ABOUT CSWI AND THE SHARE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "regulatory or legal",
+       "own capital structure",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the growth and expansion of the CSWI Businesses has created significant concerns about the continued qualification of Capital Southwest as a regulated investment company",
+      "section": "QUESTIONS AND ANSWERS ABOUT CSWI AND THE SHARE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 35468000.0,
+     "capex": 8672000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 35468,
+      "unit": "USD thousands",
+      "period": "FY ended 2015-03-31",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 35,468 | 21,629 | 27,806",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 8672,
+      "unit": "USD thousands",
+      "period": "FY ended 2015-03-31",
+      "status": "ok",
+      "quote": "Purchases of property, plant and equipment | (8,672) | (15,042) | (15,504)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.020114
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 29705,
+      "unit": "USD thousands",
+      "period": "FY ended 2015-03-31",
+      "status": "ok",
+      "quote": "Net income | $29,705 | $24,732 | $21,698",
+      "section": "Financial statements - Combined Statements of Operations"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 35468,
+      "unit": "USD thousands",
+      "period": "FY ended 2015-03-31",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 35,468 | 21,629 | 27,806",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 286521,
+      "unit": "USD thousands",
+      "period": "2015-03-31",
+      "status": "ok",
+      "quote": "Total assets | $286,521 | $277,820",
+      "section": "Financial statements - Combined Balance Sheets"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.631579,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M5",
+   "P2",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-13",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was not in the text read"
+    ]
+   }
+  ]
+ }
+}

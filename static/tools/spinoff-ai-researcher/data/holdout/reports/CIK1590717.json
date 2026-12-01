@@ -1,0 +1,1529 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1590717",
+  "ticker": "CTRE",
+  "name": "CareTrust REIT",
+  "legal_name": "CareTrust REIT, Inc.",
+  "registrant_name": "CareTrust REIT, Inc.",
+  "parent": "Ensign Group",
+  "parent_ticker": "ENSG",
+  "sector": null,
+  "sic": "6798",
+  "cik": "1590717",
+  "filing_date": "2014-05-13",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2014-05-29",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "SEVERE",
+  "label": "High risk: red flags found",
+  "stage": "first trading day",
+  "severe_found": [
+   "Debt-dump pattern"
+  ],
+  "warning_found": [
+   "High leverage"
+  ],
+  "not_decided": [
+   "Going concern / material weakness",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Going concern / material weakness: Going concern or material weakness: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (94% of it)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (12% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": true,
+  "quality_signals_present": 6,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (94% of it)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.314142,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 7.680021,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 209.6,
+      "unit": "USD millions; debt-funded transfer to Ensign to repay 64.7 (term loan) + 78.7 (revolver) + 66.2 (mortgage notes)",
+      "period": "At separation (anticipated)",
+      "status": "ok",
+      "quote": "will be transferred to Ensign to repay $64.7 million of outstanding borrowings under the term loan portion of Ensign’s existing senior secured credit facility",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Shares after the spin",
+      "value": 22431318,
+      "unit": "shares",
+      "period": "At distribution (based on Ensign shares as of 2014-05-06)",
+      "status": "ok",
+      "quote": "it is expected that we will have 22,431,318 shares of common stock issued and outstanding upon completion of the Spin-Off",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 359000,
+      "unit": "USD thousands",
+      "period": "Pro forma as of 2014-03-31",
+      "status": "ok",
+      "quote": "| Total debt | 257,488 | 359,000 |",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 84109,
+      "unit": "USD thousands",
+      "period": "Pro forma as of 2014-03-31",
+      "status": "ok",
+      "quote": "| Cash and cash equivalents | $927 | $84,109 (1) |",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 35793,
+      "unit": "USD thousands; derived as pre-tax loss (-272) + interest expense 11,948 + deferred-financing amortization 699 + D&A 23,418 (no operating income line reported)",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Depreciation and amortization | 23,418 | 21,103 | 16,618 |\n| Interest expense | 11,948 | 11,502 | 10,505 |",
+      "section": "COMBINED STATEMENTS OF INCOME (LOSS)"
+     }
+    ]
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 274891000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 23.6,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 7.680021,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 359000,
+      "unit": "USD thousands",
+      "period": "Pro forma as of 2014-03-31",
+      "status": "ok",
+      "quote": "| Total debt | 257,488 | 359,000 |",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 84109,
+      "unit": "USD thousands",
+      "period": "Pro forma as of 2014-03-31",
+      "status": "ok",
+      "quote": "| Cash and cash equivalents | $927 | $84,109 (1) |",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 35793,
+      "unit": "USD thousands; derived as pre-tax loss (-272) + interest expense 11,948 + deferred-financing amortization 699 + D&A 23,418 (no operating income line reported)",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Depreciation and amortization | 23,418 | 21,103 | 16,618 |\n| Interest expense | 11,948 | 11,502 | 10,505 |",
+      "section": "COMBINED STATEMENTS OF INCOME (LOSS)"
+     }
+    ]
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.062785,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (12% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 6.4,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 6701000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.062785,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.053945,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "size_label": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "market_value_day0_musd": 392.4,
+  "ev_to_ebitda_day0": 18.640928,
+  "revenue_relative_to_parent": 0.053945,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 6,
+  "coverage": 0.842105,
+  "low_coverage": false,
+  "severe_flag": true,
+  "n_severe": 1,
+  "n_moderate": 2,
+  "n_positive": 8,
+  "missing_inputs": [
+   "F25",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "D9 >= 0.20 AND D2 >= 4",
+    "evidence_grade": "A- / C",
+    "values": {
+     "D9": 0.314142,
+     "D2": 7.680021
+    },
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 209.6,
+      "unit": "USD millions; debt-funded transfer to Ensign to repay 64.7 (term loan) + 78.7 (revolver) + 66.2 (mortgage notes)",
+      "period": "At separation (anticipated)",
+      "status": "ok",
+      "quote": "will be transferred to Ensign to repay $64.7 million of outstanding borrowings under the term loan portion of Ensign’s existing senior secured credit facility",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 359000,
+      "unit": "USD thousands",
+      "period": "Pro forma as of 2014-03-31",
+      "status": "ok",
+      "quote": "| Total debt | 257,488 | 359,000 |",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 84109,
+      "unit": "USD thousands",
+      "period": "Pro forma as of 2014-03-31",
+      "status": "ok",
+      "quote": "| Cash and cash equivalents | $927 | $84,109 (1) |",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 35793,
+      "unit": "USD thousands; derived as pre-tax loss (-272) + interest expense 11,948 + deferred-financing amortization 699 + D&A 23,418 (no operating income line reported)",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Depreciation and amortization | 23,418 | 21,103 | 16,618 |\n| Interest expense | 11,948 | 11,502 | 10,505 |",
+      "section": "COMBINED STATEMENTS OF INCOME (LOSS)"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "CareTrust and Ensign will enter into multiple long-term leases (each, a “Master Lease” and, collectively, the “Master Leases”)",
+      "section": "SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "SPINCO will transfer to PARENT approximately $220.8 million of proceeds from the issuance of the notes in order for PARENT to repay certain indebtedness / It was not determined based on any appraisal or valuation of the SPINCO Properties.",
+      "section": "anonymised copy of the filing",
+      "rationale": "There is an operating story: the real estate business is freed from the operator's cluster model, and the filing says it can diversify tenants and asset classes and cut financing costs. But the parent extracts about $220.8M of note proceeds to repay its debt and fund up to eight quarterly dividends, and the amount was not set by any valuation. The spinco inherits roughly $359M of debt. It also stays tied to the parent through master leases and a parent guarantee, and it keeps compliance obligations under the parent's Corporate Integrity Agreement. The motive looks closer to a cash extraction and risk separation for the parent than to a free-standing competitor being set up. The real estate and healthcare separation rationale does stop this from scoring 1."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "6798",
+     "parent": "8051"
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "he served as Executive Vice President and Secretary of Ensign, where he was instrumental in assembling the real estate portfolio that will be transferred",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 6.4,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 6.4,
+      "unit": "%",
+      "period": "Expected immediately after Spin-Off",
+      "status": "ok",
+      "quote": "| All directors, nominees and executive officers as a group (7 persons) | 1,429,192 | 6.4% |",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "CareTrust intends to expand into new geographic areas, acquire properties in different asset classes, diversify its tenant base and reduce its financing costs.",
+      "section": "THE SPIN-OFF (Reasons for the Spin-Off)"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "classified board",
+      "period": "",
+      "status": "ok",
+      "quote": "will be divided into three classes that are, as nearly as possible, of equal size",
+      "section": "MANAGEMENT"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "each outstanding share of our common stock entitles the holder to one vote on all matters submitted to a vote of the stockholders",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 26632000.0,
+     "capex": 19931000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 26632,
+      "unit": "USD thousands",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Net cash provided by operating activities | 26,632 | 24,136 | 14,012 |",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 19931,
+      "unit": "USD thousands; purchases of equipment, furniture and fixtures (excludes 35,656 acquisition of real estate businesses)",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Purchases of equipment, furniture, and fixtures | (19,931) | (19,757) | (34,460) |",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.062785
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -395,
+      "unit": "USD thousands",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Net (loss) income | $(395) | $110 | $(5,341) |",
+      "section": "COMBINED STATEMENTS OF INCOME (LOSS)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 26632,
+      "unit": "USD thousands",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Net cash provided by operating activities | 26,632 | 24,136 | 14,012 |",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 430466,
+      "unit": "USD thousands",
+      "period": "2013-12-31",
+      "status": "ok",
+      "quote": "| Total assets | $430,466 | $398,978 |",
+      "section": "COMBINED BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.053945
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 48796,
+      "unit": "USD thousands",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Total revenues | 48,796 | 42,063 | 31,941 |",
+      "section": "COMBINED STATEMENTS OF INCOME (LOSS)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 48796,
+   "unit": "USD thousands",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "| Total revenues | 48,796 | 42,063 | 31,941 |",
+   "section": "COMBINED STATEMENTS OF INCOME (LOSS)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 35793,
+   "unit": "USD thousands; derived as pre-tax loss (-272) + interest expense 11,948 + deferred-financing amortization 699 + D&A 23,418 (no operating income line reported)",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "| Depreciation and amortization | 23,418 | 21,103 | 16,618 |\n| Interest expense | 11,948 | 11,502 | 10,505 |",
+   "section": "COMBINED STATEMENTS OF INCOME (LOSS)",
+   "confidence": "low"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 359000,
+   "unit": "USD thousands",
+   "period": "Pro forma as of 2014-03-31",
+   "status": "ok",
+   "quote": "| Total debt | 257,488 | 359,000 |",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 84109,
+   "unit": "USD thousands",
+   "period": "Pro forma as of 2014-03-31",
+   "status": "ok",
+   "quote": "| Cash and cash equivalents | $927 | $84,109 (1) |",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 209.6,
+   "unit": "USD millions; debt-funded transfer to Ensign to repay 64.7 (term loan) + 78.7 (revolver) + 66.2 (mortgage notes)",
+   "period": "At separation (anticipated)",
+   "status": "ok",
+   "quote": "will be transferred to Ensign to repay $64.7 million of outstanding borrowings under the term loan portion of Ensign’s existing senior secured credit facility",
+   "section": "CAPITALIZATION",
+   "confidence": "low"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 22431318,
+   "unit": "shares",
+   "period": "At distribution (based on Ensign shares as of 2014-05-06)",
+   "status": "ok",
+   "quote": "it is expected that we will have 22,431,318 shares of common stock issued and outstanding upon completion of the Spin-Off",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "After the Spin-Off",
+   "status": "ok",
+   "quote": "After the Spin-Off, Ensign will own none of our common stock.",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -395,
+   "unit": "USD thousands",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "| Net (loss) income | $(395) | $110 | $(5,341) |",
+   "section": "COMBINED STATEMENTS OF INCOME (LOSS)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 26632,
+   "unit": "USD thousands",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "| Net cash provided by operating activities | 26,632 | 24,136 | 14,012 |",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 430466,
+   "unit": "USD thousands",
+   "period": "2013-12-31",
+   "status": "ok",
+   "quote": "| Total assets | $430,466 | $398,978 |",
+   "section": "COMBINED BALANCE SHEETS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 19931,
+   "unit": "USD thousands; purchases of equipment, furniture and fixtures (excludes 35,656 acquisition of real estate businesses)",
+   "period": "FY2013",
+   "status": "ok",
+   "quote": "| Purchases of equipment, furniture, and fixtures | (19,931) | (19,757) | (34,460) |",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 23.6,
+   "unit": "%",
+   "period": "FY2011-FY2013 CAGR: (48,796/31,941)^(1/2)-1",
+   "status": "ok",
+   "quote": "| Total revenues | 48,796 | 42,063 | 31,941 |",
+   "section": "COMBINED STATEMENTS OF INCOME (LOSS)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "he served as Executive Vice President and Secretary of Ensign, where he was instrumental in assembling the real estate portfolio that will be transferred",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 6.4,
+   "unit": "%",
+   "period": "Expected immediately after Spin-Off",
+   "status": "ok",
+   "quote": "| All directors, nominees and executive officers as a group (7 persons) | 1,429,192 | 6.4% |",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "classified board",
+   "period": "",
+   "status": "ok",
+   "quote": "will be divided into three classes that are, as nearly as possible, of equal size",
+   "section": "MANAGEMENT",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "each outstanding share of our common stock entitles the holder to one vote on all matters submitted to a vote of the stockholders",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "CareTrust intends to expand into new geographic areas, acquire properties in different asset classes, diversify its tenant base and reduce its financing costs.",
+   "section": "THE SPIN-OFF (Reasons for the Spin-Off)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "CareTrust and Ensign will enter into multiple long-term leases (each, a “Master Lease” and, collectively, the “Master Leases”)",
+   "section": "SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the receipt of both a ruling from the Internal Revenue Service (“IRS”) that the separation, as disclosed, will not result in the recognition",
+   "section": "FINANCIAL_STATEMENTS (Note 1. Overview)",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "There is an operating story: the real estate business is freed from the operator's cluster model, and the filing says it can diversify tenants and asset classes and cut financing costs. But the parent extracts about $220.8M of note proceeds to repay its debt and fund up to eight quarterly dividends, and the amount was not set by any valuation. The spinco inherits roughly $359M of debt. It also stays tied to the parent through master leases and a parent guarantee, and it keeps compliance obligations under the parent's Corporate Integrity Agreement. The motive looks closer to a cash extraction and risk separation for the parent than to a free-standing competitor being set up. The real estate and healthcare separation rationale does stop this from scoring 1."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Leadership is mostly insiders. The CEO has 14 years at PARENT and the operations VP was PARENT's Chief Human Capital Officer. The CFO has outside REIT experience. Equity grants and compensation are undetermined, so there are no founders' grants, no spinco-specific return metrics, and no ownership figures to check. Overlapping positions add conflicts: the CEO and a director hold PARENT stock, and a director is PARENT's CEO. Nothing shows cash-heavy pay or generous severance terms either. That leaves a middling score on thin evidence."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "Nearly all revenue comes from one related tenant, which is the parent, and PARENT is also the guarantor. Healthcare reimbursement exposure is high, with 71-72% of PARENT revenue from governmental payors. The three independent living facilities it will operate itself show falling occupancy (83% to 72%). Positives are a 1.85 lease coverage ratio, long triple-net leases with CPI escalators, rent of about $56M against operating cash flow of about $26M, and geographic spread across ten states. Against those, leverage is heavy, with about $22.6M of interest on $56M of rent, reported net income is near zero, and skilled nursing occupancy is 75%. Concentration on a single tenant is the dominant weakness."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 0.114348,
+   "excess_vs_spy_pp": -4.480738,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 49.336952,
+   "excess_vs_spy_pp": 40.653056,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 88.483881,
+   "excess_vs_spy_pp": 76.576321,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 101.990855,
+   "excess_vs_spy_pp": 88.182351,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2014-05-29",
+   "anchor_basis": "day0",
+   "window_end": "2017-05-29",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 6,
+  "coverage": 0.842105,
+  "n_positive": 8,
+  "n_moderate": 2,
+  "n_severe": 1,
+  "triggered": [
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "D9 >= 0.20 AND D2 >= 4",
+    "evidence_grade": "A- / C",
+    "values": {
+     "D9": 0.314142,
+     "D2": 7.680021
+    },
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 209.6,
+      "unit": "USD millions; debt-funded transfer to Ensign to repay 64.7 (term loan) + 78.7 (revolver) + 66.2 (mortgage notes)",
+      "period": "At separation (anticipated)",
+      "status": "ok",
+      "quote": "will be transferred to Ensign to repay $64.7 million of outstanding borrowings under the term loan portion of Ensign’s existing senior secured credit facility",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 359000,
+      "unit": "USD thousands",
+      "period": "Pro forma as of 2014-03-31",
+      "status": "ok",
+      "quote": "| Total debt | 257,488 | 359,000 |",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 84109,
+      "unit": "USD thousands",
+      "period": "Pro forma as of 2014-03-31",
+      "status": "ok",
+      "quote": "| Cash and cash equivalents | $927 | $84,109 (1) |",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 35793,
+      "unit": "USD thousands; derived as pre-tax loss (-272) + interest expense 11,948 + deferred-financing amortization 699 + D&A 23,418 (no operating income line reported)",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Depreciation and amortization | 23,418 | 21,103 | 16,618 |\n| Interest expense | 11,948 | 11,502 | 10,505 |",
+      "section": "COMBINED STATEMENTS OF INCOME (LOSS)"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "CareTrust and Ensign will enter into multiple long-term leases (each, a “Master Lease” and, collectively, the “Master Leases”)",
+      "section": "SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "SPINCO will transfer to PARENT approximately $220.8 million of proceeds from the issuance of the notes in order for PARENT to repay certain indebtedness / It was not determined based on any appraisal or valuation of the SPINCO Properties.",
+      "section": "anonymised copy of the filing",
+      "rationale": "There is an operating story: the real estate business is freed from the operator's cluster model, and the filing says it can diversify tenants and asset classes and cut financing costs. But the parent extracts about $220.8M of note proceeds to repay its debt and fund up to eight quarterly dividends, and the amount was not set by any valuation. The spinco inherits roughly $359M of debt. It also stays tied to the parent through master leases and a parent guarantee, and it keeps compliance obligations under the parent's Corporate Integrity Agreement. The motive looks closer to a cash extraction and risk separation for the parent than to a free-standing competitor being set up. The real estate and healthcare separation rationale does stop this from scoring 1."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "6798",
+     "parent": "8051"
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "he served as Executive Vice President and Secretary of Ensign, where he was instrumental in assembling the real estate portfolio that will be transferred",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 6.4,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 6.4,
+      "unit": "%",
+      "period": "Expected immediately after Spin-Off",
+      "status": "ok",
+      "quote": "| All directors, nominees and executive officers as a group (7 persons) | 1,429,192 | 6.4% |",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "CareTrust intends to expand into new geographic areas, acquire properties in different asset classes, diversify its tenant base and reduce its financing costs.",
+      "section": "THE SPIN-OFF (Reasons for the Spin-Off)"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "classified board",
+      "period": "",
+      "status": "ok",
+      "quote": "will be divided into three classes that are, as nearly as possible, of equal size",
+      "section": "MANAGEMENT"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "each outstanding share of our common stock entitles the holder to one vote on all matters submitted to a vote of the stockholders",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 26632000.0,
+     "capex": 19931000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 26632,
+      "unit": "USD thousands",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Net cash provided by operating activities | 26,632 | 24,136 | 14,012 |",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 19931,
+      "unit": "USD thousands; purchases of equipment, furniture and fixtures (excludes 35,656 acquisition of real estate businesses)",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Purchases of equipment, furniture, and fixtures | (19,931) | (19,757) | (34,460) |",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.062785
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -395,
+      "unit": "USD thousands",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Net (loss) income | $(395) | $110 | $(5,341) |",
+      "section": "COMBINED STATEMENTS OF INCOME (LOSS)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 26632,
+      "unit": "USD thousands",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Net cash provided by operating activities | 26,632 | 24,136 | 14,012 |",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 430466,
+      "unit": "USD thousands",
+      "period": "2013-12-31",
+      "status": "ok",
+      "quote": "| Total assets | $430,466 | $398,978 |",
+      "section": "COMBINED BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.053945
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 48796,
+      "unit": "USD thousands",
+      "period": "FY2013",
+      "status": "ok",
+      "quote": "| Total revenues | 48,796 | 42,063 | 31,941 |",
+      "section": "COMBINED STATEMENTS OF INCOME (LOSS)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 6,
+  "coverage": 0.842105,
+  "n_positive": 8,
+  "n_moderate": 2,
+  "n_severe": 1,
+  "triggered": [
+   "S2",
+   "M4",
+   "M7",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1590717",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "in",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-18",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Going concern / material weakness",
+    "why": [
+     "Going concern or material weakness: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (94% of it)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (12% of it)"
+    ]
+   }
+  ]
+ }
+}

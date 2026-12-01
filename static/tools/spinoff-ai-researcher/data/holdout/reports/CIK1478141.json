@@ -1,0 +1,1085 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1478141",
+  "ticker": null,
+  "name": "Purpose Financial Holdings",
+  "legal_name": "Purpose Financial Holdings, Inc.",
+  "registrant_name": "Purpose Financial Holdings, Inc.",
+  "parent": "CompuCredit Holdings",
+  "parent_ticker": null,
+  "sector": null,
+  "sic": "6153",
+  "cik": "1478141",
+  "filing_date": "2010-11-30",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": null,
+  "first_trading_day_note": "No confirmed first trading day: the three-year failure window starts on the information statement's filing date."
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "ELEVATED",
+  "label": "Elevated risk: warning flags found",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [
+   "Regulatory or legal rationale"
+  ],
+  "not_decided": [
+   "High accruals"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "High accruals: Accruals: not available (operating cash flow not disclosed)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 2,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (55% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -1.287054,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": -44200000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 29.02,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -1.287054,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "regulatory or legal",
+       "own capital structure",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The principal reason for the spin-off is to alleviate concerns that the micro-loan businesses are impairing the ability of CompuCredit",
+      "section": "THE SPIN-OFF (Reasons for the Spin-Off)"
+     }
+    ]
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (could not be computed from the verified facts)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 61.4,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed; capital expenditure not disclosed)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "size_label": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "market_value_day0_musd": null,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": -1,
+  "coverage": 0.578947,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 3,
+  "n_positive": 2,
+  "missing_inputs": [
+   "D9",
+   "D5",
+   "D3",
+   "F10",
+   "F11",
+   "F19_cfo",
+   "F20_capex",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "These agreements will include a separation and distribution agreement, a transition services agreement, a services agreement",
+      "section": "Financial statements (Note 7, Related Party Transactions)"
+     }
+    ]
+   },
+   {
+    "id": "M5",
+    "kind": "moderate",
+    "label": "Regulatory or legal rationale",
+    "rule": "F17 includes regulatory_or_legal",
+    "evidence_grade": "A (announcement returns)",
+    "values": {
+     "F17_regulatory": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "regulatory or legal",
+       "own capital structure",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The principal reason for the spin-off is to alleviate concerns that the micro-loan businesses are impairing the ability of CompuCredit",
+      "section": "THE SPIN-OFF (Reasons for the Spin-Off)"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "The principal reason for the spin-off is to alleviate concerns that the micro-loan businesses are impairing the ability of PARENT to / we will not assume any current or long term debt",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated principal reason is to remove a stigmatized, heavily scrutinized business from PARENT so PARENT can regain banking and capital-markets access. That is mainly the parent shedding a regulatory problem, not a case for how independence helps the spinco. The filing also says the synergies PARENT sought were never achieved. In the spinco's favor, it takes no debt, receives about $20M of seasonal working capital, and pays no cash to PARENT. The noteholder fraudulent-transfer suit is a further sign of a parent-driven separation. The generic benefits (capital allocation, management incentives) are not backed by specifics."
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 61.4,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 61.4,
+      "unit": "%",
+      "period": "Expected immediately after the spin-off (ownership as of 2010-10-31)",
+      "status": "ok",
+      "quote": "Directors and executive officers as a group (5 persons) | 21,955,217 | 61.4%",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 0.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 0,
+      "unit": "none identified in the visible text (classified board, poison pill, supermajority, no written consent, dual-class); anti-takeover section is truncated",
+      "period": "",
+      "status": "ok",
+      "quote": "Directors are elected by a plurality of the votes cast at the annual meeting of the shareholders",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of our common stock are entitled to one vote per share",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 138350,
+   "unit": "USD thousands",
+   "period": "FY2009",
+   "status": "ok",
+   "quote": "Fees and interest charged to customers | $138,350 | $107,231",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 34342,
+   "unit": "USD thousands; operating income + depreciation (income statement; annual cash flow statement not in text)",
+   "period": "FY2009",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 0,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2010-09-30",
+   "status": "ok",
+   "quote": "Notes payable | $— | $—",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 44.2,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2010-09-30",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $24.2 | $44.2 | (a)",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 35733923,
+   "unit": "shares",
+   "period": "Upon completion of the spin-off",
+   "status": "ok",
+   "quote": "we expect that we will have approximately 35,733,923 shares of common stock outstanding and no shares of preferred stock outstanding",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "After the spin-off, CompuCredit will not have any ownership interest in our common stock.",
+   "section": "OUR RELATIONSHIP WITH COMPUCREDIT AFTER THE SPIN-OFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -3842,
+   "unit": "USD thousands",
+   "period": "FY2009",
+   "status": "ok",
+   "quote": "Net (loss) income | (3,842) | 5,956",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Total assets",
+   "value": 133100,
+   "unit": "USD thousands",
+   "period": "As of 2009-12-31",
+   "status": "ok",
+   "quote": "Total assets | $133,100 | $138,742",
+   "section": "FINANCIAL_STATEMENTS (Combined Balance Sheets)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 29.02,
+   "unit": "%",
+   "period": "FY2008-FY2009 (only two fiscal years shown; 138,350 / 107,231 - 1)",
+   "status": "ok",
+   "quote": "Fees and interest charged to customers | $138,350 | $107,231",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 61.4,
+   "unit": "%",
+   "period": "Expected immediately after the spin-off (ownership as of 2010-10-31)",
+   "status": "ok",
+   "quote": "Directors and executive officers as a group (5 persons) | 21,955,217 | 61.4%",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 0,
+   "unit": "none identified in the visible text (classified board, poison pill, supermajority, no written consent, dual-class); anti-takeover section is truncated",
+   "period": "",
+   "status": "ok",
+   "quote": "Directors are elected by a plurality of the votes cast at the annual meeting of the shareholders",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Holders of our common stock are entitled to one vote per share",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "regulatory or legal",
+    "own capital structure",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The principal reason for the spin-off is to alleviate concerns that the micro-loan businesses are impairing the ability of CompuCredit",
+   "section": "THE SPIN-OFF (Reasons for the Spin-Off)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "These agreements will include a separation and distribution agreement, a transition services agreement, a services agreement",
+   "section": "FINANCIAL_STATEMENTS (Note 7, Related Party Transactions)",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "heightened scrutiny from federal and state regulators, as well as community activists",
+   "section": "THE SPIN-OFF",
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "present fairly, in all material respects, the financial position of Purpose Financial Holdings, Inc. at December 31, 2009 and 2008",
+   "section": "REPORT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "CompuCredit received a ruling from the IRS that the spin-off of our common stock to CompuCredit’s shareholders will qualify as a tax-free transaction",
+   "section": "THE SPIN-OFF",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated principal reason is to remove a stigmatized, heavily scrutinized business from PARENT so PARENT can regain banking and capital-markets access. That is mainly the parent shedding a regulatory problem, not a case for how independence helps the spinco. The filing also says the synergies PARENT sought were never achieved. In the spinco's favor, it takes no debt, receives about $20M of seasonal working capital, and pays no cash to PARENT. The noteholder fraudulent-transfer suit is a further sign of a parent-driven separation. The generic benefits (capital allocation, management incentives) are not backed by specifics."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "Only one executive, a CFO shared 50/50 with PARENT, has been named. The other executives are still to be selected from PARENT employees. Pay is salary-heavy, with no founders' grants. Employee equity is under 1% of spinco shares, and the CFO's package includes 12 months of salary plus a bonus, full equity vesting and 24 months of benefits on termination without cause. Four directors overlap with PARENT, and insiders own far more PARENT stock than spinco stock, which creates conflicts. The FY0 plan is a generic equity plan with no spinco-specific return metrics."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The business is profitable and cash generative with no material debt, and the UK internet unit (MEM) is growing fast, with 9-month revenue up from $98M to $120M overall. Against that, the US retail segment is shrinking: many states have been exited, stores closed, and goodwill impaired. Loan-loss provisions and advertising costs are rising as a share of revenue. Regulatory risk is existential, since a 36% APR cap would end US operations, and 45.9% of revenue is US. Dependence on PARENT is limited to transition services and shared services. This is a mid-quality business with heavy regulatory risk."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "missing",
+  "label_status_24m": "missing",
+  "exit_type": null,
+  "price_basis": "none",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2010-11-30",
+   "anchor_basis": "statement_filed",
+   "window_end": "2013-11-30",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": -1,
+  "coverage": 0.578947,
+  "n_positive": 2,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "These agreements will include a separation and distribution agreement, a transition services agreement, a services agreement",
+      "section": "Financial statements (Note 7, Related Party Transactions)"
+     }
+    ]
+   },
+   {
+    "id": "M5",
+    "kind": "moderate",
+    "label": "Regulatory or legal rationale",
+    "rule": "F17 includes regulatory_or_legal",
+    "evidence_grade": "A (announcement returns)",
+    "values": {
+     "F17_regulatory": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "regulatory or legal",
+       "own capital structure",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The principal reason for the spin-off is to alleviate concerns that the micro-loan businesses are impairing the ability of CompuCredit",
+      "section": "THE SPIN-OFF (Reasons for the Spin-Off)"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "The principal reason for the spin-off is to alleviate concerns that the micro-loan businesses are impairing the ability of PARENT to / we will not assume any current or long term debt",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated principal reason is to remove a stigmatized, heavily scrutinized business from PARENT so PARENT can regain banking and capital-markets access. That is mainly the parent shedding a regulatory problem, not a case for how independence helps the spinco. The filing also says the synergies PARENT sought were never achieved. In the spinco's favor, it takes no debt, receives about $20M of seasonal working capital, and pays no cash to PARENT. The noteholder fraudulent-transfer suit is a further sign of a parent-driven separation. The generic benefits (capital allocation, management incentives) are not backed by specifics."
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 61.4,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 61.4,
+      "unit": "%",
+      "period": "Expected immediately after the spin-off (ownership as of 2010-10-31)",
+      "status": "ok",
+      "quote": "Directors and executive officers as a group (5 persons) | 21,955,217 | 61.4%",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 0.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 0,
+      "unit": "none identified in the visible text (classified board, poison pill, supermajority, no written consent, dual-class); anti-takeover section is truncated",
+      "period": "",
+      "status": "ok",
+      "quote": "Directors are elected by a plurality of the votes cast at the annual meeting of the shareholders",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of our common stock are entitled to one vote per share",
+      "section": "DESCRIPTION OF OUR CAPITAL STOCK"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": -1,
+  "coverage": 0.578947,
+  "n_positive": 2,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M5",
+   "M7",
+   "P3",
+   "P5"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1478141",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "unknown",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-17",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model does not remember this spinoff",
+  "undecided": [
+   {
+    "label": "High accruals",
+    "why": [
+     "Accruals: not available (operating cash flow not disclosed)"
+    ]
+   }
+  ]
+ }
+}

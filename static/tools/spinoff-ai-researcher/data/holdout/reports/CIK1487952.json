@@ -1,0 +1,1194 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1487952",
+  "ticker": "VPG",
+  "name": "Vishay Precision Group",
+  "legal_name": "Vishay Precision Group, Inc.",
+  "registrant_name": "Vishay Precision Group, Inc.",
+  "parent": "Vishay Intertechnology",
+  "parent_ticker": "VSH",
+  "sector": null,
+  "sic": "3670",
+  "cik": "1487952",
+  "filing_date": "2010-06-22",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2010-06-23",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NONE_FOUND",
+  "label": "No red flags found (every check decided)",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [],
+  "pending_price": [],
+  "why_not_decided": [],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (51% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -3.11734,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": -58500000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -15.2,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -3.11734,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.131162,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 27055000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.131162,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.084,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "below $300m at the first close: outside the universe the portfolios hold; shown for completeness",
+  "size_label": "below $300m at the first close: outside the universe the portfolios hold; shown for completeness",
+  "market_value_day0_musd": 154.0,
+  "ev_to_ebitda_day0": 40.143451,
+  "revenue_relative_to_parent": 0.084,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 3,
+  "coverage": 0.842105,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 5,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "dual-class",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of Class B common stock will be entitled to 10 votes for each share held.",
+      "section": "Description of capital stock :: DESCRIPTION OF OUR CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of Class B common stock will be entitled to 10 votes for each share held.",
+      "section": "Description of capital stock :: DESCRIPTION OF OUR CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the lease agreements, the transition services agreements, the secondment agreement, the patent license agreement, and the supply agreements",
+      "section": "Related party :: CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "as well as heading the Measurements Group and Foil Divisions",
+      "section": "MANAGEMENT :: MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Sharpening the management focus of each of our company and Vishay Intertechnology.",
+      "section": "The spinoff :: THE SPIN-OFF (Reasons for the Spin-off)"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 29236000.0,
+     "capex": 2181000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 29236,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 29,236 | 22,461 | 32,065",
+      "section": "Financial statements (Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 2181,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Capital expenditures | (2,181) | (7,391) | (8,329)",
+      "section": "Financial statements (Statements of Cash Flows)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.131162
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 1721,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Net earnings (loss) | 1,721 | (74,115) | 27,803",
+      "section": "Financial statements (Statements of Operations)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 29236,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 29,236 | 22,461 | 32,065",
+      "section": "Financial statements (Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 209779,
+      "unit": "USD thousands",
+      "period": "2009-12-31",
+      "status": "ok",
+      "quote": "Total assets | $209,779 | $254,863",
+      "section": "Financial statements (Balance Sheets)"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.084
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 171991,
+      "unit": "USD thousands",
+      "period": "FY2009 (year ended 2009-12-31)",
+      "status": "ok",
+      "quote": "Net revenues | $171,991 | $241,700 | $239,036",
+      "section": "Financial statements (Combined and Consolidated Statements of Operations)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": 8.4,
+      "unit": "% of parent",
+      "period": "not clear from the fragment (\"for the same\" period)",
+      "status": "ok",
+      "quote": "were only about 8.4% of the revenues of Vishay Intertechnology for the same",
+      "section": "risk factors (keyword-selected paragraph)"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 171991,
+   "unit": "USD thousands",
+   "period": "FY2009 (year ended 2009-12-31)",
+   "status": "ok",
+   "quote": "Net revenues | $171,991 | $241,700 | $239,036",
+   "section": "FINANCIAL_STATEMENTS (Combined and Consolidated Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 8.4,
+   "unit": "% of parent",
+   "period": "not clear from the fragment (\"for the same\" period)",
+   "status": "ok",
+   "quote": "were only about 8.4% of the revenues of Vishay Intertechnology for the same",
+   "section": "risk_factors (keyword-selected paragraph)",
+   "confidence": "low"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 18766,
+   "unit": "USD thousands; operating income + D&A",
+   "period": "FY2009",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 14621,
+   "unit": "USD thousands",
+   "period": "pro forma as of 2010-04-03",
+   "status": "ok",
+   "quote": "Total third-party debt | 1,621 | 14,621",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 73121,
+   "unit": "USD thousands",
+   "period": "pro forma as of 2010-04-03",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $73,121 | $80,421 | $73,287",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA :: SUMMARY FINANCIAL AND OTHER DATA",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 13.3,
+   "unit": "shares (millions); common and Class B combined",
+   "period": "at distribution date",
+   "status": "ok",
+   "quote": "The number of shares used to compute basic earnings per share is 13.3 million",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA :: SUMMARY FINANCIAL AND OTHER DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "Following the spin-off, Vishay Intertechnology will cease to own any equity interest in our company",
+   "section": "THE_SPINOFF :: THE SPIN-OFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 1721,
+   "unit": "USD thousands",
+   "period": "FY2009",
+   "status": "ok",
+   "quote": "Net earnings (loss) | 1,721 | (74,115) | 27,803",
+   "section": "FINANCIAL_STATEMENTS (Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 29236,
+   "unit": "USD thousands",
+   "period": "FY2009",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 29,236 | 22,461 | 32,065",
+   "section": "FINANCIAL_STATEMENTS (Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 209779,
+   "unit": "USD thousands",
+   "period": "2009-12-31",
+   "status": "ok",
+   "quote": "Total assets | $209,779 | $254,863",
+   "section": "FINANCIAL_STATEMENTS (Balance Sheets)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 2181,
+   "unit": "USD thousands",
+   "period": "FY2009",
+   "status": "ok",
+   "quote": "Capital expenditures | (2,181) | (7,391) | (8,329)",
+   "section": "FINANCIAL_STATEMENTS (Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -15.2,
+   "unit": "% CAGR",
+   "period": "FY2007 to FY2009",
+   "status": "ok",
+   "quote": "Net revenues | $171,991 | $241,700 | $239,036",
+   "section": "FINANCIAL_STATEMENTS (Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "as well as heading the Measurements Group and Foil Divisions",
+   "section": "MANAGEMENT :: MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "anticipated, following the spin-off",
+   "status": "ok",
+   "quote": "c/o Vishay Precision Group, Inc. | 8,859 | * | 106 | * | *",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "dual-class",
+   "period": "",
+   "status": "ok",
+   "quote": "Holders of Class B common stock will be entitled to 10 votes for each share held.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Holders of Class B common stock will be entitled to 10 votes for each share held.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Sharpening the management focus of each of our company and Vishay Intertechnology.",
+   "section": "THE_SPINOFF :: THE SPIN-OFF (Reasons for the Spin-off)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the lease agreements, the transition services agreements, the secondment agreement, the patent license agreement, and the supply agreements",
+   "section": "RELATED_PARTY :: CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "In March 2009, management suggested to the Vishay Intertechnology board that the company consider a separation of the measurements business",
+   "section": "THE_SPINOFF :: THE SPIN-OFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "not stated",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The spin-off is expected to take the form of a tax-free stock dividend",
+   "section": "FINANCIAL_STATEMENTS (Note 1 – Basis of Presentation)",
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The rationale is specific, not generic. Spinco's systems projects pay back in 18-24 months versus about 12 months at the parent, and some of its projects were deferred during the recession. The filing also cites a vertical versus horizontal strategy, compensation tied solely to spinco results, and equity as acquisition currency. The business is not a dumping ground, and the filing says alternatives such as a sale were considered. Spinco does assume about $13 million of the parent's exchangeable notes. It also takes the assets 'as is' under a net-cash true-up, and it must indemnify the parent for taxes without a cap. That keeps this at 4, not 5."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Insiders lead. The CEO and CFO come from the measurements business, and bonus metrics at the parent were divisional (adjusted operating margin and inventory turnover). Spinco compensation is intended to be tied to spinco results alone. Against that, the visible terms are mostly legacy parent contracts: an evergreen employment agreement with three years of severance, a $1.5M lump sum, and phantom units in the parent's stock. No spinco-specific founders' grant, ownership level, or ROIC/FCF-type metric appears in the provided text. That puts it at an ordinary 3, not higher."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "This is a mid-quality industrial business. It has a proprietary foil technology, a diversified customer base, and operating cash flow that stayed positive through the recession. Revenue fell from $241.7M to $172.0M, and FY-2 had a large goodwill impairment. Gross margin runs about 32% overall: foil products near 40-50%, load cells and systems only about 20-25%. Competition is fragmented, and Chinese rivals are cited. Dependence on the parent is moderate: an IT transition services agreement, trademark sharing, and foil resistors sold through the parent's channels. Overall it is average, with a cyclical recovery under way."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -75.769987,
+   "excess_vs_spy_pp": -80.161815,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -70.56029,
+   "excess_vs_spy_pp": -86.576262,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -69.020315,
+   "excess_vs_spy_pp": -89.181044,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -76.376147,
+   "excess_vs_spy_pp": -102.685277,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2010-06-23",
+   "anchor_basis": "day0",
+   "window_end": "2013-06-23",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "unclassified",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": true,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.842105,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "dual-class",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of Class B common stock will be entitled to 10 votes for each share held.",
+      "section": "Description of capital stock :: DESCRIPTION OF OUR CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of Class B common stock will be entitled to 10 votes for each share held.",
+      "section": "Description of capital stock :: DESCRIPTION OF OUR CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the lease agreements, the transition services agreements, the secondment agreement, the patent license agreement, and the supply agreements",
+      "section": "Related party :: CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "as well as heading the Measurements Group and Foil Divisions",
+      "section": "MANAGEMENT :: MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Sharpening the management focus of each of our company and Vishay Intertechnology.",
+      "section": "The spinoff :: THE SPIN-OFF (Reasons for the Spin-off)"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 29236000.0,
+     "capex": 2181000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 29236,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 29,236 | 22,461 | 32,065",
+      "section": "Financial statements (Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 2181,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Capital expenditures | (2,181) | (7,391) | (8,329)",
+      "section": "Financial statements (Statements of Cash Flows)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.131162
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 1721,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Net earnings (loss) | 1,721 | (74,115) | 27,803",
+      "section": "Financial statements (Statements of Operations)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 29236,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 29,236 | 22,461 | 32,065",
+      "section": "Financial statements (Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 209779,
+      "unit": "USD thousands",
+      "period": "2009-12-31",
+      "status": "ok",
+      "quote": "Total assets | $209,779 | $254,863",
+      "section": "Financial statements (Balance Sheets)"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.084
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 171991,
+      "unit": "USD thousands",
+      "period": "FY2009 (year ended 2009-12-31)",
+      "status": "ok",
+      "quote": "Net revenues | $171,991 | $241,700 | $239,036",
+      "section": "Financial statements (Combined and Consolidated Statements of Operations)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": 8.4,
+      "unit": "% of parent",
+      "period": "not clear from the fragment (\"for the same\" period)",
+      "status": "ok",
+      "quote": "were only about 8.4% of the revenues of Vishay Intertechnology for the same",
+      "section": "risk factors (keyword-selected paragraph)"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.842105,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M4",
+   "P2",
+   "P4",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1487952",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "below",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-17",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": []
+ }
+}

@@ -1,0 +1,1233 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1587523",
+  "ticker": "KN",
+  "name": "Knowles",
+  "legal_name": "Knowles Corp",
+  "registrant_name": "Knowles Corp",
+  "parent": "Dover",
+  "parent_ticker": "DOV",
+  "sector": null,
+  "sic": "3651",
+  "cik": "1587523",
+  "filing_date": "2014-02-06",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2014-02-14",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (40% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 5,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.0,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 1.260269,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 315400000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 23.7,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 1.260269,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.054027,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (40% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 43909000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.054027,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.128066,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "size_label": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "market_value_day0_musd": 2439.6,
+  "ev_to_ebitda_day0": 9744311.2689,
+  "revenue_relative_to_parent": 0.128066,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "FOCUS",
+  "tier_label": "Focus",
+  "net_score": 6,
+  "coverage": 0.842105,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 7,
+  "missing_inputs": [
+   "F25",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Some of these services will continue to be provided to Knowles on a temporary basis following the distribution.",
+      "section": "NOTES TO COMBINED FINANCIAL STATEMENTS (3. Related Party Transactions)"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "3651",
+     "parent": "3530"
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Niew also currently serves as a Vice President of Dover Corporation and as President and Chief Executive Officer of Dover Communication Technologies",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Enhanced strategic and management focus —The separation will allow each company to more effectively pursue its own distinct operating priorities and strategies",
+      "section": "THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; classified board (visible portion of the section only, rest was truncated)",
+      "period": "",
+      "status": "ok",
+      "quote": "its Board of Directors will be divided into three classes",
+      "section": "DESCRIPTION OF KNOWLES’ CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Each holder of Knowles’ common stock will be entitled to one vote for each share on all matters to be voted upon",
+      "section": "DESCRIPTION OF KNOWLES’ CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 189556000.0,
+     "capex": 145647000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 189556,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 189,556 | 182,926 | 154,645",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 145647,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Additions to property, plant and equipment | (145,647) | (96,314) | (32,920)",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.054027
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 79097,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net earnings | $79,097 | $98,457 | $109,272",
+      "section": "COMBINED STATEMENTS OF EARNINGS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 189556,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 189,556 | 182,926 | 154,645",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2044529,
+      "unit": "USD thousands",
+      "period": "December 31, 2012",
+      "status": "ok",
+      "quote": "Total assets | $2,044,529 | $2,000,713",
+      "section": "COMBINED BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.128066
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 1117992,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Revenue | $1,117,992 | $983,318 | $730,444",
+      "section": "COMBINED STATEMENTS OF EARNINGS"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 1117992,
+   "unit": "USD thousands",
+   "period": "FY2012",
+   "status": "ok",
+   "quote": "Revenue | $1,117,992 | $983,318 | $730,444",
+   "section": "COMBINED STATEMENTS OF EARNINGS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 250264,
+   "unit": "USD thousands; company-reported EBITDA",
+   "period": "FY2012",
+   "status": "ok",
+   "quote": "EBITDA (2) | $200,767 | $178,930 | $250,264 | $230,221 | $191,445 | $127,605 | $133,106",
+   "section": "SELECTED HISTORICAL COMBINED FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 400.0,
+   "unit": "USD millions",
+   "period": "pro forma as of 2013-09-30",
+   "status": "ok",
+   "quote": "Total debt | $542.5 | $400.0",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 84.6,
+   "unit": "USD millions",
+   "period": "pro forma as of 2013-09-30",
+   "status": "ok",
+   "quote": "Cash and cash equivalents: | $88.6 | $84.6",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 400,
+   "unit": "USD millions",
+   "period": "immediately prior to the spin-off",
+   "status": "ok",
+   "quote": "in each case to finance a cash payment of $400 million to Dover immediately prior to the spin-off",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 85000000,
+   "unit": "shares (approximately 85.0 million)",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "Knowles expects that approximately 85.0 million shares of its common stock will be issued and outstanding",
+   "section": "DESCRIPTION OF KNOWLES’ CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "after the distribution",
+   "status": "ok",
+   "quote": "After the distribution, Dover will not directly or indirectly own any shares of Knowles’ common stock.",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 79097,
+   "unit": "USD thousands",
+   "period": "FY2012",
+   "status": "ok",
+   "quote": "Net earnings | $79,097 | $98,457 | $109,272",
+   "section": "COMBINED STATEMENTS OF EARNINGS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 189556,
+   "unit": "USD thousands",
+   "period": "FY2012",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 189,556 | 182,926 | 154,645",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 2044529,
+   "unit": "USD thousands",
+   "period": "December 31, 2012",
+   "status": "ok",
+   "quote": "Total assets | $2,044,529 | $2,000,713",
+   "section": "COMBINED BALANCE SHEETS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 145647,
+   "unit": "USD thousands",
+   "period": "FY2012",
+   "status": "ok",
+   "quote": "Additions to property, plant and equipment | (145,647) | (96,314) | (32,920)",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 23.7,
+   "unit": "% CAGR",
+   "period": "FY2010 to FY2012 (730,444 to 1,117,992, USD thousands)",
+   "status": "ok",
+   "quote": "Revenue | $1,117,992 | $983,318 | $730,444",
+   "section": "COMBINED STATEMENTS OF EARNINGS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Niew also currently serves as a Vice President of Dover Corporation and as President and Chief Executive Officer of Dover Communication Technologies",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "expected upon distribution",
+   "status": "ok",
+   "quote": "Together these individuals are expected to beneficially own less than one percent of Knowles’ common stock as of the distribution date.",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "count; classified board (visible portion of the section only, rest was truncated)",
+   "period": "",
+   "status": "ok",
+   "quote": "its Board of Directors will be divided into three classes",
+   "section": "DESCRIPTION OF KNOWLES’ CAPITAL STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Each holder of Knowles’ common stock will be entitled to one vote for each share on all matters to be voted upon",
+   "section": "DESCRIPTION OF KNOWLES’ CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Enhanced strategic and management focus —The separation will allow each company to more effectively pursue its own distinct operating priorities and strategies",
+   "section": "THE SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Some of these services will continue to be provided to Knowles on a temporary basis following the distribution.",
+   "section": "NOTES TO COMBINED FINANCIAL STATEMENTS (3. Related Party Transactions)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The filing gives no sign of a dumped problem business or a debt-funded parent payout. The unit is growing, legal reserves are insignificant, and it is expected to be investment-grade. The rationale is mostly standard (focus, capital allocation, a separate equity currency), though the point about no longer competing for parent capital is somewhat concrete. A small TSA and several supply and non-compete agreements with PARENT remain, and there is no evidence that PARENT forgoes a payout. This is a generic-to-moderately-specific rationale."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO and named executive officers are divisional or PARENT insiders who have worked together for years. SPINCO plans to drop the cash performance program and use equity tied to its own stock. Post-spin pay is raised (CEO LTI target of $2.5M) and there are special one-time equity awards (CEO $4M). The excerpts do not disclose SPINCO-specific return metrics such as ROIC or FCF per share, executive ownership levels, or the severance and change-in-control terms. This is a standard plan with some insider and founders'-grant positives."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The business is a leader in MEMS microphones and hearing transducers, spends 6.5-7.5% of revenue on R&D, and has grown revenue, partly through the Sound Solutions acquisition. Offsetting this, gross margin fell from 45.8% to 36.4% and operating margin from 19.4% to 12.2%. Net earnings are declining, pricing concessions are recurring, and the business is exposed to consumer-electronics cycles. Apple was 18% of revenue, the top ten customers are 52%, and there are no long-term contracts. Dependence on the parent is low (TSA of about $500K), but it is not a clearly durable-advantage, high-return franchise."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 4.217494,
+   "excess_vs_spy_pp": 1.576454,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 11.746256,
+   "excess_vs_spy_pp": 4.406922,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -37.574069,
+   "excess_vs_spy_pp": -53.982932,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -61.589403,
+   "excess_vs_spy_pp": -70.657382,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2014-02-14",
+   "anchor_basis": "day0",
+   "window_end": "2017-02-14",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "FOCUS",
+  "net_score": 6,
+  "coverage": 0.842105,
+  "n_positive": 7,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Some of these services will continue to be provided to Knowles on a temporary basis following the distribution.",
+      "section": "NOTES TO COMBINED FINANCIAL STATEMENTS (3. Related Party Transactions)"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "3651",
+     "parent": "3530"
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Niew also currently serves as a Vice President of Dover Corporation and as President and Chief Executive Officer of Dover Communication Technologies",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Enhanced strategic and management focus —The separation will allow each company to more effectively pursue its own distinct operating priorities and strategies",
+      "section": "THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; classified board (visible portion of the section only, rest was truncated)",
+      "period": "",
+      "status": "ok",
+      "quote": "its Board of Directors will be divided into three classes",
+      "section": "DESCRIPTION OF KNOWLES’ CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Each holder of Knowles’ common stock will be entitled to one vote for each share on all matters to be voted upon",
+      "section": "DESCRIPTION OF KNOWLES’ CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 189556000.0,
+     "capex": 145647000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 189556,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 189,556 | 182,926 | 154,645",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 145647,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Additions to property, plant and equipment | (145,647) | (96,314) | (32,920)",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.054027
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 79097,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net earnings | $79,097 | $98,457 | $109,272",
+      "section": "COMBINED STATEMENTS OF EARNINGS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 189556,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 189,556 | 182,926 | 154,645",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2044529,
+      "unit": "USD thousands",
+      "period": "December 31, 2012",
+      "status": "ok",
+      "quote": "Total assets | $2,044,529 | $2,000,713",
+      "section": "COMBINED BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.128066
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 1117992,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Revenue | $1,117,992 | $983,318 | $730,444",
+      "section": "COMBINED STATEMENTS OF EARNINGS"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "FOCUS",
+  "net_score": 6,
+  "coverage": 0.842105,
+  "n_positive": 7,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P1",
+   "P2",
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1587523",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "in",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-18",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (40% of it)"
+    ]
+   }
+  ]
+ }
+}

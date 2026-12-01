@@ -1,0 +1,1187 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1472787",
+  "ticker": "FAF",
+  "name": "First American Financial",
+  "legal_name": "First American Financial Corp",
+  "registrant_name": "First American Financial Corp",
+  "parent": "First American Financial",
+  "parent_ticker": "FAF",
+  "sector": null,
+  "sic": "6361",
+  "cik": "1472787",
+  "filing_date": "2010-05-12",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2010-05-28",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Going concern / material weakness",
+   "Debt-dump pattern",
+   "Loss-making, indebted, shrinking",
+   "High leverage",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Going concern / material weakness: Going concern or material weakness: nothing stated, but the part of the filing that would contain it was not in the text read",
+   "Debt-dump pattern: Cash paid to the parent: cash payment stated, but enterprise value cannot be computed (missing: pro forma cash); Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA not disclosed)",
+   "Loss-making, indebted, shrinking: EBITDA at or below zero: not available (EBITDA not disclosed); Net debt: not available (pro forma cash not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (54% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 4,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was not in the text read"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "cash payment stated, but enterprise value cannot be computed (missing: pro forma cash)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed; EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -18.4,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed; EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.017255,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (54% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 4.2,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 3.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (capital expenditure not disclosed)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.017255,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 3.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "size_label": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "market_value_day0_musd": 2022.4,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 2,
+  "coverage": 0.631579,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "D2",
+   "F16",
+   "F11",
+   "F20_capex",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 3.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 3,
+      "unit": "count; present: classified board, supermajority vote (66 2/3%), no action by written consent; absent: poison pill, dual-class",
+      "period": "post-separation charter",
+      "status": "ok",
+      "quote": "Our board of directors is divided into three classes, each serving staggered three-year terms.",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "holders of our common stock will be entitled to one vote per share on all matters on which stockholders generally are entitled to vote.",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "FinCo will effectively assume $200 million of the outstanding liability for indebtedness under First American’s senior secured credit facility. / each of FinCo and InfoCo will agree to assume and be responsible for 50 percent of certain of First American’s contingent and other corporate liabilities",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is mostly generic: focus, investor understanding, and capital allocation without competing internally. It has little concrete evidence. The structure also moves burdens onto the spinco. FinCo draws $200M on a new facility and passes it to the parent to repay parent debt. It takes half of the securities-litigation and other contingent liabilities, and an underfunded pension plan ($83.1M). It also transfers $143M in cash for a joint-venture buyout. Some of this is offset by the $250M stake in InfoCo shares and a right of first refusal on the databases. The overall picture is a parent offloading debt and legacy liabilities while the spinco keeps the cyclical title business."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "is expected to be the chief executive officer of FinCo and currently serves as chief executive officer of First American’s Financial Services Group",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 4.2,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 4.2,
+      "unit": "%",
+      "period": "as of May 10, 2010",
+      "status": "ok",
+      "quote": "All directors, named executive officers and other executive officers as a group (13 persons) | 4,384,405 | 4,384,405 | 4.2%",
+      "section": "SECURITY OWNERSHIP OF FIRST AMERICAN AND FINCO"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "creating independent, focused companies for its financial services group and its information solutions group is the most effective way to manage",
+      "section": "THE SEPARATION"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.017255
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 134277,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Net income (loss) | $134,277 | $(72,482) | $(122,446) | $213,692 | $402,215",
+      "section": "SELECTED HISTORICAL COMBINED FINANCIAL AND OTHER DATA"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 229.7,
+      "unit": "USD millions",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Cash provided by operating activities amounted to $229.7 million and $105.2 million for the years ended December 31, 2009 and 2008",
+      "section": "Liquidity and Capital Resources"
+     },
+     {
+      "fact": "Total assets",
+      "value": 5530281,
+      "unit": "USD thousands",
+      "period": "December 31, 2009",
+      "status": "ok",
+      "quote": "Total assets | $5,530,281 | $5,720,757 | $5,354,531 | $5,658,505 | $5,270,320",
+      "section": "SELECTED HISTORICAL COMBINED FINANCIAL AND OTHER DATA"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 4046834,
+   "unit": "USD thousands",
+   "period": "FY2009",
+   "status": "ok",
+   "quote": "Revenues | $4,046,834 | $4,367,725 | $6,076,132 | $6,685,587 | $6,465,870",
+   "section": "SELECTED HISTORICAL COMBINED FINANCIAL AND OTHER DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 319313,
+   "unit": "USD thousands",
+   "period": "Pro forma at December 31, 2009",
+   "status": "ok",
+   "quote": "Total indebtedness | 259,313 | 319,313",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 200,
+   "unit": "USD millions",
+   "period": "at separation",
+   "status": "ok",
+   "quote": "It is anticipated that FinCo will draw $200 million on such facility immediately following the distribution and transfer that amount to InfoCo",
+   "section": "THE SEPARATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 104000000,
+   "unit": "shares",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "we expect that upon completion of the distribution we will have approximately 104 million shares of common stock issued and outstanding.",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "First American will cease to own any shares of FinCo common stock.",
+   "section": "THE SEPARATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 134277,
+   "unit": "USD thousands",
+   "period": "FY2009",
+   "status": "ok",
+   "quote": "Net income (loss) | $134,277 | $(72,482) | $(122,446) | $213,692 | $402,215",
+   "section": "SELECTED HISTORICAL COMBINED FINANCIAL AND OTHER DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 229.7,
+   "unit": "USD millions",
+   "period": "FY2009",
+   "status": "ok",
+   "quote": "Cash provided by operating activities amounted to $229.7 million and $105.2 million for the years ended December 31, 2009 and 2008",
+   "section": "Liquidity and Capital Resources",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 5530281,
+   "unit": "USD thousands",
+   "period": "December 31, 2009",
+   "status": "ok",
+   "quote": "Total assets | $5,530,281 | $5,720,757 | $5,354,531 | $5,658,505 | $5,270,320",
+   "section": "SELECTED HISTORICAL COMBINED FINANCIAL AND OTHER DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -18.4,
+   "unit": "%",
+   "period": "CAGR FY2007-FY2009 (revenues 6,076,132 to 4,046,834 USD thousands)",
+   "status": "ok",
+   "quote": "Revenues | $4,046,834 | $4,367,725 | $6,076,132",
+   "section": "SELECTED HISTORICAL COMBINED FINANCIAL AND OTHER DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "is expected to be the chief executive officer of FinCo and currently serves as chief executive officer of First American’s Financial Services Group",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 4.2,
+   "unit": "%",
+   "period": "as of May 10, 2010",
+   "status": "ok",
+   "quote": "All directors, named executive officers and other executive officers as a group (13 persons) | 4,384,405 | 4,384,405 | 4.2%",
+   "section": "SECURITY OWNERSHIP OF FIRST AMERICAN AND FINCO",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 3,
+   "unit": "count; present: classified board, supermajority vote (66 2/3%), no action by written consent; absent: poison pill, dual-class",
+   "period": "post-separation charter",
+   "status": "ok",
+   "quote": "Our board of directors is divided into three classes, each serving staggered three-year terms.",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "holders of our common stock will be entitled to one vote per share on all matters on which stockholders generally are entitled to vote.",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "creating independent, focused companies for its financial services group and its information solutions group is the most effective way to manage",
+   "section": "THE SEPARATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The companies also are or will be parties to certain ordinary course commercial agreements.",
+   "section": "RELATIONSHIP WITH INFOCO",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "First American expects to receive a private letter ruling from the Internal Revenue Service substantially to the effect that",
+   "section": "THE SEPARATION",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is mostly generic: focus, investor understanding, and capital allocation without competing internally. It has little concrete evidence. The structure also moves burdens onto the spinco. FinCo draws $200M on a new facility and passes it to the parent to repay parent debt. It takes half of the securities-litigation and other contingent liabilities, and an underfunded pension plan ($83.1M). It also transfers $143M in cash for a joint-venture buyout. Some of this is offset by the $250M stake in InfoCo shares and a right of first refusal on the databases. The overall picture is a parent offloading debt and legacy liabilities while the spinco keeps the cyclical title business."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Management are industry and company insiders, which is a positive. The excerpt gives no founders' grants, no spinco-specific return metrics, and no ownership levels in FinCo. Incentives are described only as being more linked to performance after the spin. The executive chairman holds InfoCo options and RSUs and also serves InfoCo. Substantially all executive officers hold First American shares, and those become InfoCo shares. That creates conflicts and weakens the tie to FinCo specifically. Overall this is a standard picture with a modest conflict."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "FinCo is the number two US title insurer with a strong brand and a conservative balance sheet, with $802.3M of statutory surplus and low leverage. Its earnings are very cyclical. Operating revenue fell from $6.5B to $3.9B, with losses in FY-2 and FY-1 and a thin profit of $122M in FY0. Competition is intense and rates are regulated. Customers are consolidating. Dependence on the parent is moderate (transition services, commercial agreements, shared liabilities). The pension is underfunded and goodwill headroom is thin. This is an average, cyclical franchise with real scale rather than clear pricing power."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 0.301843,
+   "excess_vs_spy_pp": 2.131919,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -0.335627,
+   "excess_vs_spy_pp": -10.058861,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 12.805582,
+   "excess_vs_spy_pp": -11.690695,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 12.636261,
+   "excess_vs_spy_pp": -14.657639,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2010-05-28",
+   "anchor_basis": "day0",
+   "window_end": "2013-05-28",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.631579,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 3.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 3,
+      "unit": "count; present: classified board, supermajority vote (66 2/3%), no action by written consent; absent: poison pill, dual-class",
+      "period": "post-separation charter",
+      "status": "ok",
+      "quote": "Our board of directors is divided into three classes, each serving staggered three-year terms.",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "holders of our common stock will be entitled to one vote per share on all matters on which stockholders generally are entitled to vote.",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "FinCo will effectively assume $200 million of the outstanding liability for indebtedness under First American’s senior secured credit facility. / each of FinCo and InfoCo will agree to assume and be responsible for 50 percent of certain of First American’s contingent and other corporate liabilities",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is mostly generic: focus, investor understanding, and capital allocation without competing internally. It has little concrete evidence. The structure also moves burdens onto the spinco. FinCo draws $200M on a new facility and passes it to the parent to repay parent debt. It takes half of the securities-litigation and other contingent liabilities, and an underfunded pension plan ($83.1M). It also transfers $143M in cash for a joint-venture buyout. Some of this is offset by the $250M stake in InfoCo shares and a right of first refusal on the databases. The overall picture is a parent offloading debt and legacy liabilities while the spinco keeps the cyclical title business."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "is expected to be the chief executive officer of FinCo and currently serves as chief executive officer of First American’s Financial Services Group",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 4.2,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 4.2,
+      "unit": "%",
+      "period": "as of May 10, 2010",
+      "status": "ok",
+      "quote": "All directors, named executive officers and other executive officers as a group (13 persons) | 4,384,405 | 4,384,405 | 4.2%",
+      "section": "SECURITY OWNERSHIP OF FIRST AMERICAN AND FINCO"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "creating independent, focused companies for its financial services group and its information solutions group is the most effective way to manage",
+      "section": "THE SEPARATION"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.017255
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 134277,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Net income (loss) | $134,277 | $(72,482) | $(122,446) | $213,692 | $402,215",
+      "section": "SELECTED HISTORICAL COMBINED FINANCIAL AND OTHER DATA"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 229.7,
+      "unit": "USD millions",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Cash provided by operating activities amounted to $229.7 million and $105.2 million for the years ended December 31, 2009 and 2008",
+      "section": "Liquidity and Capital Resources"
+     },
+     {
+      "fact": "Total assets",
+      "value": 5530281,
+      "unit": "USD thousands",
+      "period": "December 31, 2009",
+      "status": "ok",
+      "quote": "Total assets | $5,530,281 | $5,720,757 | $5,354,531 | $5,658,505 | $5,270,320",
+      "section": "SELECTED HISTORICAL COMBINED FINANCIAL AND OTHER DATA"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.631579,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M7",
+   "P2",
+   "P3",
+   "P4",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1472787",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "in",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-17",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Going concern / material weakness",
+    "why": [
+     "Going concern or material weakness: nothing stated, but the part of the filing that would contain it was not in the text read"
+    ]
+   },
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: cash payment stated, but enterprise value cannot be computed (missing: pro forma cash)",
+     "Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "Loss-making, indebted, shrinking",
+    "why": [
+     "EBITDA at or below zero: not available (EBITDA not disclosed)",
+     "Net debt: not available (pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (54% of it)"
+    ]
+   }
+  ]
+ }
+}

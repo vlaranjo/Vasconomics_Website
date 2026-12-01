@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spinoff Database</title>
+<meta name="description" content="Every spinoff the screen has evaluated, 2010 to today: design sample, earlier holdout and live, each with its report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#db">Skip to the database</a>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="v">Vasconomics</span> <span class="t">Spinoff Research</span></a>
+    <nav class="site" aria-label="Site">
+      <a href="index.html">Research</a>
+      <a href="database.html" aria-current="page">Database</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button">Theme</button>
+  </div>
+</header>
+<main class="wrap" id="db">
+  <div class="page-head">
+    <div class="eyebrow">Database</div>
+    <h1>Every spinoff evaluated</h1>
+    <p>Each name has a report: its red-flag status and score, the filing’s own sentences behind every flag, the checks that could not be decided, and its outcome once the window has closed. The period label says how to read it: <b>design sample</b> names were used to build the rules, <b>earlier holdout</b> names were scored with the rules locked, <b>live</b> names were scored before their outcome existed.</p>
+  </div>
+  <div class="filters" role="search">
+    <div class="row">
+      <label class="sr-only" for="q">Search by name, ticker or parent</label>
+      <input id="q" type="search" placeholder="Search name, ticker or parent (e.g. Lands' End, GEV, Honeywell)" autocomplete="off">
+      <select id="status" aria-label="Red-flag status"><option value="">Any red-flag status</option></select>
+    </div>
+    <div class="row" id="periodChips" aria-label="Period"></div>
+    <div class="row" id="tierChips" aria-label="Tier"></div>
+    <div class="db-count" id="count" aria-live="polite"></div>
+  </div>
+  <div class="table-wrap">
+    <table id="dbTable">
+      <thead><tr>
+        <th class="sortable hide-sm" data-k="ticker" scope="col">Ticker</th>
+        <th class="sortable" data-k="name" scope="col">Spinoff</th>
+        <th class="sortable hide-sm" data-k="period" scope="col">Period</th>
+        <th class="sortable" data-k="date" scope="col">Listed</th>
+        <th class="sortable" data-k="tier" scope="col">Tier</th>
+        <th class="sortable hide-sm" data-k="red_flag_status" scope="col">Red-flag status</th>
+        <th class="sortable num" data-k="excess_12m_vs_spy_pp" scope="col">12m vs SPY</th>
+        <th class="sortable hide-sm" data-k="failure_36m_shown" scope="col">Failed in 36m</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" style="margin-top:10px">Listed = first trading day; “Upcoming” = scored from its Form 10 before listing (the Form 10 filing date is shown); “statement filed” = an earlier-holdout name whose first trading day is not confirmed, dated by its information statement. 12m vs SPY = 12-month return minus SPY's over the same dates, from the first close, in percentage points (blank: not matured, or no price series). Failed in 36m = failure within three years, after each automated finding was checked against the filing (checked after the results were seen), with the automated value beside it where it differs; “open” = the three years have not passed; “unclear” = the filings do not settle it. Design-sample scores describe the spinoffs the rules were built on. Not investment advice. <span id="asof">Data as of –</span></p>
+</main>
+<footer>
+  <div class="wrap"><span>Vasco Laranjo, CFA · <a href="https://vasconomics.com">vasconomics.com</a></span></div>
+</footer>
+<script src="assets/core.js"></script>
+<script src="assets/database.js"></script>
+</body>
+</html>

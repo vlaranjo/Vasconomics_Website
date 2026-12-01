@@ -1,0 +1,1132 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1484478",
+  "ticker": null,
+  "name": "Furiex Pharmaceuticals",
+  "legal_name": "Furiex Pharmaceuticals, Inc.",
+  "registrant_name": "Furiex Pharmaceuticals, Inc.",
+  "parent": "PPD",
+  "parent_ticker": null,
+  "sector": null,
+  "sic": "2834",
+  "cik": "1484478",
+  "filing_date": "2010-05-27",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": null,
+  "first_trading_day_note": "No confirmed first trading day: the three-year failure window starts on the information statement's filing date."
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "ELEVATED",
+  "label": "Elevated risk: warning flags found",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [
+   "High accruals"
+  ],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (66% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 4,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (66% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 3.160956,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": -100000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 235.7,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 3.160956,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": 0.272312,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -8931,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Net income (loss) | $(22,922) | $5,812 | $(8,931)",
+      "section": "Financial statements - Combined Statements of Operations"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -24147,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Net cash provided by (used in) operating activities | (19,467) | 9,046 | (24,147)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 55877,
+      "unit": "USD thousands",
+      "period": "December 31, 2009",
+      "status": "ok",
+      "quote": "Total assets | $61,138 | $55,877",
+      "section": "Financial statements - Combined Balance Sheets"
+     }
+    ]
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (66% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (could not be computed from the verified facts)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (insider ownership not disclosed)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -24659000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": 0.272312,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.004509,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "size_label": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "market_value_day0_musd": null,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.004509,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 1,
+  "coverage": 0.684211,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 3,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F16",
+   "D3",
+   "F12",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M2",
+    "kind": "moderate",
+    "label": "High accruals",
+    "rule": "D5 > 0.10",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": 0.272312
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -8931,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Net income (loss) | $(22,922) | $5,812 | $(8,931)",
+      "section": "Financial statements - Combined Statements of Operations"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -24147,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Net cash provided by (used in) operating activities | (19,467) | 9,046 | (24,147)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 55877,
+      "unit": "USD thousands",
+      "period": "December 31, 2009",
+      "status": "ok",
+      "quote": "Total assets | $61,138 | $55,877",
+      "section": "Financial statements - Combined Balance Sheets"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "PPD will provide Furiex with a variety of administrative services for a period of time following the spin-off.",
+      "section": "Related party - Transition Services Agreement"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "unlock value",
+       "other",
+       "own capital structure",
+       "strategic focus"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Business Focus: allowing each company to focus its efforts on and allocate its resources towards its own business opportunities and challenges.",
+      "section": "SUMMARY - Reasons for the Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "no action by written consent",
+      "period": "",
+      "status": "ok",
+      "quote": "Our amended and restated certificate of incorporation and bylaws expressly eliminate the right of our shareholders to act by written consent.",
+      "section": "Description of capital stock"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of common stock are entitled to one vote for per share for the election of directors and all other matters submitted",
+      "section": "Description of capital stock"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.004509
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 6312,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Total net revenue | 560 | 18,419 | 6,312",
+      "section": "Financial statements - Combined Statements of Operations"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": 1400,
+      "unit": "USD millions",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "For fiscal 2009, PPD earned $1.4 billion or approximately 99.6% of its revenue from continuing operations from services revenues derived",
+      "section": "Selected paragraphs (risk factors)"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 6312,
+   "unit": "USD thousands",
+   "period": "FY2009",
+   "status": "ok",
+   "quote": "Total net revenue | 560 | 18,419 | 6,312",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 1400,
+   "unit": "USD millions",
+   "period": "FY2009",
+   "status": "ok",
+   "quote": "For fiscal 2009, PPD earned $1.4 billion or approximately 99.6% of its revenue from continuing operations from services revenues derived",
+   "section": "KEYWORD-SELECTED PARAGRAPHS (risk_factors)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": -31636,
+   "unit": "USD thousands; operating loss + D&A (income statement D&A of continuing operations, 183; cash-flow D&A of 1,271 includes discontinued operations)",
+   "period": "FY2009",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 0,
+   "unit": "USD thousands",
+   "period": "Pro forma at March 31, 2010",
+   "status": "ok",
+   "quote": "Total capitalization | $43,222 | $142,755",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 100000,
+   "unit": "USD thousands",
+   "period": "Pro forma at March 31, 2010",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $6 | $100,000 | (1)",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not applicable",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 9900000,
+   "unit": "shares",
+   "period": "Immediately following the spin-off",
+   "status": "ok",
+   "quote": "We expect to have approximately 9.9 million shares of our common stock issued and outstanding immediately following the spin-off",
+   "section": "THE_SPINOFF - Results of the Spin-Off",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "After distribution",
+   "status": "ok",
+   "quote": "will distribute to its shareholders all of the outstanding shares of our common stock and will immediately thereafter own none of our common stock",
+   "section": "Security Ownership of Certain Beneficial Owners and Management",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -8931,
+   "unit": "USD thousands",
+   "period": "FY2009",
+   "status": "ok",
+   "quote": "Net income (loss) | $(22,922) | $5,812 | $(8,931)",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": -24147,
+   "unit": "USD thousands",
+   "period": "FY2009",
+   "status": "ok",
+   "quote": "Net cash provided by (used in) operating activities | (19,467) | 9,046 | (24,147)",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 55877,
+   "unit": "USD thousands",
+   "period": "December 31, 2009",
+   "status": "ok",
+   "quote": "Total assets | $61,138 | $55,877",
+   "section": "FINANCIAL_STATEMENTS - Combined Balance Sheets",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 512,
+   "unit": "USD thousands",
+   "period": "FY2009",
+   "status": "ok",
+   "quote": "Purchases of property and equipment | (1,052) | (1,816) | (512)",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 235.7,
+   "unit": "%",
+   "period": "FY2007-FY2009 (CAGR: (6,312/560)^(1/2)-1)",
+   "status": "ok",
+   "quote": "Total net revenue | 560 | 18,419 | 6,312",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "medium"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Dr. Almenoff had over 12 years of pharmaceutical industry experience at GlaxoSmithKline, or GSK, from 1997 to 2010.",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "no action by written consent",
+   "period": "",
+   "status": "ok",
+   "quote": "Our amended and restated certificate of incorporation and bylaws expressly eliminate the right of our shareholders to act by written consent.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Holders of common stock are entitled to one vote for per share for the election of directors and all other matters submitted",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "unlock value",
+    "other",
+    "own capital structure",
+    "strategic focus"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Business Focus: allowing each company to focus its efforts on and allocate its resources towards its own business opportunities and challenges.",
+   "section": "SUMMARY - Reasons for the Spin-Off",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "PPD will provide Furiex with a variety of administrative services for a period of time following the spin-off.",
+   "section": "RELATED_PARTY - Transition Services Agreement",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "PPD has requested and received a private letter ruling from the Internal Revenue Service and has received an independent tax opinion",
+   "section": "SUMMARY - Summary of the Spin-Off",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The parent's main motive is to remove the earnings dilution of a loss-making R&D unit from the profitable CRO business. That is partly dumping a drag, though the filing also gives a real operating rationale: different business models, and the Compound Partnering Business gains access to its own capital. PPD funds $100M in cash, keeps the failed dermatology unit and pays spin costs. No debt is pushed onto the spinco and PPD takes no payout, which weighs against a score of 1 or 2. The offsetting negatives are the three-year preferred-provider commitment to PPD, a transition services agreement, and a rationale that stays generic (market recognition, focus) with few concrete examples. This is a middling score."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Insiders from the PPD discovery unit lead the business, and the founder-chairman will receive a 2% option grant, plus another 1% later, tied to spinco stock. The company reserves 18% of shares for the plan, and the stated aim is equity pay tied to spinco performance. Against that, Eshelman's large personal wealth sits in PPD stock, which the filing flags as a conflict of interest. Pay is a standard discretionary mix of salary, bonus and three-year-vesting options with no spinco-specific return metrics such as ROIC or FCF per share. Change-in-control severance is fairly generous, with a 2x multiple for the CEO, single-trigger-like vesting and benefits continuation, and several executives are new hires from 2010. Overall this is slightly above a standard plan."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "This is a loss-making, early-stage drug development business with lumpy milestone revenue ($18.4M in FY-1 falling to $6.3M in FY0) and a $31.8M operating loss in FY0, including a $10.4M impairment. The planned $70-80M of Janssen-program spending against $100M of cash implies a funding gap. The business depends on partners (Takeda, Janssen) and the FDA has issued complete response letters on alogliptin. Dependence on PPD is substantial: a three-year Master Development Services Agreement, a transition services agreement, and no standalone operating history. There are real assets in the pipeline, including royalties on the first approved drug for premature ejaculation, partnered programs, and a faster-timeline development approach. The advantages are thinly evidenced and the business burns cash, so this scores low."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "missing",
+  "label_status_24m": "missing",
+  "exit_type": null,
+  "price_basis": "none",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2010-05-27",
+   "anchor_basis": "statement_filed",
+   "window_end": "2013-05-27",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 1,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M2",
+    "kind": "moderate",
+    "label": "High accruals",
+    "rule": "D5 > 0.10",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": 0.272312
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -8931,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Net income (loss) | $(22,922) | $5,812 | $(8,931)",
+      "section": "Financial statements - Combined Statements of Operations"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -24147,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Net cash provided by (used in) operating activities | (19,467) | 9,046 | (24,147)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 55877,
+      "unit": "USD thousands",
+      "period": "December 31, 2009",
+      "status": "ok",
+      "quote": "Total assets | $61,138 | $55,877",
+      "section": "Financial statements - Combined Balance Sheets"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "PPD will provide Furiex with a variety of administrative services for a period of time following the spin-off.",
+      "section": "Related party - Transition Services Agreement"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "unlock value",
+       "other",
+       "own capital structure",
+       "strategic focus"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Business Focus: allowing each company to focus its efforts on and allocate its resources towards its own business opportunities and challenges.",
+      "section": "SUMMARY - Reasons for the Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "no action by written consent",
+      "period": "",
+      "status": "ok",
+      "quote": "Our amended and restated certificate of incorporation and bylaws expressly eliminate the right of our shareholders to act by written consent.",
+      "section": "Description of capital stock"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of common stock are entitled to one vote for per share for the election of directors and all other matters submitted",
+      "section": "Description of capital stock"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.004509
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 6312,
+      "unit": "USD thousands",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "Total net revenue | 560 | 18,419 | 6,312",
+      "section": "Financial statements - Combined Statements of Operations"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": 1400,
+      "unit": "USD millions",
+      "period": "FY2009",
+      "status": "ok",
+      "quote": "For fiscal 2009, PPD earned $1.4 billion or approximately 99.6% of its revenue from continuing operations from services revenues derived",
+      "section": "Selected paragraphs (risk factors)"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 1,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M2",
+   "M4",
+   "P4",
+   "P5",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1484478",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "unknown",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-17",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (66% of it)"
+    ]
+   }
+  ]
+ }
+}

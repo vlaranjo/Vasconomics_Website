@@ -1,0 +1,1257 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "SNDK",
+  "name": "Sandisk",
+  "registrant_name": "Sandisk Corp",
+  "parent": "Western Digital",
+  "parent_ticker": "WDC",
+  "sector": "Computer Storage Devices",
+  "sic": 3572,
+  "filing_date": "2025-01-27",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2025-02-24",
+  "name_source": "Sandisk flash memory",
+  "legal_name": "Sandisk flash memory"
+ },
+ "sample_status": "out-of-sample, test year 2025",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2025,
+  "selection_model": "out-of-sample, test year 2025",
+  "day90_model": "out-of-sample, test year 2025",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_12_24",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "SEVERE",
+  "label": "High risk: red flags found",
+  "stage": "first trading day",
+  "severe_found": [
+   "Loss-making, indebted, shrinking"
+  ],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (31% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.263075,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -2.47541,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 604000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -17.35,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": [
+     {
+      "fact": "EBITDA",
+      "value": -244,
+      "unit": "USD millions; operating income + D&A",
+      "period": "FY ended 2024-06-28",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 1943,
+      "unit": "USD millions",
+      "period": "Pro forma as of 2024-09-27",
+      "status": "ok",
+      "quote": "Long-term debt (1) | — | 1,943",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 1339,
+      "unit": "USD millions",
+      "period": "Pro forma as of 2024-09-27",
+      "status": "ok",
+      "quote": "Cash and cash equivalents (1) | $322 | $1,339",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Revenue growth, 2 years",
+      "value": -17.35,
+      "unit": "%",
+      "period": "FY2022 to FY2024 CAGR (9754 to 6663)",
+      "status": "ok",
+      "quote": "Revenue, net | $6,663 | $6,086 | $9,754",
+      "section": "INCOME STATEMENT (first in filing)"
+     }
+    ]
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -2.47541,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.026877,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (31% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -475000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.026877,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.51242,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 6998.4,
+  "ev_to_ebitda_day0": -31.157376,
+  "revenue_relative_to_parent": 0.51242,
+  "parent_retained_stake_pct": 19.9
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 2,
+  "coverage": 0.894737,
+  "low_coverage": false,
+  "severe_flag": true,
+  "n_severe": 1,
+  "n_moderate": 2,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA <= 0 AND net debt > 0 AND F23 < 0",
+    "evidence_grade": "A- / B",
+    "values": {
+     "ebitda_nonpositive": 1.0,
+     "net_debt": 604000000.0,
+     "F23": -17.35
+    },
+    "evidence": [
+     {
+      "fact": "EBITDA",
+      "value": -244,
+      "unit": "USD millions; operating income + D&A",
+      "period": "FY ended 2024-06-28",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 1943,
+      "unit": "USD millions",
+      "period": "Pro forma as of 2024-09-27",
+      "status": "ok",
+      "quote": "Long-term debt (1) | — | 1,943",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 1339,
+      "unit": "USD millions",
+      "period": "Pro forma as of 2024-09-27",
+      "status": "ok",
+      "quote": "Cash and cash equivalents (1) | $322 | $1,339",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Revenue growth, 2 years",
+      "value": -17.35,
+      "unit": "%",
+      "period": "FY2022 to FY2024 CAGR (9754 to 6663)",
+      "status": "ok",
+      "quote": "Revenue, net | $6,663 | $6,086 | $9,754",
+      "section": "INCOME STATEMENT (first in filing)"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we expect that the relationship between WDC and Spinco will be governed by the ancillary agreements",
+      "section": "Related party"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "The spin-off will result in dedicated, independent management for each of the businesses and enable the respective management teams to adopt strategies and pursue objectives specific to their respective businesses / TICKER’s plan to transfer less than all of the Spinco common stock to its stockholders in the distribution is motivated by its desire to establish, in an",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is largely generic (focus, flexibility, simplified profile, tailored capital allocation, equity currency), with a few semi-specific points such as incentive alignment and separate acquisition currency. There are also financial-engineering elements: the parent retains 19.9% to swap for its debt, Spinco pays the parent a Spinco Dividend funded by new debt, and the parent can sweep cash above $1,339M. The spun business is a cyclical NAND business with a lock-in JV arrangement, not an obvious dumping ground, though the debt-for-equity exchange and dividend push value to the parent. Overall this sits between generic and financial-engineering."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Goeckeler currently serves as the Chief Executive Officer of WDC, a role he has held since March 2020",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Increased Management Focus on Core Business and Distinct Opportunities.",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "no action by written consent",
+      "period": "",
+      "status": "ok",
+      "quote": "The Spinco Certificate of Incorporation will eliminate the right of stockholders to act by written consent without a meeting.",
+      "section": "Description of capital stock"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Each outstanding share of Spinco common stock will entitle the holder to one vote on all matters submitted to a vote of the stockholders",
+      "section": "Description of capital stock"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.026877
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -672,
+      "unit": "USD millions",
+      "period": "FY ended 2024-06-28",
+      "status": "ok",
+      "quote": "Net income (loss) | $(672) | $(2,143) | $1,064",
+      "section": "INCOME STATEMENT (first in filing)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -309,
+      "unit": "USD millions",
+      "period": "FY ended 2024-06-28",
+      "status": "ok",
+      "quote": "Net cash provided by (used in) operating activities | (309) | (713) | 1,151",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 13506,
+      "unit": "USD millions",
+      "period": "As of 2024-06-28",
+      "status": "ok",
+      "quote": "Total assets | $13,506 | $13,820",
+      "section": "Financial statements"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 6663,
+   "unit": "USD millions",
+   "period": "FY ended 2024-06-28",
+   "status": "ok",
+   "quote": "Revenue, net | $6,663 | $6,086 | $9,754",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 13003,
+   "unit": "USD millions",
+   "period": "WDC fiscal 2024 (one-year revenue performance metric in the compensation table)",
+   "status": "ok",
+   "quote": "One-Year Revenue (50%) (in millions) | 11,135 | 13,100 | 15,065 | 13,003 | 99% | 97%",
+   "section": "COMPENSATION DISCUSSION AND ANALYSIS",
+   "confidence": "low"
+  },
+  {
+   "fact": "EBITDA",
+   "value": -244,
+   "unit": "USD millions; operating income + D&A",
+   "period": "FY ended 2024-06-28",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 1943,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2024-09-27",
+   "status": "ok",
+   "quote": "Long-term debt (1) | — | 1,943",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 1339,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2024-09-27",
+   "status": "ok",
+   "quote": "Cash and cash equivalents (1) | $322 | $1,339",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 2000,
+   "unit": "USD millions (approximate gross borrowings; net proceeds go to WDC)",
+   "period": "At separation",
+   "status": "ok",
+   "quote": "Reflects approximately $2,000 million of borrowings expected to be incurred in connection with the spin-off pursuant to the debt financing transactions",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 144000000,
+   "unit": "shares",
+   "period": "At distribution",
+   "status": "ok",
+   "quote": "Spinco expects that approximately 144 million shares of its common stock will be issued and outstanding",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 19.9,
+   "unit": "%",
+   "period": "Immediately after distribution (disposed of within 12 months)",
+   "status": "ok",
+   "quote": "Immediately after the distribution, WDC will own 19.9% of our common stock for a period of up to 12 months following the distribution.",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -672,
+   "unit": "USD millions",
+   "period": "FY ended 2024-06-28",
+   "status": "ok",
+   "quote": "Net income (loss) | $(672) | $(2,143) | $1,064",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": -309,
+   "unit": "USD millions",
+   "period": "FY ended 2024-06-28",
+   "status": "ok",
+   "quote": "Net cash provided by (used in) operating activities | (309) | (713) | 1,151",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 13506,
+   "unit": "USD millions",
+   "period": "As of 2024-06-28",
+   "status": "ok",
+   "quote": "Total assets | $13,506 | $13,820",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 166,
+   "unit": "USD millions",
+   "period": "FY ended 2024-06-28",
+   "status": "ok",
+   "quote": "Purchases of property, plant and equipment | (166) | (219) | (410)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -17.35,
+   "unit": "%",
+   "period": "FY2022 to FY2024 CAGR (9754 to 6663)",
+   "status": "ok",
+   "quote": "Revenue, net | $6,663 | $6,086 | $9,754",
+   "section": "INCOME STATEMENT (first in filing)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Goeckeler currently serves as the Chief Executive Officer of WDC, a role he has held since March 2020",
+   "section": "MANAGEMENT",
+   "confidence": "low"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Expected, immediately after distribution",
+   "status": "ok",
+   "quote": "All Directors and Current Executive Officers as a group (10 persons) | 210,189 | *",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "no action by written consent",
+   "period": "",
+   "status": "ok",
+   "quote": "The Spinco Certificate of Incorporation will eliminate the right of stockholders to act by written consent without a meeting.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Each outstanding share of Spinco common stock will entitle the holder to one vote on all matters submitted to a vote of the stockholders",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Increased Management Focus on Core Business and Distinct Opportunities.",
+   "section": "THE_SPINOFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we expect that the relationship between WDC and Spinco will be governed by the ancillary agreements",
+   "section": "RELATED_PARTY",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the combined financial statements present fairly, in all material respects, the financial position of the Business",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "WDC will have received the Tax Opinion from its tax counsel Skadden, substantially to the effect that, among other things, the distribution",
+   "section": "THE_SPINOFF",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is largely generic (focus, flexibility, simplified profile, tailored capital allocation, equity currency), with a few semi-specific points such as incentive alignment and separate acquisition currency. There are also financial-engineering elements: the parent retains 19.9% to swap for its debt, Spinco pays the parent a Spinco Dividend funded by new debt, and the parent can sweep cash above $1,339M. The spun business is a cyclical NAND business with a lock-in JV arrangement, not an obvious dumping ground, though the debt-for-equity exchange and dividend push value to the parent. Overall this sits between generic and financial-engineering."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Pay is a standard parent-style equity plan: PSUs on revenue, non-GAAP EPS and relative TSR, plus RSUs, with a CEO LTI target of about $15M, which is generous. The CEO is a divisional insider, but nothing ties pay to Spinco-specific returns such as ROIC or FCF per share, and there is no special founders' grant. The structure is the parent's, with a 6x salary ownership guideline, 2x severance on a change in control and large acceleration values (about $70M). A standard plan with some rich terms and no Spinco-specific design fits a score of 3 or below."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "This is a highly cyclical, commodity-like NAND business that was loss-making in FY-1 (operating loss $2.0B including a goodwill impairment) and FY0 (operating loss $468M), with a recovery visible only in the latest quarter. Supply comes almost entirely from a JV with Kioxia that has fixed-cost take-or-pay obligations, expiring terms and restrictions on alternative sourcing. It also depends on the parent for brand licences (for a transitional period) and shared systems. Strengths are the consumer brands, a large patent portfolio, scale and a diversified customer base. Quality is below average given the losses and structural dependence on the JV."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "immature",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -23.2922,
+   "excess_vs_spy_pp": -20.553127,
+   "excess_vs_spin_off_etf_pp": -19.8511,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -3.7449,
+   "excess_vs_spy_pp": -11.966068,
+   "excess_vs_spin_off_etf_pp": -11.545539,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 1201.1935,
+   "excess_vs_spy_pp": 1183.765833,
+   "excess_vs_spin_off_etf_pp": 1154.307069,
+   "excess_vs_sector_etf_pp": 1176.878459,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "window not yet closed",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 3364.777684,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "immature",
+    "excess_vs_spy_pp": null,
+    "beat_spy_and_positive": null
+   }
+  },
+  "sector_etf": "XLK",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 416,
+   "return_pct": 2709.423967,
+   "window_closed": true,
+   "excess_vs_spy_pp": 2678.120357,
+   "excess_vs_csd_pp": 2654.540716,
+   "excess_vs_sector_pp": 2647.644119,
+   "sector_etf": "XLK"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 2,
+  "coverage": 0.894737,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 1,
+  "triggered": [
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA <= 0 AND net debt > 0 AND F23 < 0",
+    "evidence_grade": "A- / B",
+    "values": {
+     "ebitda_nonpositive": 1.0,
+     "net_debt": 604000000.0,
+     "F23": -17.35
+    },
+    "evidence": [
+     {
+      "fact": "EBITDA",
+      "value": -244,
+      "unit": "USD millions; operating income + D&A",
+      "period": "FY ended 2024-06-28",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 1943,
+      "unit": "USD millions",
+      "period": "Pro forma as of 2024-09-27",
+      "status": "ok",
+      "quote": "Long-term debt (1) | — | 1,943",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 1339,
+      "unit": "USD millions",
+      "period": "Pro forma as of 2024-09-27",
+      "status": "ok",
+      "quote": "Cash and cash equivalents (1) | $322 | $1,339",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Revenue growth, 2 years",
+      "value": -17.35,
+      "unit": "%",
+      "period": "FY2022 to FY2024 CAGR (9754 to 6663)",
+      "status": "ok",
+      "quote": "Revenue, net | $6,663 | $6,086 | $9,754",
+      "section": "INCOME STATEMENT (first in filing)"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we expect that the relationship between WDC and Spinco will be governed by the ancillary agreements",
+      "section": "Related party"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "The spin-off will result in dedicated, independent management for each of the businesses and enable the respective management teams to adopt strategies and pursue objectives specific to their respective businesses / TICKER’s plan to transfer less than all of the Spinco common stock to its stockholders in the distribution is motivated by its desire to establish, in an",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is largely generic (focus, flexibility, simplified profile, tailored capital allocation, equity currency), with a few semi-specific points such as incentive alignment and separate acquisition currency. There are also financial-engineering elements: the parent retains 19.9% to swap for its debt, Spinco pays the parent a Spinco Dividend funded by new debt, and the parent can sweep cash above $1,339M. The spun business is a cyclical NAND business with a lock-in JV arrangement, not an obvious dumping ground, though the debt-for-equity exchange and dividend push value to the parent. Overall this sits between generic and financial-engineering."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Goeckeler currently serves as the Chief Executive Officer of WDC, a role he has held since March 2020",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Increased Management Focus on Core Business and Distinct Opportunities.",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "no action by written consent",
+      "period": "",
+      "status": "ok",
+      "quote": "The Spinco Certificate of Incorporation will eliminate the right of stockholders to act by written consent without a meeting.",
+      "section": "Description of capital stock"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Each outstanding share of Spinco common stock will entitle the holder to one vote on all matters submitted to a vote of the stockholders",
+      "section": "Description of capital stock"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.026877
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -672,
+      "unit": "USD millions",
+      "period": "FY ended 2024-06-28",
+      "status": "ok",
+      "quote": "Net income (loss) | $(672) | $(2,143) | $1,064",
+      "section": "INCOME STATEMENT (first in filing)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -309,
+      "unit": "USD millions",
+      "period": "FY ended 2024-06-28",
+      "status": "ok",
+      "quote": "Net cash provided by (used in) operating activities | (309) | (713) | 1,151",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 13506,
+      "unit": "USD millions",
+      "period": "As of 2024-06-28",
+      "status": "ok",
+      "quote": "Total assets | $13,506 | $13,820",
+      "section": "Financial statements"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 2,
+  "coverage": 0.894737,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 1,
+  "triggered": [
+   "S3",
+   "M4",
+   "M7",
+   "P2",
+   "P4",
+   "P5",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (31% of it)"
+    ]
+   }
+  ]
+ }
+}

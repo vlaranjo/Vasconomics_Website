@@ -1,0 +1,1111 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "HRI",
+  "name": "Herc Holdings",
+  "registrant_name": "HERC HOLDINGS INC",
+  "parent": "Hertz",
+  "parent_ticker": "HTZ",
+  "sector": "Services-Miscellaneous Equipment Rental & Leasing",
+  "sic": 7350,
+  "filing_date": null,
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2016-07-01",
+  "name_source": "Herc Rentals"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Loss-making, indebted, shrinking",
+   "High leverage"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Loss-making, indebted, shrinking: EBITDA at or below zero: not available (EBITDA not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (EBITDA not disclosed)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.117986,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 2070700000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -1.67,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.113538,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -178800000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.113538,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.159829,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 14032.9,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.159829,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 2,
+  "coverage": 0.842105,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 4,
+  "missing_inputs": [
+   "D2",
+   "F21",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "will enter into a separation and distribution agreement, a tax matters agreement, an employee matters agreement, a transition services agreement,",
+      "section": "QUESTIONS AND ANSWERS ABOUT THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "it is expected that SPINCO, which is to be a wholly owned subsidiary of SPINCO Holdings following the Spin-Off, will transfer to PARENT and its subsidiaries approximately $1.9 billion. / PARENT expects to use the cash proceeds from these transfers to repay third-party indebtedness, to fund the share repurchase program previously announced and reaffirmed by PARENT Holdings",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale (focus, elimination of internal capital competition, direct capital market access, equity-linked pay) is generic, with limited concrete evidence. More importantly, SPINCO must send about $1.9B to the parent, funded by new debt, to repay parent debt and fund buybacks. Existing SPINCO debt is only about $135M, so this loads leverage onto the spinco for a parent payout. The brand license is limited to four years, and a non-compete applies. Material weaknesses and SEC investigations from the parent's restatement are also carried over to the spinco."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 7350,
+     "parent": 7510.0
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The separation also will allow investors to more effectively recognize the value of each business on a stand-alone basis.",
+      "section": "QUESTIONS AND ANSWERS ABOUT THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.113538
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 111.3,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net income | $111.3 | $89.7 | $98.1",
+      "section": "COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 498.1,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 498.1 | 457.6 | 572.7",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 3406.8,
+      "unit": "USD millions",
+      "period": "December 31, 2015",
+      "status": "ok",
+      "quote": "Total assets | $3,406.8 | $3,611.3",
+      "section": "COMBINED BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.159829
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 1678.2,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Total revenues | 1,678.2 | 1,770.4 | 1,735.6",
+      "section": "COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": 10.5,
+      "unit": "USD billions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "as compared to Hertz Holdings’ 2015 revenue of $10.5 billion",
+      "section": "COMPENSATION DISCUSSION AND ANALYSIS"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 1678.2,
+   "unit": "USD millions",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Total revenues | 1,678.2 | 1,770.4 | 1,735.6",
+   "section": "COMBINED STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 10.5,
+   "unit": "USD billions",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "as compared to Hertz Holdings’ 2015 revenue of $10.5 billion",
+   "section": "COMPENSATION DISCUSSION AND ANALYSIS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 2083.0,
+   "unit": "USD millions",
+   "period": "As adjusted, March 31, 2016",
+   "status": "ok",
+   "quote": "Total Debt (a) | 61.0 | 2,083.0",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 12.3,
+   "unit": "USD millions",
+   "period": "As adjusted, March 31, 2016",
+   "status": "ok",
+   "quote": "Cash and Cash Equivalents | $12.3 | $12.3",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 1.9,
+   "unit": "USD billions",
+   "period": "At Spin-Off",
+   "status": "ok",
+   "quote": "will transfer to Hertz and its subsidiaries approximately $1.9 billion",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE SPIN-OFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 424595801,
+   "unit": "shares",
+   "period": "As of May 25, 2016 (before any reverse stock split)",
+   "status": "ok",
+   "quote": "As of May 25, 2016, we had outstanding 424,595,801 shares of common stock.",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "At distribution",
+   "status": "ok",
+   "quote": "Hertz Holdings will distribute to its stockholders on a pro rata basis all the shares of New Hertz’s common stock.",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE SPIN-OFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Net income",
+   "value": 111.3,
+   "unit": "USD millions",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net income | $111.3 | $89.7 | $98.1",
+   "section": "COMBINED STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 498.1,
+   "unit": "USD millions",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 498.1 | 457.6 | 572.7",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 3406.8,
+   "unit": "USD millions",
+   "period": "December 31, 2015",
+   "status": "ok",
+   "quote": "Total assets | $3,406.8 | $3,611.3",
+   "section": "COMBINED BALANCE SHEETS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 676.9,
+   "unit": "USD millions; revenue earning equipment expenditures 600.0 + property and equipment expenditures 76.9",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Revenue earning equipment expenditures | (600.0) | (614.5) | (706.7)",
+   "section": "COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -1.67,
+   "unit": "%",
+   "period": "FY2013 to FY2015 CAGR",
+   "status": "ok",
+   "quote": "Total revenues | 1,678.2 | 1,770.4 | 1,735.6",
+   "section": "COMBINED STATEMENTS OF OPERATIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "May 2015",
+   "status": "ok",
+   "quote": "Mr. Silber joined HERC in May 2015. Mr. Silber most recently served as an Executive Advisor at Court Square Capital Partners, LLP.",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "As of May 25, 2016",
+   "status": "ok",
+   "quote": "All Directors and Executive Officers as a group (15 persons) | 43,715 | **",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Each holder of our common stock is entitled to one vote per share on all matters to be voted on by stockholders.",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The separation also will allow investors to more effectively recognize the value of each business on a stand-alone basis.",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE SPIN-OFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "will enter into a separation and distribution agreement, a tax matters agreement, an employee matters agreement, a transition services agreement,",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE SPIN-OFF",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "based solely on the Schedule 13D/A filed with the SEC on December 8, 2015 by Mr. Icahn",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "to correct immaterial errors in the presentation of operating, investing and financing cash flows for certain items",
+   "section": "NOTES TO THE COMBINED FINANCIAL STATEMENTS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale (focus, elimination of internal capital competition, direct capital market access, equity-linked pay) is generic, with limited concrete evidence. More importantly, SPINCO must send about $1.9B to the parent, funded by new debt, to repay parent debt and fund buybacks. Existing SPINCO debt is only about $135M, so this loads leverage onto the spinco for a parent payout. The brand license is limited to four years, and a non-compete applies. Material weaknesses and SEC investigations from the parent's restatement are also carried over to the spinco."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The CEO and CFO are outside hires brought in during FY-1, not divisional insiders. Pay is a standard mix of salary, bonus, time-vested options and Adjusted EBITDA PSUs, granted under the parent's plan and tied to parent and business-unit metrics, not spinco-specific returns. Grants are modest, about $0.5M each for the CEO's options and PSUs. Severance is about 2x salary, with CIC terms. The former CEO received $8.1M in severance, and new hires got sign-on and relocation payments. No meaningful personal ownership or founders' grants are disclosed."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "This is a scaled, diversified operator (no customer above 3%), but revenue is flat to declining, and Adjusted EBITDA fell from $680M to $601M over FY-3 to FY-1. Upstream oil and gas is a drag, and dollar and time utilization are drifting down. Pricing is flat and the industry is price-competitive with no multi-year contracts, so pricing power is weak. Net margins are about 6-7%. The business is cyclical and capital-intensive, and it depends on the parent for transition services, accounting systems and brand licensing. The 4% share in a fragmented market is not a durable moat. The business is mid-quality and has softened."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 1.9667,
+   "excess_vs_spy_pp": -1.593025,
+   "excess_vs_spin_off_etf_pp": -6.288803,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 21.5129,
+   "excess_vs_spy_pp": 13.860825,
+   "excess_vs_spin_off_etf_pp": 10.102634,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 22.1483,
+   "excess_vs_spy_pp": 4.421114,
+   "excess_vs_spin_off_etf_pp": -0.138766,
+   "excess_vs_sector_etf_pp": -2.377982,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 65.9304,
+   "excess_vs_spy_pp": 31.796215,
+   "excess_vs_spin_off_etf_pp": 25.895483,
+   "excess_vs_sector_etf_pp": 33.535864,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 57.033669,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -12.672198,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLI",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2589,
+   "return_pct": 316.255719,
+   "window_closed": true,
+   "excess_vs_spy_pp": -14.899403,
+   "excess_vs_csd_pp": 71.711313,
+   "excess_vs_sector_pp": 62.726998,
+   "sector_etf": "XLI"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.842105,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "will enter into a separation and distribution agreement, a tax matters agreement, an employee matters agreement, a transition services agreement,",
+      "section": "QUESTIONS AND ANSWERS ABOUT THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "it is expected that SPINCO, which is to be a wholly owned subsidiary of SPINCO Holdings following the Spin-Off, will transfer to PARENT and its subsidiaries approximately $1.9 billion. / PARENT expects to use the cash proceeds from these transfers to repay third-party indebtedness, to fund the share repurchase program previously announced and reaffirmed by PARENT Holdings",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale (focus, elimination of internal capital competition, direct capital market access, equity-linked pay) is generic, with limited concrete evidence. More importantly, SPINCO must send about $1.9B to the parent, funded by new debt, to repay parent debt and fund buybacks. Existing SPINCO debt is only about $135M, so this loads leverage onto the spinco for a parent payout. The brand license is limited to four years, and a non-compete applies. Material weaknesses and SEC investigations from the parent's restatement are also carried over to the spinco."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 7350,
+     "parent": 7510.0
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The separation also will allow investors to more effectively recognize the value of each business on a stand-alone basis.",
+      "section": "QUESTIONS AND ANSWERS ABOUT THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.113538
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 111.3,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net income | $111.3 | $89.7 | $98.1",
+      "section": "COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 498.1,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 498.1 | 457.6 | 572.7",
+      "section": "COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 3406.8,
+      "unit": "USD millions",
+      "period": "December 31, 2015",
+      "status": "ok",
+      "quote": "Total assets | $3,406.8 | $3,611.3",
+      "section": "COMBINED BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.159829
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 1678.2,
+      "unit": "USD millions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Total revenues | 1,678.2 | 1,770.4 | 1,735.6",
+      "section": "COMBINED STATEMENTS OF OPERATIONS"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": 10.5,
+      "unit": "USD billions",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "as compared to Hertz Holdings’ 2015 revenue of $10.5 billion",
+      "section": "COMPENSATION DISCUSSION AND ANALYSIS"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.842105,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M7",
+   "P1",
+   "P4",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Loss-making, indebted, shrinking",
+    "why": [
+     "EBITDA at or below zero: not available (EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (EBITDA not disclosed)"
+    ]
+   }
+  ]
+ }
+}

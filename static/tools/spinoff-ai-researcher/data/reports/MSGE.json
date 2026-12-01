@@ -1,0 +1,1141 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "MSGE",
+  "name": "MSG Entertainment",
+  "registrant_name": "Sphere Entertainment Co.",
+  "parent": "Madison Square Garden",
+  "parent_ticker": "MSG",
+  "sector": "Services-Amusement & Recreation Services",
+  "sic": 7900,
+  "filing_date": "2020-04-01",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2020-04-17",
+  "parent_source": "Madison Square Garden Company"
+ },
+ "sample_status": "out-of-sample, test year 2020",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2020,
+  "selection_model": "out-of-sample, test year 2020",
+  "day90_model": "out-of-sample, test year 2020",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "High leverage",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (65% of it); Net debt to EBITDA: not available (pro forma debt not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (pro forma debt not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (65% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (65% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 21.46,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.036752,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (65% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 22.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -92278000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.036752,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.643081,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 1632.9,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.643081,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 2,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 4,
+  "missing_inputs": [
+   "D9",
+   "D2",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; dual-class only (other defenses not visible in the provided excerpt)",
+      "period": "",
+      "status": "ok",
+      "quote": "replication in our amended and restated certificate of incorporation of the MSG common stock voting structure",
+      "section": "MANAGEMENT :: Corporate Governance"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "As a result, following the Distribution, we will be a “controlled company”",
+      "section": "The spinoff :: THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "These agreements also include arrangements with respect to transition services under the Transition Services Agreement and a number of ongoing commercial relationships.",
+      "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "James L. Dolan will serve as the Executive Chairman and Chief Executive Officer of the Company and as Executive Chairman of MSG.",
+      "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 22.0,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 22.0,
+      "unit": "% of total Class A + Class B shares; derived as (766,994 + 4,519,413) / (19,461,991 + 4,529,517)",
+      "period": "at Distribution (as of 2020-03-30)",
+      "status": "ok",
+      "quote": "All executive officers and directors as a group | Class A Common Stock | 766,994 | 3.9% | 71.0% | Class B Common Stock | 4,519,413 | 99.8%",
+      "section": "Security ownership :: Beneficial Ownership of Stock"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "to increase the aggregate value of the stock of MSG and the Company above the value that the stock of MSG would have had",
+      "section": "The spinoff :: Reasons for the Distribution"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.036752
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -30138,
+      "unit": "USD thousands (net loss, total; attributable to the Company: -17,894)",
+      "period": "FY ended 2019-06-30",
+      "status": "ok",
+      "quote": "Net income (loss) | (30,138) | 1,887 | (112,611)",
+      "section": "Financial statements (income statement)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 91724,
+      "unit": "USD thousands",
+      "period": "FY ended 2019-06-30",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | $91,724 | $144,385 | $96,315",
+      "section": "Financial statements (cash flow)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 3315759,
+      "unit": "USD thousands",
+      "period": "as of 2019-06-30",
+      "status": "ok",
+      "quote": "Total assets | $3,315,759 | $3,287,771",
+      "section": "Financial statements (balance sheet)"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 1048909,
+   "unit": "USD thousands",
+   "period": "FY ended 2019-06-30",
+   "status": "ok",
+   "quote": "Revenues | $567,177 | $582,366 | $1,048,909 | $988,990 | $711,022",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA :: SELECTED FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 63746,
+   "unit": "USD thousands; operating income + D&A (-45,597 + 109,343)",
+   "period": "FY ended 2019-06-30",
+   "status": "ok",
+   "quote": "Depreciation and amortization | 109,343 | 112,058 | 98,069 | Operating loss | (45,597) | (31,282) | (98,406)",
+   "section": "FINANCIAL_STATEMENTS (income statement)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 1.2,
+   "unit": "USD billions (approximate)",
+   "period": "at Distribution",
+   "status": "ok",
+   "quote": "approximately $1.2 billion in cash.",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 23991508,
+   "unit": "shares (19,461,991 Class A + 4,529,517 Class B)",
+   "period": "at Distribution",
+   "status": "ok",
+   "quote": "Approximately 19,461,991 shares of our Class A Common Stock and 4,529,517 shares of our Class B Common Stock will be distributed in the Distribution",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-Distribution",
+   "status": "ok",
+   "quote": "MSG will not retain any ownership interest in us.",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -30138,
+   "unit": "USD thousands (net loss, total; attributable to the Company: -17,894)",
+   "period": "FY ended 2019-06-30",
+   "status": "ok",
+   "quote": "Net income (loss) | (30,138) | 1,887 | (112,611)",
+   "section": "FINANCIAL_STATEMENTS (income statement)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 91724,
+   "unit": "USD thousands",
+   "period": "FY ended 2019-06-30",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | $91,724 | $144,385 | $96,315",
+   "section": "FINANCIAL_STATEMENTS (cash flow)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 3315759,
+   "unit": "USD thousands",
+   "period": "as of 2019-06-30",
+   "status": "ok",
+   "quote": "Total assets | $3,315,759 | $3,287,771",
+   "section": "FINANCIAL_STATEMENTS (balance sheet)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 184002,
+   "unit": "USD thousands",
+   "period": "FY ended 2019-06-30",
+   "status": "ok",
+   "quote": "Capital expenditures, net of acquisitions | $(184,002) | $(187,362) | $(41,831)",
+   "section": "FINANCIAL_STATEMENTS (cash flow)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 21.46,
+   "unit": "% CAGR; (1,048,909 / 711,022)^(1/2) - 1",
+   "period": "FY2017 to FY2019 (years ended June 30)",
+   "status": "ok",
+   "quote": "Revenues | $567,177 | $582,366 | $1,048,909 | $988,990 | $711,022",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA :: SELECTED FINANCIAL DATA",
+   "confidence": "medium"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "James L. Dolan will serve as the Executive Chairman and Chief Executive Officer of the Company and as Executive Chairman of MSG.",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE DISTRIBUTION",
+   "confidence": "low"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 22.0,
+   "unit": "% of total Class A + Class B shares; derived as (766,994 + 4,519,413) / (19,461,991 + 4,529,517)",
+   "period": "at Distribution (as of 2020-03-30)",
+   "status": "ok",
+   "quote": "All executive officers and directors as a group | Class A Common Stock | 766,994 | 3.9% | 71.0% | Class B Common Stock | 4,519,413 | 99.8%",
+   "section": "SECURITY_OWNERSHIP :: Beneficial Ownership of Stock",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "count; dual-class only (other defenses not visible in the provided excerpt)",
+   "period": "",
+   "status": "ok",
+   "quote": "replication in our amended and restated certificate of incorporation of the MSG common stock voting structure",
+   "section": "MANAGEMENT :: Corporate Governance",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "As a result, following the Distribution, we will be a “controlled company”",
+   "section": "THE_SPINOFF :: THE DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "to increase the aggregate value of the stock of MSG and the Company above the value that the stock of MSG would have had",
+   "section": "THE_SPINOFF :: Reasons for the Distribution",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "These agreements also include arrangements with respect to transition services under the Transition Services Agreement and a number of ongoing commercial relationships.",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "In our opinion, the combined financial statements present fairly, in all material respects, the financial position of the Company",
+   "section": "FINANCIAL_STATEMENTS (auditor report)",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "MSG expects to obtain an opinion from Sullivan & Cromwell LLP",
+   "section": "THE_SPINOFF :: Material U.S. Federal Income Tax Consequences of the Distribution",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The rationale is a fairly generic mix of financial flexibility, debt capacity, stock currency and focus, with no concrete operating examples. Positives: the spinco receives about $1.2B cash (no debt-funded payout to the parent), and long Arena License Agreements anchor its main venue. Negatives: it is not a dumping ground, but it is stripped of the stable sports cash flows, and it inherits heavy ongoing ties and an unprofitable Sphere build. Overall it is a generic rationale with some mitigating features."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "Leadership is insiders, but they are shared with the parent and other Dolan entities and are not spinco-focused. Compensation is simply expected to mirror the parent's, with no founders' grants or spinco-specific return metrics, and the Dolan Family Group holds only ~3% of Class A, though it controls the vote. Overlapping roles dilute alignment, and conflict provisions waive corporate opportunity claims. This sits below a standard equity plan."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The business owns iconic venues with real brand value and about $1.2B of cash, plus a long-term Arena License anchor. But it has a history of operating losses, a Sphere budget that rose from $1.2B to $1.66B with a likely need for more capital, concentration in a few markets, and COVID has suspended nearly all operations. It also has a leveraged hospitality unit, equity-method losses, and ongoing dependence on the parent through license, sponsorship and trademark agreements. Quality is below average, though not a structural decline."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 10.196885,
+   "excess_vs_spy_pp": -2.041457,
+   "excess_vs_spin_off_etf_pp": -20.029659,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 0.0,
+   "excess_vs_spy_pp": -21.232201,
+   "excess_vs_spin_off_etf_pp": -50.226533,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 27.666765,
+   "excess_vs_spy_pp": -17.187397,
+   "excess_vs_spin_off_etf_pp": -80.456207,
+   "excess_vs_sector_etf_pp": -30.172533,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 22.098149,
+   "excess_vs_spy_pp": -30.69629,
+   "excess_vs_spin_off_etf_pp": -68.775639,
+   "excess_vs_sector_etf_pp": -14.774403,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -24.958632,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -36.105243,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLC",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.789474,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; dual-class only (other defenses not visible in the provided excerpt)",
+      "period": "",
+      "status": "ok",
+      "quote": "replication in our amended and restated certificate of incorporation of the MSG common stock voting structure",
+      "section": "MANAGEMENT :: Corporate Governance"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "As a result, following the Distribution, we will be a “controlled company”",
+      "section": "The spinoff :: THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "These agreements also include arrangements with respect to transition services under the Transition Services Agreement and a number of ongoing commercial relationships.",
+      "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "James L. Dolan will serve as the Executive Chairman and Chief Executive Officer of the Company and as Executive Chairman of MSG.",
+      "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 22.0,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 22.0,
+      "unit": "% of total Class A + Class B shares; derived as (766,994 + 4,519,413) / (19,461,991 + 4,529,517)",
+      "period": "at Distribution (as of 2020-03-30)",
+      "status": "ok",
+      "quote": "All executive officers and directors as a group | Class A Common Stock | 766,994 | 3.9% | 71.0% | Class B Common Stock | 4,519,413 | 99.8%",
+      "section": "Security ownership :: Beneficial Ownership of Stock"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "to increase the aggregate value of the stock of MSG and the Company above the value that the stock of MSG would have had",
+      "section": "The spinoff :: Reasons for the Distribution"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.036752
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -30138,
+      "unit": "USD thousands (net loss, total; attributable to the Company: -17,894)",
+      "period": "FY ended 2019-06-30",
+      "status": "ok",
+      "quote": "Net income (loss) | (30,138) | 1,887 | (112,611)",
+      "section": "Financial statements (income statement)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 91724,
+      "unit": "USD thousands",
+      "period": "FY ended 2019-06-30",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | $91,724 | $144,385 | $96,315",
+      "section": "Financial statements (cash flow)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 3315759,
+      "unit": "USD thousands",
+      "period": "as of 2019-06-30",
+      "status": "ok",
+      "quote": "Total assets | $3,315,759 | $3,287,771",
+      "section": "Financial statements (balance sheet)"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.789474,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M4",
+   "P2",
+   "P3",
+   "P4",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (65% of it)",
+     "Net debt to EBITDA: not available (pro forma debt not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma debt not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (65% of it)"
+    ]
+   }
+  ]
+ }
+}

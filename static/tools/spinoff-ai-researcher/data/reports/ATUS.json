@@ -1,0 +1,1253 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "ATUS",
+  "name": "Altice USA",
+  "registrant_name": "Optimum Communications, Inc.",
+  "parent": "Altice Europe",
+  "parent_ticker": null,
+  "sector": "Cable & Other Pay Television Services",
+  "sic": 4841,
+  "filing_date": null,
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2018-06-08",
+  "name_source": "Altice USA stake",
+  "legal_name": "Altice USA stake"
+ },
+ "sample_status": "out-of-sample, test year 2018",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2018,
+  "selection_model": "out-of-sample, test year 2018",
+  "day90_model": "out-of-sample, test year 2018",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "ELEVATED",
+  "label": "Elevated risk: warning flags found",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [
+   "High leverage"
+  ],
+  "not_decided": [
+   "High accruals",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "High accruals: Accruals: not available (operating cash flow not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (19% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 1,
+  "quality_signals_checked": 2,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.041526,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 5.788463,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 23046243000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 54.7,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 5.788463,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 23073894,
+      "unit": "USD thousands",
+      "period": "As adjusted, March 31, 2018",
+      "status": "ok",
+      "quote": "Total debt | 22,973,894 | 23,073,894",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 27651,
+      "unit": "USD thousands",
+      "period": "As adjusted, March 31, 2018",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $1,427,651 | $27,651",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 3981410,
+      "unit": "USD thousands; Adjusted EBITDA as reported (operating income 841,008 + D&A 2,930,571 = 3,771,579 unadjusted)",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Adjusted EBITDA(b) | $980,953 | $943,611 | $3,981,410 | $2,417,878",
+      "section": "SUMMARY HISTORICAL FINANCIAL DATA"
+     }
+    ]
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (19% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (could not be computed from the verified facts)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 75.2,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 13075.6,
+  "ev_to_ebitda_day0": 9.072627,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": 3.6
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 0,
+  "coverage": 0.631579,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 4,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "D5",
+   "F16",
+   "D3",
+   "F11",
+   "F19_cfo",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M1",
+    "kind": "moderate",
+    "label": "High leverage",
+    "rule": "D2 >= 4 (only if S2 not triggered)",
+    "evidence_grade": "A-",
+    "values": {
+     "D2": 5.788463
+    },
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 23073894,
+      "unit": "USD thousands",
+      "period": "As adjusted, March 31, 2018",
+      "status": "ok",
+      "quote": "Total debt | 22,973,894 | 23,073,894",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 27651,
+      "unit": "USD thousands",
+      "period": "As adjusted, March 31, 2018",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $1,427,651 | $27,651",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 3981410,
+      "unit": "USD thousands; Adjusted EBITDA as reported (operating income 841,008 + D&A 2,930,571 = 3,771,579 unadjusted)",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Adjusted EBITDA(b) | $980,953 | $943,611 | $3,981,410 | $2,417,878",
+      "section": "SUMMARY HISTORICAL FINANCIAL DATA"
+     }
+    ]
+   },
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; dual-class (other defenses not identifiable in provided text; directors stand for annual election, so no classified board)",
+      "period": "",
+      "status": "ok",
+      "quote": "holders of our Class B common stock are entitled to twenty-five votes per share",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Drahi (through entities controlled directly or indirectly by him or his family (including Next Alt, Uppernext and A4 S.A.)) will control Altice USA",
+      "section": "QUESTIONS AND ANSWERS ABOUT THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We have entered into transactions and agreements with Altice N.V. and our affiliates in the ordinary course of business",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED-PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "will unlock more of the value of SPINCO_OR_PARENT USA and allow SPINCO management to effect a turnaround of its French business more expeditiously / decouple our business from SPINCO as it focuses resources on addressing issues within other SPINCO_OR_PARENT Group businesses",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated reasons are generic (unlock value, focus, accountability, geographic investor alignment). The one concrete operating motive is the parent's wish to turn around its French business, with the US cable unit decoupled from it. A one-time $1.5 billion pre-distribution dividend is a condition of the deal, and it is paid by a company carrying about $23 billion of debt. The parent's controlling holder also keeps control through Class B shares, voting agreements and board designation rights, so this looks like financial engineering and parent-driven repositioning more than a spinco-focused strategic rationale. The parent is not forgoing a payout. The management fee and the old stockholders' agreement end, but replacement arrangements with the controlling holder are being set up."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Dexter Goei has served as Chairman and Chief Executive Officer of Altice USA, and President of the board of directors of Altice N.V., since 2016.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 75.2,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 75.2,
+      "unit": "% of total Class A + Class B shares (computed: (63,898,853 + 490,086,674) / 737,068,966)",
+      "period": "As of May 22, 2018 (pre-distribution)",
+      "status": "ok",
+      "quote": "All executive officers, directors and director nominees as a group (11 persons) (14) | 63,898,853 | 25.9% | 490,086,674 | 100.0% | 99.0%",
+      "section": "PRINCIPAL STOCKHOLDERS"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "unlock value",
+       "strategic focus",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "will unlock more of the value of Altice USA and allow Altice N.V. management to effect a turnaround of its French business more expeditiously",
+      "section": "Reasons For the Distribution"
+     }
+    ]
+   },
+   {
+    "id": "P9",
+    "kind": "positive",
+    "label": "Aligned management incentives",
+    "rule": "J2 >= 4",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J2": 4.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: management incentives",
+      "value": 4,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "After the Distribution, our executive officers will be the same as our executive officers immediately before the Distribution / EXEC_4 was granted 10,600,000 time-vesting Units, which are scheduled to cliff vest on [DATE FY+2]",
+      "section": "anonymised copy of the filing",
+      "rationale": "Existing divisional insiders stay on as management. The CEO has very large profits-interest units ($40.3M grant-date value) plus options on spinco stock, and cliff vesting two years out supports retention. Annual bonuses were moved to 100% spinco performance, with part of the weighting on Adjusted EBITDA minus Capex plus working capital, a cash-flow-type metric. Base salaries are modest ($400-500K) and severance is small. Weaknesses: the awards are mostly time-vested, not tied to ROIC or FCF per share, and executive and director ownership is under 1%. Pay was set by the parent's board and the CEO against the parent's peer group. Overall this is aligned and above standard, though not top tier."
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 9306950,
+   "unit": "USD thousands",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Total revenue | 2,329,714 | 2,302,259 | 9,306,950 | 6,017,212",
+   "section": "SUMMARY HISTORICAL FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 3981410,
+   "unit": "USD thousands; Adjusted EBITDA as reported (operating income 841,008 + D&A 2,930,571 = 3,771,579 unadjusted)",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Adjusted EBITDA(b) | $980,953 | $943,611 | $3,981,410 | $2,417,878",
+   "section": "SUMMARY HISTORICAL FINANCIAL DATA",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 23073894,
+   "unit": "USD thousands",
+   "period": "As adjusted, March 31, 2018",
+   "status": "ok",
+   "quote": "Total debt | 22,973,894 | 23,073,894",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 27651,
+   "unit": "USD thousands",
+   "period": "As adjusted, March 31, 2018",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $1,427,651 | $27,651",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 1500,
+   "unit": "USD millions (Pre-Distribution Dividend paid to all Altice USA stockholders, including Altice N.V. as majority holder)",
+   "period": "Pre-Distribution, 2018",
+   "status": "ok",
+   "quote": "The declaration and payment of a one-time $1.5 billion dividend to Altice USA stockholders as of a record date prior to the Distribution",
+   "section": "FINANCIAL_STATEMENTS (Note 1)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 737068966,
+   "unit": "shares (246,982,292 Class A + 490,086,674 Class B; Distribution does not increase share count)",
+   "period": "At distribution",
+   "status": "ok",
+   "quote": "As of May 22, 2018, we have 246,982,292 shares of our Class A common stock and 490,086,674 shares of our Class B common stock outstanding.",
+   "section": "PRINCIPAL STOCKHOLDERS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 3.6,
+   "unit": "%",
+   "period": "Post-distribution (indirect, via Holding LP)",
+   "status": "ok",
+   "quote": "representing 6.3% of the Altice USA common stock, of which 2.7% is attributable to Neptune Management LP in connection with the Carry Unit Plan",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE DISTRIBUTION",
+   "confidence": "low"
+  },
+  {
+   "fact": "Net income",
+   "value": 1494764,
+   "unit": "USD thousands",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Net income (loss) | (128,949) | (76,188) | 1,494,764 | (831,479)",
+   "section": "SUMMARY HISTORICAL FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Total assets",
+   "value": 34812082,
+   "unit": "USD thousands",
+   "period": "December 31, 2017",
+   "status": "ok",
+   "quote": "Total assets | 35,279,409 | 34,812,082 | 36,498,578",
+   "section": "SUMMARY HISTORICAL FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 951349,
+   "unit": "USD thousands",
+   "period": "FY2017",
+   "status": "ok",
+   "quote": "Capital Expenditures | $257,615 | $257,427 | $951,349 | $625,541",
+   "section": "SUMMARY HISTORICAL FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 54.7,
+   "unit": "%",
+   "period": "FY2016 to FY2017 (only two years shown; 2016 includes Cablevision only from June 21, 2016, so not like-for-like)",
+   "status": "ok",
+   "quote": "Total revenue | 2,329,714 | 2,302,259 | 9,306,950 | 6,017,212",
+   "section": "SUMMARY HISTORICAL FINANCIAL DATA",
+   "confidence": "low"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Dexter Goei has served as Chairman and Chief Executive Officer of Altice USA, and President of the board of directors of Altice N.V., since 2016.",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 75.2,
+   "unit": "% of total Class A + Class B shares (computed: (63,898,853 + 490,086,674) / 737,068,966)",
+   "period": "As of May 22, 2018 (pre-distribution)",
+   "status": "ok",
+   "quote": "All executive officers, directors and director nominees as a group (11 persons) (14) | 63,898,853 | 25.9% | 490,086,674 | 100.0% | 99.0%",
+   "section": "PRINCIPAL STOCKHOLDERS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "count; dual-class (other defenses not identifiable in provided text; directors stand for annual election, so no classified board)",
+   "period": "",
+   "status": "ok",
+   "quote": "holders of our Class B common stock are entitled to twenty-five votes per share",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Drahi (through entities controlled directly or indirectly by him or his family (including Next Alt, Uppernext and A4 S.A.)) will control Altice USA",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "unlock value",
+    "strategic focus",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "will unlock more of the value of Altice USA and allow Altice N.V. management to effect a turnaround of its French business more expeditiously",
+   "section": "Reasons For the Distribution",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "We have entered into transactions and agreements with Altice N.V. and our affiliates in the ordinary course of business",
+   "section": "CERTAIN RELATIONSHIPS AND RELATED-PARTY TRANSACTIONS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated reasons are generic (unlock value, focus, accountability, geographic investor alignment). The one concrete operating motive is the parent's wish to turn around its French business, with the US cable unit decoupled from it. A one-time $1.5 billion pre-distribution dividend is a condition of the deal, and it is paid by a company carrying about $23 billion of debt. The parent's controlling holder also keeps control through Class B shares, voting agreements and board designation rights, so this looks like financial engineering and parent-driven repositioning more than a spinco-focused strategic rationale. The parent is not forgoing a payout. The management fee and the old stockholders' agreement end, but replacement arrangements with the controlling holder are being set up."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "Existing divisional insiders stay on as management. The CEO has very large profits-interest units ($40.3M grant-date value) plus options on spinco stock, and cliff vesting two years out supports retention. Annual bonuses were moved to 100% spinco performance, with part of the weighting on Adjusted EBITDA minus Capex plus working capital, a cash-flow-type metric. Base salaries are modest ($400-500K) and severance is small. Weaknesses: the awards are mostly time-vested, not tied to ROIC or FCF per share, and executive and director ownership is under 1%. Pay was set by the parent's board and the CEO against the parent's peer group. Overall this is aligned and above standard, though not top tier."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "This is a scaled cable operator with about 4.9M customers and an Adjusted EBITDA margin around 42%. Broadband revenue is growing 11-14% on rate and customer gains, and guidance is for 2.5-3.0% revenue growth. Offsetting that, pay TV is declining against fiber (Verizon FTTH) and DBS competition, and programming costs are rising at high-single-digit rates. Debt is about $23B, interest is heavy, and the company posts recurring net losses. Capex of about $1.3B for FTTH, a new home hub and an MVNO build adds execution risk. Dependence on the parent for equipment, software, technical services and content is moderate, and some of it is being brought in-house. Overall a stable but leveraged mid-quality business."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 1.296505,
+   "excess_vs_spy_pp": -2.086076,
+   "excess_vs_spin_off_etf_pp": 3.139409,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 2.818489,
+   "excess_vs_spy_pp": 8.073888,
+   "excess_vs_spin_off_etf_pp": 20.531851,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 37.542277,
+   "excess_vs_spy_pp": 33.692394,
+   "excess_vs_spin_off_etf_pp": 49.852174,
+   "excess_vs_sector_etf_pp": 30.91018,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 44.75761,
+   "excess_vs_spy_pp": 30.087781,
+   "excess_vs_spin_off_etf_pp": 72.454872,
+   "excess_vs_sector_etf_pp": 25.607316,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 52.978606,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 28.919601,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLY",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 0,
+  "coverage": 0.631579,
+  "n_positive": 4,
+  "n_moderate": 4,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M1",
+    "kind": "moderate",
+    "label": "High leverage",
+    "rule": "D2 >= 4 (only if S2 not triggered)",
+    "evidence_grade": "A-",
+    "values": {
+     "D2": 5.788463
+    },
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 23073894,
+      "unit": "USD thousands",
+      "period": "As adjusted, March 31, 2018",
+      "status": "ok",
+      "quote": "Total debt | 22,973,894 | 23,073,894",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 27651,
+      "unit": "USD thousands",
+      "period": "As adjusted, March 31, 2018",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $1,427,651 | $27,651",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 3981410,
+      "unit": "USD thousands; Adjusted EBITDA as reported (operating income 841,008 + D&A 2,930,571 = 3,771,579 unadjusted)",
+      "period": "FY2017",
+      "status": "ok",
+      "quote": "Adjusted EBITDA(b) | $980,953 | $943,611 | $3,981,410 | $2,417,878",
+      "section": "SUMMARY HISTORICAL FINANCIAL DATA"
+     }
+    ]
+   },
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; dual-class (other defenses not identifiable in provided text; directors stand for annual election, so no classified board)",
+      "period": "",
+      "status": "ok",
+      "quote": "holders of our Class B common stock are entitled to twenty-five votes per share",
+      "section": "DESCRIPTION OF CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Mr. Drahi (through entities controlled directly or indirectly by him or his family (including Next Alt, Uppernext and A4 S.A.)) will control Altice USA",
+      "section": "QUESTIONS AND ANSWERS ABOUT THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We have entered into transactions and agreements with Altice N.V. and our affiliates in the ordinary course of business",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED-PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "will unlock more of the value of SPINCO_OR_PARENT USA and allow SPINCO management to effect a turnaround of its French business more expeditiously / decouple our business from SPINCO as it focuses resources on addressing issues within other SPINCO_OR_PARENT Group businesses",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated reasons are generic (unlock value, focus, accountability, geographic investor alignment). The one concrete operating motive is the parent's wish to turn around its French business, with the US cable unit decoupled from it. A one-time $1.5 billion pre-distribution dividend is a condition of the deal, and it is paid by a company carrying about $23 billion of debt. The parent's controlling holder also keeps control through Class B shares, voting agreements and board designation rights, so this looks like financial engineering and parent-driven repositioning more than a spinco-focused strategic rationale. The parent is not forgoing a payout. The management fee and the old stockholders' agreement end, but replacement arrangements with the controlling holder are being set up."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Dexter Goei has served as Chairman and Chief Executive Officer of Altice USA, and President of the board of directors of Altice N.V., since 2016.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 75.2,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 75.2,
+      "unit": "% of total Class A + Class B shares (computed: (63,898,853 + 490,086,674) / 737,068,966)",
+      "period": "As of May 22, 2018 (pre-distribution)",
+      "status": "ok",
+      "quote": "All executive officers, directors and director nominees as a group (11 persons) (14) | 63,898,853 | 25.9% | 490,086,674 | 100.0% | 99.0%",
+      "section": "PRINCIPAL STOCKHOLDERS"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "unlock value",
+       "strategic focus",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "will unlock more of the value of Altice USA and allow Altice N.V. management to effect a turnaround of its French business more expeditiously",
+      "section": "Reasons For the Distribution"
+     }
+    ]
+   },
+   {
+    "id": "P9",
+    "kind": "positive",
+    "label": "Aligned management incentives",
+    "rule": "J2 >= 4",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J2": 4.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: management incentives",
+      "value": 4,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "After the Distribution, our executive officers will be the same as our executive officers immediately before the Distribution / EXEC_4 was granted 10,600,000 time-vesting Units, which are scheduled to cliff vest on [DATE FY+2]",
+      "section": "anonymised copy of the filing",
+      "rationale": "Existing divisional insiders stay on as management. The CEO has very large profits-interest units ($40.3M grant-date value) plus options on spinco stock, and cliff vesting two years out supports retention. Annual bonuses were moved to 100% spinco performance, with part of the weighting on Adjusted EBITDA minus Capex plus working capital, a cash-flow-type metric. Base salaries are modest ($400-500K) and severance is small. Weaknesses: the awards are mostly time-vested, not tied to ROIC or FCF per share, and executive and director ownership is under 1%. Pay was set by the parent's board and the CEO against the parent's peer group. Overall this is aligned and above standard, though not top tier."
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 0,
+  "coverage": 0.631579,
+  "n_positive": 4,
+  "n_moderate": 4,
+  "n_severe": 0,
+  "triggered": [
+   "M1",
+   "M3",
+   "M4",
+   "M7",
+   "P2",
+   "P3",
+   "P4",
+   "P9"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "High accruals",
+    "why": [
+     "Accruals: not available (operating cash flow not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (19% of it)"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1411 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK799288",
+  "ticker": "LE",
+  "name": "Lands End",
+  "legal_name": "Lands End Inc",
+  "registrant_name": "LANDS END INC",
+  "parent": "Sears Holdings",
+  "parent_ticker": null,
+  "sector": null,
+  "sic": "5651",
+  "cik": "799288",
+  "filing_date": "2014-03-17",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2014-03-20",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "SEVERE",
+  "label": "High risk: red flags found",
+  "stage": "first trading day",
+  "severe_found": [
+   "Debt-dump pattern"
+  ],
+  "warning_found": [
+   "High leverage"
+  ],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 5,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.318631,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.743627,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 500,
+      "unit": "USD millions",
+      "period": "At separation",
+      "status": "ok",
+      "quote": "we intend to pay a cash dividend to a subsidiary of Sears Holdings of $500 million",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Shares after the spin",
+      "value": 31956521,
+      "unit": "shares",
+      "period": "Expected at distribution",
+      "status": "ok",
+      "quote": "pro forma effect of 31,956,521 shares of our common stock that will be",
+      "section": "SELECTED HISTORICAL FINANCIAL DATA"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 515000,
+      "unit": "USD thousands",
+      "period": "Pro forma as of November 1, 2013",
+      "status": "ok",
+      "quote": "Total Debt | — | 515,000",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 16331,
+      "unit": "USD thousands",
+      "period": "Pro forma as of November 1, 2013",
+      "status": "ok",
+      "quote": "Cash and Cash Equivalents (1) | $16,331 | $16,331",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 105124,
+      "unit": "USD thousands; operating income + D&A (82,003 + 23,121); reported Adjusted EBITDA is 107,673",
+      "period": "FY2012",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 498669000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -2.13,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.743627,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 515000,
+      "unit": "USD thousands",
+      "period": "Pro forma as of November 1, 2013",
+      "status": "ok",
+      "quote": "Total Debt | — | 515,000",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 16331,
+      "unit": "USD thousands",
+      "period": "Pro forma as of November 1, 2013",
+      "status": "ok",
+      "quote": "Cash and Cash Equivalents (1) | $16,331 | $16,331",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 105124,
+      "unit": "USD thousands; operating income + D&A (82,003 + 23,121); reported Adjusted EBITDA is 107,673",
+      "period": "FY2012",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.038121,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 81255000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.038121,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.043825,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "size_label": "$300m or more at the first close: in the failure, return and portfolio tests",
+  "market_value_day0_musd": 1070.5,
+  "ev_to_ebitda_day0": 14.927252,
+  "revenue_relative_to_parent": 0.043825,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 4,
+  "coverage": 0.894737,
+  "low_coverage": false,
+  "severe_flag": true,
+  "n_severe": 1,
+  "n_moderate": 2,
+  "n_positive": 6,
+  "missing_inputs": [
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "D9 >= 0.20 AND D2 >= 4",
+    "evidence_grade": "A- / C",
+    "values": {
+     "D9": 0.318631,
+     "D2": 4.743627
+    },
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 500,
+      "unit": "USD millions",
+      "period": "At separation",
+      "status": "ok",
+      "quote": "we intend to pay a cash dividend to a subsidiary of Sears Holdings of $500 million",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 515000,
+      "unit": "USD thousands",
+      "period": "Pro forma as of November 1, 2013",
+      "status": "ok",
+      "quote": "Total Debt | — | 515,000",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 16331,
+      "unit": "USD thousands",
+      "period": "Pro forma as of November 1, 2013",
+      "status": "ok",
+      "quote": "Cash and Cash Equivalents (1) | $16,331 | $16,331",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 105124,
+      "unit": "USD thousands; operating income + D&A (82,003 + 23,121); reported Adjusted EBITDA is 107,673",
+      "period": "FY2012",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Following the spin-off, Lands’ End will remain dependent on Sears Holdings’ decisions",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "and mitigate the competition for capital that currently exists between Lands’ End and other SPINCO_OR_PARENT Holdings business units. / the debt financing contemplated to be obtained in connection with the spin-off shall have been obtained;",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated reasons (focus, capital structure, management incentives, investor choice) are mostly generic. The one concrete point is the end of competition for capital inside the parent. Against that, the spinco takes on about $515M of new term debt as a closing condition, and the visible text does not show where the proceeds go. Its Retail segment and key services stay dependent on the parent. Shop Your Way costs also rise by $11-13M a year under the new arrangement. This looks closer to a debt-laden separation with continuing parent ties than to a clean strategic one. It is not a clear dumping ground, since the business is profitable and carries no litigation or pension overhang."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "5651",
+     "parent": "5311"
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Business-appropriate capital structure . The spin-off will allow each of Sears Holdings and Lands’ End to implement a capital structure",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 0.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 0,
+      "unit": "count; none identified in the text provided (written consent permitted, single class of common stock, directors removable by majority)",
+      "period": "",
+      "status": "ok",
+      "quote": "any action required or permitted to be taken at any annual or special meeting of stockholders may be taken by written consent",
+      "section": "Description of capital stock"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "to cast one vote for each share held of record on all matters submitted to a vote of the stockholders",
+      "section": "Description of capital stock"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 96248000.0,
+     "capex": 14993000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 96248,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 96,248 | 14,510 | 142,844",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 14993,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Purchases of property and equipment | (14,993) | (15,119) | (18,994)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.038121
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 49827,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "NET INCOME | 49,827 | 76,234 | 121,264",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 96248,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 96,248 | 14,510 | 142,844",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1217722,
+      "unit": "USD thousands",
+      "period": "As of February 1, 2013",
+      "status": "ok",
+      "quote": "TOTAL ASSETS | $1,217,722 | $1,238,923",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.043825
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 1585927,
+      "unit": "USD thousands",
+      "period": "FY2012 (53 weeks ended Feb 1, 2013)",
+      "status": "ok",
+      "quote": "Merchandise sales and services, net | $1,585,927 | $1,725,627 | $1,655,574",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 1585927,
+   "unit": "USD thousands",
+   "period": "FY2012 (53 weeks ended Feb 1, 2013)",
+   "status": "ok",
+   "quote": "Merchandise sales and services, net | $1,585,927 | $1,725,627 | $1,655,574",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 105124,
+   "unit": "USD thousands; operating income + D&A (82,003 + 23,121); reported Adjusted EBITDA is 107,673",
+   "period": "FY2012",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 515000,
+   "unit": "USD thousands",
+   "period": "Pro forma as of November 1, 2013",
+   "status": "ok",
+   "quote": "Total Debt | — | 515,000",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 16331,
+   "unit": "USD thousands",
+   "period": "Pro forma as of November 1, 2013",
+   "status": "ok",
+   "quote": "Cash and Cash Equivalents (1) | $16,331 | $16,331",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 500,
+   "unit": "USD millions",
+   "period": "At separation",
+   "status": "ok",
+   "quote": "we intend to pay a cash dividend to a subsidiary of Sears Holdings of $500 million",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 31956521,
+   "unit": "shares",
+   "period": "Expected at distribution",
+   "status": "ok",
+   "quote": "pro forma effect of 31,956,521 shares of our common stock that will be",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "After distribution",
+   "status": "ok",
+   "quote": "approved the distribution of the issued and outstanding shares of Lands’ End common stock on the basis of 0.300795 shares of Lands’ End common stock",
+   "section": "THE_SPINOFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Net income",
+   "value": 49827,
+   "unit": "USD thousands",
+   "period": "FY2012",
+   "status": "ok",
+   "quote": "NET INCOME | 49,827 | 76,234 | 121,264",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 96248,
+   "unit": "USD thousands",
+   "period": "FY2012",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 96,248 | 14,510 | 142,844",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 1217722,
+   "unit": "USD thousands",
+   "period": "As of February 1, 2013",
+   "status": "ok",
+   "quote": "TOTAL ASSETS | $1,217,722 | $1,238,923",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 14993,
+   "unit": "USD thousands",
+   "period": "FY2012",
+   "status": "ok",
+   "quote": "Purchases of property and equipment | (14,993) | (15,119) | (18,994)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -2.13,
+   "unit": "% CAGR; (1,585,927/1,655,574)^(1/2)-1",
+   "period": "FY2010-FY2012",
+   "status": "ok",
+   "quote": "Merchandise sales and services, net | $1,585,927 | $1,725,627 | $1,655,574",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "From February 2011 to July 2011, he served as Executive Vice President, International of Liz Claiborne, Inc.",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 0,
+   "unit": "%",
+   "period": "After the distribution, as of March 14, 2014",
+   "status": "ok",
+   "quote": "Directors and Executive Officers as a group (5 persons) | — | —",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 0,
+   "unit": "count; none identified in the text provided (written consent permitted, single class of common stock, directors removable by majority)",
+   "period": "",
+   "status": "ok",
+   "quote": "any action required or permitted to be taken at any annual or special meeting of stockholders may be taken by written consent",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "to cast one vote for each share held of record on all matters submitted to a vote of the stockholders",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Business-appropriate capital structure . The spin-off will allow each of Sears Holdings and Lands’ End to implement a capital structure",
+   "section": "THE_SPINOFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Following the spin-off, Lands’ End will remain dependent on Sears Holdings’ decisions",
+   "section": "THE_SPINOFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "present fairly, in all material respects, the financial position of the Company",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated reasons (focus, capital structure, management incentives, investor choice) are mostly generic. The one concrete point is the end of competition for capital inside the parent. Against that, the spinco takes on about $515M of new term debt as a closing condition, and the visible text does not show where the proceeds go. Its Retail segment and key services stay dependent on the parent. Shop Your Way costs also rise by $11-13M a year under the new arrangement. This looks closer to a debt-laden separation with continuing parent ties than to a clean strategic one. It is not a clear dumping ground, since the business is profitable and carries no litigation or pension overhang."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The current management team stays, but the CEO's offer letter dates from only a couple of years earlier, and the others' tenure is not shown. Historical pay is salary-heavy and cash-based, with incentives tied to the parent's EBITDA rather than spinco performance. Equity holdings are tiny (a few thousand parent shares). The text only promises spinco-specific equity plans without giving grant sizes or return metrics such as ROIC or FCF per share. Severance for good-reason or without-cause termination is about 2x salary for the CEO. Non-employee directors get cash only. This falls between a weak and a standard setup, so it scores low."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The brand is long-established, Direct is about 82% of sales and mostly online, and Adjusted EBITDA recovered to $150M in FY0. Offsetting this: revenue fell 8% in FY-1, operating margin dropped from 11.7% to 5.2% over three years, same-store sales are declining, and the apparel industry is highly competitive and promotional. About 16% of sales come through the parent's stores, which the parent staffs and controls, and the business also depends on the parent for IT and some sourcing services. Debt of roughly $515M adds pressure. Overall this is a mid-quality, volatile business with moderate parent dependence."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 4.089549,
+   "excess_vs_spy_pp": -1.022118,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 41.970153,
+   "excess_vs_spy_pp": 33.484364,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 5.373132,
+   "excess_vs_spy_pp": -9.396015,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -20.567162,
+   "excess_vs_spy_pp": -34.587835,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2014-03-20",
+   "anchor_basis": "day0",
+   "window_end": "2017-03-20",
+   "corrected": {
+    "value": "yes",
+    "date": "2014-06-13",
+    "kind": "deregistration"
+   },
+   "registered": {
+    "value": "yes",
+    "date": "2014-06-13",
+    "kind": "deregistration"
+   },
+   "amendment19": {
+    "value": "no",
+    "date": "2014-06-13",
+    "kind": "deregistration"
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": true,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 4,
+  "coverage": 0.894737,
+  "n_positive": 6,
+  "n_moderate": 2,
+  "n_severe": 1,
+  "triggered": [
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "D9 >= 0.20 AND D2 >= 4",
+    "evidence_grade": "A- / C",
+    "values": {
+     "D9": 0.318631,
+     "D2": 4.743627
+    },
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 500,
+      "unit": "USD millions",
+      "period": "At separation",
+      "status": "ok",
+      "quote": "we intend to pay a cash dividend to a subsidiary of Sears Holdings of $500 million",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 515000,
+      "unit": "USD thousands",
+      "period": "Pro forma as of November 1, 2013",
+      "status": "ok",
+      "quote": "Total Debt | — | 515,000",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 16331,
+      "unit": "USD thousands",
+      "period": "Pro forma as of November 1, 2013",
+      "status": "ok",
+      "quote": "Cash and Cash Equivalents (1) | $16,331 | $16,331",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 105124,
+      "unit": "USD thousands; operating income + D&A (82,003 + 23,121); reported Adjusted EBITDA is 107,673",
+      "period": "FY2012",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Following the spin-off, Lands’ End will remain dependent on Sears Holdings’ decisions",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "and mitigate the competition for capital that currently exists between Lands’ End and other SPINCO_OR_PARENT Holdings business units. / the debt financing contemplated to be obtained in connection with the spin-off shall have been obtained;",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated reasons (focus, capital structure, management incentives, investor choice) are mostly generic. The one concrete point is the end of competition for capital inside the parent. Against that, the spinco takes on about $515M of new term debt as a closing condition, and the visible text does not show where the proceeds go. Its Retail segment and key services stay dependent on the parent. Shop Your Way costs also rise by $11-13M a year under the new arrangement. This looks closer to a debt-laden separation with continuing parent ties than to a clean strategic one. It is not a clear dumping ground, since the business is profitable and carries no litigation or pension overhang."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "5651",
+     "parent": "5311"
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Business-appropriate capital structure . The spin-off will allow each of Sears Holdings and Lands’ End to implement a capital structure",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 0.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 0,
+      "unit": "count; none identified in the text provided (written consent permitted, single class of common stock, directors removable by majority)",
+      "period": "",
+      "status": "ok",
+      "quote": "any action required or permitted to be taken at any annual or special meeting of stockholders may be taken by written consent",
+      "section": "Description of capital stock"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "to cast one vote for each share held of record on all matters submitted to a vote of the stockholders",
+      "section": "Description of capital stock"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 96248000.0,
+     "capex": 14993000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 96248,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 96,248 | 14,510 | 142,844",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 14993,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Purchases of property and equipment | (14,993) | (15,119) | (18,994)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.038121
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 49827,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "NET INCOME | 49,827 | 76,234 | 121,264",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 96248,
+      "unit": "USD thousands",
+      "period": "FY2012",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 96,248 | 14,510 | 142,844",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1217722,
+      "unit": "USD thousands",
+      "period": "As of February 1, 2013",
+      "status": "ok",
+      "quote": "TOTAL ASSETS | $1,217,722 | $1,238,923",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.043825
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 1585927,
+      "unit": "USD thousands",
+      "period": "FY2012 (53 weeks ended Feb 1, 2013)",
+      "status": "ok",
+      "quote": "Merchandise sales and services, net | $1,585,927 | $1,725,627 | $1,655,574",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 4,
+  "coverage": 0.894737,
+  "n_positive": 6,
+  "n_moderate": 2,
+  "n_severe": 1,
+  "triggered": [
+   "S2",
+   "M4",
+   "M7",
+   "P1",
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK799288",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "in",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-17",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (44% of it)"
+    ]
+   }
+  ]
+ }
+}

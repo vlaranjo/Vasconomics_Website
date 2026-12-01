@@ -1,0 +1,1133 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "PYPL",
+  "name": "PayPal",
+  "registrant_name": "PayPal Holdings, Inc.",
+  "parent": "eBay",
+  "parent_ticker": "EBAY",
+  "sector": "Services-Business Services, NEC",
+  "sic": 7389,
+  "filing_date": null,
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2015-07-20"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "ELEVATED",
+  "label": "Elevated risk: warning flags found",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [
+   "Activist involvement"
+  ],
+  "not_decided": [],
+  "pending_price": [],
+  "why_not_decided": [],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (42% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -3.390695,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": -6049000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 19.05,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -3.390695,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.082174,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": [
+     {
+      "fact": "Activist involvement",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Subject to the terms of an agreement entered into between eBay Inc. and the Icahn Group",
+      "section": "DESCRIPTION OF PAYPAL’S CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 8.1,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 1728000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.082174,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.447075,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 49373.4,
+  "ev_to_ebitda_day0": 24.284978,
+  "revenue_relative_to_parent": 0.447075,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 2,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F21",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "such as an operating agreement, a transition services agreement, a tax matters agreement, an employee matters agreement",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M6",
+    "kind": "moderate",
+    "label": "Activist involvement",
+    "rule": "F16 = yes",
+    "evidence_grade": "B (weak evidence)",
+    "values": {
+     "F16": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Activist involvement",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Subject to the terms of an agreement entered into between eBay Inc. and the Icahn Group",
+      "section": "DESCRIPTION OF PAYPAL’S CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 8.1,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 8.1,
+      "unit": "%",
+      "period": "Expected immediately following distribution (as of June 1, 2015)",
+      "status": "ok",
+      "quote": "All directors and officers as a group (17 persons) | 165,577,206 | 8.10%",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The separation will allow investors to separately value eBay and PayPal based on their distinct investment identities.",
+      "section": "THE SEPARATION AND DISTRIBUTION - Reasons for the Separation"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 2220000000.0,
+     "capex": 492000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 2220,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 2,220 | 1,993 | 1,565",
+      "section": "Financial statements - COMBINED STATEMENT OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 492,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Purchases of property and equipment | (492) | (391) | (511)",
+      "section": "Financial statements - COMBINED STATEMENT OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.082174
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 419,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net income | $419 | $955 | $778",
+      "section": "Financial statements - COMBINED STATEMENT OF INCOME"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 2220,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 2,220 | 1,993 | 1,565",
+      "section": "Financial statements - COMBINED STATEMENT OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 21917,
+      "unit": "USD millions",
+      "period": "December 31, 2014",
+      "status": "ok",
+      "quote": "Total assets | $21,917 | $19,160",
+      "section": "Financial statements - COMBINED BALANCE SHEET"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 8025,
+   "unit": "USD millions",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net revenues | $8,025 | $6,727 | $5,662",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENT OF INCOME",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 17950,
+   "unit": "USD millions (eBay FX-neutral revenue, not reported GAAP revenue)",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "eBay’s FX-neutral revenue of $17.95 billion exceeded the minimum threshold of $17.21 billion",
+   "section": "EXECUTIVE_COMPENSATION",
+   "confidence": "low"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 1784,
+   "unit": "USD millions; operating income + D&A",
+   "period": "FY2014",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 116,
+   "unit": "USD millions",
+   "period": "Pro forma as of March 31, 2015",
+   "status": "ok",
+   "quote": "Total Indebtedness | $868 | $116",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 6165,
+   "unit": "USD millions",
+   "period": "Pro forma as of March 31, 2015",
+   "status": "ok",
+   "quote": "Cash and equivalents (1) | $2,365 | $6,165",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 1220000000,
+   "unit": "shares",
+   "period": "At distribution (based on June 1, 2015 eBay shares)",
+   "status": "ok",
+   "quote": "Following the distribution, PayPal expects to have outstanding an aggregate of approximately 1.22 billion shares of common stock",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "At distribution",
+   "status": "ok",
+   "quote": "eBay will make a pro rata distribution of 100% of the outstanding common stock of PayPal Holdings to eBay’s stockholders.",
+   "section": "FINANCIAL_STATEMENTS - Note 1",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 419,
+   "unit": "USD millions",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net income | $419 | $955 | $778",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENT OF INCOME",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 2220,
+   "unit": "USD millions",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 2,220 | 1,993 | 1,565",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENT OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 21917,
+   "unit": "USD millions",
+   "period": "December 31, 2014",
+   "status": "ok",
+   "quote": "Total assets | $21,917 | $19,160",
+   "section": "FINANCIAL_STATEMENTS - COMBINED BALANCE SHEET",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 492,
+   "unit": "USD millions",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Purchases of property and equipment | (492) | (391) | (511)",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENT OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 19.05,
+   "unit": "% CAGR; (8025/5662)^(1/2)-1",
+   "period": "FY2012-FY2014",
+   "status": "ok",
+   "quote": "Net revenues | $8,025 | $6,727 | $5,662",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENT OF INCOME",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "From August 2010 to August 2014, Mr. Schulman served as Group President, Enterprise Group of American Express.",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 8.1,
+   "unit": "%",
+   "period": "Expected immediately following distribution (as of June 1, 2015)",
+   "status": "ok",
+   "quote": "All directors and officers as a group (17 persons) | 165,577,206 | 8.10%",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "PayPal will have a single class common equity capital structure with all stockholders entitled to vote for director nominees.",
+   "section": "DESCRIPTION OF PAYPAL’S CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The separation will allow investors to separately value eBay and PayPal based on their distinct investment identities.",
+   "section": "THE SEPARATION AND DISTRIBUTION - Reasons for the Separation",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "such as an operating agreement, a transition services agreement, a tax matters agreement, an employee matters agreement",
+   "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Subject to the terms of an agreement entered into between eBay Inc. and the Icahn Group",
+   "section": "DESCRIPTION OF PAYPAL’S CAPITAL STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "eBay shall have received an opinion from eBay’s outside legal counsel regarding the qualification of the distribution",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The rationale is mostly generic (focus, faster decisions, capital allocation, incentives) with little concrete evidence, although it is plausible. There are positive signs. SPINCO is a growing business, not a dumping ground, and PARENT contributes $3.8B in cash rather than extracting a payout. Offsetting this, SPINCO takes on certain litigation matters and splits contingent liabilities 50/50. Ongoing PARENT agreements (operating agreement, TSA, colocation, data sharing) also tie the two together. Overall this is a generic rationale with a modestly favorable funding setup."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The CEO was hired from outside shortly before the spin and received large make-good cash payments, temporary housing and tax reimbursements. The other NEOs are insiders. Severance and change-in-control terms are generous, including 2x cash multiples and full vesting of unvested awards. Equity is mostly RSUs and options with ordinary-sized grants for the insiders, and the performance plan tracks PARENT metrics (FX-neutral revenue, non-GAAP operating margin, ROIC modifier). Pay is not clearly tied to SPINCO-specific returns. Large RSU grants to executive 9 and standard equity for others provide some stock alignment, but the overall picture leans toward weak alignment."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "This is a scaled, growing, cash-generative payments platform. Revenue grew 19% in each of the last two years, TPV rose 26%, active accounts reached 162M, free cash flow was $1.7B, and non-GAAP operating margin was a steady 21%. It has a two-sided network and a differentiated buyer and seller protection offering. The weaknesses are significant. Reliance on PARENT is still material at 29% of revenue, though falling. Loss recoveries from PARENT will end after the spin. Funding-mix and interchange costs are a risk, GAAP operating margin is only about 16% (executive 3 of $1,268M on $8,025M revenue), and credit losses are rising with SPINCO Credit growth. Competition is intense and regulatory burden is heavy. Overall this is a good business with moderate parent dependence and no clear pricing power."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -15.2706,
+   "excess_vs_spy_pp": -11.383652,
+   "excess_vs_spin_off_etf_pp": -4.721328,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -20.4349,
+   "excess_vs_spy_pp": -9.88538,
+   "excess_vs_spin_off_etf_pp": 3.630506,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -2.7181,
+   "excess_vs_spy_pp": -6.61644,
+   "excess_vs_spin_off_etf_pp": 3.956304,
+   "excess_vs_sector_etf_pp": -11.908816,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 44.1809,
+   "excess_vs_spy_pp": 23.06787,
+   "excess_vs_spin_off_etf_pp": 32.952767,
+   "excess_vs_sector_etf_pp": 12.494133,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 6.346095,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 94.104144,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLI",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2830,
+   "return_pct": 42.765557,
+   "window_closed": true,
+   "excess_vs_spy_pp": -292.205522,
+   "excess_vs_csd_pp": -162.300776,
+   "excess_vs_sector_pp": -226.937783,
+   "sector_etf": "XLI"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.789474,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "such as an operating agreement, a transition services agreement, a tax matters agreement, an employee matters agreement",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M6",
+    "kind": "moderate",
+    "label": "Activist involvement",
+    "rule": "F16 = yes",
+    "evidence_grade": "B (weak evidence)",
+    "values": {
+     "F16": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Activist involvement",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Subject to the terms of an agreement entered into between eBay Inc. and the Icahn Group",
+      "section": "DESCRIPTION OF PAYPAL’S CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 8.1,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 8.1,
+      "unit": "%",
+      "period": "Expected immediately following distribution (as of June 1, 2015)",
+      "status": "ok",
+      "quote": "All directors and officers as a group (17 persons) | 165,577,206 | 8.10%",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The separation will allow investors to separately value eBay and PayPal based on their distinct investment identities.",
+      "section": "THE SEPARATION AND DISTRIBUTION - Reasons for the Separation"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 2220000000.0,
+     "capex": 492000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 2220,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 2,220 | 1,993 | 1,565",
+      "section": "Financial statements - COMBINED STATEMENT OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 492,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Purchases of property and equipment | (492) | (391) | (511)",
+      "section": "Financial statements - COMBINED STATEMENT OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.082174
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 419,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net income | $419 | $955 | $778",
+      "section": "Financial statements - COMBINED STATEMENT OF INCOME"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 2220,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 2,220 | 1,993 | 1,565",
+      "section": "Financial statements - COMBINED STATEMENT OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 21917,
+      "unit": "USD millions",
+      "period": "December 31, 2014",
+      "status": "ok",
+      "quote": "Total assets | $21,917 | $19,160",
+      "section": "Financial statements - COMBINED BALANCE SHEET"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.789474,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M6",
+   "P3",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-13",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": []
+ }
+}

@@ -1,0 +1,1074 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "HPE",
+  "name": "Hewlett Packard Enterprise",
+  "registrant_name": "Hewlett Packard Enterprise Co",
+  "parent": "Hewlett-Packard",
+  "parent_ticker": "HPQ",
+  "sector": "Computer & office Equipment",
+  "sic": 3570,
+  "filing_date": null,
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2015-11-02",
+  "name_source": "Enterprise"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (37% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (37% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 0.670628,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 4345000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -4.97,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 0.670628,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.080881,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (37% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 3291000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.080881,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.494377,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 27212.2,
+  "ev_to_ebitda_day0": 4.870693,
+  "revenue_relative_to_parent": 0.494377,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "FOCUS",
+  "tier_label": "Focus",
+  "net_score": 3,
+  "coverage": 0.736842,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "F21",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "a transition services agreement, a real estate matters agreement, a commercial agreement and an IT service agreement",
+      "section": "Related party :: CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Ms. Whitman has served as Chairman of HP Co. since July 2014, President and Chief Executive Officer of HP Co. since September 2011",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the separation will allow investors to separately value HP Inc. and Hewlett Packard Enterprise based on their unique investment identities",
+      "section": "The spinoff :: THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 6911000000.0,
+     "capex": 3620000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 6911,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 6,911 | 8,739 | 7,240",
+      "section": "Financial statements - Cash Flow"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 3620,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Investment in property, plant and equipment | (3,620) | (2,497) | (3,475)",
+      "section": "Financial statements - Cash Flow"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.080881
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 1648,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net earnings (loss) | $1,648 | $2,051 | $(14,761)",
+      "section": "Financial statements - Combined Statements of Earnings"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 6911,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 6,911 | 8,739 | 7,240",
+      "section": "Financial statements - Cash Flow"
+     },
+     {
+      "fact": "Total assets",
+      "value": 65071,
+      "unit": "USD millions",
+      "period": "As of Oct 31, 2014",
+      "status": "ok",
+      "quote": "Total assets | $65,071 | $68,775",
+      "section": "Financial statements - Balance Sheet"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 55123,
+   "unit": "USD millions",
+   "period": "FY2014 (ended Oct 31, 2014)",
+   "status": "ok",
+   "quote": "Total net revenue | 55,123 | 57,371 | 61,042",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Earnings",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 111.5,
+   "unit": "USD billions",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Corporate Revenue (3) | 25.0% | $109.2 | $111.5 | 25.0%",
+   "section": "EXECUTIVE_COMPENSATION :: EXECUTIVE COMPENSATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 6479,
+   "unit": "USD millions; operating income + D&A",
+   "period": "FY2014",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 15845,
+   "unit": "USD millions",
+   "period": "Pro forma as of July 31, 2015",
+   "status": "ok",
+   "quote": "Total debt | $1,245 | $15,845",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 11500,
+   "unit": "USD millions",
+   "period": "Pro forma as of July 31, 2015",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $2,774 | $11,500",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 1878000000,
+   "unit": "shares",
+   "period": "At distribution, based on HP Co. shares outstanding Sept 30, 2015",
+   "status": "ok",
+   "quote": "Hewlett Packard Enterprise expects to have outstanding an aggregate of approximately 1.878 billion shares of common stock",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "At distribution",
+   "status": "ok",
+   "quote": "The proposed separation is intended to take the form of a spin-off to Parent’s stockholders of 100% of the shares of Hewlett Packard Enterprise Company.",
+   "section": "FINANCIAL_STATEMENTS - Note 1",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 1648,
+   "unit": "USD millions",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net earnings (loss) | $1,648 | $2,051 | $(14,761)",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Earnings",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 6911,
+   "unit": "USD millions",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 6,911 | 8,739 | 7,240",
+   "section": "FINANCIAL_STATEMENTS - Cash Flow",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 65071,
+   "unit": "USD millions",
+   "period": "As of Oct 31, 2014",
+   "status": "ok",
+   "quote": "Total assets | $65,071 | $68,775",
+   "section": "FINANCIAL_STATEMENTS - Balance Sheet",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 3620,
+   "unit": "USD millions",
+   "period": "FY2014",
+   "status": "ok",
+   "quote": "Investment in property, plant and equipment | (3,620) | (2,497) | (3,475)",
+   "section": "FINANCIAL_STATEMENTS - Cash Flow",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -4.97,
+   "unit": "% CAGR",
+   "period": "FY2012-FY2014",
+   "status": "ok",
+   "quote": "Total net revenue | 55,123 | 57,371 | 61,042",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Earnings",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Ms. Whitman has served as Chairman of HP Co. since July 2014, President and Chief Executive Officer of HP Co. since September 2011",
+   "section": "MANAGEMENT",
+   "confidence": "low"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Expected post-distribution, as of Sept 30, 2015",
+   "status": "ok",
+   "quote": "All expected executive officers and directors as a group (28 persons) (15) | 9,996,820 | *",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Each holder of Hewlett Packard Enterprise common stock will be entitled to one vote for each share on all matters",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the separation will allow investors to separately value HP Inc. and Hewlett Packard Enterprise based on their unique investment identities",
+   "section": "THE_SPINOFF :: THE SEPARATION AND DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "a transition services agreement, a real estate matters agreement, a commercial agreement and an IT service agreement",
+   "section": "RELATED_PARTY :: CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "receipt of a private letter ruling from the United States (“U.S.”) Internal Revenue Service and one or more opinions",
+   "section": "FINANCIAL_STATEMENTS - Note 1",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The rationale is mostly generic focus, capital allocation, faster decisions and incentive alignment, with few concrete examples such as customer conflicts removed. The spinco is not being loaded with debt for a parent payout, and it gets about $11.5B of cash at separation. But it takes the services unit with a declining revenue base and runoff contracts, plus restrictions under the tax matters agreement and a 50/50 split of corporate liabilities. The motive is a standard value-unlock one, with some operating logic."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The disclosed compensation is the parent's plan, not a spinco-specific one. It uses a standard mix of RSUs, options and performance units, with ROIC and relative TSR metrics measured against HP Co. and the S&P 500. The CEO ran the parent for four years, so she is an insider of the whole company, though the business unit heads lead the segments. There are no spinco founder grants and no spinco-specific ownership disclosed. The plan looks ordinary, with some performance linkage such as ROIC and FCF but tied to the parent."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The business is large, with $55B of revenue and $6.9B of operating cash flow, and has a broad portfolio. But revenue is declining, operating margin is only about 4%, and the filing describes structural pressure from cloud migration, UNIX/BCS decline, traditional storage decline, and ES contract runoff and commoditization. Competition is intense and there is no evidence of pricing power. Annual dis-synergies of roughly $200M fall on the spinco, plus $0.9B of separation cash costs. The spinco depends on the parent for transition services and commercial agreements. This is a below-average, mature, pressured business, though cash generation is positive."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -7.3948,
+   "excess_vs_spy_pp": 1.13767,
+   "excess_vs_spin_off_etf_pp": 8.47348,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 10.731,
+   "excess_vs_spy_pp": 12.202632,
+   "excess_vs_spin_off_etf_pp": 15.271512,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 54.3159,
+   "excess_vs_spy_pp": 51.861644,
+   "excess_vs_spin_off_etf_pp": 54.918444,
+   "excess_vs_sector_etf_pp": 45.520415,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 65.8903,
+   "excess_vs_spy_pp": 38.338174,
+   "excess_vs_spin_off_etf_pp": 39.697556,
+   "excess_vs_sector_etf_pp": 17.856,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 17.464004,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 61.844952,
+    "beat_spy_and_positive": true
+   }
+  },
+  "sector_etf": "XLK",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2756,
+   "return_pct": 791.406861,
+   "window_closed": true,
+   "excess_vs_spy_pp": 454.160623,
+   "excess_vs_csd_pp": 559.658926,
+   "excess_vs_sector_pp": -59.277385,
+   "sector_etf": "XLK"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "FOCUS",
+  "net_score": 3,
+  "coverage": 0.736842,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "a transition services agreement, a real estate matters agreement, a commercial agreement and an IT service agreement",
+      "section": "Related party :: CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Ms. Whitman has served as Chairman of HP Co. since July 2014, President and Chief Executive Officer of HP Co. since September 2011",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the separation will allow investors to separately value HP Inc. and Hewlett Packard Enterprise based on their unique investment identities",
+      "section": "The spinoff :: THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 6911000000.0,
+     "capex": 3620000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 6911,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 6,911 | 8,739 | 7,240",
+      "section": "Financial statements - Cash Flow"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 3620,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Investment in property, plant and equipment | (3,620) | (2,497) | (3,475)",
+      "section": "Financial statements - Cash Flow"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.080881
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 1648,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net earnings (loss) | $1,648 | $2,051 | $(14,761)",
+      "section": "Financial statements - Combined Statements of Earnings"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 6911,
+      "unit": "USD millions",
+      "period": "FY2014",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 6,911 | 8,739 | 7,240",
+      "section": "Financial statements - Cash Flow"
+     },
+     {
+      "fact": "Total assets",
+      "value": 65071,
+      "unit": "USD millions",
+      "period": "As of Oct 31, 2014",
+      "status": "ok",
+      "quote": "Total assets | $65,071 | $68,775",
+      "section": "Financial statements - Balance Sheet"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "FOCUS",
+  "net_score": 3,
+  "coverage": 0.736842,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P2",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-13",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (37% of it)"
+    ]
+   }
+  ]
+ }
+}

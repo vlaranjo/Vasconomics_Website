@@ -1,0 +1,1341 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "VSTS",
+  "name": "Vestis",
+  "registrant_name": "Vestis Corp",
+  "parent": "Aramark",
+  "parent_ticker": "ARMK",
+  "sector": "Wholesale-Miscellaneous Nondurable Goods",
+  "sic": 5190,
+  "filing_date": "2023-09-06",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2023-10-02",
+  "name_source": "Vestis uniform services",
+  "legal_name": "Vestis uniform services"
+ },
+ "sample_status": "out-of-sample, test year 2023",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2023,
+  "selection_model": "out-of-sample, test year 2023",
+  "day90_model": "out-of-sample, test year 2023",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "SEVERE",
+  "label": "High risk: red flags found",
+  "stage": "first trading day",
+  "severe_found": [
+   "Debt-dump pattern"
+  ],
+  "warning_found": [
+   "High leverage"
+  ],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (24% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 4,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.399369,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.462714,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 1472,
+      "unit": "USD millions",
+      "period": "At distribution (expected)",
+      "status": "ok",
+      "quote": "Vestis will transfer approximately $1,472 million of cash to Aramark.",
+      "section": "The spinoff - THE SEPARATION AND DISTRIBUTION"
+     },
+     {
+      "fact": "Shares after the spin",
+      "value": 131000000,
+      "unit": "shares",
+      "period": "Immediately following the distribution",
+      "status": "ok",
+      "quote": "Immediately following the distribution, Vestis expects that approximately 131 million shares of its common stock will be issued and outstanding",
+      "section": "Description of capital stock - DESCRIPTION OF VESTIS CAPITAL STOCK"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 1487.5,
+      "unit": "USD millions; long-term borrowings only, excludes financing lease obligations of 23.5 current and 99.6 noncurrent",
+      "period": "Pro forma as of 2023-06-30",
+      "status": "ok",
+      "quote": "Long-term borrowings | $— | $1,487.5",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 30.0,
+      "unit": "USD millions",
+      "period": "Pro forma as of 2023-06-30",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $14.2 | $30.0",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 326595,
+      "unit": "USD thousands; operating income + D&A (192,243 + 134,352)",
+      "period": "FY ended 2022-09-30",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 1457500000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 2.41,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.462714,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 1487.5,
+      "unit": "USD millions; long-term borrowings only, excludes financing lease obligations of 23.5 current and 99.6 noncurrent",
+      "period": "Pro forma as of 2023-06-30",
+      "status": "ok",
+      "quote": "Long-term borrowings | $— | $1,487.5",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 30.0,
+      "unit": "USD millions",
+      "period": "Pro forma as of 2023-06-30",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $14.2 | $30.0",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 326595,
+      "unit": "USD thousands; operating income + D&A (192,243 + 134,352)",
+      "period": "FY ended 2022-09-30",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.029099,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (24% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 156398000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.029099,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.164574,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 2228.3,
+  "ev_to_ebitda_day0": 11.285568,
+  "revenue_relative_to_parent": 0.164574,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 3,
+  "coverage": 0.842105,
+  "low_coverage": false,
+  "severe_flag": true,
+  "n_severe": 1,
+  "n_moderate": 2,
+  "n_positive": 5,
+  "missing_inputs": [
+   "F21",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "D9 >= 0.20 AND D2 >= 4",
+    "evidence_grade": "A- / C",
+    "values": {
+     "D9": 0.399369,
+     "D2": 4.462714
+    },
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 1472,
+      "unit": "USD millions",
+      "period": "At distribution (expected)",
+      "status": "ok",
+      "quote": "Vestis will transfer approximately $1,472 million of cash to Aramark.",
+      "section": "The spinoff - THE SEPARATION AND DISTRIBUTION"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 1487.5,
+      "unit": "USD millions; long-term borrowings only, excludes financing lease obligations of 23.5 current and 99.6 noncurrent",
+      "period": "Pro forma as of 2023-06-30",
+      "status": "ok",
+      "quote": "Long-term borrowings | $— | $1,487.5",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 30.0,
+      "unit": "USD millions",
+      "period": "Pro forma as of 2023-06-30",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $14.2 | $30.0",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 326595,
+      "unit": "USD thousands; operating income + D&A (192,243 + 134,352)",
+      "period": "FY ended 2022-09-30",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "In connection with the separation, Vestis intends to enter into a master agreement with Aramark that consolidates the existing agreements",
+      "section": "Selected paragraphs (related party)"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "SPINCO will transfer approximately $1,472 million of cash to PARENT. / SPINCO anticipates having approximately $1,500 million of indebtedness upon completion of the distribution.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The rationale is mostly generic (focus, capital allocation, equity currency, incentives) with little concrete evidence of how independence helps the spinco. Meanwhile, the spinco borrows about $1.5B, with roughly $1.47B of the proceeds paid to PARENT. That is a large debt-funded cash extraction against only about $373M of adjusted EBITDA, so leverage is roughly 4x. No legacy liabilities appear to be dumped, since the legal and environmental disclosures are routine. The spinco must also accept a tax matters agreement with a two-year restriction on corporate transactions, and it must rebrand away from the PARENT name. Together these point to a generic rationale plus a meaningful parent cash payout."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 5190,
+     "parent": 5812.0
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Enhanced Focus on Strategic, Operational Drivers to Accelerate Revenue Growth.",
+      "section": "The spinoff - Reasons for the Separation"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 232847000.0,
+     "capex": 76449000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 232847,
+      "unit": "USD thousands",
+      "period": "FY ended 2022-09-30",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 232,847 | 244,335 | 231,291",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 76449,
+      "unit": "USD thousands",
+      "period": "FY ended 2022-09-30",
+      "status": "ok",
+      "quote": "Purchases of property and equipment and other | (76,449) | (90,138) | (58,074)",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.029099
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 141679,
+      "unit": "USD thousands",
+      "period": "FY ended 2022-09-30",
+      "status": "ok",
+      "quote": "Net Income | $141,679 | $74,270 | $111,647",
+      "section": "Financial statements - COMBINED STATEMENTS OF INCOME"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 232847,
+      "unit": "USD thousands",
+      "period": "FY ended 2022-09-30",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 232,847 | 244,335 | 231,291",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 3133012,
+      "unit": "USD thousands",
+      "period": "As of 2022-09-30",
+      "status": "ok",
+      "quote": "Total Assets | $3,133,012 | $3,108,383",
+      "section": "Financial statements - COMBINED BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.164574
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 2687005,
+      "unit": "USD thousands",
+      "period": "FY ended 2022-09-30",
+      "status": "ok",
+      "quote": "Revenue | $2,687,005 | $2,456,577 | $2,561,996",
+      "section": "Financial statements - COMBINED STATEMENTS OF INCOME"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": 16327,
+      "unit": "USD millions",
+      "period": "Aramark FY ended 2022-09-30",
+      "status": "ok",
+      "quote": "Aramark | $16,327 | $8,835 | $16,746 | $15,082 | 273,875",
+      "section": "Executive compensation - COMPENSATION DISCUSSION AND ANALYSIS"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 2687005,
+   "unit": "USD thousands",
+   "period": "FY ended 2022-09-30",
+   "status": "ok",
+   "quote": "Revenue | $2,687,005 | $2,456,577 | $2,561,996",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF INCOME",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 16327,
+   "unit": "USD millions",
+   "period": "Aramark FY ended 2022-09-30",
+   "status": "ok",
+   "quote": "Aramark | $16,327 | $8,835 | $16,746 | $15,082 | 273,875",
+   "section": "EXECUTIVE_COMPENSATION - COMPENSATION DISCUSSION AND ANALYSIS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 326595,
+   "unit": "USD thousands; operating income + D&A (192,243 + 134,352)",
+   "period": "FY ended 2022-09-30",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 1487.5,
+   "unit": "USD millions; long-term borrowings only, excludes financing lease obligations of 23.5 current and 99.6 noncurrent",
+   "period": "Pro forma as of 2023-06-30",
+   "status": "ok",
+   "quote": "Long-term borrowings | $— | $1,487.5",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 30.0,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2023-06-30",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $14.2 | $30.0",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 1472,
+   "unit": "USD millions",
+   "period": "At distribution (expected)",
+   "status": "ok",
+   "quote": "Vestis will transfer approximately $1,472 million of cash to Aramark.",
+   "section": "THE_SPINOFF - THE SEPARATION AND DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 131000000,
+   "unit": "shares",
+   "period": "Immediately following the distribution",
+   "status": "ok",
+   "quote": "Immediately following the distribution, Vestis expects that approximately 131 million shares of its common stock will be issued and outstanding",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK - DESCRIPTION OF VESTIS CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "Aramark will then distribute all of the outstanding shares of Vestis common stock",
+   "section": "SUMMARY - QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Net income",
+   "value": 141679,
+   "unit": "USD thousands",
+   "period": "FY ended 2022-09-30",
+   "status": "ok",
+   "quote": "Net Income | $141,679 | $74,270 | $111,647",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF INCOME",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 232847,
+   "unit": "USD thousands",
+   "period": "FY ended 2022-09-30",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 232,847 | 244,335 | 231,291",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 3133012,
+   "unit": "USD thousands",
+   "period": "As of 2022-09-30",
+   "status": "ok",
+   "quote": "Total Assets | $3,133,012 | $3,108,383",
+   "section": "FINANCIAL_STATEMENTS - COMBINED BALANCE SHEETS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 76449,
+   "unit": "USD thousands",
+   "period": "FY ended 2022-09-30",
+   "status": "ok",
+   "quote": "Purchases of property and equipment and other | (76,449) | (90,138) | (58,074)",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF CASH FLOWS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 2.41,
+   "unit": "%",
+   "period": "FY2020 to FY2022 (2,561,996 to 2,687,005, USD thousands)",
+   "status": "ok",
+   "quote": "Revenue | $2,687,005 | $2,456,577 | $2,561,996",
+   "section": "FINANCIAL_STATEMENTS - COMBINED STATEMENTS OF INCOME",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "Oct 2021",
+   "status": "ok",
+   "quote": "She joined Aramark in October 2021 to serve as President and Chief Executive Officer of Aramark Uniform Services",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Expected immediately following distribution (info as of 2023-08-28)",
+   "status": "ok",
+   "quote": "Directors and Executive Officers as a Group (13 Persons) | 369,178 | *",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Each holder of Vestis common stock will be entitled to one vote for each share on all matters to be voted upon",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK - DESCRIPTION OF VESTIS CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Enhanced Focus on Strategic, Operational Drivers to Accelerate Revenue Growth.",
+   "section": "THE_SPINOFF - Reasons for the Separation",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "In connection with the separation, Vestis intends to enter into a master agreement with Aramark that consolidates the existing agreements",
+   "section": "KEYWORD-SELECTED PARAGRAPHS (related_party)",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "In our opinion, the financial statements present fairly, in all material respects, the financial position of the Company",
+   "section": "FINANCIAL_STATEMENTS - REPORT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "not stated",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The distribution is intended to be tax-free to Aramark and Aramark stockholders for U.S. federal income tax purposes",
+   "section": "SUMMARY - QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION",
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The rationale is mostly generic (focus, capital allocation, equity currency, incentives) with little concrete evidence of how independence helps the spinco. Meanwhile, the spinco borrows about $1.5B, with roughly $1.47B of the proceeds paid to PARENT. That is a large debt-funded cash extraction against only about $373M of adjusted EBITDA, so leverage is roughly 4x. No legacy liabilities appear to be dumped, since the legal and environmental disclosures are routine. The spinco must also accept a tax matters agreement with a two-year restriction on corporate transactions, and it must rebrand away from the PARENT name. Together these point to a generic rationale plus a meaningful parent cash payout."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The executives are outsiders who were hired into the division in the last year or two, so no long-tenured divisional insiders lead it. Pay is a standard mix of salary, bonus, PSUs, options and RSUs. Positives are that the CEO's bonus is 100% tied to AUS performance, her post-separation equity grant is increased to about $3.6M, PSUs include ROIC, and the plan has double-trigger change-in-control terms, ownership guidelines, clawbacks and no tax gross-ups. The plan largely copies PARENT's design, with no big founders' grant or disclosed personal ownership. This is a standard plan with some spinco-specific tying."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "This is a recurring, contracted, diversified route-based business (300,000 locations, top-10 customers under 10% of revenue, retention above 90%). It is the number-two player in a fragmented industry. Margins are mediocre: 7.2% operating margin and about 14% adjusted EBITDA margin. FY-2 operating margin was only 3.9%, and the recent nine-month operating income was down 0.9% as inflation weighed. Pricing power is partly demonstrated by pass-throughs, but the filing also says renewals are often on less favorable terms. FCF is positive but modest relative to about $1.5B of new debt. Dependence on PARENT is limited to a transition services agreement and a rebrand. Overall it is a stable, mid-quality business with durable features offset by thin margins and leverage."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 22.3325,
+   "excess_vs_spy_pp": 11.273465,
+   "excess_vs_spin_off_etf_pp": 6.171285,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 12.6513,
+   "excess_vs_spy_pp": -9.774153,
+   "excess_vs_spin_off_etf_pp": -14.598937,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -12.0238,
+   "excess_vs_spy_pp": -46.949839,
+   "excess_vs_spin_off_etf_pp": -57.038383,
+   "excess_vs_sector_etf_pp": -35.413407,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -70.0782,
+   "excess_vs_spy_pp": -131.311828,
+   "excess_vs_spin_off_etf_pp": -143.392036,
+   "excess_vs_sector_etf_pp": -89.739221,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -48.857456,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -98.330476,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLP",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 765,
+   "return_pct": -13.631987,
+   "window_closed": true,
+   "excess_vs_spy_pp": -100.249915,
+   "excess_vs_csd_pp": -144.688476,
+   "excess_vs_sector_pp": -52.909243,
+   "sector_etf": "XLP"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 3,
+  "coverage": 0.842105,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 1,
+  "triggered": [
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "D9 >= 0.20 AND D2 >= 4",
+    "evidence_grade": "A- / C",
+    "values": {
+     "D9": 0.399369,
+     "D2": 4.462714
+    },
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 1472,
+      "unit": "USD millions",
+      "period": "At distribution (expected)",
+      "status": "ok",
+      "quote": "Vestis will transfer approximately $1,472 million of cash to Aramark.",
+      "section": "The spinoff - THE SEPARATION AND DISTRIBUTION"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 1487.5,
+      "unit": "USD millions; long-term borrowings only, excludes financing lease obligations of 23.5 current and 99.6 noncurrent",
+      "period": "Pro forma as of 2023-06-30",
+      "status": "ok",
+      "quote": "Long-term borrowings | $— | $1,487.5",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 30.0,
+      "unit": "USD millions",
+      "period": "Pro forma as of 2023-06-30",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $14.2 | $30.0",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 326595,
+      "unit": "USD thousands; operating income + D&A (192,243 + 134,352)",
+      "period": "FY ended 2022-09-30",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "In connection with the separation, Vestis intends to enter into a master agreement with Aramark that consolidates the existing agreements",
+      "section": "Selected paragraphs (related party)"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "SPINCO will transfer approximately $1,472 million of cash to PARENT. / SPINCO anticipates having approximately $1,500 million of indebtedness upon completion of the distribution.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The rationale is mostly generic (focus, capital allocation, equity currency, incentives) with little concrete evidence of how independence helps the spinco. Meanwhile, the spinco borrows about $1.5B, with roughly $1.47B of the proceeds paid to PARENT. That is a large debt-funded cash extraction against only about $373M of adjusted EBITDA, so leverage is roughly 4x. No legacy liabilities appear to be dumped, since the legal and environmental disclosures are routine. The spinco must also accept a tax matters agreement with a two-year restriction on corporate transactions, and it must rebrand away from the PARENT name. Together these point to a generic rationale plus a meaningful parent cash payout."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 5190,
+     "parent": 5812.0
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Enhanced Focus on Strategic, Operational Drivers to Accelerate Revenue Growth.",
+      "section": "The spinoff - Reasons for the Separation"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 232847000.0,
+     "capex": 76449000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 232847,
+      "unit": "USD thousands",
+      "period": "FY ended 2022-09-30",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 232,847 | 244,335 | 231,291",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 76449,
+      "unit": "USD thousands",
+      "period": "FY ended 2022-09-30",
+      "status": "ok",
+      "quote": "Purchases of property and equipment and other | (76,449) | (90,138) | (58,074)",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.029099
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 141679,
+      "unit": "USD thousands",
+      "period": "FY ended 2022-09-30",
+      "status": "ok",
+      "quote": "Net Income | $141,679 | $74,270 | $111,647",
+      "section": "Financial statements - COMBINED STATEMENTS OF INCOME"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 232847,
+      "unit": "USD thousands",
+      "period": "FY ended 2022-09-30",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 232,847 | 244,335 | 231,291",
+      "section": "Financial statements - COMBINED STATEMENTS OF CASH FLOWS"
+     },
+     {
+      "fact": "Total assets",
+      "value": 3133012,
+      "unit": "USD thousands",
+      "period": "As of 2022-09-30",
+      "status": "ok",
+      "quote": "Total Assets | $3,133,012 | $3,108,383",
+      "section": "Financial statements - COMBINED BALANCE SHEETS"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.164574
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 2687005,
+      "unit": "USD thousands",
+      "period": "FY ended 2022-09-30",
+      "status": "ok",
+      "quote": "Revenue | $2,687,005 | $2,456,577 | $2,561,996",
+      "section": "Financial statements - COMBINED STATEMENTS OF INCOME"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": 16327,
+      "unit": "USD millions",
+      "period": "Aramark FY ended 2022-09-30",
+      "status": "ok",
+      "quote": "Aramark | $16,327 | $8,835 | $16,746 | $15,082 | 273,875",
+      "section": "Executive compensation - COMPENSATION DISCUSSION AND ANALYSIS"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 3,
+  "coverage": 0.842105,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 1,
+  "triggered": [
+   "S2",
+   "M4",
+   "M7",
+   "P1",
+   "P4",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (24% of it)"
+    ]
+   }
+  ]
+ }
+}

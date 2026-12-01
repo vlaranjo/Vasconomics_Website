@@ -1,0 +1,1157 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "HONA",
+  "name": "Honeywell Aerospace",
+  "registrant_name": "Honeywell Aerospace Inc.",
+  "parent": "Honeywell International",
+  "parent_ticker": "HON",
+  "sector": "Aircraft Engines & Engine Parts",
+  "sic": 3724,
+  "filing_date": "2026-06-08",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2026-06-29",
+  "name_source": "Honeywell Aeropsace"
+ },
+ "sample_status": "outcome pending (not in the training or test sets)",
+ "sample": {
+  "kind": "unlabelled",
+  "test_year": null,
+  "selection_model": "outcome pending (not in the training or test sets)",
+  "day90_model": "not scored",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "recent",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (27% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.107539,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 3.947354,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 14846000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 12.34,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 3.947354,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.055584,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (27% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 3201000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.055584,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.464826,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 69774.4,
+  "ev_to_ebitda_day0": 22.499441,
+  "revenue_relative_to_parent": 0.464826,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 5,
+  "missing_inputs": [
+   "F25",
+   "F21",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The material agreements described below will be filed as exhibits to the registration statement on Form 10",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "Aerospace distributed $6.0 billion of Exchange Notes and $9.1 billion of cash proceeds from the New Money Notes to SPINCO_OR_PARENT / Aerospace will generally be responsible for all environmental liabilities (including exposure to hazardous substances) other than",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale (focus, accountability, tailored capital allocation, incentive alignment) is mostly generic, with only a little concrete support such as no more internal competition for capital. Against that, the spinco issued $16.0B of notes and passed about $15.1B (cash plus exchange notes) to the parent as consideration. It also takes on nearly all environmental liabilities, and it carries the Flexjet litigation charges. This looks like a sizeable debt-funded parent payout plus liability allocation, although the business being spun is high quality, not a declining legacy unit."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "has served as President and Chief Executive Officer of Honeywell’s Aerospace Technologies segment since August 2023",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Customized Capital Structure and Capital Allocation Priorities. The separation will enable Honeywell and Aerospace to leverage its distinct strategic focus",
+      "section": "THE SEPARATION AND DISTRIBUTION - Reasons for the Separation"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 3705000000.0,
+     "capex": 504000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 3705,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 3,705 | 2,538 | 2,984",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 504,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "Capital expenditures | (504) | (488) | (387)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.055584
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 2722,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "Net income | 2,722 | 2,849 | 2,914",
+      "section": "Financial statements - Combined Statements of Operations"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 3705,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 3,705 | 2,538 | 2,984",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 17685,
+      "unit": "USD millions",
+      "period": "As of 2025-12-31",
+      "status": "ok",
+      "quote": "Total assets | $17,685 | $16,845",
+      "section": "Financial statements - Combined Balance Sheets"
+     }
+    ]
+   },
+   {
+    "id": "P9",
+    "kind": "positive",
+    "label": "Aligned management incentives",
+    "rule": "J2 >= 4",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J2": 4.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: management incentives",
+      "value": 4,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "The separation will enable Aerospace to create incentives for its management and employees more closely aligned with its own business performance. / three-year total shareowner return (TSR) relative to the FY-1 Compensation Peer Group and cumulative revenue, average return on investment (ROI), and average segment margin rate",
+      "section": "anonymised copy of the filing",
+      "rationale": "The CEO is a long-tenured insider (19.3 years of credited service). Target LTI is $13M against a $1.4M salary, so pay is heavily equity-weighted. It is split into PSUs, options and RSUs, and the PSUs use ROI, margin, revenue and relative TSR. Positives are the ROI metric and some business-unit weighting. Negatives are that converted PSUs are deemed achieved at target and the metrics are not strictly FCF per share. Severance is moderate to generous (24 months of salary, 36 months on a change in control), and no special founders' grant is visible."
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 17404,
+   "unit": "USD millions",
+   "period": "FY2025 (year ended 2025-12-31)",
+   "status": "ok",
+   "quote": "Net sales | 17,404 | 15,445 | 13,790",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 3761,
+   "unit": "USD millions; income before taxes 3,349 + depreciation 275 + amortization 137 (operating income is not reported separately)",
+   "period": "FY2025",
+   "status": "ok",
+   "quote": "Depreciation | 275 | 246 | 226\nAmortization | 137 | 100 | 76",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "low"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 15846,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2026-03-28",
+   "status": "ok",
+   "quote": "Total indebtedness | 15,846 | 15,846",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 1000,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2026-03-28",
+   "status": "ok",
+   "quote": "Cash and cash equivalents (1) | $989 | $1,000",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 9100,
+   "unit": "USD millions (cash proceeds of New Money Notes; a further $6.0 billion of Exchange Notes was also distributed)",
+   "period": "At separation (2026)",
+   "status": "ok",
+   "quote": "Aerospace distributed $6.0 billion of Exchange Notes and $9.1 billion of cash proceeds from the New Money Notes to Honeywell",
+   "section": "THE SEPARATION AND DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 316882673,
+   "unit": "shares",
+   "period": "Immediately following the distribution",
+   "status": "ok",
+   "quote": "we expect that approximately 316,882,673 shares of our common stock will be issued and outstanding",
+   "section": "DESCRIPTION OF AEROSPACE CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "pro rata distribution to the Honeywell shareowners of 100% of the shares of common stock of Aerospace",
+   "section": "THE SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Net income",
+   "value": 2722,
+   "unit": "USD millions",
+   "period": "FY2025",
+   "status": "ok",
+   "quote": "Net income | 2,722 | 2,849 | 2,914",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 3705,
+   "unit": "USD millions",
+   "period": "FY2025",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 3,705 | 2,538 | 2,984",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 17685,
+   "unit": "USD millions",
+   "period": "As of 2025-12-31",
+   "status": "ok",
+   "quote": "Total assets | $17,685 | $16,845",
+   "section": "FINANCIAL_STATEMENTS - Combined Balance Sheets",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 504,
+   "unit": "USD millions",
+   "period": "FY2025",
+   "status": "ok",
+   "quote": "Capital expenditures | (504) | (488) | (387)",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 12.34,
+   "unit": "% CAGR; (17,404/13,790)^(1/2)-1",
+   "period": "FY2023-FY2025",
+   "status": "ok",
+   "quote": "Net sales | 17,404 | 15,445 | 13,790",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "has served as President and Chief Executive Officer of Honeywell’s Aerospace Technologies segment since August 2023",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Expected immediately after distribution (as of 2026-05-23)",
+   "status": "ok",
+   "quote": "Directors and Executive Officers as a Group (17 persons) | 151,773 | *",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Common shareowners will be entitled to one vote for each share held on all matters submitted to a vote of shareowners.",
+   "section": "DESCRIPTION OF AEROSPACE CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Customized Capital Structure and Capital Allocation Priorities. The separation will enable Honeywell and Aerospace to leverage its distinct strategic focus",
+   "section": "THE SEPARATION AND DISTRIBUTION - Reasons for the Separation",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The material agreements described below will be filed as exhibits to the registration statement on Form 10",
+   "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the receipt by Honeywell of a written opinion from each of Wachtell, Lipton, Rosen & Katz",
+   "section": "QUESTIONS AND ANSWERS ABOUT THE SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale (focus, accountability, tailored capital allocation, incentive alignment) is mostly generic, with only a little concrete support such as no more internal competition for capital. Against that, the spinco issued $16.0B of notes and passed about $15.1B (cash plus exchange notes) to the parent as consideration. It also takes on nearly all environmental liabilities, and it carries the Flexjet litigation charges. This looks like a sizeable debt-funded parent payout plus liability allocation, although the business being spun is high quality, not a declining legacy unit."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The CEO is a long-tenured insider (19.3 years of credited service). Target LTI is $13M against a $1.4M salary, so pay is heavily equity-weighted. It is split into PSUs, options and RSUs, and the PSUs use ROI, margin, revenue and relative TSR. Positives are the ROI metric and some business-unit weighting. Negatives are that converted PSUs are deemed achieved at target and the metrics are not strictly FCF per share. Severance is moderate to generous (24 months of salary, 36 months on a change in control), and no special founders' grant is visible."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "This is a durable, diversified aerospace and defense franchise. It has a large installed base driving recurring aftermarket revenue, sole-source content, 37% gross margin, and organic growth of 12% in FY-1 and 6% in the latest interim period. Offsetting factors are the Flexjet litigation charges ($312M of sales and $373M of segment profit), rising environmental expense, a sharp margin drop in Control Systems, about $16B of new debt, reliance on the parent's operating system and transition services, and U.S. government contracting risk."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "immature",
+  "label_status_24m": "immature",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "window not yet closed",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "window not yet closed",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "window not yet closed",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "window not yet closed",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "no_entry",
+    "excess_vs_spy_pp": null,
+    "beat_spy_and_positive": null
+   },
+   "24m": {
+    "status": "no_entry",
+    "excess_vs_spy_pp": null,
+    "beat_spy_and_positive": null
+   }
+  },
+  "sector_etf": "XLI",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 79,
+   "return_pct": -27.3809,
+   "window_closed": false,
+   "excess_vs_spy_pp": -31.424046,
+   "excess_vs_csd_pp": -14.040245,
+   "excess_vs_sector_pp": -18.89343,
+   "sector_etf": "XLI"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The material agreements described below will be filed as exhibits to the registration statement on Form 10",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "Aerospace distributed $6.0 billion of Exchange Notes and $9.1 billion of cash proceeds from the New Money Notes to SPINCO_OR_PARENT / Aerospace will generally be responsible for all environmental liabilities (including exposure to hazardous substances) other than",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale (focus, accountability, tailored capital allocation, incentive alignment) is mostly generic, with only a little concrete support such as no more internal competition for capital. Against that, the spinco issued $16.0B of notes and passed about $15.1B (cash plus exchange notes) to the parent as consideration. It also takes on nearly all environmental liabilities, and it carries the Flexjet litigation charges. This looks like a sizeable debt-funded parent payout plus liability allocation, although the business being spun is high quality, not a declining legacy unit."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "has served as President and Chief Executive Officer of Honeywell’s Aerospace Technologies segment since August 2023",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Customized Capital Structure and Capital Allocation Priorities. The separation will enable Honeywell and Aerospace to leverage its distinct strategic focus",
+      "section": "THE SEPARATION AND DISTRIBUTION - Reasons for the Separation"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 3705000000.0,
+     "capex": 504000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 3705,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 3,705 | 2,538 | 2,984",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 504,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "Capital expenditures | (504) | (488) | (387)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.055584
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 2722,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "Net income | 2,722 | 2,849 | 2,914",
+      "section": "Financial statements - Combined Statements of Operations"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 3705,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 3,705 | 2,538 | 2,984",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 17685,
+      "unit": "USD millions",
+      "period": "As of 2025-12-31",
+      "status": "ok",
+      "quote": "Total assets | $17,685 | $16,845",
+      "section": "Financial statements - Combined Balance Sheets"
+     }
+    ]
+   },
+   {
+    "id": "P9",
+    "kind": "positive",
+    "label": "Aligned management incentives",
+    "rule": "J2 >= 4",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J2": 4.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: management incentives",
+      "value": 4,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "The separation will enable Aerospace to create incentives for its management and employees more closely aligned with its own business performance. / three-year total shareowner return (TSR) relative to the FY-1 Compensation Peer Group and cumulative revenue, average return on investment (ROI), and average segment margin rate",
+      "section": "anonymised copy of the filing",
+      "rationale": "The CEO is a long-tenured insider (19.3 years of credited service). Target LTI is $13M against a $1.4M salary, so pay is heavily equity-weighted. It is split into PSUs, options and RSUs, and the PSUs use ROI, margin, revenue and relative TSR. Positives are the ROI metric and some business-unit weighting. Negatives are that converted PSUs are deemed achieved at target and the metrics are not strictly FCF per share. Severance is moderate to generous (24 months of salary, 36 months on a change in control), and no special founders' grant is visible."
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M7",
+   "P2",
+   "P4",
+   "P6",
+   "P7",
+   "P9"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model does not remember this spinoff",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (27% of it)"
+    ]
+   }
+  ]
+ }
+}

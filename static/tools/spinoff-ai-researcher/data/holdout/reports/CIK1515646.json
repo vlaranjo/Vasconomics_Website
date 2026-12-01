@@ -1,0 +1,1103 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1515646",
+  "ticker": null,
+  "name": "Innovative Communications Technologies",
+  "legal_name": "Innovative Communications Technologies, Inc.",
+  "registrant_name": "Innovative Communications Technologies, Inc.",
+  "parent": "IDT",
+  "parent_ticker": "IDT",
+  "sector": null,
+  "sic": "6794",
+  "cik": "1515646",
+  "filing_date": "2011-03-15",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": null,
+  "first_trading_day_note": "No confirmed first trading day: the three-year failure window starts on the information statement's filing date."
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "SEVERE",
+  "label": "High risk: red flags found",
+  "stage": "first trading day",
+  "severe_found": [
+   "Going concern / material weakness"
+  ],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "Loss-making, indebted, shrinking",
+   "High leverage",
+   "High accruals",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (98% of it); Net debt to EBITDA: not available (pro forma debt not disclosed)",
+   "Loss-making, indebted, shrinking: Net debt: not available (pro forma debt not disclosed); Two-year revenue growth: not available (revenue growth, 2 years not applicable)",
+   "High leverage: Net debt to EBITDA: not available (pro forma debt not disclosed)",
+   "High accruals: Accruals: not available (could not be computed from the verified facts)",
+   "Activist involvement: Activist involvement: not available (activist involvement source sentence not found in the filing)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": true,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 3,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": [
+     {
+      "fact": "Going concern or material weakness",
+      "value": "yes",
+      "unit": "",
+      "period": "FY ended 2010-07-31",
+      "status": "ok",
+      "quote": "The financial statements have been prepared on the basis that the Company will continue as a going concern.",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (98% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (revenue growth, 2 years not applicable)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (could not be computed from the verified facts)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (activist involvement source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 1.1,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (capital expenditure not disclosed)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (could not be computed from the verified facts)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "size_label": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "market_value_day0_musd": null,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 2,
+  "coverage": 0.631579,
+  "low_coverage": false,
+  "severe_flag": true,
+  "n_severe": 1,
+  "n_moderate": 1,
+  "n_positive": 3,
+  "missing_inputs": [
+   "D9",
+   "D2",
+   "F23",
+   "D5",
+   "F16",
+   "F20_capex",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "F25 = yes",
+    "evidence_grade": "A-",
+    "values": {
+     "F25": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Going concern or material weakness",
+      "value": "yes",
+      "unit": "",
+      "period": "FY ended 2010-07-31",
+      "status": "ok",
+      "quote": "The financial statements have been prepared on the basis that the Company will continue as a going concern.",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "dual-class",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of shares of Class A common stock will be entitled to three votes for each share on all matters to be voted on by the stockholders.",
+      "section": "Description of capital stock"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of shares of Class A common stock will be entitled to three votes for each share on all matters to be voted on by the stockholders.",
+      "section": "Description of capital stock"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "6794",
+     "parent": "4813"
+    }
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 1.1,
+     "F11": 5.5
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 1.1,
+      "unit": "% (ICTI directors and officers as a group, of Class B common stock)",
+      "period": "as of 2011-01-31",
+      "status": "ok",
+      "quote": "All ICTI's directors, Named Executive Officers and other executive officers as a group (2 persons) | 201,238 | 1.1% | *",
+      "section": "Security ownership"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": 5.5,
+      "unit": "%",
+      "period": "2011-03-15",
+      "status": "ok",
+      "quote": "the Company granted two employees of IDT Corporation shares of its Class B common stock representing 5.5% of the Company’s outstanding equity.",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "maintain a sharper focus on core business and growth opportunities, and concentrate their financial resources wholly on their own operations.",
+      "section": "The spinoff"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 0,
+   "unit": "USD thousands",
+   "period": "FY ended 2010-07-31",
+   "status": "ok",
+   "quote": "The Company did not generate revenues in fiscal 2009 or fiscal 2010.",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": -886,
+   "unit": "USD thousands; operating income + D&A (no D&A reported, so equals operating loss)",
+   "period": "FY ended 2010-07-31",
+   "status": "ok",
+   "quote": "LOSS FROM OPERATIONS | (886) | (1,182)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 4,
+   "unit": "USD millions",
+   "period": "at spin-off (funded by IDT before distribution)",
+   "status": "ok",
+   "quote": "IDT Corporation will provide the Company with $4 million prior to the spin-off.",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not applicable",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 4.6,
+   "unit": "shares (millions); 0.3 Class A + 4.3 Class B",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "approximately 0.3 million shares of our Class A common stock and approximately 4.3 million shares of our Class B common stock outstanding",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "IDT will distribute all of the ICTI common stock it owns",
+   "section": "THE_SPINOFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Net income",
+   "value": -936,
+   "unit": "USD thousands",
+   "period": "FY ended 2010-07-31",
+   "status": "ok",
+   "quote": "NET LOSS | $(936) | $(1,182)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": -863,
+   "unit": "USD thousands",
+   "period": "FY ended 2010-07-31",
+   "status": "ok",
+   "quote": "Net cash used in operating activities | (863) | (3,865)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 0,
+   "unit": "USD thousands",
+   "period": "2010-07-31",
+   "status": "ok",
+   "quote": "TOTAL ASSETS | $— | $900",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": null,
+   "unit": "",
+   "period": "FY2009-FY2010",
+   "status": "not applicable",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Since August 2001, Mr. Greenstein has served as the President of IDT.",
+   "section": "MANAGEMENT",
+   "confidence": "low"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 1.1,
+   "unit": "% (ICTI directors and officers as a group, of Class B common stock)",
+   "period": "as of 2011-01-31",
+   "status": "ok",
+   "quote": "All ICTI's directors, Named Executive Officers and other executive officers as a group (2 persons) | 201,238 | 1.1% | *",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": 5.5,
+   "unit": "%",
+   "period": "2011-03-15",
+   "status": "ok",
+   "quote": "the Company granted two employees of IDT Corporation shares of its Class B common stock representing 5.5% of the Company’s outstanding equity.",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "dual-class",
+   "period": "",
+   "status": "ok",
+   "quote": "Holders of shares of Class A common stock will be entitled to three votes for each share on all matters to be voted on by the stockholders.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Holders of shares of Class A common stock will be entitled to three votes for each share on all matters to be voted on by the stockholders.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "maintain a sharper focus on core business and growth opportunities, and concentrate their financial resources wholly on their own operations.",
+   "section": "THE_SPINOFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "no common management and no ongoing relationship other than as necessary to cooperate with respect to certain matters related to periods prior to the spin-off.",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SPIN-OFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "yes",
+   "unit": "",
+   "period": "FY ended 2010-07-31",
+   "status": "ok",
+   "quote": "The financial statements have been prepared on the basis that the Company will continue as a going concern.",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "IDT expects to receive an opinion by Day Pitney, LLP as to the U.S. federal income tax treatment of the distribution.",
+   "section": "THE_SPINOFF",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is mostly generic (focus, transparency, own equity currency). A few specifics are named: capital competition, incentive equity, and acquisition currency. The parent is not loading debt onto the spinco or extracting a payout. It funds $4M, forgives intercompany balances and pays the spin costs. Against that, the spinco is a patent-licensing shell whose main litigation has settled. No problem-dumping is evident, but no compelling operating rationale is shown either."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "Executive pay is undefined. No targets are set, no grants are made, and the incentive plan is generic with no spinco-specific return metrics. The founder holds about 74.6% of the voting power, which gives him ownership alignment but also leaves minority holders with little influence. Two parent employees received an immediately vested 5.5% equity grant. A family member draws a salary of about $310k from a business with no revenue. Together this signals weak, unformed incentive design and a related-party tilt."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The business is eleven VoIP patents with one lumpy $3.5M settlement and no other revenue. Operating cash flow was negative in prior years, and the company has no cash. It depends on parent funding for the cash it needs and on a $4M capitalization. The patents expire soon, face re-examination risk and could be made obsolete by new technology. Costs are low and the contingent-fee legal arrangement limits cash burn, but earnings are not recurring and no durable advantage is shown. The liquidity risk factors are heavy."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "missing",
+  "label_status_24m": "missing",
+  "exit_type": null,
+  "price_basis": "none",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2011-03-15",
+   "anchor_basis": "statement_filed",
+   "window_end": "2014-03-15",
+   "corrected": {
+    "value": "yes",
+    "date": "2011-07-22",
+    "kind": "deregistration"
+   },
+   "registered": {
+    "value": "yes",
+    "date": "2011-07-22",
+    "kind": "deregistration"
+   },
+   "amendment19": {
+    "value": "yes",
+    "date": "2011-07-22",
+    "kind": "deregistration"
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 2,
+  "coverage": 0.631579,
+  "n_positive": 3,
+  "n_moderate": 1,
+  "n_severe": 1,
+  "triggered": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "F25 = yes",
+    "evidence_grade": "A-",
+    "values": {
+     "F25": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Going concern or material weakness",
+      "value": "yes",
+      "unit": "",
+      "period": "FY ended 2010-07-31",
+      "status": "ok",
+      "quote": "The financial statements have been prepared on the basis that the Company will continue as a going concern.",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "dual-class",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of shares of Class A common stock will be entitled to three votes for each share on all matters to be voted on by the stockholders.",
+      "section": "Description of capital stock"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Holders of shares of Class A common stock will be entitled to three votes for each share on all matters to be voted on by the stockholders.",
+      "section": "Description of capital stock"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": "6794",
+     "parent": "4813"
+    }
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 1.1,
+     "F11": 5.5
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 1.1,
+      "unit": "% (ICTI directors and officers as a group, of Class B common stock)",
+      "period": "as of 2011-01-31",
+      "status": "ok",
+      "quote": "All ICTI's directors, Named Executive Officers and other executive officers as a group (2 persons) | 201,238 | 1.1% | *",
+      "section": "Security ownership"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": 5.5,
+      "unit": "%",
+      "period": "2011-03-15",
+      "status": "ok",
+      "quote": "the Company granted two employees of IDT Corporation shares of its Class B common stock representing 5.5% of the Company’s outstanding equity.",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "maintain a sharper focus on core business and growth opportunities, and concentrate their financial resources wholly on their own operations.",
+      "section": "The spinoff"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 2,
+  "coverage": 0.631579,
+  "n_positive": 3,
+  "n_moderate": 1,
+  "n_severe": 1,
+  "triggered": [
+   "S1",
+   "M3",
+   "P1",
+   "P3",
+   "P4"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1515646",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "unknown",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-17",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model does not remember this spinoff",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (98% of it)",
+     "Net debt to EBITDA: not available (pro forma debt not disclosed)"
+    ]
+   },
+   {
+    "label": "Loss-making, indebted, shrinking",
+    "why": [
+     "Net debt: not available (pro forma debt not disclosed)",
+     "Two-year revenue growth: not available (revenue growth, 2 years not applicable)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma debt not disclosed)"
+    ]
+   },
+   {
+    "label": "High accruals",
+    "why": [
+     "Accruals: not available (could not be computed from the verified facts)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: not available (activist involvement source sentence not found in the filing)"
+    ]
+   }
+  ]
+ }
+}

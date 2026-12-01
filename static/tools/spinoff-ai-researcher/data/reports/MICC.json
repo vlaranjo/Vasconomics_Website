@@ -1,0 +1,1080 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "MICC",
+  "name": "The Magnum Ice Cream Company",
+  "registrant_name": "Magnum Ice Cream Co N.V.",
+  "parent": "Unilever",
+  "parent_ticker": "UL",
+  "sector": "Ice Cream & Frozen Desserts",
+  "sic": 2024,
+  "filing_date": null,
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2025-12-08",
+  "name_source": "The Magnum Ice Cream",
+  "legal_name": "The Magnum Ice Cream"
+ },
+ "sample_status": "outcome pending (not in the training or test sets)",
+ "sample": {
+  "kind": "unlabelled",
+  "test_year": null,
+  "selection_model": "outcome pending (not in the training or test sets)",
+  "day90_model": "not scored",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "recent",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Going concern / material weakness",
+   "Debt-dump pattern",
+   "Loss-making, indebted, shrinking",
+   "High leverage"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Going concern / material weakness: Going concern or material weakness: nothing stated, but the part of the filing that would contain it was not in the text read",
+   "Debt-dump pattern: Net debt to EBITDA: not available (EBITDA not disclosed)",
+   "Loss-making, indebted, shrinking: EBITDA at or below zero: not available (EBITDA not disclosed); Two-year revenue growth: not available (revenue growth, 2 years not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (EBITDA not disclosed)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 3,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was not in the text read"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.2528,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 3373000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (revenue growth, 2 years not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.083521,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (insider ownership not disclosed)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 792000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.083521,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 9134.9,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": 19.9
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 3,
+  "coverage": 0.526316,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "D2",
+   "F23",
+   "F21",
+   "F16",
+   "F10",
+   "F12",
+   "F11",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the global transitional services agreement to be entered into following the Reorganisation between Unilever Europe Business Center B.V. and Magnum ICC Global Services B.V.",
+      "section": "Corporate Governance (Introduction and Use of Certain Terms)"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 2024,
+     "parent": 2840.0
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we will be uniquely positioned to focus our energy and investment on this mission.",
+      "section": "Corporate Governance (Letter from the Chair)"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 1113000000.0,
+     "capex": 321000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 1113,
+      "unit": "EUR millions",
+      "period": "FY2024",
+      "status": "ok",
+      "quote": "Net cash flow from operating activities | 276 | 379 | 1,113 | 914 | 721",
+      "section": "Liquidity and Capital Resources"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 321,
+      "unit": "EUR millions",
+      "period": "FY2024",
+      "status": "ok",
+      "quote": "Capital expenditure amounted to €150 million in HY2025, €128 million in HY2024, €321 million in FY2024",
+      "section": "Liquidity and Capital Resources"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.083521
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 595,
+      "unit": "EUR millions",
+      "period": "FY2024 (historical net profit)",
+      "status": "ok",
+      "quote": "Net profit | 595 | (99 ) | (29 ) | 467",
+      "section": "Liquidity and Capital Resources (Unaudited Pro Forma Combined Carve-Out Income Statements)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 1113,
+      "unit": "EUR millions",
+      "period": "FY2024",
+      "status": "ok",
+      "quote": "Net cash flow from operating activities | 276 | 379 | 1,113 | 914 | 721",
+      "section": "Liquidity and Capital Resources"
+     },
+     {
+      "fact": "Total assets",
+      "value": 6202,
+      "unit": "EUR millions (historical, 30 June 2025; FY2024 year-end figure not in provided text)",
+      "period": "30 June 2025",
+      "status": "ok",
+      "quote": "Total assets | 6,202 | 3,700 | (1,507 ) | — | 8,395",
+      "section": "Liquidity and Capital Resources (Unaudited Pro Forma Combined Carve-Out Balance Sheet)"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 7947,
+   "unit": "EUR millions",
+   "period": "FY2024 (year ended 31 December 2024)",
+   "status": "ok",
+   "quote": "Revenue | 7,947 | 7,947",
+   "section": "Liquidity and Capital Resources (Unaudited Pro Forma Combined Carve-Out Income Statements)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 3960,
+   "unit": "EUR millions; pro forma non-current financial liabilities (excludes €89m current financial liabilities)",
+   "period": "Pro forma as at 30 June 2025",
+   "status": "ok",
+   "quote": "Financial liabilities | 260 | 3,700 | — | 3,960",
+   "section": "Liquidity and Capital Resources (Unaudited Pro Forma Combined Carve-Out Balance Sheet)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 587,
+   "unit": "EUR millions",
+   "period": "Pro forma as at 30 June 2025",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | 49 | 3,700 | (3,162 ) | 587",
+   "section": "Liquidity and Capital Resources (Unaudited Pro Forma Combined Carve-Out Balance Sheet)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 3162,
+   "unit": "EUR millions; term loan proceeds used to repay related party loans owed to Unilever",
+   "period": "At Demerger (pro forma as at 30 June 2025)",
+   "status": "ok",
+   "quote": "The proceeds from the Term Loan Facilities described above will be used to repay €3,162 million of these loans",
+   "section": "Liquidity and Capital Resources (Unaudited Pro Forma Combined Carve-Out Balance Sheet)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 612259739,
+   "unit": "shares",
+   "period": "At Admission",
+   "status": "ok",
+   "quote": "it is expected that the Company’s issued share capital will comprise 612,259,739 Shares with a nominal value of €3.50 each",
+   "section": "Corporate Governance (Introduction and Use of Certain Terms)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 19.9,
+   "unit": "%",
+   "period": "At Demerger / Admission",
+   "status": "ok",
+   "quote": "A further 121.5 million Shares are expected to be issued to Unilever resulting in Unilever retaining a c. 19.9 per cent. shareholding.",
+   "section": "Liquidity and Capital Resources (Unaudited Pro Forma Combined Carve-Out Financial Information)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 595,
+   "unit": "EUR millions",
+   "period": "FY2024 (historical net profit)",
+   "status": "ok",
+   "quote": "Net profit | 595 | (99 ) | (29 ) | 467",
+   "section": "Liquidity and Capital Resources (Unaudited Pro Forma Combined Carve-Out Income Statements)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 1113,
+   "unit": "EUR millions",
+   "period": "FY2024",
+   "status": "ok",
+   "quote": "Net cash flow from operating activities | 276 | 379 | 1,113 | 914 | 721",
+   "section": "Liquidity and Capital Resources",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 6202,
+   "unit": "EUR millions (historical, 30 June 2025; FY2024 year-end figure not in provided text)",
+   "period": "30 June 2025",
+   "status": "ok",
+   "quote": "Total assets | 6,202 | 3,700 | (1,507 ) | — | 8,395",
+   "section": "Liquidity and Capital Resources (Unaudited Pro Forma Combined Carve-Out Balance Sheet)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 321,
+   "unit": "EUR millions",
+   "period": "FY2024",
+   "status": "ok",
+   "quote": "Capital expenditure amounted to €150 million in HY2025, €128 million in HY2024, €321 million in FY2024",
+   "section": "Liquidity and Capital Resources",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "At Admission",
+   "status": "ok",
+   "quote": "not aware of any person or persons who, following Admission, will directly, indirectly, jointly or severally, exercise or could exercise control over the Company",
+   "section": "ITEM 7. MAJOR SHAREHOLDERS AND RELATED PARTY TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we will be uniquely positioned to focus our energy and investment on this mission.",
+   "section": "Corporate Governance (Letter from the Chair)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the global transitional services agreement to be entered into following the Reorganisation between Unilever Europe Business Center B.V. and Magnum ICC Global Services B.V.",
+   "section": "Corporate Governance (Introduction and Use of Certain Terms)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The filing gives a concrete operating rationale for independence. Trade terms were previously negotiated by the parent for many consumer goods categories and can now be tailored to ice cream. Budgets were also spread across categories and can now be directed to the unit. These are specific examples, not generic 'unlock value' language. The business is a market leader, not a problem unit being dumped, and no debt push or parent payout is visible in the excerpt. Against that, the spinco carries about €800m of separation costs, relies on a 30-month TSA, and has deferred asset transfers (India). Leases with the parent also remain, so the parent's burdensome agreements are not wholly absent. That keeps the score at 4 rather than 5."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The filing says incentives are aligned with growth and outcomes and that P&L ownership is decentralised. It gives no specifics on founders' grants, equity ownership, or performance metrics such as ROIC or FCF per share. Over 85% of the top 100 leaders are new to their roles, so the team is recruited from outside the unit rather than being divisional insiders, although it is described as experienced and with a record at listed companies. Pay terms are not disclosed in the excerpt (severance and change-in-control terms are not visible). The evidence supports a below-average-to-average alignment score."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "This is a global market leader with a 21% share against 11% for the next competitor, a century-old brand portfolio, number-one positions in most top markets, and a roughly 30% share of freezer cabinets. Revenue is €7.9bn and operating profit is positive and stable (about 9-10% margin: €764m on €7,947m). Revenue growth is modest at roughly 2-3% a year, and net profit and operating profit are only moderately growing. Cocoa inflation pressures margins, the business is seasonal and weather-dependent, and the company depends on the parent for IT, SAP and services through a TSA of up to 30 months. It also has significant execution risk from a €500m productivity programme. This is better than a stable mid-quality business but short of a 5 because margins are modest, parent dependence is real, and the filing gives no FCF or ROIC figures in the excerpt."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "immature",
+  "label_status_24m": "immature",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 3.8874,
+   "excess_vs_spy_pp": 4.662895,
+   "excess_vs_spin_off_etf_pp": -10.518511,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 19.0349,
+   "excess_vs_spy_pp": 12.316274,
+   "excess_vs_spin_off_etf_pp": -16.995605,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "window not yet closed",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "window not yet closed",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "immature",
+    "excess_vs_spy_pp": null,
+    "beat_spy_and_positive": null
+   },
+   "24m": {
+    "status": "immature",
+    "excess_vs_spy_pp": null,
+    "beat_spy_and_positive": null
+   }
+  },
+  "sector_etf": "XLP",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 217,
+   "return_pct": 27.278818,
+   "window_closed": false,
+   "excess_vs_spy_pp": 13.570093,
+   "excess_vs_csd_pp": 0.737883,
+   "excess_vs_sector_pp": 11.409191,
+   "sector_etf": "XLP"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.526316,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "the global transitional services agreement to be entered into following the Reorganisation between Unilever Europe Business Center B.V. and Magnum ICC Global Services B.V.",
+      "section": "Corporate Governance (Introduction and Use of Certain Terms)"
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 2024,
+     "parent": 2840.0
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we will be uniquely positioned to focus our energy and investment on this mission.",
+      "section": "Corporate Governance (Letter from the Chair)"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 1113000000.0,
+     "capex": 321000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 1113,
+      "unit": "EUR millions",
+      "period": "FY2024",
+      "status": "ok",
+      "quote": "Net cash flow from operating activities | 276 | 379 | 1,113 | 914 | 721",
+      "section": "Liquidity and Capital Resources"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 321,
+      "unit": "EUR millions",
+      "period": "FY2024",
+      "status": "ok",
+      "quote": "Capital expenditure amounted to €150 million in HY2025, €128 million in HY2024, €321 million in FY2024",
+      "section": "Liquidity and Capital Resources"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.083521
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 595,
+      "unit": "EUR millions",
+      "period": "FY2024 (historical net profit)",
+      "status": "ok",
+      "quote": "Net profit | 595 | (99 ) | (29 ) | 467",
+      "section": "Liquidity and Capital Resources (Unaudited Pro Forma Combined Carve-Out Income Statements)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 1113,
+      "unit": "EUR millions",
+      "period": "FY2024",
+      "status": "ok",
+      "quote": "Net cash flow from operating activities | 276 | 379 | 1,113 | 914 | 721",
+      "section": "Liquidity and Capital Resources"
+     },
+     {
+      "fact": "Total assets",
+      "value": 6202,
+      "unit": "EUR millions (historical, 30 June 2025; FY2024 year-end figure not in provided text)",
+      "period": "30 June 2025",
+      "status": "ok",
+      "quote": "Total assets | 6,202 | 3,700 | (1,507 ) | — | 8,395",
+      "section": "Liquidity and Capital Resources (Unaudited Pro Forma Combined Carve-Out Balance Sheet)"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 3,
+  "coverage": 0.526316,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P1",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model does not remember this spinoff",
+  "undecided": [
+   {
+    "label": "Going concern / material weakness",
+    "why": [
+     "Going concern or material weakness: nothing stated, but the part of the filing that would contain it was not in the text read"
+    ]
+   },
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Net debt to EBITDA: not available (EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "Loss-making, indebted, shrinking",
+    "why": [
+     "EBITDA at or below zero: not available (EBITDA not disclosed)",
+     "Two-year revenue growth: not available (revenue growth, 2 years not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (EBITDA not disclosed)"
+    ]
+   }
+  ]
+ }
+}

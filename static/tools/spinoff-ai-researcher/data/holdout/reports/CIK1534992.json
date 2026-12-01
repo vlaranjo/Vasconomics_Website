@@ -1,0 +1,1097 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1534992",
+  "ticker": "FRGI",
+  "name": "Fiesta Restaurant Group",
+  "legal_name": "Fiesta Restaurant Group, Inc.",
+  "registrant_name": "Fiesta Restaurant Group, Inc.",
+  "parent": "Carrols Restaurant Group",
+  "parent_ticker": null,
+  "sector": null,
+  "sic": "5812",
+  "cik": "1534992",
+  "filing_date": "2012-04-24",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2012-04-26",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (17% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 4,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.15522,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 3.397306,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 196208000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 4.84,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 3.397306,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.09084,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (17% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 30.2,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 20302000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.09084,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "below $300m at the first close: outside the universe the portfolios hold; shown for completeness",
+  "size_label": "below $300m at the first close: outside the universe the portfolios hold; shown for completeness",
+  "market_value_day0_musd": 289.5,
+  "ev_to_ebitda_day0": 8.418603,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "FOCUS",
+  "tier_label": "Focus",
+  "net_score": 3,
+  "coverage": 0.736842,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "F21",
+   "F16",
+   "F11",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The following is a summary of the terms of the material agreements we are entering into with Carrols Restaurant Group prior to the spin-off.",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 30.2,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 30.2,
+      "unit": "%",
+      "period": "Anticipated, following the spin-off",
+      "status": "ok",
+      "quote": "All directors, director nominees and executive officers as a group (7) (9 persons) | 6,994,560 | 30.2%",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "This divergence in strategy for the Burger King business and the Pollo Tropical and Taco Cabana businesses led",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 43167000.0,
+     "capex": 22865000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 43167,
+      "unit": "USD thousands",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Net cash provided from operating activities | 43,167 | 32,529 | 33,244",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 22865,
+      "unit": "USD thousands",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Total capital expenditures | (22,865) | (23,398) | (16,127)",
+      "section": "Financial statements (Cash Flow)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.09084
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 9541,
+      "unit": "USD thousands",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Net income | $9,541 | $7,043 | $8,364",
+      "section": "Financial statements (Income Statement)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 43167,
+      "unit": "USD thousands",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Net cash provided from operating activities | 43,167 | 32,529 | 33,244",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 370166,
+      "unit": "USD thousands",
+      "period": "December 31, 2011",
+      "status": "ok",
+      "quote": "Total assets | $370,166 | $357,886",
+      "section": "Financial statements (Balance Sheet)"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 474968,
+   "unit": "USD thousands",
+   "period": "FY2011 (year ended December 31, 2011)",
+   "status": "ok",
+   "quote": "Total revenues | 474,968 | 439,071 | 432,120",
+   "section": "FINANCIAL_STATEMENTS (Income Statement)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 57754,
+   "unit": "USD thousands; operating income + D&A (38,217 + 19,537)",
+   "period": "FY2011",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 209878,
+   "unit": "USD thousands",
+   "period": "Pro forma as of December 31, 2011",
+   "status": "ok",
+   "quote": "Total long-term debt | 324,027 | (114,149) | 209,878",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 13670,
+   "unit": "USD thousands",
+   "period": "December 31, 2011 (actual balance sheet; the pro forma adjustments do not touch cash)",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $13,670 | $2,583",
+   "section": "FINANCIAL_STATEMENTS (Balance Sheet)",
+   "confidence": "low"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 75469,
+   "unit": "USD thousands",
+   "period": "FY2011 (August 5, 2011 financing)",
+   "status": "ok",
+   "quote": "Dividend to parent company | (75,469) | — | —",
+   "section": "FINANCIAL_STATEMENTS (Cash Flow)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 23200000,
+   "unit": "shares",
+   "period": "Immediately following the spin-off",
+   "status": "ok",
+   "quote": "we estimate that 23.2 million shares of our common stock will be issued and outstanding",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "Upon completion of the spin-off, neither Carrols nor Carrols Restaurant Group will beneficially own any shares of our common stock.",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 9541,
+   "unit": "USD thousands",
+   "period": "FY2011",
+   "status": "ok",
+   "quote": "Net income | $9,541 | $7,043 | $8,364",
+   "section": "FINANCIAL_STATEMENTS (Income Statement)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 43167,
+   "unit": "USD thousands",
+   "period": "FY2011",
+   "status": "ok",
+   "quote": "Net cash provided from operating activities | 43,167 | 32,529 | 33,244",
+   "section": "FINANCIAL_STATEMENTS (Cash Flow)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 370166,
+   "unit": "USD thousands",
+   "period": "December 31, 2011",
+   "status": "ok",
+   "quote": "Total assets | $370,166 | $357,886",
+   "section": "FINANCIAL_STATEMENTS (Balance Sheet)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 22865,
+   "unit": "USD thousands",
+   "period": "FY2011",
+   "status": "ok",
+   "quote": "Total capital expenditures | (22,865) | (23,398) | (16,127)",
+   "section": "FINANCIAL_STATEMENTS (Cash Flow)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 4.84,
+   "unit": "% CAGR; (474,968/432,120)^(1/2)-1",
+   "period": "FY2009 to FY2011",
+   "status": "ok",
+   "quote": "Total revenues | 474,968 | 439,071 | 432,120",
+   "section": "FINANCIAL_STATEMENTS (Income Statement)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no, hired from outside",
+   "unit": "",
+   "period": "CEO appointed August 2011",
+   "status": "ok",
+   "quote": "Mr. Taft was the Chief Executive Officer of Souper Salad, Inc., a Texas based soup and salad bar restaurant chain between 2008 and 2010.",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 30.2,
+   "unit": "%",
+   "period": "Anticipated, following the spin-off",
+   "status": "ok",
+   "quote": "All directors, director nominees and executive officers as a group (7) (9 persons) | 6,994,560 | 30.2%",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Holders of common stock are entitled to one vote per share on all matters submitted for a vote by the common stockholders",
+   "section": "DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "This divergence in strategy for the Burger King business and the Pollo Tropical and Taco Cabana businesses led",
+   "section": "THE SPIN-OFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The following is a summary of the terms of the material agreements we are entering into with Carrols Restaurant Group prior to the spin-off.",
+   "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "not stated",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "through a tax-free spin-off of the Company’s common stock to Carrols Restaurant Group’s stockholders",
+   "section": "FINANCIAL_STATEMENTS (Note 1)",
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The filing gives a specific operating rationale: the growth-oriented quick-casual brands compete for capital with the mature franchised brand 3 business, and independence gives separate capital structures and spinco-specific incentives. Against that, the $200M of spinco notes funded a distribution to the parent so it could repay its own debt, which is a cash extraction onto the spinco. Spinco also keeps lease guarantee indemnities and a TSA dependence. The business is not a dumped problem unit, but the debt push-down caps the score."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO was hired from outside only recently and receives a $2M restricted stock grant in spinco shares vesting over four years. Half of his bonus is tied to shareholder value, so part of his pay is linked to spinco. The brand heads are 30-year insiders who stay on. Against that, the CFO is only an interim hire and the plan is not tied to ROIC or FCF per share. Legacy executives have 2.99x severance and change-in-control multiples, though they are leaving. Overall this is an ordinary equity plan with a modest spinco tie."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Revenue is $475M with strong comp sales and high unit volumes, and Adjusted Segment EBITDA margins are 17% for executive 2 and 10% for brand 2. Operating cash flow of $43M is decent. Net income is thin at $9.5M, and the company is highly leveraged with $24M of interest. Commodity costs are squeezing margins, brand 2 EBITDA is falling, and the New Jersey exit shows expansion misses. The business is regional and competitive, and it depends on the parent for IT and corporate services under a TSA and for lease guarantees. This is mid-quality."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 20.32,
+   "excess_vs_spy_pp": 22.663349,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 4.56,
+   "excess_vs_spy_pp": 2.885232,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 118.08,
+   "excess_vs_spy_pp": 101.619202,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 192.88,
+   "excess_vs_spy_pp": 152.769684,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2012-04-26",
+   "anchor_basis": "day0",
+   "window_end": "2015-04-26",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "FOCUS",
+  "net_score": 3,
+  "coverage": 0.736842,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The following is a summary of the terms of the material agreements we are entering into with Carrols Restaurant Group prior to the spin-off.",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 30.2,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 30.2,
+      "unit": "%",
+      "period": "Anticipated, following the spin-off",
+      "status": "ok",
+      "quote": "All directors, director nominees and executive officers as a group (7) (9 persons) | 6,994,560 | 30.2%",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "This divergence in strategy for the Burger King business and the Pollo Tropical and Taco Cabana businesses led",
+      "section": "THE SPIN-OFF"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 43167000.0,
+     "capex": 22865000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 43167,
+      "unit": "USD thousands",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Net cash provided from operating activities | 43,167 | 32,529 | 33,244",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 22865,
+      "unit": "USD thousands",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Total capital expenditures | (22,865) | (23,398) | (16,127)",
+      "section": "Financial statements (Cash Flow)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.09084
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 9541,
+      "unit": "USD thousands",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Net income | $9,541 | $7,043 | $8,364",
+      "section": "Financial statements (Income Statement)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 43167,
+      "unit": "USD thousands",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Net cash provided from operating activities | 43,167 | 32,529 | 33,244",
+      "section": "Financial statements (Cash Flow)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 370166,
+      "unit": "USD thousands",
+      "period": "December 31, 2011",
+      "status": "ok",
+      "quote": "Total assets | $370,166 | $357,886",
+      "section": "Financial statements (Balance Sheet)"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "FOCUS",
+  "net_score": 3,
+  "coverage": 0.736842,
+  "n_positive": 4,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "P3",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1534992",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "below",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-18",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model does not remember this spinoff",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (17% of it)"
+    ]
+   }
+  ]
+ }
+}

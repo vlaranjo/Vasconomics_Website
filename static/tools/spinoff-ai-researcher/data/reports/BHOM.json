@@ -1,0 +1,1216 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "BHOM",
+  "name": "Bluerock Homes Trust",
+  "registrant_name": "Bluerock Homes Trust, Inc.",
+  "parent": "Bluerock Residential Growth REIT",
+  "parent_ticker": "BRG",
+  "sector": "Real Estate Investment Trusts",
+  "sic": 6798,
+  "filing_date": "2022-09-23",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2022-10-06"
+ },
+ "sample_status": "out-of-sample, test year 2022",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2022,
+  "selection_model": "out-of-sample, test year 2022",
+  "day90_model": "out-of-sample, test year 2022",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "ELEVATED",
+  "label": "Elevated risk: warning flags found",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [
+   "High accruals"
+  ],
+  "not_decided": [],
+  "pending_price": [],
+  "why_not_decided": [],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (13% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -5.579936,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": -35042000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 98.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -5.579936,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": 0.189492,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 111803,
+      "unit": "USD thousands",
+      "period": "FY2021",
+      "status": "ok",
+      "quote": "Net income (loss) | 111,803 | (17,533)",
+      "section": "INCOME STATEMENT (annual)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 9.2,
+      "unit": "USD millions",
+      "period": "FY2021",
+      "status": "ok",
+      "quote": "During the year ended December 31, 2021, net cash provided by operating activities was $9.2 million",
+      "section": "MDA :: Liquidity and Capital Resources"
+     },
+     {
+      "fact": "Total assets",
+      "value": 541464,
+      "unit": "USD thousands",
+      "period": "2021-12-31",
+      "status": "ok",
+      "quote": "TOTAL ASSETS | $724,895 | $541,464",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 15.91,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 7500000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": 0.189492,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.066304,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "below $300m at the first close",
+  "size_label": "below $300m at the first close",
+  "market_value_day0_musd": 82.1,
+  "ev_to_ebitda_day0": 7.499702,
+  "revenue_relative_to_parent": 0.066304,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 1,
+  "coverage": 0.842105,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 3,
+  "n_positive": 4,
+  "missing_inputs": [
+   "D9",
+   "F10",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M2",
+    "kind": "moderate",
+    "label": "High accruals",
+    "rule": "D5 > 0.10",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": 0.189492
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 111803,
+      "unit": "USD thousands",
+      "period": "FY2021",
+      "status": "ok",
+      "quote": "Net income (loss) | 111,803 | (17,533)",
+      "section": "INCOME STATEMENT (annual)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 9.2,
+      "unit": "USD millions",
+      "period": "FY2021",
+      "status": "ok",
+      "quote": "During the year ended December 31, 2021, net cash provided by operating activities was $9.2 million",
+      "section": "MDA :: Liquidity and Capital Resources"
+     },
+     {
+      "fact": "Total assets",
+      "value": 541464,
+      "unit": "USD thousands",
+      "period": "2021-12-31",
+      "status": "ok",
+      "quote": "TOTAL ASSETS | $724,895 | $541,464",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; dual-class only (two classes of common stock; Class C voting rights not stated). No classified board (one-year director terms) and no poison pill shown in the provided text",
+      "period": "",
+      "status": "ok",
+      "quote": "Our charter will provide for two classes of common stock, the Bluerock Homes common stock and the Bluerock Homes Class C common stock.",
+      "section": "The spinoff :: THE SEPARATION AND THE DISTRIBUTION"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Our charter will provide for two classes of common stock, the Bluerock Homes common stock and the Bluerock Homes Class C common stock.",
+      "section": "The spinoff :: THE SEPARATION AND THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we and Bluerock Residential intend to enter into agreements pursuant to which certain services and rights will be provided for following the Distribution",
+      "section": "Related party :: CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 15.91,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 15.91,
+      "unit": "%",
+      "period": "expected immediately following the Distribution",
+      "status": "ok",
+      "quote": "All directors and officers as a group (11 persons) | 1,800,359 | 15.91% | 1,800,359 | 15.91%",
+      "section": "Security ownership :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Create a focused company executing a distinct business strategy",
+      "section": "The spinoff :: THE SEPARATION AND THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 9200000.0,
+     "capex": 1700000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 9.2,
+      "unit": "USD millions",
+      "period": "FY2021",
+      "status": "ok",
+      "quote": "During the year ended December 31, 2021, net cash provided by operating activities was $9.2 million",
+      "section": "MDA :: Liquidity and Capital Resources"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 1.7,
+      "unit": "USD millions",
+      "period": "FY2021",
+      "status": "ok",
+      "quote": "$1.7 million used on capital expenditures.",
+      "section": "MDA :: Liquidity and Capital Resources"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.066304
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 14630,
+      "unit": "USD thousands",
+      "period": "FY2021 (year ended 2021-12-31)",
+      "status": "ok",
+      "quote": "Total revenues | 14,630 | 7,369",
+      "section": "INCOME STATEMENT (annual)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 14630,
+   "unit": "USD thousands",
+   "period": "FY2021 (year ended 2021-12-31)",
+   "status": "ok",
+   "quote": "Total revenues | 14,630 | 7,369",
+   "section": "INCOME STATEMENT (annual)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 6280,
+   "unit": "USD thousands; operating income + D&A (D&A taken from the income statement because the annual cash-flow statement is not in the text)",
+   "period": "FY2021",
+   "status": "ok",
+   "quote": "Depreciation and amortization | 5,891 | 1,898 | Total expenses | 14,241 | 7,880 | Operating income (loss) | 389 | (511)",
+   "section": "INCOME STATEMENT (annual)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 163765,
+   "unit": "USD thousands",
+   "period": "2022-06-30 pro forma",
+   "status": "ok",
+   "quote": "Total indebtedness | 163,765 | 163,765",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 198807,
+   "unit": "USD thousands",
+   "period": "2022-06-30 pro forma",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $198,807 | $198,807",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 3822249,
+   "unit": "shares (common stock; plus 8,492 Class C shares)",
+   "period": "immediately following the Distribution",
+   "status": "ok",
+   "quote": "we expect that approximately 3,822,249 shares of our common stock will be issued and outstanding and 8,492 shares of our Class C common stock",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "Bluerock Residential will distribute all of the outstanding shares of Bluerock Homes common stock to Bluerock Residential common stockholders",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 111803,
+   "unit": "USD thousands",
+   "period": "FY2021",
+   "status": "ok",
+   "quote": "Net income (loss) | 111,803 | (17,533)",
+   "section": "INCOME STATEMENT (annual)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 9.2,
+   "unit": "USD millions",
+   "period": "FY2021",
+   "status": "ok",
+   "quote": "During the year ended December 31, 2021, net cash provided by operating activities was $9.2 million",
+   "section": "MDA :: Liquidity and Capital Resources",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 541464,
+   "unit": "USD thousands",
+   "period": "2021-12-31",
+   "status": "ok",
+   "quote": "TOTAL ASSETS | $724,895 | $541,464",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 1.7,
+   "unit": "USD millions",
+   "period": "FY2021",
+   "status": "ok",
+   "quote": "$1.7 million used on capital expenditures.",
+   "section": "MDA :: Liquidity and Capital Resources",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 98.5,
+   "unit": "%",
+   "period": "FY2020 to FY2021 (7,369 to 14,630 USD thousands; one growth year, the only two years shown)",
+   "status": "ok",
+   "quote": "Total revenues | 14,630 | 7,369",
+   "section": "INCOME STATEMENT (annual)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 15.91,
+   "unit": "%",
+   "period": "expected immediately following the Distribution",
+   "status": "ok",
+   "quote": "All directors and officers as a group (11 persons) | 1,800,359 | 15.91% | 1,800,359 | 15.91%",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "count; dual-class only (two classes of common stock; Class C voting rights not stated). No classified board (one-year director terms) and no poison pill shown in the provided text",
+   "period": "",
+   "status": "ok",
+   "quote": "Our charter will provide for two classes of common stock, the Bluerock Homes common stock and the Bluerock Homes Class C common stock.",
+   "section": "THE_SPINOFF :: THE SEPARATION AND THE DISTRIBUTION",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Our charter will provide for two classes of common stock, the Bluerock Homes common stock and the Bluerock Homes Class C common stock.",
+   "section": "THE_SPINOFF :: THE SEPARATION AND THE DISTRIBUTION",
+   "confidence": "low"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Create a focused company executing a distinct business strategy",
+   "section": "THE_SPINOFF :: THE SEPARATION AND THE DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we and Bluerock Residential intend to enter into agreements pursuant to which certain services and rights will be provided for following the Distribution",
+   "section": "RELATED_PARTY :: CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Bluerock Residential, Badger Parent and Merger Sub entered into the Merger Agreement",
+   "section": "THE_SPINOFF :: THE SEPARATION AND THE DISTRIBUTION",
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we expressed an unqualified opinion on those combined financial statements",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "taxable",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "is expected to be treated as a distribution in complete liquidation of Bluerock Residential and a fully taxable transaction",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE DISTRIBUTION",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The stated reasons are generic (focus, management attention, transparency) with no concrete examples of how independence helps. The spin is a condition of the parent's cash merger, so the buyer's wish to take only the multi-family business drives it. There is no sign of a problem business being dumped, and debt looks modest at about $154M of property-level secured debt. The spinco will also be tied to an external Manager through a new management agreement. Overall this is a generic rationale with a merger-driven motive."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The spinco is externally managed, so its executives work for the Manager under a fee-based agreement rather than as spinco employees with spinco equity. The excerpts show no founders' grants, no equity plan tied to spinco returns and no personal ownership. Pay is likely fee-driven. The 'experienced management team' language is not backed by any incentive detail."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "NOI is positive and rents are rising, but the portfolio was assembled very recently, growing from 176 units to 2,194. Several clusters have low occupancy (Ballast about 61% and Golden Pacific about 45%, with units under renovation). The model depends on regional network partners and an external Manager. Its markets are concentrated, it faces competition for acquisitions, and about 1,800 further units sit in preferred equity or loan investments, mostly under development. There is no evidence of durable advantages or high returns on capital. The business is also small and has no standalone track record."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -5.165193,
+   "excess_vs_spy_pp": -9.152324,
+   "excess_vs_spin_off_etf_pp": -12.337769,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -22.522103,
+   "excess_vs_spy_pp": -32.278259,
+   "excess_vs_spin_off_etf_pp": -32.092141,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -42.624477,
+   "excess_vs_spy_pp": -58.457808,
+   "excess_vs_spin_off_etf_pp": -53.105945,
+   "excess_vs_sector_etf_pp": -38.75114,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -28.199162,
+   "excess_vs_spy_pp": -84.769363,
+   "excess_vs_spin_off_etf_pp": -95.882925,
+   "excess_vs_sector_etf_pp": -51.835014,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -51.457519,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -83.625976,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLRE",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 1,
+  "coverage": 0.842105,
+  "n_positive": 4,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M2",
+    "kind": "moderate",
+    "label": "High accruals",
+    "rule": "D5 > 0.10",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": 0.189492
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 111803,
+      "unit": "USD thousands",
+      "period": "FY2021",
+      "status": "ok",
+      "quote": "Net income (loss) | 111,803 | (17,533)",
+      "section": "INCOME STATEMENT (annual)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 9.2,
+      "unit": "USD millions",
+      "period": "FY2021",
+      "status": "ok",
+      "quote": "During the year ended December 31, 2021, net cash provided by operating activities was $9.2 million",
+      "section": "MDA :: Liquidity and Capital Resources"
+     },
+     {
+      "fact": "Total assets",
+      "value": 541464,
+      "unit": "USD thousands",
+      "period": "2021-12-31",
+      "status": "ok",
+      "quote": "TOTAL ASSETS | $724,895 | $541,464",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; dual-class only (two classes of common stock; Class C voting rights not stated). No classified board (one-year director terms) and no poison pill shown in the provided text",
+      "period": "",
+      "status": "ok",
+      "quote": "Our charter will provide for two classes of common stock, the Bluerock Homes common stock and the Bluerock Homes Class C common stock.",
+      "section": "The spinoff :: THE SEPARATION AND THE DISTRIBUTION"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Our charter will provide for two classes of common stock, the Bluerock Homes common stock and the Bluerock Homes Class C common stock.",
+      "section": "The spinoff :: THE SEPARATION AND THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we and Bluerock Residential intend to enter into agreements pursuant to which certain services and rights will be provided for following the Distribution",
+      "section": "Related party :: CERTAIN RELATIONSHIPS AND RELATED PERSON TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 15.91,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 15.91,
+      "unit": "%",
+      "period": "expected immediately following the Distribution",
+      "status": "ok",
+      "quote": "All directors and officers as a group (11 persons) | 1,800,359 | 15.91% | 1,800,359 | 15.91%",
+      "section": "Security ownership :: SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Create a focused company executing a distinct business strategy",
+      "section": "The spinoff :: THE SEPARATION AND THE DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 9200000.0,
+     "capex": 1700000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 9.2,
+      "unit": "USD millions",
+      "period": "FY2021",
+      "status": "ok",
+      "quote": "During the year ended December 31, 2021, net cash provided by operating activities was $9.2 million",
+      "section": "MDA :: Liquidity and Capital Resources"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 1.7,
+      "unit": "USD millions",
+      "period": "FY2021",
+      "status": "ok",
+      "quote": "$1.7 million used on capital expenditures.",
+      "section": "MDA :: Liquidity and Capital Resources"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.066304
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 14630,
+      "unit": "USD thousands",
+      "period": "FY2021 (year ended 2021-12-31)",
+      "status": "ok",
+      "quote": "Total revenues | 14,630 | 7,369",
+      "section": "INCOME STATEMENT (annual)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 1,
+  "coverage": 0.842105,
+  "n_positive": 4,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   "M2",
+   "M3",
+   "M4",
+   "P3",
+   "P4",
+   "P6",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": []
+ }
+}

@@ -1,0 +1,1325 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "LEXEA",
+  "name": "Liberty Expedia",
+  "registrant_name": "Liberty Expedia Holdings, Inc.",
+  "parent": "Liberty Interactive",
+  "parent_ticker": "LVNTA/QVCA",
+  "sector": "Retail-Nonstore Retailers",
+  "sic": 5960,
+  "filing_date": null,
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2016-11-07"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "ELEVATED",
+  "label": "Elevated risk: warning flags found",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [
+   "High leverage",
+   "High accruals"
+  ],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (58% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 2,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.088027,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 10.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 338961000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 5.03,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 10.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 391204,
+      "unit": "USD thousands; long-term debt and capital leases 41,204 + margin loan 350,000",
+      "period": "As adjusted 12/31/2015",
+      "status": "ok",
+      "quote": "Long-term debt and capital lease obligations, net, including current portion | 41,204 | 41,204 ... Margin loan(1) | 350,000",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 52243,
+      "unit": "USD thousands",
+      "period": "As adjusted 12/31/2015",
+      "status": "ok",
+      "quote": "Cash and cash equivalents(1) | $2,243 | 52,243",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 31214,
+      "unit": "USD thousands; operating income + D&A",
+      "period": "FY2015",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": 0.216635,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 281541,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net earnings (loss) | 281,541 | 45,735 | 26,035",
+      "section": "Financial statements - Combined Statements of Operations"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 37698,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided (used) by operating activities | 37,698 | 38,224 | 25,720",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1125593,
+      "unit": "USD thousands",
+      "period": "12/31/2015",
+      "status": "ok",
+      "quote": "Total assets | $1,125,593 | 705,786",
+      "section": "Financial statements - Combined Balance Sheets"
+     }
+    ]
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (58% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (insider ownership not disclosed)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 16812000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": 0.216635,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.046493,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 3069.1,
+  "ev_to_ebitda_day0": 109.182692,
+  "revenue_relative_to_parent": 0.046493,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": -2,
+  "coverage": 0.736842,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 5,
+  "n_positive": 3,
+  "missing_inputs": [
+   "F25",
+   "F21",
+   "F16",
+   "F12",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M1",
+    "kind": "moderate",
+    "label": "High leverage",
+    "rule": "D2 >= 4 (only if S2 not triggered)",
+    "evidence_grade": "A-",
+    "values": {
+     "D2": 10.0
+    },
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 391204,
+      "unit": "USD thousands; long-term debt and capital leases 41,204 + margin loan 350,000",
+      "period": "As adjusted 12/31/2015",
+      "status": "ok",
+      "quote": "Long-term debt and capital lease obligations, net, including current portion | 41,204 | 41,204 ... Margin loan(1) | 350,000",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 52243,
+      "unit": "USD thousands",
+      "period": "As adjusted 12/31/2015",
+      "status": "ok",
+      "quote": "Cash and cash equivalents(1) | $2,243 | 52,243",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 31214,
+      "unit": "USD thousands; operating income + D&A",
+      "period": "FY2015",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "M2",
+    "kind": "moderate",
+    "label": "High accruals",
+    "rule": "D5 > 0.10",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": 0.216635
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 281541,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net earnings (loss) | 281,541 | 45,735 | 26,035",
+      "section": "Financial statements - Combined Statements of Operations"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 37698,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided (used) by operating activities | 37,698 | 38,224 | 25,720",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1125593,
+      "unit": "USD thousands",
+      "period": "12/31/2015",
+      "status": "ok",
+      "quote": "Total assets | $1,125,593 | 705,786",
+      "section": "Financial statements - Combined Balance Sheets"
+     }
+    ]
+   },
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": null,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "SpinCo Series B common stock, though convertible on a one-for-one basis into shares of SpinCo Series A common stock",
+      "section": "Security ownership - Security Ownership of Management"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Liberty Media will provide us with specified services, including insurance administration and risk management services",
+      "section": "The spinoff - The Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "approximately $300 million of the Loan Proceeds will be distributed from SpinCo to PARENT / PARENT believes that a meaningful trading discount continues to apply to the underlying value of the businesses and assets attributed to its Ventures Group.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is mostly about narrowing a tracking-stock discount and making a later combination with the travel affiliate easier. Neither is an operating benefit for the spinco. The spinco borrows $350 million on a margin loan secured by its affiliate shares and sends $300 million to PARENT for buybacks. That is a cash extraction funded by debt placed on the spinco. The business being spun (Bodybuilding plus a minority stake) is not obviously a dumped problem unit, so this is not the worst case. The board also did not consider alternatives."
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "unlock value",
+       "strategic focus",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "a meaningful trading discount continues to apply to the underlying value of the businesses and assets attributed to its Ventures Group",
+      "section": "The spinoff - The Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 37698000.0,
+     "capex": 20886000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 37698,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided (used) by operating activities | 37,698 | 38,224 | 25,720",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 20886,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Capital expended for property and equipment | (20,886) | (17,535) | (24,248)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.046493
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 464415,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Total revenue, net | $464,415 | 454,733 | 420,990",
+      "section": "Financial statements - Combined Statements of Operations"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 464415,
+   "unit": "USD thousands",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Total revenue, net | $464,415 | 454,733 | 420,990",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 31214,
+   "unit": "USD thousands; operating income + D&A",
+   "period": "FY2015",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 391204,
+   "unit": "USD thousands; long-term debt and capital leases 41,204 + margin loan 350,000",
+   "period": "As adjusted 12/31/2015",
+   "status": "ok",
+   "quote": "Long-term debt and capital lease obligations, net, including current portion | 41,204 | 41,204 ... Margin loan(1) | 350,000",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 52243,
+   "unit": "USD thousands",
+   "period": "As adjusted 12/31/2015",
+   "status": "ok",
+   "quote": "Cash and cash equivalents(1) | $2,243 | 52,243",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 300,
+   "unit": "USD millions",
+   "period": "At Spin-Off",
+   "status": "ok",
+   "quote": "Pursuant to the internal restructuring, approximately $300 million will be distributed from SpinCo to Liberty Interactive.",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 71026789,
+   "unit": "shares",
+   "period": "Pro forma at distribution (as if effective 12/31/2015)",
+   "status": "ok",
+   "quote": "71,026,789 common shares, which is the aggregate number of shares of Series A and Series B common stock that would have been issued",
+   "section": "SELECTED FINANCIAL DATA",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "Liberty Interactive will not retain any ownership interest in us",
+   "section": "SUMMARY - Our Company",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 281541,
+   "unit": "USD thousands",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net earnings (loss) | 281,541 | 45,735 | 26,035",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 37698,
+   "unit": "USD thousands",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Net cash provided (used) by operating activities | 37,698 | 38,224 | 25,720",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 1125593,
+   "unit": "USD thousands",
+   "period": "12/31/2015",
+   "status": "ok",
+   "quote": "Total assets | $1,125,593 | 705,786",
+   "section": "FINANCIAL_STATEMENTS - Combined Balance Sheets",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 20886,
+   "unit": "USD thousands",
+   "period": "FY2015",
+   "status": "ok",
+   "quote": "Capital expended for property and equipment | (20,886) | (17,535) | (24,248)",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 5.03,
+   "unit": "%",
+   "period": "FY2013-FY2015 (CAGR: (464,415/420,990)^(1/2)-1)",
+   "status": "ok",
+   "quote": "Total revenue, net | $464,415 | 454,733 | 420,990",
+   "section": "FINANCIAL_STATEMENTS - Combined Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Mr. Shean has served as Senior Vice President of Liberty Media since May 2007, the Chief Financial Officer since November 2011",
+   "section": "MANAGEMENT - Directors",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "SpinCo Series B common stock, though convertible on a one-for-one basis into shares of SpinCo Series A common stock",
+   "section": "SECURITY_OWNERSHIP - Security Ownership of Management",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "unlock value",
+    "strategic focus",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "a meaningful trading discount continues to apply to the underlying value of the businesses and assets attributed to its Ventures Group",
+   "section": "THE_SPINOFF - The Spin-Off",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Liberty Media will provide us with specified services, including insurance administration and risk management services",
+   "section": "THE_SPINOFF - The Spin-Off",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Liberty Interactive's receipt of the opinion of Skadden, Arps, Slate, Meagher & Flom LLP to the effect that the Spin-Off will qualify as a tax-free transaction",
+   "section": "THE_SPINOFF - The Spin-Off",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is mostly about narrowing a tracking-stock discount and making a later combination with the travel affiliate easier. Neither is an operating benefit for the spinco. The spinco borrows $350 million on a margin loan secured by its affiliate shares and sends $300 million to PARENT for buybacks. That is a cash extraction funded by debt placed on the spinco. The business being spun (Bodybuilding plus a minority stake) is not obviously a dumped problem unit, so this is not the worst case. The board also did not consider alternatives."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The executive compensation section is empty in the text provided, so there is no evidence of founders' grants, spinco-specific metrics or insider ownership. The filing only gestures at tailored equity incentives. Management and corporate functions appear to come from the parent's media affiliate through services, shared facilities and aircraft time-sharing. Management is therefore not clearly a divisional insider team tied to spinco performance. The incentive picture is unproven and leans negative."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Bodybuilding is a thin-margin online retailer with about $464M revenue, about $33M adjusted OIBDA and about $10M operating income. It faces rising price competition, falling conversion and declining international sales. Cash from operations is about $38M against about $21M of capex. The other main asset is a 15.7% equity stake in a large, growing online travel company, which the spinco will consolidate only through proxy arrangements that last up to eighteen months. The spinco also relies on the parent's media affiliate for services and facilities, and it takes on $350M of new debt. The result is a mixed, mid-to-below-average standalone profile with a complex structure."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "price-only (Investing.com)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 2.291136,
+   "excess_vs_spy_pp": -5.257544,
+   "excess_vs_spin_off_etf_pp": -5.504816,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 18.444804,
+   "excess_vs_spy_pp": 5.909031,
+   "excess_vs_spin_off_etf_pp": 6.438073,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 2.638278,
+   "excess_vs_spy_pp": -18.717584,
+   "excess_vs_spin_off_etf_pp": -19.690881,
+   "excess_vs_sector_etf_pp": -14.329874,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 0.138857,
+   "excess_vs_spy_pp": -31.697886,
+   "excess_vs_spin_off_etf_pp": -22.11812,
+   "excess_vs_sector_etf_pp": -41.950316,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -29.5109,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -25.352307,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLY",
+  "running": null,
+  "running_note": "price-only (Investing.com) series are historic and not extended to today"
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": -2,
+  "coverage": 0.736842,
+  "n_positive": 3,
+  "n_moderate": 5,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M1",
+    "kind": "moderate",
+    "label": "High leverage",
+    "rule": "D2 >= 4 (only if S2 not triggered)",
+    "evidence_grade": "A-",
+    "values": {
+     "D2": 10.0
+    },
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 391204,
+      "unit": "USD thousands; long-term debt and capital leases 41,204 + margin loan 350,000",
+      "period": "As adjusted 12/31/2015",
+      "status": "ok",
+      "quote": "Long-term debt and capital lease obligations, net, including current portion | 41,204 | 41,204 ... Margin loan(1) | 350,000",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 52243,
+      "unit": "USD thousands",
+      "period": "As adjusted 12/31/2015",
+      "status": "ok",
+      "quote": "Cash and cash equivalents(1) | $2,243 | 52,243",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 31214,
+      "unit": "USD thousands; operating income + D&A",
+      "period": "FY2015",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "M2",
+    "kind": "moderate",
+    "label": "High accruals",
+    "rule": "D5 > 0.10",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": 0.216635
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 281541,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net earnings (loss) | 281,541 | 45,735 | 26,035",
+      "section": "Financial statements - Combined Statements of Operations"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 37698,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided (used) by operating activities | 37,698 | 38,224 | 25,720",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1125593,
+      "unit": "USD thousands",
+      "period": "12/31/2015",
+      "status": "ok",
+      "quote": "Total assets | $1,125,593 | 705,786",
+      "section": "Financial statements - Combined Balance Sheets"
+     }
+    ]
+   },
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": null,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "SpinCo Series B common stock, though convertible on a one-for-one basis into shares of SpinCo Series A common stock",
+      "section": "Security ownership - Security Ownership of Management"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Liberty Media will provide us with specified services, including insurance administration and risk management services",
+      "section": "The spinoff - The Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "approximately $300 million of the Loan Proceeds will be distributed from SpinCo to PARENT / PARENT believes that a meaningful trading discount continues to apply to the underlying value of the businesses and assets attributed to its Ventures Group.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is mostly about narrowing a tracking-stock discount and making a later combination with the travel affiliate easier. Neither is an operating benefit for the spinco. The spinco borrows $350 million on a margin loan secured by its affiliate shares and sends $300 million to PARENT for buybacks. That is a cash extraction funded by debt placed on the spinco. The business being spun (Bodybuilding plus a minority stake) is not obviously a dumped problem unit, so this is not the worst case. The board also did not consider alternatives."
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "unlock value",
+       "strategic focus",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "a meaningful trading discount continues to apply to the underlying value of the businesses and assets attributed to its Ventures Group",
+      "section": "The spinoff - The Spin-Off"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 37698000.0,
+     "capex": 20886000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 37698,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Net cash provided (used) by operating activities | 37,698 | 38,224 | 25,720",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 20886,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Capital expended for property and equipment | (20,886) | (17,535) | (24,248)",
+      "section": "Financial statements - Combined Statements of Cash Flows"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.046493
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 464415,
+      "unit": "USD thousands",
+      "period": "FY2015",
+      "status": "ok",
+      "quote": "Total revenue, net | $464,415 | 454,733 | 420,990",
+      "section": "Financial statements - Combined Statements of Operations"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": -2,
+  "coverage": 0.736842,
+  "n_positive": 3,
+  "n_moderate": 5,
+  "n_severe": 0,
+  "triggered": [
+   "M1",
+   "M2",
+   "M3",
+   "M4",
+   "M7",
+   "P4",
+   "P6",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (58% of it)"
+    ]
+   }
+  ]
+ }
+}

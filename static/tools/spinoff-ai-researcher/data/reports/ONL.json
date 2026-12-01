@@ -1,0 +1,1156 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "ONL",
+  "name": "Orion Office REIT",
+  "registrant_name": "Orion Properties Inc.",
+  "parent": "Realty Income",
+  "parent_ticker": "O",
+  "sector": "Real Estate Investment Trusts",
+  "sic": 6798,
+  "filing_date": "2021-10-04",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2021-11-23",
+  "name_source": "VEREIT's office business called Orion Office REIT"
+ },
+ "sample_status": "out-of-sample, test year 2021",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2021,
+  "selection_model": "out-of-sample, test year 2021",
+  "day90_model": "out-of-sample, test year 2021",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "Loss-making, indebted, shrinking",
+   "High leverage",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (9% of it); Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA not disclosed)",
+   "Loss-making, indebted, shrinking: EBITDA at or below zero: not available (EBITDA not disclosed); Net debt: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (9% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (9% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA not disclosed)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -1.09,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA not disclosed)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.080936,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (9% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 41863000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.080936,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.032377,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 1017.9,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.032377,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 2,
+  "coverage": 0.631579,
+  "low_coverage": true,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 4,
+  "missing_inputs": [
+   "F25",
+   "D9",
+   "D2",
+   "F21",
+   "F16",
+   "F10",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we and Realty Income will enter into a Transition Services Agreement, pursuant to which we, Realty Income, and our and their respective subsidiaries will provide",
+      "section": "Related party"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "the distribution of $595.8 million of funds borrowed under the SPINCO Term Loan, SPINCO Revolving Credit Facility and CMBS Bridge Loan to the partners of SPINCO LP, which in turn will, directly or indirectly, contribute such funds to PARENT / Allow PARENT’s management to focus on its core portfolio and strategy, while enabling our management to focus on enhancing the value of our portfolio.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is generic focus and transparency language. The more telling facts are that the spinco borrows about $596M and passes the proceeds to the parent, leaving it with about $616M of debt against roughly $175M of ABR. The package also comes with an Arch Street ROFO and warrant, and a 3.4-year weighted average lease term. The assets come from a merger-and-split structure, and the distribution is taxable. This reads as a cash extraction with a thin operating rationale, which sits between anchors 1 and 2. The portfolio is not a litigation or environmental dumping ground."
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Create two separate, focused companies executing distinct business strategies.",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 42327000.0,
+     "capex": 464000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 42327,
+      "unit": "USD thousands",
+      "period": "FY2020 (Realty Income Office Assets only)",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 42,327 | 39,994 | 42,008",
+      "section": "Financial statements - Cash Flow"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 464,
+      "unit": "USD thousands",
+      "period": "FY2020 (Realty Income Office Assets only)",
+      "status": "ok",
+      "quote": "Cash flows used in investing activities – additions to PP&E | (464 ) | (536 ) | (2,390 )",
+      "section": "Financial statements - Cash Flow"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.080936
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -1899,
+      "unit": "USD thousands",
+      "period": "FY2020 (Realty Income Office Assets only)",
+      "status": "ok",
+      "quote": "TOTAL NET INCOME (LOSS) | $(1,899 ) | $15,284 | $14,763",
+      "section": "Financial statements - Income Statement"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 42327,
+      "unit": "USD thousands",
+      "period": "FY2020 (Realty Income Office Assets only)",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 42,327 | 39,994 | 42,008",
+      "section": "Financial statements - Cash Flow"
+     },
+     {
+      "fact": "Total assets",
+      "value": 546431,
+      "unit": "USD thousands",
+      "period": "December 31, 2020 (Realty Income Office Assets only)",
+      "status": "ok",
+      "quote": "Total Assets | $546,431 | $592,202",
+      "section": "Financial statements - Balance Sheet"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.032377
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 53474,
+      "unit": "USD thousands",
+      "period": "FY2020 (Realty Income Office Assets only; the VEREIT Office Assets figures are not in the provided text)",
+      "status": "ok",
+      "quote": "Rental revenue (including reimbursable) | $53,474 | $53,465 | $54,664",
+      "section": "Financial statements - Income Statement"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 53474,
+   "unit": "USD thousands",
+   "period": "FY2020 (Realty Income Office Assets only; the VEREIT Office Assets figures are not in the provided text)",
+   "status": "ok",
+   "quote": "Rental revenue (including reimbursable) | $53,474 | $53,465 | $54,664",
+   "section": "FINANCIAL_STATEMENTS - Income Statement",
+   "confidence": "low"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 54172452,
+   "unit": "shares",
+   "period": "immediately following the Distribution",
+   "status": "ok",
+   "quote": "Orion expects to have approximately 54,172,452 shares of common stock outstanding",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-Distribution",
+   "status": "ok",
+   "quote": "Following the Distribution, Realty Income and its subsidiaries will not own any shares of Orion common stock.",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -1899,
+   "unit": "USD thousands",
+   "period": "FY2020 (Realty Income Office Assets only)",
+   "status": "ok",
+   "quote": "TOTAL NET INCOME (LOSS) | $(1,899 ) | $15,284 | $14,763",
+   "section": "FINANCIAL_STATEMENTS - Income Statement",
+   "confidence": "low"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 42327,
+   "unit": "USD thousands",
+   "period": "FY2020 (Realty Income Office Assets only)",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 42,327 | 39,994 | 42,008",
+   "section": "FINANCIAL_STATEMENTS - Cash Flow",
+   "confidence": "low"
+  },
+  {
+   "fact": "Total assets",
+   "value": 546431,
+   "unit": "USD thousands",
+   "period": "December 31, 2020 (Realty Income Office Assets only)",
+   "status": "ok",
+   "quote": "Total Assets | $546,431 | $592,202",
+   "section": "FINANCIAL_STATEMENTS - Balance Sheet",
+   "confidence": "low"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 464,
+   "unit": "USD thousands",
+   "period": "FY2020 (Realty Income Office Assets only)",
+   "status": "ok",
+   "quote": "Cash flows used in investing activities – additions to PP&E | (464 ) | (536 ) | (2,390 )",
+   "section": "FINANCIAL_STATEMENTS - Cash Flow",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -1.09,
+   "unit": "%",
+   "period": "FY2018-FY2020 CAGR (Realty Income Office Assets only; 53,474 vs 54,664 USD thousands)",
+   "status": "ok",
+   "quote": "Rental revenue (including reimbursable) | $53,474 | $53,465 | $54,664",
+   "section": "FINANCIAL_STATEMENTS - Income Statement",
+   "confidence": "low"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "immediately after the Distribution",
+   "status": "ok",
+   "quote": "All directors and officers as a group (eight persons) | 35,088 | *",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "each outstanding share of common stock entitles the holder to one vote on all matters submitted to a vote of stockholders",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Create two separate, focused companies executing distinct business strategies.",
+   "section": "THE_SPINOFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we and Realty Income will enter into a Transition Services Agreement, pursuant to which we, Realty Income, and our and their respective subsidiaries will provide",
+   "section": "RELATED_PARTY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "taxable",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The Distribution is expected to be treated as a taxable distribution to Realty Income common stockholders for U.S. federal income tax purposes.",
+   "section": "THE_SPINOFF",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is generic focus and transparency language. The more telling facts are that the spinco borrows about $596M and passes the proceeds to the parent, leaving it with about $616M of debt against roughly $175M of ABR. The package also comes with an Arch Street ROFO and warrant, and a 3.4-year weighted average lease term. The assets come from a merger-and-split structure, and the distribution is taxable. This reads as a cash extraction with a thin operating rationale, which sits between anchors 1 and 2. The portfolio is not a litigation or environmental dumping ground."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The founders' equity grants are very small, at $184K for the CEO against a $550K salary and a 100% target bonus. The long-term plan design is undecided and has no spinco-specific return metrics, and the grants vest on continued service only. Severance is 1x cash, rising to 2x on a change in control, which is fairly standard. The executives came from the merged SPINCO side and were not divisional insiders running these assets. No ownership figures are shown. The structure is cash-weighted with thin equity alignment."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "Positives are 94.4% occupancy, about 72% investment-grade ABR, diversification (no client above 10.1%), and about 99% rent collection. Negatives are a very short 3.4-year WALT, so heavy rollover, plus suburban office exposure in a post-COVID setting. Predecessor revenue is flat to declining, a large $18.7M impairment was taken, and there are long-vacant properties. Leverage is high at $616M after the payout, and the company depends on the parent for transition services, subleases and the Arch Street ROFO constraint. Overall this is a mid-to-below-average business."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -12.1873,
+   "excess_vs_spy_pp": -3.988657,
+   "excess_vs_spin_off_etf_pp": -4.621455,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -28.3045,
+   "excess_vs_spy_pp": -13.740934,
+   "excess_vs_spin_off_etf_pp": -17.809291,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -48.9841,
+   "excess_vs_spy_pp": -36.237027,
+   "excess_vs_spin_off_etf_pp": -37.454065,
+   "excess_vs_sector_etf_pp": -31.073642,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -70.2678,
+   "excess_vs_spy_pp": -70.359646,
+   "excess_vs_spin_off_etf_pp": -65.581342,
+   "excess_vs_sector_etf_pp": -50.680381,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -41.269691,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -90.60767,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLRE",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 1230,
+   "return_pct": -85.654508,
+   "window_closed": true,
+   "excess_vs_spy_pp": -161.27709,
+   "excess_vs_csd_pp": -190.152033,
+   "excess_vs_sector_pp": -89.274046,
+   "sector_etf": "XLRE"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.631579,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we and Realty Income will enter into a Transition Services Agreement, pursuant to which we, Realty Income, and our and their respective subsidiaries will provide",
+      "section": "Related party"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "the distribution of $595.8 million of funds borrowed under the SPINCO Term Loan, SPINCO Revolving Credit Facility and CMBS Bridge Loan to the partners of SPINCO LP, which in turn will, directly or indirectly, contribute such funds to PARENT / Allow PARENT’s management to focus on its core portfolio and strategy, while enabling our management to focus on enhancing the value of our portfolio.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is generic focus and transparency language. The more telling facts are that the spinco borrows about $596M and passes the proceeds to the parent, leaving it with about $616M of debt against roughly $175M of ABR. The package also comes with an Arch Street ROFO and warrant, and a 3.4-year weighted average lease term. The assets come from a merger-and-split structure, and the distribution is taxable. This reads as a cash extraction with a thin operating rationale, which sits between anchors 1 and 2. The portfolio is not a litigation or environmental dumping ground."
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Create two separate, focused companies executing distinct business strategies.",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 42327000.0,
+     "capex": 464000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 42327,
+      "unit": "USD thousands",
+      "period": "FY2020 (Realty Income Office Assets only)",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 42,327 | 39,994 | 42,008",
+      "section": "Financial statements - Cash Flow"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 464,
+      "unit": "USD thousands",
+      "period": "FY2020 (Realty Income Office Assets only)",
+      "status": "ok",
+      "quote": "Cash flows used in investing activities – additions to PP&E | (464 ) | (536 ) | (2,390 )",
+      "section": "Financial statements - Cash Flow"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.080936
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -1899,
+      "unit": "USD thousands",
+      "period": "FY2020 (Realty Income Office Assets only)",
+      "status": "ok",
+      "quote": "TOTAL NET INCOME (LOSS) | $(1,899 ) | $15,284 | $14,763",
+      "section": "Financial statements - Income Statement"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 42327,
+      "unit": "USD thousands",
+      "period": "FY2020 (Realty Income Office Assets only)",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 42,327 | 39,994 | 42,008",
+      "section": "Financial statements - Cash Flow"
+     },
+     {
+      "fact": "Total assets",
+      "value": 546431,
+      "unit": "USD thousands",
+      "period": "December 31, 2020 (Realty Income Office Assets only)",
+      "status": "ok",
+      "quote": "Total Assets | $546,431 | $592,202",
+      "section": "Financial statements - Balance Sheet"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.032377
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 53474,
+      "unit": "USD thousands",
+      "period": "FY2020 (Realty Income Office Assets only; the VEREIT Office Assets figures are not in the provided text)",
+      "status": "ok",
+      "quote": "Rental revenue (including reimbursable) | $53,474 | $53,465 | $54,664",
+      "section": "Financial statements - Income Statement"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 2,
+  "coverage": 0.631579,
+  "n_positive": 4,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M7",
+   "P4",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (9% of it)",
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "Loss-making, indebted, shrinking",
+    "why": [
+     "EBITDA at or below zero: not available (EBITDA not disclosed)",
+     "Net debt: not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (9% of it)"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1114 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "FTRE",
+  "name": "Fortrea",
+  "registrant_name": "Fortrea Holdings Inc.",
+  "parent": "Labcorp",
+  "parent_ticker": "LH",
+  "sector": "Services-Medical Laboratories",
+  "sic": 8071,
+  "filing_date": "2023-06-08",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2023-07-03"
+ },
+ "sample_status": "out-of-sample, test year 2023",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2023,
+  "selection_model": "out-of-sample, test year 2023",
+  "day90_model": "out-of-sample, test year 2023",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "SEVERE",
+  "label": "High risk: red flags found",
+  "stage": "first trading day",
+  "severe_found": [
+   "Debt-dump pattern"
+  ],
+  "warning_found": [
+   "High leverage"
+  ],
+  "not_decided": [
+   "High accruals",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "High accruals: Accruals: not available (operating cash flow not disclosed)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (43% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 0,
+  "quality_signals_checked": 3,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.337573,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.53591,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 1605,
+      "unit": "USD millions",
+      "period": "At separation",
+      "status": "ok",
+      "quote": "make an expected $1,605 million cash distribution to Labcorp as partial consideration for the assets",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Shares after the spin",
+      "value": 88.6,
+      "unit": "shares (millions)",
+      "period": "Immediately after the distribution date",
+      "status": "ok",
+      "quote": "we expect that approximately 88.6 million shares of our common stock will be issued and outstanding",
+      "section": "The spinoff"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 1610.5,
+      "unit": "USD millions",
+      "period": "Pro forma as of 2023-03-31",
+      "status": "ok",
+      "quote": "Total debt (2) | — | 1,610.5",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 120.0,
+      "unit": "USD millions",
+      "period": "Pro forma as of 2023-03-31",
+      "status": "ok",
+      "quote": "Cash and cash equivalents (1) | $120.2 | $120.0",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 328.6,
+      "unit": "USD millions; operating income + D&A (235.9 + 92.7)",
+      "period": "FY2022",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 1490500000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 9.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 4.53591,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": [
+     {
+      "fact": "Pro forma debt",
+      "value": 1610.5,
+      "unit": "USD millions",
+      "period": "Pro forma as of 2023-03-31",
+      "status": "ok",
+      "quote": "Total debt (2) | — | 1,610.5",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 120.0,
+      "unit": "USD millions",
+      "period": "Pro forma as of 2023-03-31",
+      "status": "ok",
+      "quote": "Cash and cash equivalents (1) | $120.2 | $120.0",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 328.6,
+      "unit": "USD millions; operating income + D&A (235.9 + 92.7)",
+      "period": "FY2022",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (43% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences source sentence not found in the filing)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed; capital expenditure not disclosed)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (operating cash flow not disclosed)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.21,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences source sentence not found in the filing)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 3264.0,
+  "ev_to_ebitda_day0": 14.469032,
+  "revenue_relative_to_parent": 0.21,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 1,
+  "coverage": 0.684211,
+  "low_coverage": false,
+  "severe_flag": true,
+  "n_severe": 1,
+  "n_moderate": 1,
+  "n_positive": 2,
+  "missing_inputs": [
+   "D5",
+   "F21",
+   "F16",
+   "F11",
+   "F19_cfo",
+   "F20_capex"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "D9 >= 0.20 AND D2 >= 4",
+    "evidence_grade": "A- / C",
+    "values": {
+     "D9": 0.337573,
+     "D2": 4.53591
+    },
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 1605,
+      "unit": "USD millions",
+      "period": "At separation",
+      "status": "ok",
+      "quote": "make an expected $1,605 million cash distribution to Labcorp as partial consideration for the assets",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 1610.5,
+      "unit": "USD millions",
+      "period": "Pro forma as of 2023-03-31",
+      "status": "ok",
+      "quote": "Total debt (2) | — | 1,610.5",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 120.0,
+      "unit": "USD millions",
+      "period": "Pro forma as of 2023-03-31",
+      "status": "ok",
+      "quote": "Cash and cash equivalents (1) | $120.2 | $120.0",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 328.6,
+      "unit": "USD millions; operating income + D&A (235.9 + 92.7)",
+      "period": "FY2022",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "With the exception of the Clinical Development and Laboratory Services Agreement, these agreements are not viewed as material.",
+      "section": "RELATIONSHIP WITH LABCORP AFTER THE SPINOFF"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Thomas Pike, who served as President and Chief Executive Officer of the Drug Development, Clinical Development and Commercialization Services business unit of Labcorp since January 2023",
+      "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SPINOFF"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "strengthened strategic flexibility and operational focus to pursue specific market opportunities and better meet customer needs, focused capital structures and capital allocation strategies",
+      "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SPINOFF"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 3096.1,
+   "unit": "USD millions",
+   "period": "FY2022 (year ended 2022-12-31)",
+   "status": "ok",
+   "quote": "Revenues | $3,096.1 | $3,057.5 | $2,580.3",
+   "section": "INCOME STATEMENT (annual)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 21,
+   "unit": "% of parent",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Fortrea’s Revenue as a percent of Labcorp's Revenue was 20%, 21% and 19.0%, respectively.",
+   "section": "THE_SPINOFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 328.6,
+   "unit": "USD millions; operating income + D&A (235.9 + 92.7)",
+   "period": "FY2022",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 1610.5,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2023-03-31",
+   "status": "ok",
+   "quote": "Total debt (2) | — | 1,610.5",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 120.0,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2023-03-31",
+   "status": "ok",
+   "quote": "Cash and cash equivalents (1) | $120.2 | $120.0",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 1605,
+   "unit": "USD millions",
+   "period": "At separation",
+   "status": "ok",
+   "quote": "make an expected $1,605 million cash distribution to Labcorp as partial consideration for the assets",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 88.6,
+   "unit": "shares (millions)",
+   "period": "Immediately after the distribution date",
+   "status": "ok",
+   "quote": "we expect that approximately 88.6 million shares of our common stock will be issued and outstanding",
+   "section": "THE_SPINOFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "Labcorp will not retain any ownership interest in us.",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SPINOFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 192.9,
+   "unit": "USD millions",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Net income (loss) | $192.9 | $98.0 | $(359.2)",
+   "section": "INCOME STATEMENT (annual)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Total assets",
+   "value": 4287.9,
+   "unit": "USD millions",
+   "period": "2022-12-31",
+   "status": "ok",
+   "quote": "Total assets | $4,307.3 | $4,287.9",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 9.5,
+   "unit": "%",
+   "period": "FY2020-FY2022 CAGR (2,580.3 to 3,096.1)",
+   "status": "ok",
+   "quote": "Revenues | $3,096.1 | $3,057.5 | $2,580.3",
+   "section": "INCOME STATEMENT (annual)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Thomas Pike, who served as President and Chief Executive Officer of the Drug Development, Clinical Development and Commercialization Services business unit of Labcorp since January 2023",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SPINOFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "Anticipated at distribution",
+   "status": "ok",
+   "quote": "Directors and Named Executive Officers as a group | 16,913 | *",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 2,
+   "unit": "classified board; no action by written consent",
+   "period": "",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The holders of our common stock are entitled to one vote for each share held.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "strengthened strategic flexibility and operational focus to pursue specific market opportunities and better meet customer needs, focused capital structures and capital allocation strategies",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SPINOFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "With the exception of the Clinical Development and Laboratory Services Agreement, these agreements are not viewed as material.",
+   "section": "RELATIONSHIP WITH LABCORP AFTER THE SPINOFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "In our opinion, the financial statements present fairly, in all material respects",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "certain related transactions (which Labcorp has received) and (ii) an opinion of tax counsel regarding the qualification of the spinoff",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SPINOFF",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The rationale is mostly generic (focus, capital allocation, incentive alignment, acquisition currency) with little concrete evidence of how independence helps. The Q&A on financing was cut off, so any debt pushed onto SPINCO is unknown. The business is not an obvious dumping ground, since it is the growing CRO unit, though it did take a large goodwill impairment and a recent FSP contract loss. Parent keeps no ownership and is not described as extracting a payout. SPINCO takes on all liabilities of its business with uncapped indemnities. The terms were set solely by PARENT. A two-year data and commercial relationship with PARENT remains. This fits a middling, generic motive."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO/Chairman was recruited from outside PARENT, having started at the business unit only in FY0, and shows no compensation or holdings in the tables. The CFO and COO are divisional insiders. The plan is expected to mirror PARENT's standard structure: salary, annual bonus and equity, with equity the largest component, and PARENT-based metrics so far. Existing awards are converted into SPINCO equity. No founders' grants or SPINCO-specific return metrics (ROIC/FCF per share) are disclosed. Severance and change-in-control terms are ordinary, at about 1.5x cash. The result is a standard equity plan with a mixed insider/outsider team."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "This is a scaled CRO with about $3.1B revenue, a diversified customer base, a $8.6B backlog and an oncology tilt. It is exposed to a highly competitive, fragmented industry, with contracts cancellable on 30-90 days' notice. Growth slowed from 18.5% to 1.3% (organic 3.9%). The latest quarter shows revenue down 1.9%, direct costs at 83.3% of revenue, segment operating income down 24%, an FSP contract loss and biotech credit provisions. Operating margin is thin at about 7.6% in FY-1, with a $405.7M goodwill impairment in FY-3. There is also moderate dependence on PARENT for data, lab services and TSAs, plus rebranding risk. Overall this is a stable mid-quality business with softening momentum."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -24.7286,
+   "excess_vs_spy_pp": -21.35476,
+   "excess_vs_spin_off_etf_pp": -21.515253,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -6.4604,
+   "excess_vs_spy_pp": -13.772481,
+   "excess_vs_spin_off_etf_pp": -18.888953,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -36.2921,
+   "excess_vs_spy_pp": -62.291657,
+   "excess_vs_spin_off_etf_pp": -59.329773,
+   "excess_vs_sector_etf_pp": -46.9137,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -86.9978,
+   "excess_vs_spy_pp": -130.500687,
+   "excess_vs_spin_off_etf_pp": -136.371363,
+   "excess_vs_sector_etf_pp": -92.960983,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -56.143264,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -120.512295,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLV",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 828,
+   "return_pct": -38.165036,
+   "window_closed": true,
+   "excess_vs_spy_pp": -118.486815,
+   "excess_vs_csd_pp": -161.796879,
+   "excess_vs_sector_pp": -82.354868,
+   "sector_etf": "XLV"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 1,
+  "coverage": 0.684211,
+  "n_positive": 2,
+  "n_moderate": 1,
+  "n_severe": 1,
+  "triggered": [
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "D9 >= 0.20 AND D2 >= 4",
+    "evidence_grade": "A- / C",
+    "values": {
+     "D9": 0.337573,
+     "D2": 4.53591
+    },
+    "evidence": [
+     {
+      "fact": "Cash paid to the parent",
+      "value": 1605,
+      "unit": "USD millions",
+      "period": "At separation",
+      "status": "ok",
+      "quote": "make an expected $1,605 million cash distribution to Labcorp as partial consideration for the assets",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 1610.5,
+      "unit": "USD millions",
+      "period": "Pro forma as of 2023-03-31",
+      "status": "ok",
+      "quote": "Total debt (2) | — | 1,610.5",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 120.0,
+      "unit": "USD millions",
+      "period": "Pro forma as of 2023-03-31",
+      "status": "ok",
+      "quote": "Cash and cash equivalents (1) | $120.2 | $120.0",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "EBITDA",
+      "value": 328.6,
+      "unit": "USD millions; operating income + D&A (235.9 + 92.7)",
+      "period": "FY2022",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "With the exception of the Clinical Development and Laboratory Services Agreement, these agreements are not viewed as material.",
+      "section": "RELATIONSHIP WITH LABCORP AFTER THE SPINOFF"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Thomas Pike, who served as President and Chief Executive Officer of the Drug Development, Clinical Development and Commercialization Services business unit of Labcorp since January 2023",
+      "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SPINOFF"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "strengthened strategic flexibility and operational focus to pursue specific market opportunities and better meet customer needs, focused capital structures and capital allocation strategies",
+      "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SPINOFF"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 1,
+  "coverage": 0.684211,
+  "n_positive": 2,
+  "n_moderate": 1,
+  "n_severe": 1,
+  "triggered": [
+   "S2",
+   "M4",
+   "P2",
+   "P4"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model says it remembers specific facts about this spinoff's later history, so its two ratings may carry that memory",
+  "undecided": [
+   {
+    "label": "High accruals",
+    "why": [
+     "Accruals: not available (operating cash flow not disclosed)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (43% of it)"
+    ]
+   }
+  ]
+ }
+}

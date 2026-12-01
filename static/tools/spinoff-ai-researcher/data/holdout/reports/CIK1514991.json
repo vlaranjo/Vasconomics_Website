@@ -1,0 +1,1167 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1514991",
+  "ticker": "AMCX",
+  "name": "AMC Networks",
+  "legal_name": "AMC Networks Inc.",
+  "registrant_name": "AMC Networks Inc.",
+  "parent": "Cablevision Systems",
+  "parent_ticker": null,
+  "sector": null,
+  "sic": "4841",
+  "cik": "1514991",
+  "filing_date": "2011-06-10",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2011-06-16",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "High leverage"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: cash payment stated, but enterprise value cannot be computed (missing: shares after the spin, pro forma cash); Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)",
+   "High leverage: Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 4,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "cash payment stated, but enterprise value cannot be computed (missing: shares after the spin, pro forma cash)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 9.85,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.100273,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (could not be computed from the verified facts)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 66.3,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 248752000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.100273,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "size_label": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "market_value_day0_musd": null,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 0,
+  "coverage": 0.684211,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 3,
+  "n_positive": 3,
+  "missing_inputs": [
+   "D9",
+   "D2",
+   "D3",
+   "F10",
+   "F11",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "dual-class (other defenses not visible in provided text)",
+      "period": "",
+      "status": "ok",
+      "quote": "Both Cablevision and AMC Networks will continue to be controlled by the Dolan family through their ownership of Class B Common Stock.",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "following the Distribution, we will be a “controlled company.”",
+      "section": "MANAGEMENT :: Corporate Governance"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We have entered into a Transition Services Agreement with Cablevision under which, in exchange for the fees specified in such agreement",
+      "section": "Related party :: Relationship Between Cablevision and Us After the Distribution"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "to enhance the credit profile of PARENT by accessing its RMH subsidiary’s additional debt capacity to effectuate a reduction of PARENT’s indebtedness / approximately $1,250,000,000 of the New AMC Networks Debt will be issued to CSC Holdings",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated reasons are financial: use the spinco's debt capacity to cut parent debt, and lift the combined stock price through investor segmentation. About $1.25bn of the $2.425bn of new debt goes to CSC Holdings to retire parent debt. The spinco bears that leverage, and the filing gives no operating rationale for independence. It even concedes that independence limits cross-company initiatives. The business itself is healthy rather than a dumped problem unit, and the parent receives no cash, only debt reduction. That places this at the financial-engineering end, short of an outright dump."
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 66.3,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 66.3,
+      "unit": "% combined voting power (directors and executive officers as a group; Class A 4.0%, Class B 93.0%)",
+      "period": "At Distribution (as of May 31, 2011 data)",
+      "status": "ok",
+      "quote": "Class A common stock | 2,307,244 | 4.0% | 66.3%",
+      "section": "Security ownership :: Beneficial Ownership of Stock"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 265995000.0,
+     "capex": 17243000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 265995,
+      "unit": "USD thousands",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 265,995 | 204,002 | 80,130",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 17243,
+      "unit": "USD thousands",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Capital expenditures | (17,243) | (13,419) | (23,577)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.100273
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 80099,
+      "unit": "USD thousands",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Net income (loss) | $80,099 | $53,756 | $(47,442)",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 265995,
+      "unit": "USD thousands",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 265,995 | 204,002 | 80,130",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1853896,
+      "unit": "USD thousands",
+      "period": "December 31, 2010",
+      "status": "ok",
+      "quote": "Total assets | 1,924,312 | 1,950,263 | 1,853,896 | 1,934,362",
+      "section": "SELECTED HISTORICAL FINANCIAL DATA :: Selected Financial Data"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 1078300,
+   "unit": "USD thousands",
+   "period": "FY2010",
+   "status": "ok",
+   "quote": "Revenues, net | $272,903 | $248,372 | $1,078,300 | $973,644 | $893,557 | $754,447 | $646,476",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA :: Selected Financial Data",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 386291,
+   "unit": "USD thousands; operating income + D&A",
+   "period": "FY2010",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 2425,
+   "unit": "USD millions; New AMC Networks Debt (excludes capital leases, which are not repaid)",
+   "period": "At Distribution (expected)",
+   "status": "ok",
+   "quote": "we will incur approximately $2,425,000,000 of New AMC Networks Debt, consisting of $1,725,000,000 aggregate principal amount of senior secured term loans",
+   "section": "RELATED_PARTY :: Relationship Between Cablevision and Us After the Distribution",
+   "confidence": "low"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 1250,
+   "unit": "USD millions; debt-funded (New AMC Networks Debt issued to parent/CSC Holdings)",
+   "period": "At Distribution (expected)",
+   "status": "ok",
+   "quote": "will issue, on the Distribution date, approximately $1,250,000,000 of New AMC Networks Debt to Cablevision or CSC Holdings.",
+   "section": "RELATED_PARTY :: Relationship Between Cablevision and Us After the Distribution",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Post-Distribution",
+   "status": "ok",
+   "quote": "Cablevision will have no continuing common stock ownership interest in us.",
+   "section": "RELATED_PARTY :: Relationship Between Cablevision and Us After the Distribution",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 80099,
+   "unit": "USD thousands",
+   "period": "FY2010",
+   "status": "ok",
+   "quote": "Net income (loss) | $80,099 | $53,756 | $(47,442)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 265995,
+   "unit": "USD thousands",
+   "period": "FY2010",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 265,995 | 204,002 | 80,130",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 1853896,
+   "unit": "USD thousands",
+   "period": "December 31, 2010",
+   "status": "ok",
+   "quote": "Total assets | 1,924,312 | 1,950,263 | 1,853,896 | 1,934,362",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA :: Selected Financial Data",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 17243,
+   "unit": "USD thousands",
+   "period": "FY2010",
+   "status": "ok",
+   "quote": "Capital expenditures | (17,243) | (13,419) | (23,577)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 9.85,
+   "unit": "% CAGR",
+   "period": "FY2008-FY2010",
+   "status": "ok",
+   "quote": "Revenues, net | $272,903 | $248,372 | $1,078,300 | $973,644 | $893,557 | $754,447 | $646,476",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA :: Selected Financial Data",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 66.3,
+   "unit": "% combined voting power (directors and executive officers as a group; Class A 4.0%, Class B 93.0%)",
+   "period": "At Distribution (as of May 31, 2011 data)",
+   "status": "ok",
+   "quote": "Class A common stock | 2,307,244 | 4.0% | 66.3%",
+   "section": "SECURITY_OWNERSHIP :: Beneficial Ownership of Stock",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "dual-class (other defenses not visible in provided text)",
+   "period": "",
+   "status": "ok",
+   "quote": "Both Cablevision and AMC Networks will continue to be controlled by the Dolan family through their ownership of Class B Common Stock.",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "following the Distribution, we will be a “controlled company.”",
+   "section": "MANAGEMENT :: Corporate Governance",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "unlock value"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "to enhance the credit profile of Cablevision by accessing its RMH subsidiary’s additional debt capacity",
+   "section": "THE_SPINOFF :: Reasons for the Distribution",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "We have entered into a Transition Services Agreement with Cablevision under which, in exchange for the fees specified in such agreement",
+   "section": "RELATED_PARTY :: Relationship Between Cablevision and Us After the Distribution",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Cablevision’s board of directors has determined that separation of our businesses from Cablevision’s other businesses is in the best interests",
+   "section": "THE_SPINOFF :: Reasons for the Distribution",
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the consolidated financial statements referred to above present fairly, in all material respects",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Cablevision has received a private letter ruling from the IRS to the effect that, among other things",
+   "section": "THE_SPINOFF :: Material U.S. Federal Income Tax Consequences of the Distribution",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated reasons are financial: use the spinco's debt capacity to cut parent debt, and lift the combined stock price through investor segmentation. About $1.25bn of the $2.425bn of new debt goes to CSC Holdings to retire parent debt. The spinco bears that leverage, and the filing gives no operating rationale for independence. It even concedes that independence limits cross-company initiatives. The business itself is healthy rather than a dumped problem unit, and the parent receives no cash, only debt reduction. That places this at the financial-engineering end, short of an outright dump."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO (Sapan) and the other NEOs are divisional insiders from RMH. Sapan gets a $4.75M special equity award tied to AMC-specific performance objectives. Beyond that, the compensation structure is largely carried over from the parent: parent stock grants, 60% cash performance awards for senior executives, and revenue and AOCF targets. The spinco-specific plan has not been designed yet. Dolan remains an officer of both companies, and the Dolan family controls both. Overall this is a standard plan with one meaningful spinco-linked grant and no disclosed ownership or ROIC/FCF-per-share metrics."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "This is a growing, high-margin cable programming business. AOCF margin was about 37%, operating margin rose from 13.5% to 26.0% over three years, and revenue grew 10.7%. Affiliation agreements are long-term and staggered, and the networks are carried by all major distributors. Dependence on the parent is limited, with only a transition services agreement and a contribution agreement with no ongoing obligations. Offsetting this: only AMC is fully distributed, results lean on a few hit series, revenue depends on distributors and advertising, and the business carries about $2.4bn of new debt. Operating margins were only 13.5% three years earlier. This is a good-quality business, but the evidence of durable advantage is thin and leverage is high."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 2.366864,
+   "excess_vs_spy_pp": 6.505114,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -1.380675,
+   "excess_vs_spy_pp": 2.015626,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 8.39673,
+   "excess_vs_spy_pp": 0.251359,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 82.192169,
+   "excess_vs_spy_pp": 48.180268,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2011-06-16",
+   "anchor_basis": "day0",
+   "window_end": "2014-06-16",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 0,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "dual-class (other defenses not visible in provided text)",
+      "period": "",
+      "status": "ok",
+      "quote": "Both Cablevision and AMC Networks will continue to be controlled by the Dolan family through their ownership of Class B Common Stock.",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "following the Distribution, we will be a “controlled company.”",
+      "section": "MANAGEMENT :: Corporate Governance"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "We have entered into a Transition Services Agreement with Cablevision under which, in exchange for the fees specified in such agreement",
+      "section": "Related party :: Relationship Between Cablevision and Us After the Distribution"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "to enhance the credit profile of PARENT by accessing its RMH subsidiary’s additional debt capacity to effectuate a reduction of PARENT’s indebtedness / approximately $1,250,000,000 of the New AMC Networks Debt will be issued to CSC Holdings",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated reasons are financial: use the spinco's debt capacity to cut parent debt, and lift the combined stock price through investor segmentation. About $1.25bn of the $2.425bn of new debt goes to CSC Holdings to retire parent debt. The spinco bears that leverage, and the filing gives no operating rationale for independence. It even concedes that independence limits cross-company initiatives. The business itself is healthy rather than a dumped problem unit, and the parent receives no cash, only debt reduction. That places this at the financial-engineering end, short of an outright dump."
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 66.3,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 66.3,
+      "unit": "% combined voting power (directors and executive officers as a group; Class A 4.0%, Class B 93.0%)",
+      "period": "At Distribution (as of May 31, 2011 data)",
+      "status": "ok",
+      "quote": "Class A common stock | 2,307,244 | 4.0% | 66.3%",
+      "section": "Security ownership :: Beneficial Ownership of Stock"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 265995000.0,
+     "capex": 17243000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 265995,
+      "unit": "USD thousands",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 265,995 | 204,002 | 80,130",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 17243,
+      "unit": "USD thousands",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Capital expenditures | (17,243) | (13,419) | (23,577)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.100273
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 80099,
+      "unit": "USD thousands",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Net income (loss) | $80,099 | $53,756 | $(47,442)",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 265995,
+      "unit": "USD thousands",
+      "period": "FY2010",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 265,995 | 204,002 | 80,130",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1853896,
+      "unit": "USD thousands",
+      "period": "December 31, 2010",
+      "status": "ok",
+      "quote": "Total assets | 1,924,312 | 1,950,263 | 1,853,896 | 1,934,362",
+      "section": "SELECTED HISTORICAL FINANCIAL DATA :: Selected Financial Data"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 0,
+  "coverage": 0.684211,
+  "n_positive": 3,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M4",
+   "M7",
+   "P3",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1514991",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "unknown",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-17",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: cash payment stated, but enterprise value cannot be computed (missing: shares after the spin, pro forma cash)",
+     "Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   }
+  ]
+ }
+}

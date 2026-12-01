@@ -1,0 +1,1348 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "STHO",
+  "name": "Star Holdings",
+  "registrant_name": "Star Holdings",
+  "parent": "iStar",
+  "parent_ticker": "STAR",
+  "sector": "Lessors of  Real Property, NEC",
+  "sic": 6519,
+  "filing_date": "2023-03-20",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2023-03-31",
+  "name_source": "non-ground lease assets in Star Holdings"
+ },
+ "sample_status": "out-of-sample, test year 2023",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2023,
+  "selection_model": "out-of-sample, test year 2023",
+  "day90_model": "out-of-sample, test year 2023",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "SEVERE",
+  "label": "High risk: red flags found",
+  "stage": "first trading day",
+  "severe_found": [
+   "Loss-making, indebted, shrinking"
+  ],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (37% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": true,
+  "quality_signals_present": 4,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.327436,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -2.540707,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 195703000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -32.35,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": [
+     {
+      "fact": "EBITDA",
+      "value": -77027,
+      "unit": "USD thousands; operating income + D&A (operating loss before equity-method earnings -81,937 + D&A 4,910)",
+      "period": "FY2022",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 253061,
+      "unit": "USD thousands",
+      "period": "As of December 31, 2022 (pro forma)",
+      "status": "ok",
+      "quote": "Total debt (1) | — | 253,061 | 253,061",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 57358,
+      "unit": "USD thousands",
+      "period": "As of December 31, 2022 (pro forma)",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $4,227 | $53,131 | $57,358",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Revenue growth, 2 years",
+      "value": -32.35,
+      "unit": "% CAGR",
+      "period": "FY2020-FY2022 (124,077 vs 271,138 USD thousands)",
+      "status": "ok",
+      "quote": "Total revenues | 124,077 | 272,175 | 271,138",
+      "section": "SELECTED HISTORICAL COMBINED AND CONSOLIDATED FINANCIAL DATA — iSTAR INCLUDED ASSETS"
+     }
+    ]
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": -2.540707,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.008905,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (37% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 3.8,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": -49841000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.008905,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.785044,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "below $300m at the first close",
+  "size_label": "below $300m at the first close",
+  "market_value_day0_musd": 231.9,
+  "ev_to_ebitda_day0": -5.550831,
+  "revenue_relative_to_parent": 0.785044,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 4,
+  "coverage": 0.842105,
+  "low_coverage": false,
+  "severe_flag": true,
+  "n_severe": 1,
+  "n_moderate": 2,
+  "n_positive": 6,
+  "missing_inputs": [
+   "F25",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA <= 0 AND net debt > 0 AND F23 < 0",
+    "evidence_grade": "A- / B",
+    "values": {
+     "ebitda_nonpositive": 1.0,
+     "net_debt": 195703000.0,
+     "F23": -32.35
+    },
+    "evidence": [
+     {
+      "fact": "EBITDA",
+      "value": -77027,
+      "unit": "USD thousands; operating income + D&A (operating loss before equity-method earnings -81,937 + D&A 4,910)",
+      "period": "FY2022",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 253061,
+      "unit": "USD thousands",
+      "period": "As of December 31, 2022 (pro forma)",
+      "status": "ok",
+      "quote": "Total debt (1) | — | 253,061 | 253,061",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 57358,
+      "unit": "USD thousands",
+      "period": "As of December 31, 2022 (pro forma)",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $4,227 | $53,131 | $57,358",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Revenue growth, 2 years",
+      "value": -32.35,
+      "unit": "% CAGR",
+      "period": "FY2020-FY2022 (124,077 vs 271,138 USD thousands)",
+      "status": "ok",
+      "quote": "Total revenues | 124,077 | 272,175 | 271,138",
+      "section": "SELECTED HISTORICAL COMBINED AND CONSOLIDATED FINANCIAL DATA — iSTAR INCLUDED ASSETS"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Pursuant to the management agreement, our manager provides us with our executive officers.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 1,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "Provides a solution for PARENT to monetize long-term SPINCO in an orderly fashion while retiring its unsecured debt in full. / PARENT will contribute its remaining legacy SPINCO SPINCO SPINCO to SPINCO Holdings and complete the spin-off of SPINCO Holdings to PARENT's stockholders prior to the closing of the merger.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The spin-off exists to strip legacy, hard-to-sell real estate and loans out of PARENT so it can merge cleanly with Safe. SPINCO assumes all non-ground-lease liabilities, including environmental liabilities. It also takes on a margin loan and a secured term loan, and the margin loan proceeds go to PARENT. The loan proceeds help PARENT retire its unsecured notes. SPINCO is externally managed by the acquirer, with a fee, standstill and voting restrictions. This is a dumping-ground structure with debt pushed onto the spinco to fund a parent payout."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 6519,
+     "parent": 6798.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Jay Sugarman serves as Chairman and Chief Executive Officer of iStar and Safe.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 3.8,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 3.8,
+      "unit": "%",
+      "period": "Following the spin-off",
+      "status": "ok",
+      "quote": "All trustees and executive officers as a group (6 persons) | 506,041 | 3.8 %",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "enable acquisitions or a sale"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "iStar is required to complete the spin-off in order to separate its non-ground lease related assets from iStar prior to the closing of the merger with Safe.",
+      "section": "INFORMATION STATEMENT SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 0.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 0,
+      "unit": "none identified in the provided text",
+      "period": "",
+      "status": "ok",
+      "quote": "Each of our trustees is elected by our shareholders to serve until the next annual meeting and until his or her successor is duly elected and qualifies.",
+      "section": "CERTAIN PROVISIONS OF MARYLAND LAW AND OUR DECLARATION OF TRUST AND BYLAWS"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "each outstanding common share entitles the holder thereof to one vote on all matters on which the holders of common shares are entitled to vote",
+      "section": "DESCRIPTION OF OUR SHARES OF BENEFICIAL INTEREST"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.008905
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -36311,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net income (loss) | (36,311 ) | 62,671 | (27,978 )",
+      "section": "Combined and Consolidated Statements of Operations"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -27358,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Cash flows provided by (used in) operating activities | (27,358 ) | 8,534 | (26,073 )",
+      "section": "Combined and Consolidated Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1005371,
+      "unit": "USD thousands",
+      "period": "As of December 31, 2022",
+      "status": "ok",
+      "quote": "Total assets | $1,005,371 | $1,256,763",
+      "section": "Combined and Consolidated Balance Sheets"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 124077,
+   "unit": "USD thousands",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Total revenues | 124,077 | 272,175 | 271,138",
+   "section": "SELECTED HISTORICAL COMBINED AND CONSOLIDATED FINANCIAL DATA — iSTAR INCLUDED ASSETS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": -77027,
+   "unit": "USD thousands; operating income + D&A (operating loss before equity-method earnings -81,937 + D&A 4,910)",
+   "period": "FY2022",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 253061,
+   "unit": "USD thousands",
+   "period": "As of December 31, 2022 (pro forma)",
+   "status": "ok",
+   "quote": "Total debt (1) | — | 253,061 | 253,061",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 57358,
+   "unit": "USD thousands",
+   "period": "As of December 31, 2022 (pro forma)",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $4,227 | $53,131 | $57,358",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 140000,
+   "unit": "USD thousands (up to; margin loan proceeds distributed to iStar; the up to $115 million term loan is payable to iStar)",
+   "period": "At spin-off",
+   "status": "ok",
+   "quote": "up to $140 million margin loan, net of fees, the proceeds of which will be distributed to iStar.",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 13333000,
+   "unit": "shares",
+   "period": "Immediately following the spin-off",
+   "status": "ok",
+   "quote": "approximately 13,333,000 common shares expected to be outstanding immediately following the spin-off.",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "At spin-off",
+   "status": "ok",
+   "quote": "iStar intends to execute a pro rata distribution of 100% of the common shares of the Company to iStar stockholders",
+   "section": "Note 1 — Business and Organization",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -36311,
+   "unit": "USD thousands",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Net income (loss) | (36,311 ) | 62,671 | (27,978 )",
+   "section": "Combined and Consolidated Statements of Operations",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": -27358,
+   "unit": "USD thousands",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Cash flows provided by (used in) operating activities | (27,358 ) | 8,534 | (26,073 )",
+   "section": "Combined and Consolidated Statements of Cash Flows",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 1005371,
+   "unit": "USD thousands",
+   "period": "As of December 31, 2022",
+   "status": "ok",
+   "quote": "Total assets | $1,005,371 | $1,256,763",
+   "section": "Combined and Consolidated Balance Sheets",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 22483,
+   "unit": "USD thousands; real estate 676 + land and development 21,807",
+   "period": "FY2022",
+   "status": "ok",
+   "quote": "Capital expenditures on real estate assets | (676 ) | (677 ) | (2,231 )\nCapital expenditures on land and development assets | (21,807 )",
+   "section": "Combined and Consolidated Statements of Cash Flows",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -32.35,
+   "unit": "% CAGR",
+   "period": "FY2020-FY2022 (124,077 vs 271,138 USD thousands)",
+   "status": "ok",
+   "quote": "Total revenues | 124,077 | 272,175 | 271,138",
+   "section": "SELECTED HISTORICAL COMBINED AND CONSOLIDATED FINANCIAL DATA — iSTAR INCLUDED ASSETS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Jay Sugarman serves as Chairman and Chief Executive Officer of iStar and Safe.",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 3.8,
+   "unit": "%",
+   "period": "Following the spin-off",
+   "status": "ok",
+   "quote": "All trustees and executive officers as a group (6 persons) | 506,041 | 3.8 %",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 0,
+   "unit": "none identified in the provided text",
+   "period": "",
+   "status": "ok",
+   "quote": "Each of our trustees is elected by our shareholders to serve until the next annual meeting and until his or her successor is duly elected and qualifies.",
+   "section": "CERTAIN PROVISIONS OF MARYLAND LAW AND OUR DECLARATION OF TRUST AND BYLAWS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "each outstanding common share entitles the holder thereof to one vote on all matters on which the holders of common shares are entitled to vote",
+   "section": "DESCRIPTION OF OUR SHARES OF BENEFICIAL INTEREST",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value",
+    "own capital structure",
+    "enable acquisitions or a sale"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "iStar is required to complete the spin-off in order to separate its non-ground lease related assets from iStar prior to the closing of the merger with Safe.",
+   "section": "INFORMATION STATEMENT SUMMARY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Pursuant to the management agreement, our manager provides us with our executive officers.",
+   "section": "MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "taxable",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The spin-off is expected to be treated as a taxable distribution to iStar common stockholders for U.S. federal income tax purposes.",
+   "section": "THE SPIN-OFF",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 1,
+   "scale": "1 to 5",
+   "rationale": "The spin-off exists to strip legacy, hard-to-sell real estate and loans out of PARENT so it can merge cleanly with Safe. SPINCO assumes all non-ground-lease liabilities, including environmental liabilities. It also takes on a margin loan and a secured term loan, and the margin loan proceeds go to PARENT. The loan proceeds help PARENT retire its unsecured notes. SPINCO is externally managed by the acquirer, with a fee, standstill and voting restrictions. This is a dumping-ground structure with debt pushed onto the spinco to fund a parent payout."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 1,
+   "scale": "1 to 5",
+   "rationale": "There are no employees and no spinco-specific equity plan is described. The external manager earns a fee that scales down as assets are monetized, so there is no pay tied to spinco returns. Operating personnel are shared and not dedicated, and trustees hold PARENT/Safe equity. Former PARENT insiders do provide continuity, but the incentive structure is fee-based and misaligned with spinco shareholders."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 1,
+   "scale": "1 to 5",
+   "rationale": "This is a run-off portfolio of land, hotels, and non-performing loans. It is not a going concern business. Revenue fell from $272M to $124M and the company posted a net loss, with large loan loss provisions and impairments. It relies on asset sales to pay its debt and management fees. It is levered through a margin loan with a forced-repayment trigger and a secured term loan from Safe. It depends on the parent and acquirer for management, and it is not a REIT, so it is taxed as a C corporation. The Safe stake of $400M is a real asset but is locked up, pledged, and subject to voting restrictions."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -13.341,
+   "excess_vs_spy_pp": -22.146407,
+   "excess_vs_spin_off_etf_pp": -13.941592,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -31.1098,
+   "excess_vs_spy_pp": -36.244287,
+   "excess_vs_spin_off_etf_pp": -28.477746,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -26.9695,
+   "excess_vs_spy_pp": -55.680872,
+   "excess_vs_spin_off_etf_pp": -50.870442,
+   "excess_vs_sector_etf_pp": -33.427537,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -56.7568,
+   "excess_vs_spy_pp": -83.560356,
+   "excess_vs_spin_off_etf_pp": -73.550993,
+   "excess_vs_sector_etf_pp": -68.434591,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -30.348461,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -89.62031,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLRE",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 891,
+   "return_pct": -56.814258,
+   "window_closed": true,
+   "excess_vs_spy_pp": -153.014104,
+   "excess_vs_csd_pp": -181.789215,
+   "excess_vs_sector_pp": -84.68797,
+   "sector_etf": "XLRE"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 4,
+  "coverage": 0.842105,
+  "n_positive": 6,
+  "n_moderate": 2,
+  "n_severe": 1,
+  "triggered": [
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA <= 0 AND net debt > 0 AND F23 < 0",
+    "evidence_grade": "A- / B",
+    "values": {
+     "ebitda_nonpositive": 1.0,
+     "net_debt": 195703000.0,
+     "F23": -32.35
+    },
+    "evidence": [
+     {
+      "fact": "EBITDA",
+      "value": -77027,
+      "unit": "USD thousands; operating income + D&A (operating loss before equity-method earnings -81,937 + D&A 4,910)",
+      "period": "FY2022",
+      "status": "source sentence not found in the filing",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Pro forma debt",
+      "value": 253061,
+      "unit": "USD thousands",
+      "period": "As of December 31, 2022 (pro forma)",
+      "status": "ok",
+      "quote": "Total debt (1) | — | 253,061 | 253,061",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Pro forma cash",
+      "value": 57358,
+      "unit": "USD thousands",
+      "period": "As of December 31, 2022 (pro forma)",
+      "status": "ok",
+      "quote": "Cash and cash equivalents | $4,227 | $53,131 | $57,358",
+      "section": "CAPITALIZATION"
+     },
+     {
+      "fact": "Revenue growth, 2 years",
+      "value": -32.35,
+      "unit": "% CAGR",
+      "period": "FY2020-FY2022 (124,077 vs 271,138 USD thousands)",
+      "status": "ok",
+      "quote": "Total revenues | 124,077 | 272,175 | 271,138",
+      "section": "SELECTED HISTORICAL COMBINED AND CONSOLIDATED FINANCIAL DATA — iSTAR INCLUDED ASSETS"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Pursuant to the management agreement, our manager provides us with our executive officers.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 1,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "Provides a solution for PARENT to monetize long-term SPINCO in an orderly fashion while retiring its unsecured debt in full. / PARENT will contribute its remaining legacy SPINCO SPINCO SPINCO to SPINCO Holdings and complete the spin-off of SPINCO Holdings to PARENT's stockholders prior to the closing of the merger.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The spin-off exists to strip legacy, hard-to-sell real estate and loans out of PARENT so it can merge cleanly with Safe. SPINCO assumes all non-ground-lease liabilities, including environmental liabilities. It also takes on a margin loan and a secured term loan, and the margin loan proceeds go to PARENT. The loan proceeds help PARENT retire its unsecured notes. SPINCO is externally managed by the acquirer, with a fee, standstill and voting restrictions. This is a dumping-ground structure with debt pushed onto the spinco to fund a parent payout."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 6519,
+     "parent": 6798.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Jay Sugarman serves as Chairman and Chief Executive Officer of iStar and Safe.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 3.8,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 3.8,
+      "unit": "%",
+      "period": "Following the spin-off",
+      "status": "ok",
+      "quote": "All trustees and executive officers as a group (6 persons) | 506,041 | 3.8 %",
+      "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "own capital structure",
+       "enable acquisitions or a sale"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "iStar is required to complete the spin-off in order to separate its non-ground lease related assets from iStar prior to the closing of the merger with Safe.",
+      "section": "INFORMATION STATEMENT SUMMARY"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 0.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 0,
+      "unit": "none identified in the provided text",
+      "period": "",
+      "status": "ok",
+      "quote": "Each of our trustees is elected by our shareholders to serve until the next annual meeting and until his or her successor is duly elected and qualifies.",
+      "section": "CERTAIN PROVISIONS OF MARYLAND LAW AND OUR DECLARATION OF TRUST AND BYLAWS"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "each outstanding common share entitles the holder thereof to one vote on all matters on which the holders of common shares are entitled to vote",
+      "section": "DESCRIPTION OF OUR SHARES OF BENEFICIAL INTEREST"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.008905
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -36311,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Net income (loss) | (36,311 ) | 62,671 | (27,978 )",
+      "section": "Combined and Consolidated Statements of Operations"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": -27358,
+      "unit": "USD thousands",
+      "period": "FY2022",
+      "status": "ok",
+      "quote": "Cash flows provided by (used in) operating activities | (27,358 ) | 8,534 | (26,073 )",
+      "section": "Combined and Consolidated Statements of Cash Flows"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1005371,
+      "unit": "USD thousands",
+      "period": "As of December 31, 2022",
+      "status": "ok",
+      "quote": "Total assets | $1,005,371 | $1,256,763",
+      "section": "Combined and Consolidated Balance Sheets"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 4,
+  "coverage": 0.842105,
+  "n_positive": 6,
+  "n_moderate": 2,
+  "n_severe": 1,
+  "triggered": [
+   "S3",
+   "M4",
+   "M7",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P5",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (37% of it)"
+    ]
+   }
+  ]
+ }
+}

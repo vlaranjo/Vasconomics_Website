@@ -1,0 +1,1238 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "EMBC",
+  "name": "Embecta",
+  "registrant_name": "Embecta Corp.",
+  "parent": "Becton Dickinson",
+  "parent_ticker": "BDX",
+  "sector": "Surgical & Medical Instruments & Apparatus",
+  "sic": 3841,
+  "filing_date": "2022-02-03",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2022-04-01",
+  "name_source": "Embecta diabetes care",
+  "legal_name": "Embecta diabetes care"
+ },
+ "sample_status": "out-of-sample, test year 2022",
+ "sample": {
+  "kind": "out-of-sample",
+  "test_year": 2022,
+  "selection_model": "out-of-sample, test year 2022",
+  "day90_model": "out-of-sample, test year 2022",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (36% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 4,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.464568,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.50469,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 1335000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 2.49,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.50469,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.05203,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (36% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 419000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.05203,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.057537,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 1764.7,
+  "ev_to_ebitda_day0": 5.815491,
+  "revenue_relative_to_parent": 0.057537,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 4,
+  "coverage": 0.894737,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 6,
+  "missing_inputs": [
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "will either continue to be provided to the Company by BD under transition services agreements",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "SPINCO will pay a dividend to BD equal to all SPINCO’s cash and cash equivalents in excess of $160 million. BD is expected to receive approximately $1,440 million / after the separation, the SPINCO care business will no longer be required to compete internally with BD’s other businesses for capital and other corporate resources.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale (capital allocation freedom, tailored incentives, own equity currency) is reasonable and somewhat specific, but the filing also shows a clear cash extraction. SPINCO takes on about $1,650M of debt and pays roughly $1,440M to the parent, on a business with about $1.1B in revenue. The parent also keeps critical cannula IP and supply, with a change-of-control termination right, and there is a debt-for-debt exchange option. The business itself is not a dumping ground, since it is profitable and has no big legacy liabilities. The heavy leverage plus ongoing dependencies keep this below a 4."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "53, serves as the Worldwide President of Diabetes Care at BD",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Enhanced Focus on Strategic, Operational Drivers to Accelerate Revenue Growth",
+      "section": "THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; classified board (other defenses not visible in the excerpt, which is truncated)",
+      "period": "",
+      "status": "ok",
+      "quote": "Embecta’s Board of Directors will be divided into three classes",
+      "section": "DESCRIPTION OF EMBECTA CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Each holder of Embecta common stock will be entitled to one vote for each share on all matters to be voted upon",
+      "section": "DESCRIPTION OF EMBECTA CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 456000000.0,
+     "capex": 37000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 456,
+      "unit": "USD millions",
+      "period": "FY ended 2021-09-30",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 456 | 499 | 505",
+      "section": "CASH FLOW"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 37,
+      "unit": "USD millions",
+      "period": "FY ended 2021-09-30",
+      "status": "ok",
+      "quote": "Capital expenditures | (37) | (42) | (66)",
+      "section": "CASH FLOW"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.05203
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 415,
+      "unit": "USD millions",
+      "period": "FY ended 2021-09-30",
+      "status": "ok",
+      "quote": "Net Income | $415 | $428 | $432",
+      "section": "INCOME STATEMENT"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 456,
+      "unit": "USD millions",
+      "period": "FY ended 2021-09-30",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 456 | 499 | 505",
+      "section": "CASH FLOW"
+     },
+     {
+      "fact": "Total assets",
+      "value": 788,
+      "unit": "USD millions",
+      "period": "as of 2021-09-30",
+      "status": "ok",
+      "quote": "Total Assets | $788 | $738",
+      "section": "BALANCE SHEET"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.057537
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 1165,
+      "unit": "USD millions",
+      "period": "FY ended 2021-09-30",
+      "status": "ok",
+      "quote": "Revenues | $1,165 | $1,086 | $1,109",
+      "section": "INCOME STATEMENT"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 1165,
+   "unit": "USD millions",
+   "period": "FY ended 2021-09-30",
+   "status": "ok",
+   "quote": "Revenues | $1,165 | $1,086 | $1,109",
+   "section": "INCOME STATEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 533,
+   "unit": "USD millions; reported EBITDA (net income + tax + D&A + interest)",
+   "period": "FY ended 2021-09-30",
+   "status": "ok",
+   "quote": "EBITDA | $508 | $533 | $524 | $536",
+   "section": "SUMMARY FINANCIAL TABLES",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 1600,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2021-09-30",
+   "status": "ok",
+   "quote": "Long-term debt | — | 1,600",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 265,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2021-09-30",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $— | $265",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 1440,
+   "unit": "USD millions",
+   "period": "at separation (expected, subject to change)",
+   "status": "ok",
+   "quote": "BD is expected to receive approximately $1,440 million from such transactions in connection with the separation and distribution",
+   "section": "THE SEPARATION AND DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 57857600,
+   "unit": "shares",
+   "period": "pro forma at distribution (text elsewhere says approximately 57 million)",
+   "status": "ok",
+   "quote": "Common stock, $0.01 par value, 250,000,000 shares authorized; 57,857,600 shares issued and",
+   "section": "SUMMARY FINANCIAL TABLES",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "approved the distribution of all of Embecta’s issued and outstanding shares of common stock on the basis of one share",
+   "section": "THE SEPARATION AND DISTRIBUTION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 415,
+   "unit": "USD millions",
+   "period": "FY ended 2021-09-30",
+   "status": "ok",
+   "quote": "Net Income | $415 | $428 | $432",
+   "section": "INCOME STATEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 456,
+   "unit": "USD millions",
+   "period": "FY ended 2021-09-30",
+   "status": "ok",
+   "quote": "Net Cash Provided by Operating Activities | 456 | 499 | 505",
+   "section": "CASH FLOW",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 788,
+   "unit": "USD millions",
+   "period": "as of 2021-09-30",
+   "status": "ok",
+   "quote": "Total Assets | $788 | $738",
+   "section": "BALANCE SHEET",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 37,
+   "unit": "USD millions",
+   "period": "FY ended 2021-09-30",
+   "status": "ok",
+   "quote": "Capital expenditures | (37) | (42) | (66)",
+   "section": "CASH FLOW",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 2.49,
+   "unit": "%",
+   "period": "FY2019 to FY2021 (CAGR: (1165/1109)^(1/2)-1)",
+   "status": "ok",
+   "quote": "Revenues | $1,165 | $1,086 | $1,109",
+   "section": "INCOME STATEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "53, serves as the Worldwide President of Diabetes Care at BD",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "immediately following distribution",
+   "status": "ok",
+   "quote": "None of these individuals, or the group as a whole, would be expected to beneficially own more than 1% of Embecta’s common stock",
+   "section": "SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "count; classified board (other defenses not visible in the excerpt, which is truncated)",
+   "period": "",
+   "status": "ok",
+   "quote": "Embecta’s Board of Directors will be divided into three classes",
+   "section": "DESCRIPTION OF EMBECTA CAPITAL STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Each holder of Embecta common stock will be entitled to one vote for each share on all matters to be voted upon",
+   "section": "DESCRIPTION OF EMBECTA CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "enable acquisitions or a sale",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Enhanced Focus on Strategic, Operational Drivers to Accelerate Revenue Growth",
+   "section": "THE SEPARATION AND DISTRIBUTION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "will either continue to be provided to the Company by BD under transition services agreements",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the combined financial statements present fairly, in all material respects, the financial position of the Company",
+   "section": "BALANCE SHEET",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale (capital allocation freedom, tailored incentives, own equity currency) is reasonable and somewhat specific, but the filing also shows a clear cash extraction. SPINCO takes on about $1,650M of debt and pays roughly $1,440M to the parent, on a business with about $1.1B in revenue. The parent also keeps critical cannula IP and supply, with a change-of-control termination right, and there is a debt-for-debt exchange option. The business itself is not a dumping ground, since it is profitable and has no big legacy liabilities. The heavy leverage plus ongoing dependencies keep this below a 4."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "Every NEO is an outside hire or newly chosen, so no divisional insiders lead. The CEO's FY0 pay was about $3.2M. It consisted of a sign-on bonus, SARs and TVUs tied to PARENT stock. The CFO's award was TVUs only, and the general counsel got no equity. Bonuses are cash-based and a CEO sign-on bonus was paid. Severance and change-in-control terms are generous (3x salary plus target for the CEO, about $3.9M). Governance features are decent (double-trigger, no gross-ups, clawback, anti-hedging). The post-spin plan is undefined, with no SPINCO-specific founders' grants or ROIC/FCF metrics, and the compensation committee has not yet been formed."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The business has very high margins (net margin about 35%, Adj. EBITDA about 47%), is a volume leader, and has low capex (about $37M against operating cash flow of $456M), so it generates strong FCF. Offsetting this, revenue has been flat (FY-2 $1,109M, FY-1 $1,086M, FY0 $1,165M, with part of the FY0 rise from FX and rebate reserve releases). The company describes commoditization, pricing pressure, and risks from GLP-1 and new delivery technologies. It is 81% concentrated in pen needles, has 39% distributor concentration, and relies on the parent for cannulas for at least ten years plus TSAs and contract manufacturing. The $1.65B debt load against about $546M EBITDA is manageable. Overall this is a high-quality cash generator with real structural and dependency risks."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -14.0656,
+   "excess_vs_spy_pp": 1.23732,
+   "excess_vs_spin_off_etf_pp": 3.466328,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -7.1093,
+   "excess_vs_spy_pp": 11.263461,
+   "excess_vs_spin_off_etf_pp": 11.384648,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": -8.9248,
+   "excess_vs_spy_pp": -0.683598,
+   "excess_vs_spin_off_etf_pp": -1.233296,
+   "excess_vs_sector_etf_pp": -5.301696,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -56.1229,
+   "excess_vs_spy_pp": -74.211759,
+   "excess_vs_spin_off_etf_pp": -73.693405,
+   "excess_vs_sector_etf_pp": -63.276011,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -38.346211,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -81.254309,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLV",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 1141,
+   "return_pct": -75.668285,
+   "window_closed": true,
+   "excess_vs_spy_pp": -156.016054,
+   "excess_vs_csd_pp": -188.721131,
+   "excess_vs_sector_pp": -115.962693,
+   "sector_etf": "XLV"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 4,
+  "coverage": 0.894737,
+  "n_positive": 6,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "will either continue to be provided to the Company by BD under transition services agreements",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "SPINCO will pay a dividend to BD equal to all SPINCO’s cash and cash equivalents in excess of $160 million. BD is expected to receive approximately $1,440 million / after the separation, the SPINCO care business will no longer be required to compete internally with BD’s other businesses for capital and other corporate resources.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale (capital allocation freedom, tailored incentives, own equity currency) is reasonable and somewhat specific, but the filing also shows a clear cash extraction. SPINCO takes on about $1,650M of debt and pays roughly $1,440M to the parent, on a business with about $1.1B in revenue. The parent also keeps critical cannula IP and supply, with a change-of-control termination right, and there is a debt-for-debt exchange option. The business itself is not a dumping ground, since it is profitable and has no big legacy liabilities. The heavy leverage plus ongoing dependencies keep this below a 4."
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "53, serves as the Worldwide President of Diabetes Care at BD",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "enable acquisitions or a sale",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Enhanced Focus on Strategic, Operational Drivers to Accelerate Revenue Growth",
+      "section": "THE SEPARATION AND DISTRIBUTION"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "count; classified board (other defenses not visible in the excerpt, which is truncated)",
+      "period": "",
+      "status": "ok",
+      "quote": "Embecta’s Board of Directors will be divided into three classes",
+      "section": "DESCRIPTION OF EMBECTA CAPITAL STOCK"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Each holder of Embecta common stock will be entitled to one vote for each share on all matters to be voted upon",
+      "section": "DESCRIPTION OF EMBECTA CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 456000000.0,
+     "capex": 37000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 456,
+      "unit": "USD millions",
+      "period": "FY ended 2021-09-30",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 456 | 499 | 505",
+      "section": "CASH FLOW"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 37,
+      "unit": "USD millions",
+      "period": "FY ended 2021-09-30",
+      "status": "ok",
+      "quote": "Capital expenditures | (37) | (42) | (66)",
+      "section": "CASH FLOW"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.05203
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 415,
+      "unit": "USD millions",
+      "period": "FY ended 2021-09-30",
+      "status": "ok",
+      "quote": "Net Income | $415 | $428 | $432",
+      "section": "INCOME STATEMENT"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 456,
+      "unit": "USD millions",
+      "period": "FY ended 2021-09-30",
+      "status": "ok",
+      "quote": "Net Cash Provided by Operating Activities | 456 | 499 | 505",
+      "section": "CASH FLOW"
+     },
+     {
+      "fact": "Total assets",
+      "value": 788,
+      "unit": "USD millions",
+      "period": "as of 2021-09-30",
+      "status": "ok",
+      "quote": "Total Assets | $788 | $738",
+      "section": "BALANCE SHEET"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.057537
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 1165,
+      "unit": "USD millions",
+      "period": "FY ended 2021-09-30",
+      "status": "ok",
+      "quote": "Revenues | $1,165 | $1,086 | $1,109",
+      "section": "INCOME STATEMENT"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 4,
+  "coverage": 0.894737,
+  "n_positive": 6,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M7",
+   "P2",
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-15",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (36% of it)"
+    ]
+   }
+  ]
+ }
+}

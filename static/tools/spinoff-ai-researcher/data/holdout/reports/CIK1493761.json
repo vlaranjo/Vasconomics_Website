@@ -1,0 +1,1245 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1493761",
+  "ticker": "TBCH",
+  "name": "Parametric Sound",
+  "legal_name": "Parametric Sound Corp",
+  "registrant_name": "Parametric Sound Corp",
+  "parent": "LRAD",
+  "parent_ticker": null,
+  "sector": null,
+  "sic": "3669",
+  "cik": "1493761",
+  "filing_date": "2010-09-03",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": "2010-11-15",
+  "first_trading_day_note": null
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "SEVERE",
+  "label": "High risk: red flags found",
+  "stage": "first trading day",
+  "severe_found": [
+   "Going concern / material weakness"
+  ],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "Loss-making, indebted, shrinking",
+   "High leverage",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (88% of it); Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)",
+   "Loss-making, indebted, shrinking: Net debt: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (88% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": true,
+  "quality_signals_present": 4,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": [
+     {
+      "fact": "Going concern or material weakness",
+      "value": "yes",
+      "unit": "",
+      "period": "FY ended 2009-09-30",
+      "status": "ok",
+      "quote": "These factors raise substantial doubt about the Company’s ability to continue as a going concern.",
+      "section": "Financial statements (Notes: Going Concern)"
+     }
+    ]
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (88% of it)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -18.3,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -1.136636,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (88% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 15.1,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 126456.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -1.136636,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "below $300m at the first close: outside the universe the portfolios hold; shown for completeness",
+  "size_label": "below $300m at the first close: outside the universe the portfolios hold; shown for completeness",
+  "market_value_day0_musd": 6.7,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 4,
+  "coverage": 0.736842,
+  "low_coverage": false,
+  "severe_flag": true,
+  "n_severe": 1,
+  "n_moderate": 1,
+  "n_positive": 5,
+  "missing_inputs": [
+   "D9",
+   "D2",
+   "F16",
+   "F11",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "F25 = yes",
+    "evidence_grade": "A-",
+    "values": {
+     "F25": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Going concern or material weakness",
+      "value": "yes",
+      "unit": "",
+      "period": "FY ended 2009-09-30",
+      "status": "ok",
+      "quote": "These factors raise substantial doubt about the Company’s ability to continue as a going concern.",
+      "section": "Financial statements (Notes: Going Concern)"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "given the historical losses incurred by the BRAND_1 product line while it was part of PARENT / Reduce internal competition for capital and enhance the possibility of raising capital for the SPINCO SPINCO business.",
+      "section": "anonymised copy of the filing",
+      "rationale": "PARENT is shedding a small, loss-making, low-margin unit it admits it has neglected, and says the spin could lift PARENT's own share price. Positives: PARENT takes no payout, pushes no debt onto SPINCO, and keeps pre-spin warranty liabilities. The stated rationale (capital competition, focus) is generic, though, and SPINCO gets no cash and starts with a going-concern doubt. The overall picture is closer to offloading a legacy problem unit than to setting up a competitor."
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 15.1,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 15.1,
+      "unit": "%",
+      "period": "projected immediately after the distribution",
+      "status": "ok",
+      "quote": "All directors and executive | 2,316,649 | 15.1%",
+      "section": "Security ownership :: SECURITY OWNERSHIP BY CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "maintain a sharper focus on core business and growth opportunities",
+      "section": "The spinoff :: THE SPIN-OFF (Reasons for the Spin-Off)"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 0.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 0,
+      "unit": "none of the five listed present (annual director elections; undesignated preferred and Nevada statutes not counted)",
+      "period": "",
+      "status": "ok",
+      "quote": "Each director will hold office, in accordance with the Certificate of Incorporation and Bylaws of Parametric Sound, until the next annual meeting of stockholders",
+      "section": "MANAGEMENT :: MANAGEMENT"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The holders of our common stock are entitled to one vote per share on all matters to be voted upon by our stockholders.",
+      "section": "Description of capital stock :: DESCRIPTION OF OUR CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 157043.0,
+     "capex": 30587.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 157043,
+      "unit": "USD",
+      "period": "FY ended 2009-09-30",
+      "status": "ok",
+      "quote": "Net cash provided by (used in) operating activities | 157,043 | (461,192)",
+      "section": "Financial statements (Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 30587,
+      "unit": "USD; patent costs paid (no equipment purchases)",
+      "period": "FY ended 2009-09-30",
+      "status": "ok",
+      "quote": "Patent costs paid | (30,587) | (116,384)",
+      "section": "Financial statements (Statements of Cash Flows)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -1.136636
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -986426,
+      "unit": "USD",
+      "period": "FY ended 2009-09-30",
+      "status": "ok",
+      "quote": "Net loss | $(986,426) | $(2,149,732)",
+      "section": "Financial statements (Statements of Operations)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 157043,
+      "unit": "USD",
+      "period": "FY ended 2009-09-30",
+      "status": "ok",
+      "quote": "Net cash provided by (used in) operating activities | 157,043 | (461,192)",
+      "section": "Financial statements (Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1006012,
+      "unit": "USD",
+      "period": "2009-09-30",
+      "status": "ok",
+      "quote": "Total assets | $1,006,012 | $1,663,459",
+      "section": "Financial statements (Balance Sheets)"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 607106,
+   "unit": "USD",
+   "period": "FY ended 2009-09-30",
+   "status": "ok",
+   "quote": "Total revenues | 607,106 | 743,344",
+   "section": "FINANCIAL_STATEMENTS (Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": -916806,
+   "unit": "USD; operating income + D&A (-986,426 + 69,620)",
+   "period": "FY ended 2009-09-30",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 15305728,
+   "unit": "shares",
+   "period": "immediately following the spin-off (approximate)",
+   "status": "ok",
+   "quote": "we will have approximately 15,305,728 shares of common stock outstanding immediately following the spin-off",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "LRAD Corporation will deliver to the distribution agent certificates representing all of the outstanding shares of our common stock",
+   "section": "RELATED_PARTY :: OUR RELATIONSHIP WITH LRAD CORPORATION AFTER THE SPIN-OFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -986426,
+   "unit": "USD",
+   "period": "FY ended 2009-09-30",
+   "status": "ok",
+   "quote": "Net loss | $(986,426) | $(2,149,732)",
+   "section": "FINANCIAL_STATEMENTS (Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 157043,
+   "unit": "USD",
+   "period": "FY ended 2009-09-30",
+   "status": "ok",
+   "quote": "Net cash provided by (used in) operating activities | 157,043 | (461,192)",
+   "section": "FINANCIAL_STATEMENTS (Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 1006012,
+   "unit": "USD",
+   "period": "2009-09-30",
+   "status": "ok",
+   "quote": "Total assets | $1,006,012 | $1,663,459",
+   "section": "FINANCIAL_STATEMENTS (Balance Sheets)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 30587,
+   "unit": "USD; patent costs paid (no equipment purchases)",
+   "period": "FY ended 2009-09-30",
+   "status": "ok",
+   "quote": "Patent costs paid | (30,587) | (116,384)",
+   "section": "FINANCIAL_STATEMENTS (Statements of Cash Flows)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -18.3,
+   "unit": "% (607,106 / 743,344 - 1; one annual change across the two years shown)",
+   "period": "FY2008-FY2009",
+   "status": "ok",
+   "quote": "Total revenues | 607,106 | 743,344",
+   "section": "FINANCIAL_STATEMENTS (Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "He served as Chairman of LRAD Corporation’s Board of Directors, an executive position, in which he served in a technical advisory role",
+   "section": "MANAGEMENT :: MANAGEMENT",
+   "confidence": "low"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 15.1,
+   "unit": "%",
+   "period": "projected immediately after the distribution",
+   "status": "ok",
+   "quote": "All directors and executive | 2,316,649 | 15.1%",
+   "section": "SECURITY_OWNERSHIP :: SECURITY OWNERSHIP BY CERTAIN BENEFICIAL OWNERS AND MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 0,
+   "unit": "none of the five listed present (annual director elections; undesignated preferred and Nevada statutes not counted)",
+   "period": "",
+   "status": "ok",
+   "quote": "Each director will hold office, in accordance with the Certificate of Incorporation and Bylaws of Parametric Sound, until the next annual meeting of stockholders",
+   "section": "MANAGEMENT :: MANAGEMENT",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The holders of our common stock are entitled to one vote per share on all matters to be voted upon by our stockholders.",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK :: DESCRIPTION OF OUR CAPITAL STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "maintain a sharper focus on core business and growth opportunities",
+   "section": "THE_SPINOFF :: THE SPIN-OFF (Reasons for the Spin-Off)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we do not expect any material transition services between Parametric Sound and LRAD Corporation",
+   "section": "SUMMARY :: QUESTIONS AND ANSWERS ABOUT THE SPIN-OFF",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "yes",
+   "unit": "",
+   "period": "FY ended 2009-09-30",
+   "status": "ok",
+   "quote": "These factors raise substantial doubt about the Company’s ability to continue as a going concern.",
+   "section": "FINANCIAL_STATEMENTS (Notes: Going Concern)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "on the basis of the opinion of our management only",
+   "section": "THE_SPINOFF :: THE SPIN-OFF (Material U.S. Federal Income Tax Consequences)",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "PARENT is shedding a small, loss-making, low-margin unit it admits it has neglected, and says the spin could lift PARENT's own share price. Positives: PARENT takes no payout, pushes no debt onto SPINCO, and keeps pre-spin warranty liabilities. The stated rationale (capital competition, focus) is generic, though, and SPINCO gets no cash and starts with a going-concern doubt. The overall picture is closer to offloading a legacy problem unit than to setting up a competitor."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Good points: the CEO is the inventor and an insider, there are no severance or change-in-control terms, and there is no cash-heavy pay. Against that, compensation is undetermined and the option plan is generic, with options allowed at an 85% discount to fair market value. The CEO's entity also collects a 5% revenue royalty that continues regardless of employment and is not tied to returns, and no specific founders' grants or ownership levels are disclosed. A standard-to-mixed alignment picture."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 1,
+   "scale": "1 to 5",
+   "rationale": "SPINCO has no cash, receivables, customers, orders, or product in production, and it plans to stop making the only existing product. Revenue is small and shrinking (about $0.6M with gross losses), losses are recurring, and it has two executives and no employees. It depends on a single supplier and on an unexecuted related-party technology license. Funding is uncertain and tied to the CEO's own entity. There is no evidence of durable advantages beyond unproven patents."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "total return",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 97.14286,
+   "excess_vs_spy_pp": 85.746123,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 102.85714,
+   "excess_vs_spy_pp": 90.84189,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 85.714286,
+   "excess_vs_spy_pp": 79.112391,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 135.428565,
+   "excess_vs_spy_pp": 117.656877,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2010-11-15",
+   "anchor_basis": "day0",
+   "window_end": "2013-11-15",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": false,
+   "changed_by_amendment19": false,
+   "acquired_date": null
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 4,
+  "coverage": 0.736842,
+  "n_positive": 5,
+  "n_moderate": 1,
+  "n_severe": 1,
+  "triggered": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "F25 = yes",
+    "evidence_grade": "A-",
+    "values": {
+     "F25": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Going concern or material weakness",
+      "value": "yes",
+      "unit": "",
+      "period": "FY ended 2009-09-30",
+      "status": "ok",
+      "quote": "These factors raise substantial doubt about the Company’s ability to continue as a going concern.",
+      "section": "Financial statements (Notes: Going Concern)"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "given the historical losses incurred by the BRAND_1 product line while it was part of PARENT / Reduce internal competition for capital and enhance the possibility of raising capital for the SPINCO SPINCO business.",
+      "section": "anonymised copy of the filing",
+      "rationale": "PARENT is shedding a small, loss-making, low-margin unit it admits it has neglected, and says the spin could lift PARENT's own share price. Positives: PARENT takes no payout, pushes no debt onto SPINCO, and keeps pre-spin warranty liabilities. The stated rationale (capital competition, focus) is generic, though, and SPINCO gets no cash and starts with a going-concern doubt. The overall picture is closer to offloading a legacy problem unit than to setting up a competitor."
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 15.1,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 15.1,
+      "unit": "%",
+      "period": "projected immediately after the distribution",
+      "status": "ok",
+      "quote": "All directors and executive | 2,316,649 | 15.1%",
+      "section": "Security ownership :: SECURITY OWNERSHIP BY CERTAIN BENEFICIAL OWNERS AND MANAGEMENT"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "maintain a sharper focus on core business and growth opportunities",
+      "section": "The spinoff :: THE SPIN-OFF (Reasons for the Spin-Off)"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 0.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 0,
+      "unit": "none of the five listed present (annual director elections; undesignated preferred and Nevada statutes not counted)",
+      "period": "",
+      "status": "ok",
+      "quote": "Each director will hold office, in accordance with the Certificate of Incorporation and Bylaws of Parametric Sound, until the next annual meeting of stockholders",
+      "section": "MANAGEMENT :: MANAGEMENT"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The holders of our common stock are entitled to one vote per share on all matters to be voted upon by our stockholders.",
+      "section": "Description of capital stock :: DESCRIPTION OF OUR CAPITAL STOCK"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 157043.0,
+     "capex": 30587.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 157043,
+      "unit": "USD",
+      "period": "FY ended 2009-09-30",
+      "status": "ok",
+      "quote": "Net cash provided by (used in) operating activities | 157,043 | (461,192)",
+      "section": "Financial statements (Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 30587,
+      "unit": "USD; patent costs paid (no equipment purchases)",
+      "period": "FY ended 2009-09-30",
+      "status": "ok",
+      "quote": "Patent costs paid | (30,587) | (116,384)",
+      "section": "Financial statements (Statements of Cash Flows)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -1.136636
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -986426,
+      "unit": "USD",
+      "period": "FY ended 2009-09-30",
+      "status": "ok",
+      "quote": "Net loss | $(986,426) | $(2,149,732)",
+      "section": "Financial statements (Statements of Operations)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 157043,
+      "unit": "USD",
+      "period": "FY ended 2009-09-30",
+      "status": "ok",
+      "quote": "Net cash provided by (used in) operating activities | 157,043 | (461,192)",
+      "section": "Financial statements (Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1006012,
+      "unit": "USD",
+      "period": "2009-09-30",
+      "status": "ok",
+      "quote": "Total assets | $1,006,012 | $1,663,459",
+      "section": "Financial statements (Balance Sheets)"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 4,
+  "coverage": 0.736842,
+  "n_positive": 5,
+  "n_moderate": 1,
+  "n_severe": 1,
+  "triggered": [
+   "S1",
+   "M7",
+   "P3",
+   "P4",
+   "P5",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1493761",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "below",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-17",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (88% of it)",
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "Loss-making, indebted, shrinking",
+    "why": [
+     "Net debt: not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (88% of it)"
+    ]
+   }
+  ]
+ }
+}

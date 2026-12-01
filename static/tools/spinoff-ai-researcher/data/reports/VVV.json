@@ -1,0 +1,1200 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "VVV",
+  "name": "Valvoline",
+  "registrant_name": "VALVOLINE INC",
+  "parent": "Ashland",
+  "parent_ticker": "ASH",
+  "sector": "Miscellaneous Products of  Petroleum & Coal",
+  "sic": 2990,
+  "filing_date": null,
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2016-09-23"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (26% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 3,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "absent",
+      "basis": "nothing stated; the part of the filing that would contain it was read in full"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.184557,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.060932,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 690000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -0.74,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.060932,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.136722,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (26% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 284800000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.136722,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (parent revenue not disclosed)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 4620.0,
+  "ev_to_ebitda_day0": 15.860215,
+  "revenue_relative_to_parent": null,
+  "parent_retained_stake_pct": 85.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 2,
+  "coverage": 0.736842,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 3,
+  "n_positive": 5,
+  "missing_inputs": [
+   "F25",
+   "F21",
+   "F16",
+   "F11",
+   "D1"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": null,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Ashland will continue to have the power acting alone to approve any action requiring the affirmative vote of a majority",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we expect Ashland to continue to provide some services related to these functions on a transitional basis for a fee",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "we expect to borrow approximately $875.0 million under our senior secured term loan and approximately $105.0 million under either our senior secured revolving credit facility or a new short-term loan facility and transfer the proceeds to PARENT / We expect that approximately $945.0 million in net unfunded pension and other postretirement plan liabilities will be transferred to us by PARENT as part of the separation.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The filing offers a fairly generic focus rationale (flexibility, faster decisions, a business entirely focused on lubricants). The financial structure points the other way. SPINCO borrows roughly $875M of term loan plus short-term debt and about $375M of unsecured notes, and transfers the proceeds to PARENT to repay PARENT's credit facilities. SPINCO also takes on about $945M of net unfunded pension and OPEB liabilities. The IPO proceeds go to paying down SPINCO's debt, and PARENT keeps 85% control, retains asbestos and environmental liabilities, and can change the spin-off at its sole discretion. Overall this is a sizable cash extraction with debt and pension burdens pushed onto the spinco, offset only by PARENT keeping the asbestos and environmental liabilities and the business being a good one rather than a dumped problem unit."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 2990,
+     "parent": 5160.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "has served as Senior Vice President of Ashland since 2011 and President of Valvoline since 2002",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Valvoline will focus on building the world’s leading engine and automotive maintenance business",
+      "section": "Financial statements (Note A)"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 329800000.0,
+     "capex": 45000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 329.8,
+      "unit": "USD millions",
+      "period": "FY ended 2015-09-30",
+      "status": "ok",
+      "quote": "Total cash flows provided by operating activities | 329.8 | 170.6 | 272.9",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 45.0,
+      "unit": "USD millions",
+      "period": "FY ended 2015-09-30",
+      "status": "ok",
+      "quote": "Additions to property, plant and equipment | (45.0) | (37.2) | (40.9)",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.136722
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 196.1,
+      "unit": "USD millions",
+      "period": "FY ended 2015-09-30",
+      "status": "ok",
+      "quote": "Net income | $196.1 | $173.4 | $246.1",
+      "section": "Financial statements (Combined Statements of Operations and Comprehensive Income)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 329.8,
+      "unit": "USD millions",
+      "period": "FY ended 2015-09-30",
+      "status": "ok",
+      "quote": "Total cash flows provided by operating activities | 329.8 | 170.6 | 272.9",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 977.9,
+      "unit": "USD millions",
+      "period": "As of 2015-09-30",
+      "status": "ok",
+      "quote": "Total assets | $977.9 | $1,082.5",
+      "section": "Financial statements (Combined Balance Sheets)"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 1966.9,
+   "unit": "USD millions",
+   "period": "FY ended 2015-09-30",
+   "status": "ok",
+   "quote": "Sales | $1,966.9 | $2,041.3 | $1,996.2",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations and Comprehensive Income)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 334.8,
+   "unit": "USD millions; reported EBITDA (net income + income tax + D&A)",
+   "period": "FY ended 2015-09-30",
+   "status": "ok",
+   "quote": "EBITDA | 340.8 | 279.8 | 334.8 | 301.8 | 416.3 | 207.2 | 199.9",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 740.0,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2016-06-30",
+   "status": "ok",
+   "quote": "Total debt | — | $740.0",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 50.0,
+   "unit": "USD millions",
+   "period": "Pro forma as of 2016-06-30",
+   "status": "ok",
+   "quote": "Cash and cash equivalents (2) | $— | $50.0",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 980.0,
+   "unit": "USD millions",
+   "period": "At separation / IPO closing",
+   "status": "ok",
+   "quote": "we expect to borrow approximately $875.0 million under our senior secured term loan and approximately $105.0 million under either our",
+   "section": "USE OF PROCEEDS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 200000000,
+   "unit": "shares",
+   "period": "Upon completion of the offering",
+   "status": "ok",
+   "quote": "there will be 200,000,000 outstanding shares of common stock (204,500,000 shares if the underwriters exercise their overallotment option in full)",
+   "section": "DESCRIPTION OF CAPITAL STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 85,
+   "unit": "%",
+   "period": "Immediately following the IPO (before the later spin-off)",
+   "status": "ok",
+   "quote": "Immediately following this offering, Ashland will continue to own 85% of our common stock.",
+   "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 196.1,
+   "unit": "USD millions",
+   "period": "FY ended 2015-09-30",
+   "status": "ok",
+   "quote": "Net income | $196.1 | $173.4 | $246.1",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations and Comprehensive Income)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 329.8,
+   "unit": "USD millions",
+   "period": "FY ended 2015-09-30",
+   "status": "ok",
+   "quote": "Total cash flows provided by operating activities | 329.8 | 170.6 | 272.9",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 977.9,
+   "unit": "USD millions",
+   "period": "As of 2015-09-30",
+   "status": "ok",
+   "quote": "Total assets | $977.9 | $1,082.5",
+   "section": "FINANCIAL_STATEMENTS (Combined Balance Sheets)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 45.0,
+   "unit": "USD millions",
+   "period": "FY ended 2015-09-30",
+   "status": "ok",
+   "quote": "Additions to property, plant and equipment | (45.0) | (37.2) | (40.9)",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -0.74,
+   "unit": "% CAGR",
+   "period": "FY2013 to FY2015 (1,996.2 to 1,966.9 USD millions)",
+   "status": "ok",
+   "quote": "Sales | $1,966.9 | $2,041.3 | $1,996.2",
+   "section": "FINANCIAL_STATEMENTS (Combined Statements of Operations and Comprehensive Income)",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "has served as Senior Vice President of Ashland since 2011 and President of Valvoline since 2002",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "As of 2016-08-31",
+   "status": "ok",
+   "quote": "All directors and executive officers as a group (16 persons) | — | * | *",
+   "section": "PRINCIPAL STOCKHOLDERS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Ashland will continue to have the power acting alone to approve any action requiring the affirmative vote of a majority",
+   "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Valvoline will focus on building the world’s leading engine and automotive maintenance business",
+   "section": "FINANCIAL_STATEMENTS (Note A)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "we expect Ashland to continue to provide some services related to these functions on a transitional basis for a fee",
+   "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "not stated",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Ashland intends for the spin-off, which is subject to final board approval prior to completion, to be tax-free for Ashland shareholders.",
+   "section": "FINANCIAL_STATEMENTS (Note A)",
+   "confidence": "low"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The filing offers a fairly generic focus rationale (flexibility, faster decisions, a business entirely focused on lubricants). The financial structure points the other way. SPINCO borrows roughly $875M of term loan plus short-term debt and about $375M of unsecured notes, and transfers the proceeds to PARENT to repay PARENT's credit facilities. SPINCO also takes on about $945M of net unfunded pension and OPEB liabilities. The IPO proceeds go to paying down SPINCO's debt, and PARENT keeps 85% control, retains asbestos and environmental liabilities, and can change the spin-off at its sole discretion. Overall this is a sizable cash extraction with debt and pension burdens pushed onto the spinco, offset only by PARENT keeping the asbestos and environmental liabilities and the business being a good one rather than a dumped problem unit."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The management team is made up of divisional insiders who have run the business within PARENT for years. However, all the compensation disclosed is PARENT's. It uses PARENT stock, SARs, performance units tied to PARENT TSR and ROI, and a PARENT-based annual incentive with a SPINCO operating income component. Grants are ordinary in size, with the CEO at about $3.2M total, partly inflated by a one-off restricted stock grant and pension value change. The filing describes only an intention to adopt competitive standalone policies, with no SPINCO-specific founders' grants or ownership. This is a standard equity plan with some insider continuity."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The business has a 90%-aware premium brand, 21.5% Adjusted EBITDA margin, strong and rising free cash flow, nine straight years of VIOC same-store sales growth, and a mix shift toward premium and synthetic products. Offsetting this, the core US passenger car motor oil market is in structural volume decline from longer drain intervals, and there is a long-term electric vehicle risk. Competitors such as Shell, BP and Exxon are much larger, and the top retailers account for 46% of the largest segment's sales. The base oil margin tailwind flatters recent results, and there is a transitional dependence on PARENT for services. Net, this is a good business with real brand strength and cash generation but real structural headwinds and moderate parent dependence."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": -7.5764,
+   "excess_vs_spy_pp": -12.538864,
+   "excess_vs_spin_off_etf_pp": -10.553149,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 4.0601,
+   "excess_vs_spy_pp": -5.213147,
+   "excess_vs_spin_off_etf_pp": -2.300542,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 1.6475,
+   "excess_vs_spy_pp": -15.93531,
+   "excess_vs_spin_off_etf_pp": -16.386585,
+   "excess_vs_sector_etf_pp": -2.329787,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -4.4165,
+   "excess_vs_spy_pp": -44.260478,
+   "excess_vs_spin_off_etf_pp": -36.716019,
+   "excess_vs_sector_etf_pp": -24.628318,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -15.521603,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -20.50448,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLE",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2531,
+   "return_pct": 51.12811,
+   "window_closed": true,
+   "excess_vs_spy_pp": -265.804114,
+   "excess_vs_csd_pp": -166.253418,
+   "excess_vs_sector_pp": -150.519634,
+   "sector_etf": "XLE"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 2,
+  "coverage": 0.736842,
+  "n_positive": 5,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": null,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Ashland will continue to have the power acting alone to approve any action requiring the affirmative vote of a majority",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "we expect Ashland to continue to provide some services related to these functions on a transitional basis for a fee",
+      "section": "CERTAIN RELATIONSHIPS AND RELATED PARTY TRANSACTIONS"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "we expect to borrow approximately $875.0 million under our senior secured term loan and approximately $105.0 million under either our senior secured revolving credit facility or a new short-term loan facility and transfer the proceeds to PARENT / We expect that approximately $945.0 million in net unfunded pension and other postretirement plan liabilities will be transferred to us by PARENT as part of the separation.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The filing offers a fairly generic focus rationale (flexibility, faster decisions, a business entirely focused on lubricants). The financial structure points the other way. SPINCO borrows roughly $875M of term loan plus short-term debt and about $375M of unsecured notes, and transfers the proceeds to PARENT to repay PARENT's credit facilities. SPINCO also takes on about $945M of net unfunded pension and OPEB liabilities. The IPO proceeds go to paying down SPINCO's debt, and PARENT keeps 85% control, retains asbestos and environmental liabilities, and can change the spin-off at its sole discretion. Overall this is a sizable cash extraction with debt and pension burdens pushed onto the spinco, offset only by PARENT keeping the asbestos and environmental liabilities and the business being a good one rather than a dumped problem unit."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 2990,
+     "parent": 5160.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "has served as Senior Vice President of Ashland since 2011 and President of Valvoline since 2002",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Valvoline will focus on building the world’s leading engine and automotive maintenance business",
+      "section": "Financial statements (Note A)"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 329800000.0,
+     "capex": 45000000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 329.8,
+      "unit": "USD millions",
+      "period": "FY ended 2015-09-30",
+      "status": "ok",
+      "quote": "Total cash flows provided by operating activities | 329.8 | 170.6 | 272.9",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 45.0,
+      "unit": "USD millions",
+      "period": "FY ended 2015-09-30",
+      "status": "ok",
+      "quote": "Additions to property, plant and equipment | (45.0) | (37.2) | (40.9)",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.136722
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 196.1,
+      "unit": "USD millions",
+      "period": "FY ended 2015-09-30",
+      "status": "ok",
+      "quote": "Net income | $196.1 | $173.4 | $246.1",
+      "section": "Financial statements (Combined Statements of Operations and Comprehensive Income)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 329.8,
+      "unit": "USD millions",
+      "period": "FY ended 2015-09-30",
+      "status": "ok",
+      "quote": "Total cash flows provided by operating activities | 329.8 | 170.6 | 272.9",
+      "section": "Financial statements (Combined Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 977.9,
+      "unit": "USD millions",
+      "period": "As of 2015-09-30",
+      "status": "ok",
+      "quote": "Total assets | $977.9 | $1,082.5",
+      "section": "Financial statements (Combined Balance Sheets)"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 2,
+  "coverage": 0.736842,
+  "n_positive": 5,
+  "n_moderate": 3,
+  "n_severe": 0,
+  "triggered": [
+   "M3",
+   "M4",
+   "M7",
+   "P1",
+   "P2",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (26% of it)"
+    ]
+   }
+  ]
+ }
+}

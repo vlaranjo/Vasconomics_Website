@@ -1,0 +1,1210 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "ENR",
+  "name": "Energizer Holdings",
+  "registrant_name": "ENERGIZER HOLDINGS, INC.",
+  "parent": "Edgewell Personal Care (formerly Energizer Holdings)",
+  "parent_ticker": "ENR",
+  "sector": "Miscellaneous Electrical Machinery, Equipment & Supplies",
+  "sic": 3690,
+  "filing_date": "2015-05-27",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2015-07-01",
+  "name_source": "Energizer Holdings (new)",
+  "legal_name": "Energizer Holdings (new)",
+  "parent_source": "Edgewell Personal Care (old Energizer Holdings)"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (27% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 4,
+  "quality_signals_checked": 5,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.352791,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.316602,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 720000000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -6.11,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.316602,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.052398,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (27% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 1.12,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 191500000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.052398,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.400087,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (takeover defences not disclosed)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 2114.5,
+  "ev_to_ebitda_day0": 9.120134,
+  "revenue_relative_to_parent": 0.400087,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "WATCH",
+  "tier_label": "Watch",
+  "net_score": 4,
+  "coverage": 0.842105,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 2,
+  "n_positive": 6,
+  "missing_inputs": [
+   "F21",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "including a transition services agreement, a tax matters agreement, an employee matters agreement and reciprocal trademark license agreements",
+      "section": "Related party"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 1,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "we will transfer approximately $1 billion to ParentCo in connection with its contribution of certain assets to us / our total aggregate outstanding indebtedness would have been approximately $1,020 million",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated reasons (focus, separate capital structures, independent equity currency) are generic. The facts point to a cash extraction and a weaker business. SPINCO is the battery and lighting unit, in a category the filing says is in structural volume decline, and it keeps only about 41% of pre-separation sales. It must send about $1 billion to ParentCo while taking on roughly $1.02 billion of new debt. The board also concedes that stranded costs and loss of scale will hurt profitability. The ParentCo cash payout funded by debt on the spinco and the declining legacy unit fit the low anchor."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 3690,
+     "parent": 2844.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "At ParentCo, he is currently President and Chief Executive Officer, Energizer Household Products, a position he has held since April 2012.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 1.12,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 1.12,
+      "unit": "%",
+      "period": "as of 2015-05-19, post-distribution",
+      "status": "ok",
+      "quote": "All directors and officers as a group (15 persons) | 596,934 | 29,244 | 74,032 | 1.12%",
+      "section": "Security ownership"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "unlock value",
+       "enable acquisitions or a sale"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "It will also allow investors to separately value ParentCo and New Energizer based on their own unique investment identities.",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 219900000.0,
+     "capex": 28400000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 219.9,
+      "unit": "USD millions",
+      "period": "FY ended 2014-09-30",
+      "status": "ok",
+      "quote": "Net cash flow from operating activities | $219.9 | $329.6 | $285.3",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 28.4,
+      "unit": "USD millions",
+      "period": "FY ended 2014-09-30",
+      "status": "ok",
+      "quote": "Capital expenditures | (28.4) | (17.8) | (38.1)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.052398
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 157.3,
+      "unit": "USD millions",
+      "period": "FY ended 2014-09-30",
+      "status": "ok",
+      "quote": "Net earnings | $157.3 | $114.9 | $187.0",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 219.9,
+      "unit": "USD millions",
+      "period": "FY ended 2014-09-30",
+      "status": "ok",
+      "quote": "Net cash flow from operating activities | $219.9 | $329.6 | $285.3",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1194.7,
+      "unit": "USD millions",
+      "period": "as of 2014-09-30",
+      "status": "ok",
+      "quote": "Total assets | $1,194.7 | $1,238.8",
+      "section": "Financial statements"
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 1840.4,
+   "unit": "USD millions",
+   "period": "FY ended 2014-09-30",
+   "status": "ok",
+   "quote": "Net sales | $1,840.4 | $2,012.2 | $2,087.7",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": 4600,
+   "unit": "USD millions",
+   "period": "latest fiscal year (not explicitly labeled; shown in compensation peer comparison)",
+   "status": "ok",
+   "quote": "Energizer Holdings, Inc. | 4,600",
+   "section": "EXECUTIVE_COMPENSATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 310.8,
+   "unit": "USD millions; operating income + D&A (operating income derived as pre-tax earnings 215.2 + interest expense 52.7 + other financing items 0.7 = 268.6; D&A 42.2)",
+   "period": "FY ended 2014-09-30",
+   "status": "ok",
+   "quote": "Depreciation and amortization | 42.2 | 55.9 | 56.8",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA",
+   "confidence": "low"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 1020,
+   "unit": "USD millions",
+   "period": "pro forma as of 2015-03-31",
+   "status": "ok",
+   "quote": "Total debt outstanding | — | 1,020",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 300.0,
+   "unit": "USD millions",
+   "period": "pro forma as of 2015-03-31",
+   "status": "ok",
+   "quote": "Cash(1) | $90.1 | $300.0",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 1000,
+   "unit": "USD millions",
+   "period": "at separation",
+   "status": "ok",
+   "quote": "we will transfer approximately $1 billion to ParentCo in connection with its contribution of certain assets to us",
+   "section": "THE_SPINOFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 62192281,
+   "unit": "shares",
+   "period": "immediately following distribution",
+   "status": "ok",
+   "quote": "Immediately following the distribution, we expect that approximately 62,192,281 shares of our common stock will be issued and outstanding",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "at distribution",
+   "status": "ok",
+   "quote": "pro rata distribution to ParentCo shareholders of 100% of the shares of common stock of New Energizer",
+   "section": "THE_SPINOFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 157.3,
+   "unit": "USD millions",
+   "period": "FY ended 2014-09-30",
+   "status": "ok",
+   "quote": "Net earnings | $157.3 | $114.9 | $187.0",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 219.9,
+   "unit": "USD millions",
+   "period": "FY ended 2014-09-30",
+   "status": "ok",
+   "quote": "Net cash flow from operating activities | $219.9 | $329.6 | $285.3",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 1194.7,
+   "unit": "USD millions",
+   "period": "as of 2014-09-30",
+   "status": "ok",
+   "quote": "Total assets | $1,194.7 | $1,238.8",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 28.4,
+   "unit": "USD millions",
+   "period": "FY ended 2014-09-30",
+   "status": "ok",
+   "quote": "Capital expenditures | (28.4) | (17.8) | (38.1)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -6.11,
+   "unit": "% CAGR",
+   "period": "FY2012 to FY2014 (2087.7 to 1840.4)",
+   "status": "ok",
+   "quote": "Net sales | $1,840.4 | $2,012.2 | $2,087.7",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "At ParentCo, he is currently President and Chief Executive Officer, Energizer Household Products, a position he has held since April 2012.",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 1.12,
+   "unit": "%",
+   "period": "as of 2015-05-19, post-distribution",
+   "status": "ok",
+   "quote": "All directors and officers as a group (15 persons) | 596,934 | 29,244 | 74,032 | 1.12%",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The holders of our common stock will be entitled to one vote per share held of record on all matters to be voted on by shareholders",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "own capital structure",
+    "unlock value",
+    "enable acquisitions or a sale"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "It will also allow investors to separately value ParentCo and New Energizer based on their own unique investment identities.",
+   "section": "THE_SPINOFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "including a transition services agreement, a tax matters agreement, an employee matters agreement and reciprocal trademark license agreements",
+   "section": "RELATED_PARTY",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "present fairly, in all material respects, the financial position of Energizer SpinCo, Inc.",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the receipt of an opinion of counsel, satisfactory to the ParentCo Board of Directors, regarding the qualification of the distribution",
+   "section": "SUMMARY",
+   "confidence": "medium"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 1,
+   "scale": "1 to 5",
+   "rationale": "The stated reasons (focus, separate capital structures, independent equity currency) are generic. The facts point to a cash extraction and a weaker business. SPINCO is the battery and lighting unit, in a category the filing says is in structural volume decline, and it keeps only about 41% of pre-separation sales. It must send about $1 billion to ParentCo while taking on roughly $1.02 billion of new debt. The board also concedes that stranded costs and loss of scale will hurt profitability. The ParentCo cash payout funded by debt on the spinco and the declining legacy unit fit the low anchor."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO ran the Household Products division, but the CFO was ParentCo's controller and the COO was its general counsel. Pay is a standard mix of salary, cash bonus and restricted stock equivalents. Three-year awards use ROIC and EBITDA metrics, but these are ParentCo's programs, carried over unchanged. The spinco compensation committee does not yet exist, and there are no founders' grants or spinco-specific return targets. Change-of-control terms are double-trigger, with some excise-tax gross-up exposure. Overall this is a standard plan with nothing spinco-specific."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The brands are strong and global, gross margin is about 46%, earnings are positive (adjusted about $208 million) and restructuring has cut costs. Against that, sales fell 8.5% (6.8% organic) after losing distribution at two US retailers. The category faces continuing structural volume decline from built-in rechargeable batteries. The main competitor is larger, and customers have no minimum-purchase commitments. Standalone costs will rise, with a TSA and loss of ParentCo's purchasing scale, and about $1 billion of leverage is coming. This is a shrinking but cash-generative business with real brand strength, so it sits between the low and middle anchors."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 13.852935,
+   "excess_vs_spy_pp": 21.021029,
+   "excess_vs_spin_off_etf_pp": 30.943617,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": 3.245119,
+   "excess_vs_spy_pp": 2.892093,
+   "excess_vs_spin_off_etf_pp": 16.855049,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 54.398917,
+   "excess_vs_spy_pp": 51.255798,
+   "excess_vs_spin_off_etf_pp": 66.44785,
+   "excess_vs_sector_etf_pp": 49.007486,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": 47.192135,
+   "excess_vs_spy_pp": 25.715582,
+   "excess_vs_spin_off_etf_pp": 39.10776,
+   "excess_vs_sector_etf_pp": 16.337308,
+   "beat_spy_and_positive": true,
+   "beat_spin_off_etf_and_positive": true,
+   "beat_sector_etf_and_positive": true
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": 10.608036,
+    "beat_spy_and_positive": true
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -20.808116,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLI",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2842,
+   "return_pct": -5.992423,
+   "window_closed": true,
+   "excess_vs_spy_pp": -351.633308,
+   "excess_vs_csd_pp": -210.329077,
+   "excess_vs_sector_pp": -279.778703,
+   "sector_etf": "XLI"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "WATCH",
+  "net_score": 4,
+  "coverage": 0.842105,
+  "n_positive": 6,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "including a transition services agreement, a tax matters agreement, an employee matters agreement and reciprocal trademark license agreements",
+      "section": "Related party"
+     }
+    ]
+   },
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 1,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "we will transfer approximately $1 billion to ParentCo in connection with its contribution of certain assets to us / our total aggregate outstanding indebtedness would have been approximately $1,020 million",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated reasons (focus, separate capital structures, independent equity currency) are generic. The facts point to a cash extraction and a weaker business. SPINCO is the battery and lighting unit, in a category the filing says is in structural volume decline, and it keeps only about 41% of pre-separation sales. It must send about $1 billion to ParentCo while taking on roughly $1.02 billion of new debt. The board also concedes that stranded costs and loss of scale will hurt profitability. The ParentCo cash payout funded by debt on the spinco and the declining legacy unit fit the low anchor."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 3690,
+     "parent": 2844.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "At ParentCo, he is currently President and Chief Executive Officer, Energizer Household Products, a position he has held since April 2012.",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 1.12,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 1.12,
+      "unit": "%",
+      "period": "as of 2015-05-19, post-distribution",
+      "status": "ok",
+      "quote": "All directors and officers as a group (15 persons) | 596,934 | 29,244 | 74,032 | 1.12%",
+      "section": "Security ownership"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "own capital structure",
+       "unlock value",
+       "enable acquisitions or a sale"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "It will also allow investors to separately value ParentCo and New Energizer based on their own unique investment identities.",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 219900000.0,
+     "capex": 28400000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 219.9,
+      "unit": "USD millions",
+      "period": "FY ended 2014-09-30",
+      "status": "ok",
+      "quote": "Net cash flow from operating activities | $219.9 | $329.6 | $285.3",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 28.4,
+      "unit": "USD millions",
+      "period": "FY ended 2014-09-30",
+      "status": "ok",
+      "quote": "Capital expenditures | (28.4) | (17.8) | (38.1)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.052398
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 157.3,
+      "unit": "USD millions",
+      "period": "FY ended 2014-09-30",
+      "status": "ok",
+      "quote": "Net earnings | $157.3 | $114.9 | $187.0",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 219.9,
+      "unit": "USD millions",
+      "period": "FY ended 2014-09-30",
+      "status": "ok",
+      "quote": "Net cash flow from operating activities | $219.9 | $329.6 | $285.3",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 1194.7,
+      "unit": "USD millions",
+      "period": "as of 2014-09-30",
+      "status": "ok",
+      "quote": "Total assets | $1,194.7 | $1,238.8",
+      "section": "Financial statements"
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "WATCH",
+  "net_score": 4,
+  "coverage": 0.842105,
+  "n_positive": 6,
+  "n_moderate": 2,
+  "n_severe": 0,
+  "triggered": [
+   "M4",
+   "M7",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-13",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (27% of it)"
+    ]
+   }
+  ]
+ }
+}

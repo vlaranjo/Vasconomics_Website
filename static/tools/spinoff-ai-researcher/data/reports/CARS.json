@@ -1,0 +1,1227 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "panel",
+ "identity": {
+  "ticker": "CARS",
+  "name": "Cars.com",
+  "registrant_name": "Cars.com Inc.",
+  "parent": "TEGNA",
+  "parent_ticker": "TGNA",
+  "sector": "Services-Computer Processing & Data Preparation",
+  "sic": 7374,
+  "filing_date": "2017-05-05",
+  "filing_date_note": "latest Form 10 filing on or before the first trading day, from cached EDGAR submissions",
+  "first_trading_day": "2017-06-01"
+ },
+ "sample_status": "in-sample (training)",
+ "sample": {
+  "kind": "in-sample",
+  "test_year": null,
+  "selection_model": "in-sample (training)",
+  "day90_model": "in-sample (training)",
+  "screen": "in-sample (rules fixed before outcomes were examined; no out-of-sample test of the tiers)"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "NOT_FULLY_CHECKED",
+  "label": "Not fully checked",
+  "stage": "first trading day",
+  "severe_found": [],
+  "warning_found": [],
+  "not_decided": [
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (39% of it)"
+  ],
+  "every_severe_check_decided": true,
+  "fully_decided": false,
+  "quality_signals_present": 5,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": 0.262808,
+      "state": "known",
+      "basis": "cash payment stated in the filing (source sentence found); enterprise value from the first-day close"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.468101,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": 641104000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": 6.1,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": 2.468101,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.008944,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (39% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 0.5,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 189452000.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.008944,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.189485,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "computed in November 2026 from the stored, quote-verified facts of the filing; no AI score is an input",
+  "record": "frozen panel status (data/screen/panel_status_v2.csv)"
+ },
+ "valuation": {
+  "size": "$300m or more at the first close",
+  "size_label": "$300m or more at the first close",
+  "market_value_day0_musd": 1832.2,
+  "ev_to_ebitda_day0": 9.521573,
+  "revenue_relative_to_parent": 0.189485,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "FOCUS",
+  "tier_label": "Focus",
+  "net_score": 6,
+  "coverage": 0.894737,
+  "low_coverage": false,
+  "severe_flag": false,
+  "n_severe": 0,
+  "n_moderate": 1,
+  "n_positive": 7,
+  "missing_inputs": [
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "the separation will allow SPINCO and PARENT to more effectively pursue and implement their distinct operating priorities and strategies and will improve management “fit and focus” at both companies / SPINCO and/or its subsidiaries will enter into financing arrangements to borrow a principal amount of not less than $655 million and transfer to PARENT $650 million.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is largely generic (investment identity, focus, acquisition currency, capital allocation, incentive alignment) with little concrete evidence. SPINCO is a healthy, growing business, not a dumping ground for liabilities. However, it must borrow at least $655M and pay $650M to PARENT as a condition of the distribution. That is a cash extraction funded by spinco debt that reduces its FCF and flexibility. Also, a two-year tax-driven restriction on M&A and buybacks applies. Overall this sits just under a generic rationale."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 7374,
+     "parent": 4833.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Alex has served as President and Chief Executive Officer of Cars.com, LLC since 2014",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "enable acquisitions or a sale",
+       "own capital structure",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The separation will allow investors to separately value TEGNA and Cars.com based on each company’s distinct investment identities.",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 0.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 0,
+      "unit": "none of the listed defenses identified in the available text (no classified board, no dual-class, no supermajority requirement)",
+      "period": "",
+      "status": "ok",
+      "quote": "Cars.com will have a single class share capital structure with all stockholders entitled to vote for director nominees",
+      "section": "Description of capital stock"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Cars.com will have a single class share capital structure with all stockholders entitled to vote for director nominees",
+      "section": "Description of capital stock"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 199153000.0,
+     "capex": 9701000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 199153,
+      "unit": "USD thousands",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net cash flow provided by operating activities | 199,153 | 190,055 | 33,741 | 63,388",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 9701,
+      "unit": "USD thousands",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Purchase of property and equipment | (9,701) | (9,108) | (1,951) | (6,625)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.008944
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 176370,
+      "unit": "USD thousands",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net income | $176,370 | $157,838 | $16,218 | $575,378",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 199153,
+      "unit": "USD thousands",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net cash flow provided by operating activities | 199,153 | 190,055 | 33,741 | 63,388",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2547266,
+      "unit": "USD thousands",
+      "period": "Dec. 31, 2016",
+      "status": "ok",
+      "quote": "Total assets | $2,547,266 | $2,473,667",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.189485
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 633106,
+      "unit": "USD thousands",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Total | 633,106 | 596,510 | 145,939 | 350,015",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 633106,
+   "unit": "USD thousands",
+   "period": "FY2016",
+   "status": "ok",
+   "quote": "Total | 633,106 | 596,510 | 145,939 | 350,015",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "EBITDA",
+   "value": 259756,
+   "unit": "USD thousands; operating income + D&A",
+   "period": "FY2016",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": 650000,
+   "unit": "USD thousands",
+   "period": "As of December 31, 2016 (pro forma)",
+   "status": "ok",
+   "quote": "Total debt | 650,000",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": 8896,
+   "unit": "USD thousands",
+   "period": "As of December 31, 2016 (pro forma)",
+   "status": "ok",
+   "quote": "Cash and cash equivalents | $8,896 | $8,896",
+   "section": "CAPITALIZATION",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 650,
+   "unit": "USD millions",
+   "period": "at separation",
+   "status": "ok",
+   "quote": "Cars.com will make a cash transfer of $650 million to TEGNA or one or more of its wholly owned subsidiaries",
+   "section": "RELATED_PARTY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 71597565,
+   "unit": "shares",
+   "period": "at distribution (pro forma)",
+   "status": "ok",
+   "quote": "71,597,565 shares issued",
+   "section": "CAPITALIZATION",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "post-distribution",
+   "status": "ok",
+   "quote": "TEGNA will distribute all of the outstanding shares of Cars.com common stock to TEGNA stockholders on a pro rata basis",
+   "section": "SUMMARY",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": 176370,
+   "unit": "USD thousands",
+   "period": "FY2016",
+   "status": "ok",
+   "quote": "Net income | $176,370 | $157,838 | $16,218 | $575,378",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 199153,
+   "unit": "USD thousands",
+   "period": "FY2016",
+   "status": "ok",
+   "quote": "Net cash flow provided by operating activities | 199,153 | 190,055 | 33,741 | 63,388",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 2547266,
+   "unit": "USD thousands",
+   "period": "Dec. 31, 2016",
+   "status": "ok",
+   "quote": "Total assets | $2,547,266 | $2,473,667",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 9701,
+   "unit": "USD thousands",
+   "period": "FY2016",
+   "status": "ok",
+   "quote": "Purchase of property and equipment | (9,701) | (9,108) | (1,951) | (6,625)",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": 6.1,
+   "unit": "%",
+   "period": "FY2015 to FY2016 (only two full fiscal years shown; 2014 is split successor/predecessor)",
+   "status": "ok",
+   "quote": "Total revenues | 633,106 | 596,510",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA",
+   "confidence": "medium"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Alex has served as President and Chief Executive Officer of Cars.com, LLC since 2014",
+   "section": "MANAGEMENT",
+   "confidence": "high"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": "<1",
+   "unit": "%",
+   "period": "as of April 25, 2017",
+   "status": "ok",
+   "quote": "All directors and executive officers as a group (9 persons) | 3,633 | *",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 0,
+   "unit": "none of the listed defenses identified in the available text (no classified board, no dual-class, no supermajority requirement)",
+   "period": "",
+   "status": "ok",
+   "quote": "Cars.com will have a single class share capital structure with all stockholders entitled to vote for director nominees",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "low"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Cars.com will have a single class share capital structure with all stockholders entitled to vote for director nominees",
+   "section": "DESCRIPTION_OF_CAPITAL_STOCK",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "strategic focus",
+    "unlock value",
+    "enable acquisitions or a sale",
+    "own capital structure",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The separation will allow investors to separately value TEGNA and Cars.com based on each company’s distinct investment identities.",
+   "section": "THE_SPINOFF",
+   "confidence": "high"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "We do not believe that the agreement with the TEGNA stations is material to Cars.com’s business.",
+   "section": "RELATED_PARTY",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "low"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "no",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "present fairly, in all material respects, the combined financial position of Cars.com, LLC at December 31, 2016 and 2015",
+   "section": "FINANCIAL_STATEMENTS",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, with an IRS private letter ruling",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "the continued validity of the private letter ruling received by TEGNA from the Internal Revenue Service",
+   "section": "SUMMARY",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 2,
+   "scale": "1 to 5",
+   "rationale": "The stated rationale is largely generic (investment identity, focus, acquisition currency, capital allocation, incentive alignment) with little concrete evidence. SPINCO is a healthy, growing business, not a dumping ground for liabilities. However, it must borrow at least $655M and pay $650M to PARENT as a condition of the distribution. That is a cash extraction funded by spinco debt that reduces its FCF and flexibility. Also, a two-year tax-driven restriction on M&A and buybacks applies. Overall this sits just under a generic rationale."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The CEO and other NEOs are insiders from the business, a positive. Historical pay was cash-heavy (bonus and SARs paid in cash), and equity grants were modest (about $160K in RSUs and $340K in SARs in FY-1). Going forward there is a $3M target long-term award, a standard Omnibus Plan and 18M reserved shares, but no specific ROIC or FCF metrics and no large founders' grants. Annual incentives are tied to SPINCO revenue and net income, and legacy awards convert to SPINCO stock. Severance of 1.5x and change-in-control of 2x are moderately generous. Overall it is a standard package with insider leadership."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 4,
+   "scale": "1 to 5",
+   "rationale": "The business has high margins (41% Adjusted EBITDA), revenue growing 6% in FY-1 and 16% in FY-2, a leading brand and network effects, with no pension or litigation burdens. Weaknesses: visits fell 4.9% and average dealers fell 1.8% in FY-1, with a higher-than-usual customer migration away from packages. About 27% of revenue is wholesale through affiliates whose agreements expire in FY+2/FY+3. Low barriers to entry and dependence on search engines add risk. Debt of about $655M will reduce FCF. Dependence on PARENT is low (allocated costs about $2M). Quality is good but not durably proven."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "ok",
+  "label_status_24m": "ok",
+  "exit_type": null,
+  "price_basis": "dividend-adjusted (Yahoo Finance)",
+  "entry": "first trading day close (3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504); success = return above zero and excess above zero",
+  "horizon_3m": {
+   "status": "ok",
+   "return_pct": 1.2896,
+   "excess_vs_spy_pp": -0.29232,
+   "excess_vs_spin_off_etf_pp": -2.024039,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "ok",
+   "return_pct": -2.8527,
+   "excess_vs_spy_pp": -11.868685,
+   "excess_vs_spin_off_etf_pp": -11.062935,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "ok",
+   "return_pct": 2.8136,
+   "excess_vs_spy_pp": -11.758755,
+   "excess_vs_spin_off_etf_pp": -12.697851,
+   "excess_vs_sector_etf_pp": -24.455585,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "horizon_24m": {
+   "status": "ok",
+   "return_pct": -17.585,
+   "excess_vs_spy_pp": -37.338416,
+   "excess_vs_spin_off_etf_pp": -20.582354,
+   "excess_vs_sector_etf_pp": -50.161184,
+   "beat_spy_and_positive": false,
+   "beat_spin_off_etf_and_positive": false,
+   "beat_sector_etf_and_positive": false
+  },
+  "short_horizon_note": "3- and 6-month outcomes are measured against SPY and the spin-off ETF only (no sector ETF)",
+  "day90_entry": {
+   "12m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -22.532311,
+    "beat_spy_and_positive": false
+   },
+   "24m": {
+    "status": "ok",
+    "excess_vs_spy_pp": -84.91804,
+    "beat_spy_and_positive": false
+   }
+  },
+  "sector_etf": "XLK",
+  "running": {
+   "as_of": "2026-10-20",
+   "trading_days": 2359,
+   "return_pct": -58.812036,
+   "window_closed": true,
+   "excess_vs_spy_pp": -325.091202,
+   "excess_vs_csd_pp": -242.287009,
+   "excess_vs_sector_pp": -677.732106,
+   "sector_etf": "XLK"
+  },
+  "running_note": null
+ },
+ "verdict_current": {
+  "tier": "FOCUS",
+  "net_score": 6,
+  "coverage": 0.894737,
+  "n_positive": 7,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   {
+    "id": "M7",
+    "kind": "moderate",
+    "label": "Weak parent motivation",
+    "rule": "J1 <= 2",
+    "evidence_grade": "judgment, no external grade",
+    "values": {
+     "J1": 2.0
+    },
+    "evidence": [
+     {
+      "fact": "AI rating: parent's motivation",
+      "value": 2,
+      "unit": "1-5 (anonymized text)",
+      "period": "",
+      "status": "ok",
+      "quote": "the separation will allow SPINCO and PARENT to more effectively pursue and implement their distinct operating priorities and strategies and will improve management “fit and focus” at both companies / SPINCO and/or its subsidiaries will enter into financing arrangements to borrow a principal amount of not less than $655 million and transfer to PARENT $650 million.",
+      "section": "anonymised copy of the filing",
+      "rationale": "The stated rationale is largely generic (investment identity, focus, acquisition currency, capital allocation, incentive alignment) with little concrete evidence. SPINCO is a healthy, growing business, not a dumping ground for liabilities. However, it must borrow at least $655M and pay $650M to PARENT as a condition of the distribution. That is a cash extraction funded by spinco debt that reduces its FCF and flexibility. Also, a two-year tax-driven restriction on M&A and buybacks applies. Overall this sits just under a generic rationale."
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "positive",
+    "label": "Cross-industry spinoff",
+    "rule": "D3 = 1",
+    "evidence_grade": "A",
+    "values": {
+     "D3": 1.0
+    },
+    "evidence": [],
+    "edgar_sic": {
+     "spinco": 7374,
+     "parent": 4833.0
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Alex has served as President and Chief Executive Officer of Cars.com, LLC since 2014",
+      "section": "MANAGEMENT"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "positive",
+    "label": "Focus rationale",
+    "rule": "F17 includes focus",
+    "evidence_grade": "A",
+    "values": {
+     "F17_focus": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Stated reason for the spin",
+      "value": [
+       "strategic focus",
+       "unlock value",
+       "enable acquisitions or a sale",
+       "own capital structure",
+       "other"
+      ],
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The separation will allow investors to separately value TEGNA and Cars.com based on each company’s distinct investment identities.",
+      "section": "The spinoff"
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "kind": "positive",
+    "label": "Clean governance",
+    "rule": "F21 <= 1 AND F22 = no",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 0.0,
+     "F22": 0.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 0,
+      "unit": "none of the listed defenses identified in the available text (no classified board, no dual-class, no supermajority requirement)",
+      "period": "",
+      "status": "ok",
+      "quote": "Cars.com will have a single class share capital structure with all stockholders entitled to vote for director nominees",
+      "section": "Description of capital stock"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "no",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "Cars.com will have a single class share capital structure with all stockholders entitled to vote for director nominees",
+      "section": "Description of capital stock"
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 199153000.0,
+     "capex": 9701000.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 199153,
+      "unit": "USD thousands",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net cash flow provided by operating activities | 199,153 | 190,055 | 33,741 | 63,388",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 9701,
+      "unit": "USD thousands",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Purchase of property and equipment | (9,701) | (9,108) | (1,951) | (6,625)",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.008944
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": 176370,
+      "unit": "USD thousands",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net income | $176,370 | $157,838 | $16,218 | $575,378",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 199153,
+      "unit": "USD thousands",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Net cash flow provided by operating activities | 199,153 | 190,055 | 33,741 | 63,388",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Total assets",
+      "value": 2547266,
+      "unit": "USD thousands",
+      "period": "Dec. 31, 2016",
+      "status": "ok",
+      "quote": "Total assets | $2,547,266 | $2,473,667",
+      "section": "Financial statements"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.189485
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 633106,
+      "unit": "USD thousands",
+      "period": "FY2016",
+      "status": "ok",
+      "quote": "Total | 633,106 | 596,510 | 145,939 | 350,015",
+      "section": "Financial statements"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "FOCUS",
+  "net_score": 6,
+  "coverage": 0.894737,
+  "n_positive": 7,
+  "n_moderate": 1,
+  "n_severe": 0,
+  "triggered": [
+   "M7",
+   "P1",
+   "P2",
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-10-14",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (39% of it)"
+    ]
+   }
+  ]
+ }
+}

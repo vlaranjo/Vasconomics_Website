@@ -1,0 +1,1296 @@
+{
+ "schema": "spinoff-report/1",
+ "source": "holdout",
+ "identity": {
+  "id": "CIK1555458",
+  "ticker": null,
+  "name": "Franklin Credit Management",
+  "legal_name": "Franklin Credit Management Corp",
+  "registrant_name": "Franklin Credit Management Corp",
+  "parent": "Franklin Credit Management",
+  "parent_ticker": null,
+  "sector": null,
+  "sic": "6159",
+  "cik": "1555458",
+  "filing_date": "2012-10-12",
+  "filing_date_note": "the Form 10 information statement read for this name (SEC EDGAR)",
+  "first_trading_day": null,
+  "first_trading_day_note": "No confirmed first trading day: the three-year failure window starts on the information statement's filing date."
+ },
+ "sample_status": "Earlier holdout 2010–2014, registered cohort",
+ "sample": {
+  "kind": "holdout",
+  "test_year": null,
+  "cohort": "original",
+  "cohort_label": "Registered cohort: the official result",
+  "selection_model": "not scored (no fitted model is applied to the holdout)",
+  "day90_model": "not scored",
+  "screen": "earlier holdout: screen v1.0 applied unchanged, tiers committed with a SHA-256 hash before any outcome was fetched"
+ },
+ "section": "hist_24plus",
+ "red_flag_status": {
+  "version": "2.1",
+  "status": "SEVERE",
+  "label": "High risk: red flags found",
+  "stage": "first trading day",
+  "severe_found": [
+   "Going concern / material weakness"
+  ],
+  "warning_found": [],
+  "not_decided": [
+   "Debt-dump pattern",
+   "Loss-making, indebted, shrinking",
+   "High leverage",
+   "Activist involvement"
+  ],
+  "pending_price": [],
+  "why_not_decided": [
+   "Debt-dump pattern: Cash paid to the parent: cash payment stated, but enterprise value cannot be computed (missing: pro forma debt, pro forma cash); Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)",
+   "Loss-making, indebted, shrinking: EBITDA at or below zero: not available (EBITDA source sentence not found in the filing); Net debt: not available (pro forma debt not disclosed; pro forma cash not disclosed)",
+   "High leverage: Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)",
+   "Activist involvement: Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (100% of it)"
+  ],
+  "every_severe_check_decided": false,
+  "fully_decided": true,
+  "quality_signals_present": 4,
+  "quality_signals_checked": 6,
+  "checks": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "going-concern doubt or material weakness disclosed",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Going concern or material weakness",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "going_concern_or_material_weakness"
+    ],
+    "evidence": [
+     {
+      "fact": "Going concern or material weakness",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "inability to repay its outstanding debt to the Bank, and going concern uncertainty of the consolidated Franklin Holding",
+      "section": "Financial statements (Note 1)"
+     }
+    ]
+   },
+   {
+    "id": "S2",
+    "kind": "severe",
+    "label": "Debt-dump pattern",
+    "rule": "cash paid to the parent ≥ 20% of enterprise value and net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Cash paid to the parent",
+      "condition": ">= 0.2",
+      "value": null,
+      "state": "unknown",
+      "basis": "cash payment stated, but enterprise value cannot be computed (missing: pro forma debt, pro forma cash)"
+     },
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "cash_distribution_to_parent",
+     "shares_outstanding_post",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "S3",
+    "kind": "severe",
+    "label": "Loss-making, indebted, shrinking",
+    "rule": "EBITDA ≤ 0 and net debt > 0 and two-year revenue growth < 0",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "EBITDA at or below zero",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (EBITDA source sentence not found in the filing)"
+     },
+     {
+      "input": "Net debt",
+      "condition": "> 0",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+     },
+     {
+      "input": "Two-year revenue growth",
+      "condition": "< 0",
+      "value": -31.73,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_ebitda",
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "revenue_growth_2y"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E1",
+    "kind": "elevated",
+    "label": "High leverage",
+    "rule": "net debt / EBITDA ≥ 4",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Net debt to EBITDA",
+      "condition": ">= 4",
+      "value": null,
+      "state": "unknown",
+      "basis": "not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+     }
+    ],
+    "facts": [
+     "pro_forma_total_debt",
+     "pro_forma_cash",
+     "spinco_ebitda"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E2",
+    "kind": "elevated",
+    "label": "High accruals",
+    "rule": "(net income - operating cash flow) / total assets > 0.10",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "> 0.1",
+      "value": -0.073772,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E3",
+    "kind": "elevated",
+    "label": "Regulatory or legal rationale",
+    "rule": "the stated reasons for the separation include a regulatory or legal one",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Regulatory or legal reason",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "stated_rationale"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "E4",
+    "kind": "elevated",
+    "label": "Activist involvement",
+    "rule": "activist involvement disclosed",
+    "state": "unknown",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Activist involvement",
+      "condition": "== 1",
+      "value": null,
+      "state": "unknown",
+      "basis": "nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (100% of it)"
+     }
+    ],
+    "facts": [
+     "activist_involvement"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q1",
+    "kind": "quality",
+    "label": "Cross-industry spinoff",
+    "rule": "the spinoff and the parent are in different industries (SEC industry codes)",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Different industry from the parent",
+      "condition": "== 1",
+      "value": 0.0,
+      "state": "known",
+      "basis": "SEC records (industry codes)"
+     }
+    ],
+    "facts": [],
+    "evidence": []
+   },
+   {
+    "id": "Q2",
+    "kind": "quality",
+    "label": "Insider ownership",
+    "rule": "directors and officers own 1% or more",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Insider ownership",
+      "condition": ">= 1",
+      "value": 68.01,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "insider_ownership_pct"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q3",
+    "kind": "quality",
+    "label": "Clean governance",
+    "rule": "at most 1 takeover defence and not dual-class or controlled",
+    "state": "clear",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": "<= 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 0",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q4",
+    "kind": "quality",
+    "label": "Positive free cash flow",
+    "rule": "operating cash flow - capital expenditure > 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Free cash flow",
+      "condition": "> 0",
+      "value": 704237.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "cfo",
+     "capex"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q5",
+    "kind": "quality",
+    "label": "Non-positive accruals",
+    "rule": "(net income - operating cash flow) / total assets ≤ 0",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Accruals",
+      "condition": "<= 0",
+      "value": -0.073772,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "net_income",
+     "cfo",
+     "total_assets"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "Q6",
+    "kind": "quality",
+    "label": "Small relative size",
+    "rule": "spinoff revenue at most 20% of the parent's",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Size relative to the parent",
+      "condition": "<= 0.2",
+      "value": 0.142398,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "spinco_revenue",
+     "parent_revenue_pre"
+    ],
+    "evidence": []
+   },
+   {
+    "id": "G1",
+    "kind": "information",
+    "label": "Takeover defences / control",
+    "rule": "three or more takeover defences, or a dual-class or controlled company (information only; not part of the risk status)",
+    "state": "fired",
+    "note": null,
+    "inputs": [
+     {
+      "input": "Takeover defences",
+      "condition": ">= 3",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     },
+     {
+      "input": "Dual class or controlled",
+      "condition": "== 1",
+      "value": 1.0,
+      "state": "known",
+      "basis": "stated in the filing (source sentence found)"
+     }
+    ],
+    "facts": [
+     "takeover_defenses_count",
+     "dual_class_or_controlled"
+    ],
+    "evidence": []
+   }
+  ],
+  "basis": "rebuilt in November 2026 from the stored, quote-verified facts of the filing with the frozen screen v1.0 and status v2.1; identical to the values committed with a hash before any outcome was fetched; no AI score is an input of the status",
+  "record": "committed holdout status (data/oos_2010_2014/status_v2_descriptive*.csv)"
+ },
+ "valuation": {
+  "size": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "size_label": "size unknown (no first close or no share count): in the failure test, not in the return or portfolio tests",
+  "market_value_day0_musd": null,
+  "ev_to_ebitda_day0": null,
+  "revenue_relative_to_parent": 0.142398,
+  "parent_retained_stake_pct": 0.0
+ },
+ "screen": {
+  "available": true,
+  "tier": "AVOID",
+  "tier_label": "High risk: red flags found",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "low_coverage": false,
+  "severe_flag": true,
+  "n_severe": 1,
+  "n_moderate": 2,
+  "n_positive": 5,
+  "missing_inputs": [
+   "D9",
+   "D2",
+   "F16",
+   "F11"
+  ],
+  "entry_note": "No validated timing edge; entry at discretion",
+  "spec_version": "1.0",
+  "note": "The screen is a transparent checklist of known risk flags and quality signals taken from the spinoff's own filing. It is a research screen, not a validated predictor and not a recommendation to trade.",
+  "triggered": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "F25 = yes",
+    "evidence_grade": "A-",
+    "values": {
+     "F25": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Going concern or material weakness",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "inability to repay its outstanding debt to the Bank, and going concern uncertainty of the consolidated Franklin Holding",
+      "section": "Financial statements (Note 1)"
+     }
+    ]
+   },
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "classified board",
+      "period": "",
+      "status": "ok",
+      "quote": "The Board of Directors of FCMC is divided into three classes, with one class being elected each year",
+      "section": "MANAGEMENT (Board of Directors of FCMC)"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "Post-distribution",
+      "status": "ok",
+      "quote": "Thomas J. Axon | 5,636,139 | 56.16%",
+      "section": "Security ownership"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "certain subsidiaries of Franklin Holding, which are to be liquidated pursuant to Franklin Holding’s Prepackaged Plan, will maintain a business relationship with FCMC",
+      "section": "The spinoff (FCMC’s Relationship with Franklin Holding following the Distribution)"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The executive officers of FCMC following the completion of the distribution are the same executive officers of FCMC prior to the distribution.",
+      "section": "MANAGEMENT (Executive Officers of FCMC)"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 68.01,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 68.01,
+      "unit": "%",
+      "period": "Post-distribution",
+      "status": "ok",
+      "quote": "All Directors and Executive Officers as a group (8 persons) | 6,825,795 | 68.01%",
+      "section": "Security ownership"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 751567.0,
+     "capex": 47330.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 751567,
+      "unit": "USD",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 751,567 | 1,485,700",
+      "section": "Financial statements (Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 47330,
+      "unit": "USD",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Purchase of equipment, furniture and fixtures | (47,330) | (107,470)",
+      "section": "Financial statements (Statements of Cash Flows)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.073772
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -1298111,
+      "unit": "USD",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Net (loss)/income | $(1,298,111) | $276,118",
+      "section": "Financial statements (Statements of Operations)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 751567,
+      "unit": "USD",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 751,567 | 1,485,700",
+      "section": "Financial statements (Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 27784112,
+      "unit": "USD",
+      "period": "2011-12-31",
+      "status": "ok",
+      "quote": "Total assets | $27,784,112 | $24,789,554",
+      "section": "Financial statements (Balance Sheets)"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.142398
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 13440532,
+      "unit": "USD",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Total revenues | 13,440,532 | 19,687,691",
+      "section": "Financial statements (Statements of Operations)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ]
+ },
+ "key_facts": [
+  {
+   "fact": "Spinoff revenue",
+   "value": 13440532,
+   "unit": "USD",
+   "period": "FY2011",
+   "status": "ok",
+   "quote": "Total revenues | 13,440,532 | 19,687,691",
+   "section": "FINANCIAL_STATEMENTS (Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Parent revenue",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "high"
+  },
+  {
+   "fact": "EBITDA",
+   "value": -982502,
+   "unit": "USD; pre-tax loss + depreciation (no interest expense in 2011; EBITDA not reported)",
+   "period": "FY2011",
+   "status": "source sentence not found in the filing",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma debt",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Pro forma cash",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Cash paid to the parent",
+   "value": 1359000,
+   "unit": "USD; $250,000 cash plus $1,109,000 note payable over five years",
+   "period": "At distribution, Aug 2012",
+   "status": "ok",
+   "quote": "FCMC agreeing to pay Franklin Holding $250,000 in cash and an aggregate of $1,109,000 over a period of five years",
+   "section": "THE_SPINOFF (The Distribution)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Shares after the spin",
+   "value": 10035993,
+   "unit": "shares",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "After giving effect to the distribution, there are 10,035,993 shares of FCMC common stock outstanding.",
+   "section": "DIVIDEND_POLICY (Market Information)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Stake kept by the parent",
+   "value": 0,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "Following the distribution of FCMC shares, Franklin Holding ceased to own any equity interest in FCMC.",
+   "section": "THE_SPINOFF (The Distribution)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Net income",
+   "value": -1298111,
+   "unit": "USD",
+   "period": "FY2011",
+   "status": "ok",
+   "quote": "Net (loss)/income | $(1,298,111) | $276,118",
+   "section": "FINANCIAL_STATEMENTS (Statements of Operations)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Operating cash flow",
+   "value": 751567,
+   "unit": "USD",
+   "period": "FY2011",
+   "status": "ok",
+   "quote": "Net cash provided by operating activities | 751,567 | 1,485,700",
+   "section": "FINANCIAL_STATEMENTS (Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Total assets",
+   "value": 27784112,
+   "unit": "USD",
+   "period": "2011-12-31",
+   "status": "ok",
+   "quote": "Total assets | $27,784,112 | $24,789,554",
+   "section": "FINANCIAL_STATEMENTS (Balance Sheets)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Capital expenditure",
+   "value": 47330,
+   "unit": "USD",
+   "period": "FY2011",
+   "status": "ok",
+   "quote": "Purchase of equipment, furniture and fixtures | (47,330) | (107,470)",
+   "section": "FINANCIAL_STATEMENTS (Statements of Cash Flows)",
+   "confidence": "high"
+  },
+  {
+   "fact": "Revenue growth, 2 years",
+   "value": -31.73,
+   "unit": "%",
+   "period": "FY2010-FY2011 (only two fiscal years shown; one-year change)",
+   "status": "ok",
+   "quote": "Total revenue | $2,813,586 | $3,937,372 | $5,357,014 | $7,654,816 | $13,440,532 | $19,687,691",
+   "section": "SELECTED HISTORICAL FINANCIAL DATA",
+   "confidence": "medium"
+  },
+  {
+   "fact": "CEO from the parent's division",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "The executive officers of FCMC following the completion of the distribution are the same executive officers of FCMC prior to the distribution.",
+   "section": "MANAGEMENT (Executive Officers of FCMC)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Insider ownership",
+   "value": 68.01,
+   "unit": "%",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "All Directors and Executive Officers as a group (8 persons) | 6,825,795 | 68.01%",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "high"
+  },
+  {
+   "fact": "Founders' grant",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Takeover defences",
+   "value": 1,
+   "unit": "classified board",
+   "period": "",
+   "status": "ok",
+   "quote": "The Board of Directors of FCMC is divided into three classes, with one class being elected each year",
+   "section": "MANAGEMENT (Board of Directors of FCMC)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dual class or controlled",
+   "value": "yes",
+   "unit": "",
+   "period": "Post-distribution",
+   "status": "ok",
+   "quote": "Thomas J. Axon | 5,636,139 | 56.16%",
+   "section": "SECURITY_OWNERSHIP",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Stated reason for the spin",
+   "value": [
+    "unlock value",
+    "own capital structure",
+    "other"
+   ],
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Enabling the financial markets to appropriately value FCMC.",
+   "section": "THE_SPINOFF (Reasons for the Distribution)",
+   "confidence": "medium"
+  },
+  {
+   "fact": "Dependence on the parent",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "certain subsidiaries of Franklin Holding, which are to be liquidated pursuant to Franklin Holding’s Prepackaged Plan, will maintain a business relationship with FCMC",
+   "section": "THE_SPINOFF (FCMC’s Relationship with Franklin Holding following the Distribution)",
+   "confidence": "low"
+  },
+  {
+   "fact": "Activist involvement",
+   "value": null,
+   "unit": "",
+   "period": "",
+   "status": "not disclosed",
+   "quote": null,
+   "section": null,
+   "confidence": "medium"
+  },
+  {
+   "fact": "Going concern or material weakness",
+   "value": "yes",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "inability to repay its outstanding debt to the Bank, and going concern uncertainty of the consolidated Franklin Holding",
+   "section": "FINANCIAL_STATEMENTS (Note 1)",
+   "confidence": "low"
+  },
+  {
+   "fact": "Tax treatment",
+   "value": "tax-free, on a tax opinion only",
+   "unit": "",
+   "period": "",
+   "status": "ok",
+   "quote": "Franklin Holding has been advised by Marcum LLP substantially to the effect that the distribution should qualify under Section 355",
+   "section": "THE_SPINOFF (U.S. Federal Income Tax Consequences of the Distribution)",
+   "confidence": "high"
+  }
+ ],
+ "judgment": [
+  {
+   "dimension": "Parent motivation",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "The separation is forced by the parent's Chapter 11 prepackaged plan, with the parent insolvent and carrying about $870 million of debt. The operating rationale is fairly specific: the parent's distress deterred servicing customers, constrained financing and hiring, and risked cash being diverted to the parent's debt. The parent's debt stays behind and is not pushed onto the spinco. The spinco does pay a modest $250,000 in cash plus a $1.109 million note into the estate, and it carries successor-liability and tax-claim exposure. The filing itself calls this the 'only potential chance' to deliver value. That is a distress-driven but not predatory rationale, so I score it a middling 3."
+  },
+  {
+   "dimension": "Management incentives",
+   "score": 3,
+   "scale": "1 to 5",
+   "rationale": "Management are long-time insiders with very large personal ownership. Axon holds about 56% and insiders about 68% of shares outstanding, so alignment with the spinco's stock is strong. Against that, Axon controls the major related-party servicing clients (the Bosco entities) on the other side of the contracts. The excerpt shows no founders' grants or return-metric-based pay plan. The control position and conflicts limit the minority-holder alignment, so I score it a middle 3."
+  },
+  {
+   "dimension": "Standalone quality",
+   "score": 1,
+   "scale": "1 to 5",
+   "rationale": "The business is shrinking and loss-making. Revenue fell 32% in FY-1 and fell again in the latest six months, with a swing from small profit to losses and negative operating cash flow. Over half of servicing revenue comes from related-party Bosco entities, most clients can terminate on minimal notice, and the sole financing and licensing line comes from the Bank and expires. It also relies on the parent's subsidiaries' administrative arrangements. The risk factors raise possible insolvency, a key-person dependence on Axon, and exposure to subprime second-lien loans. This is structural decline with heavy related-party dependence."
+  }
+ ],
+ "outcomes": {
+  "label_status_12m": "missing",
+  "label_status_24m": "missing",
+  "exit_type": null,
+  "price_basis": "none",
+  "entry": "first trading day close; 3m = 63 trading days, 6m = 126, 12m = 252, 24m = 504; a name that stopped trading is measured to its last bar",
+  "horizon_3m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_6m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_12m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "horizon_24m": {
+   "status": "not available",
+   "return_pct": null,
+   "excess_vs_spy_pp": null,
+   "excess_vs_spin_off_etf_pp": null,
+   "excess_vs_sector_etf_pp": null,
+   "beat_spy_and_positive": null,
+   "beat_spin_off_etf_and_positive": null,
+   "beat_sector_etf_and_positive": null
+  },
+  "short_horizon_note": "measured against SPY only",
+  "failure_36m": {
+   "anchor": "2012-10-12",
+   "anchor_basis": "statement_filed",
+   "window_end": "2015-10-12",
+   "corrected": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "registered": {
+    "value": "unclassified",
+    "date": null,
+    "kind": null
+   },
+   "amendment19": {
+    "value": "no",
+    "date": null,
+    "kind": null
+   },
+   "changed_by_correction": true,
+   "changed_by_amendment19": false,
+   "acquired_date": "2015-01-21"
+  },
+  "sector_etf": null,
+  "running": null,
+  "matured": true
+ },
+ "verdict_current": {
+  "tier": "AVOID",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 1,
+  "triggered": [
+   {
+    "id": "S1",
+    "kind": "severe",
+    "label": "Going concern / material weakness",
+    "rule": "F25 = yes",
+    "evidence_grade": "A-",
+    "values": {
+     "F25": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Going concern or material weakness",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "inability to repay its outstanding debt to the Bank, and going concern uncertainty of the consolidated Franklin Holding",
+      "section": "Financial statements (Note 1)"
+     }
+    ]
+   },
+   {
+    "id": "M3",
+    "kind": "moderate",
+    "label": "Takeover defenses / control",
+    "rule": "F21 >= 3 OR F22 = yes",
+    "evidence_grade": "B",
+    "values": {
+     "F21": 1.0,
+     "F22": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Takeover defences",
+      "value": 1,
+      "unit": "classified board",
+      "period": "",
+      "status": "ok",
+      "quote": "The Board of Directors of FCMC is divided into three classes, with one class being elected each year",
+      "section": "MANAGEMENT (Board of Directors of FCMC)"
+     },
+     {
+      "fact": "Dual class or controlled",
+      "value": "yes",
+      "unit": "",
+      "period": "Post-distribution",
+      "status": "ok",
+      "quote": "Thomas J. Axon | 5,636,139 | 56.16%",
+      "section": "Security ownership"
+     }
+    ]
+   },
+   {
+    "id": "M4",
+    "kind": "moderate",
+    "label": "Material parent dependence",
+    "rule": "F24 = yes",
+    "evidence_grade": "C",
+    "values": {
+     "F24": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "Dependence on the parent",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "certain subsidiaries of Franklin Holding, which are to be liquidated pursuant to Franklin Holding’s Prepackaged Plan, will maintain a business relationship with FCMC",
+      "section": "The spinoff (FCMC’s Relationship with Franklin Holding following the Distribution)"
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "positive",
+    "label": "CEO from the parent division",
+    "rule": "F10 = yes",
+    "evidence_grade": "B+",
+    "values": {
+     "F10": 1.0
+    },
+    "evidence": [
+     {
+      "fact": "CEO from the parent's division",
+      "value": "yes",
+      "unit": "",
+      "period": "",
+      "status": "ok",
+      "quote": "The executive officers of FCMC following the completion of the distribution are the same executive officers of FCMC prior to the distribution.",
+      "section": "MANAGEMENT (Executive Officers of FCMC)"
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "kind": "positive",
+    "label": "Insider ownership / founders' grant",
+    "rule": "F12 >= 1% OR F11 > 0",
+    "evidence_grade": "A-",
+    "values": {
+     "F12": 68.01,
+     "F11": null
+    },
+    "evidence": [
+     {
+      "fact": "Insider ownership",
+      "value": 68.01,
+      "unit": "%",
+      "period": "Post-distribution",
+      "status": "ok",
+      "quote": "All Directors and Executive Officers as a group (8 persons) | 6,825,795 | 68.01%",
+      "section": "Security ownership"
+     },
+     {
+      "fact": "Founders' grant",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "kind": "positive",
+    "label": "Positive free cash flow",
+    "rule": "(F19 CFO - F20 capex) > 0",
+    "evidence_grade": "B",
+    "values": {
+     "cfo": 751567.0,
+     "capex": 47330.0
+    },
+    "evidence": [
+     {
+      "fact": "Operating cash flow",
+      "value": 751567,
+      "unit": "USD",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 751,567 | 1,485,700",
+      "section": "Financial statements (Statements of Cash Flows)"
+     },
+     {
+      "fact": "Capital expenditure",
+      "value": 47330,
+      "unit": "USD",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Purchase of equipment, furniture and fixtures | (47,330) | (107,470)",
+      "section": "Financial statements (Statements of Cash Flows)"
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "kind": "positive",
+    "label": "Non-positive accruals",
+    "rule": "D5 <= 0",
+    "evidence_grade": "A-",
+    "values": {
+     "D5": -0.073772
+    },
+    "evidence": [
+     {
+      "fact": "Net income",
+      "value": -1298111,
+      "unit": "USD",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Net (loss)/income | $(1,298,111) | $276,118",
+      "section": "Financial statements (Statements of Operations)"
+     },
+     {
+      "fact": "Operating cash flow",
+      "value": 751567,
+      "unit": "USD",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Net cash provided by operating activities | 751,567 | 1,485,700",
+      "section": "Financial statements (Statements of Cash Flows)"
+     },
+     {
+      "fact": "Total assets",
+      "value": 27784112,
+      "unit": "USD",
+      "period": "2011-12-31",
+      "status": "ok",
+      "quote": "Total assets | $27,784,112 | $24,789,554",
+      "section": "Financial statements (Balance Sheets)"
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "kind": "positive",
+    "label": "Small relative size",
+    "rule": "exp(D1_log) <= 0.20",
+    "evidence_grade": "A (mixed evidence)",
+    "values": {
+     "D1": 0.142398
+    },
+    "evidence": [
+     {
+      "fact": "Spinoff revenue",
+      "value": 13440532,
+      "unit": "USD",
+      "period": "FY2011",
+      "status": "ok",
+      "quote": "Total revenues | 13,440,532 | 19,687,691",
+      "section": "Financial statements (Statements of Operations)"
+     },
+     {
+      "fact": "Parent revenue",
+      "value": null,
+      "unit": "",
+      "period": "",
+      "status": "not disclosed",
+      "quote": null,
+      "section": null
+     }
+    ]
+   }
+  ],
+  "inputs_version": "1.0"
+ },
+ "verdict_original": {
+  "tier": "AVOID",
+  "net_score": 3,
+  "coverage": 0.789474,
+  "n_positive": 5,
+  "n_moderate": 2,
+  "n_severe": 1,
+  "triggered": [
+   "S1",
+   "M3",
+   "M4",
+   "P2",
+   "P3",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "inputs_version": "1.0"
+ },
+ "id": "CIK1555458",
+ "period": "holdout",
+ "period_label": "Earlier holdout 2010–2014",
+ "cohort": "original",
+ "size_class": "unknown",
+ "about": {
+  "sources": "Form 10 and other filings from SEC EDGAR; prices from Yahoo Finance, Investing.com or Tiingo; SPY as the market benchmark.",
+  "extracted": "2026-11-18",
+  "model": "Claude Sonnet 5.5",
+  "memory": "the model has only a vague memory of this spinoff; its ratings are unlikely to carry its later history",
+  "undecided": [
+   {
+    "label": "Debt-dump pattern",
+    "why": [
+     "Cash paid to the parent: cash payment stated, but enterprise value cannot be computed (missing: pro forma debt, pro forma cash)",
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "Loss-making, indebted, shrinking",
+    "why": [
+     "EBITDA at or below zero: not available (EBITDA source sentence not found in the filing)",
+     "Net debt: not available (pro forma debt not disclosed; pro forma cash not disclosed)"
+    ]
+   },
+   {
+    "label": "High leverage",
+    "why": [
+     "Net debt to EBITDA: not available (pro forma debt not disclosed; pro forma cash not disclosed; EBITDA source sentence not found in the filing)"
+    ]
+   },
+   {
+    "label": "Activist involvement",
+    "why": [
+     "Activist involvement: nothing stated, but the part of the filing that would contain it was cut to fit the text limit and only partly read (100% of it)"
+    ]
+   }
+  ]
+ }
+}
