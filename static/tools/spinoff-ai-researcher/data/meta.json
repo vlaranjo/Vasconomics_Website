@@ -1,6 +1,6 @@
 {
  "pack_version": "1",
- "as_of": "2026-12-01",
+ "as_of": "2026-12-02",
  "disclaimer": "A research screen and evidence card, not a validated BUY model and not investment advice. The screen tiers and the red-flag status are in-sample for the historical names; a red flag means high risk, not \"ignore\". Only the forward ledger is a clean test.",
  "counts": {
   "spinoffs": 185,
